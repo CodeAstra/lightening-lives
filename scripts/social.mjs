@@ -1,6 +1,6 @@
 // Photographs each page's preview card (src/site/_social/card.njk, built at /_social/<slug>/) at
 // 1200 by 630 into src/assets/img/social/<slug>.png, which the page's og:image names. The home page
-// keeps the film's end, social.png (npm run stills).
+// keeps the film's end, social.png, a kept file since 12 December 2026 (npm run stills no longer takes it).
 //   npm run build && npm run social     (needs agent-browser: npm i -g agent-browser && agent-browser install)
 // Serves dist/ itself on a free port. Stops with an error if a title runs past three lines or the
 // card does not fit; removes the PNG of a page that is no longer built.

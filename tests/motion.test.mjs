@@ -95,3 +95,12 @@ test('initMotion binds exactly the listed selectors, and reaches elements only t
   for (const q of queries) assert.ok(!/^['"`]/.test(q.trim()) || /^['"`](svg|input:checked|label|span|\.menu-panel|:scope > :not\(summary\)|:scope > summary|\[data-logo-pool\]|\.logo-cycle|\[data-logo-status\]|\.model-phase-test|\.model-phase-care|\.model-step|\.is-ours|\.develop-node|\.tile-pic|\.tile-img|\.tile-words)['"`]$/.test(q.trim()), `unlisted query ${q}`);
   assert.doesNotMatch(code(), /document\.querySelectorAll\(\s*['"`]/);
 });
+
+// Final review (12 December 2026): ScrollTrigger's measuring (to the top and back) could come before
+// the browser's jump to the address's fragment and cancel it, so /?state=MH#map from Technology now
+// and then opened at the top of the home page. Once the page has loaded, it lands there itself.
+test('an address with a fragment lands on it, even when ScrollTrigger measured first', () => {
+  const js = code();
+  assert.match(js, /if \(location\.hash\) \{[\s\S]*?const land = \(\) => \{ if \(window\.scrollY < 1 && target\.getBoundingClientRect\(\)\.top > 1\) target\.scrollIntoView\(\{ block: 'start', behavior: 'instant' \}\); \};/);
+  assert.match(js, /addEventListener\('load', \(\) => requestAnimationFrame\(land\), \{ once: true, signal \}\)/);
+});

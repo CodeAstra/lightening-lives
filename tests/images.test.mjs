@@ -96,6 +96,52 @@ test('the company\'s own pictures are written at their true widths, never upscal
   assert.deepEqual(ownWidths(2000), [640, 1280, 1920]);
 });
 
+// 12 December 2026: the home hero's three photographs are the client's own, too small as sent, so
+// scripts/enhance.mjs makes enhanced masters of them (crop, Lanczos upscale of at most 2x, levels,
+// light sharpening, a gentle denoise where a picture needs it; faces never altered), the one
+// exception to "never upscaled".
+// Since the slides (12 December 2026) all three are 16:9, one frame: the Startup Conclave the five
+// people at the award (576x324 of the original, the Prime Minister's portrait on the screen left out),
+// 2x; the ATC the three people and the trophy, to the waist (592x333: the final review of the same day
+// cut it above the backdrop's address lines, which named a town), 2x; ESTIC as made.
+test('the hero photographs are enhanced masters of the client\'s own, all 16:9', async () => {
+  const want = { 'work-hero-estic': [2400, 1350], 'work-hero-startup': [1152, 648], 'work-hero-atc': [1184, 666] };
+  for (const [name, [w, h]] of Object.entries(want)) {
+    const meta = await sharp(`src/images-src/${name}.jpg`).metadata();
+    assert.deepEqual([meta.width, meta.height], [w, h], name);
+  }
+});
+// Our work's mosaic (12 December 2026): the client's other photographs chosen for it are cut from
+// the originals by the same script (neighbouring exhibitors' signs cropped off) but are never
+// enlarged: each master is its crop at its own size or smaller, no more than 2400
+// on its long side, with no denoise. One job and one master for each of the mosaic's photographs, and
+// no other: no master without a slide, no slide without a master.
+test('the mosaic\'s masters of the client\'s photographs are crops, never enlarged', async () => {
+  const { JOBS } = await import('../scripts/enhance.mjs');
+  // Every job but the home hero's three is the mosaic's, and today those are ESTIC 2026's and the
+  // GANSID stand's (the field, TWAS and NASCO pictures were left out). Any other event's master
+  // (work-<event>-<n>.jpg, whatever the event) or job is caught here, not passed over; the company's
+  // other work- pictures (the poster, the method's) are not named that way.
+  const mosaic = JOBS.filter((j) => !j.to.startsWith('work-hero-'));
+  assert.equal(mosaic.length, 6);
+  for (const job of mosaic) assert.match(job.to, /^work-(estic|gansid)-\d+$/);
+  const shown = JSON.parse(readFileSync('src/site/_data/gallery.json', 'utf8')).slides.map((s) => s.image).filter((n) => /^work-(?!hero-)[a-z]+-\d+$/.test(n));
+  assert.deepEqual(mosaic.map((j) => j.to).sort(), [...shown].sort());
+  const masters = readdirSync('src/images-src').filter((f) => /^work-(?!hero-)[a-z]+-\d+\.jpg$/.test(f)).map((f) => f.replace(/\.jpg$/, ''));
+  assert.deepEqual(masters.sort(), [...shown].sort(), 'no master left behind for a photograph taken out');
+  for (const job of mosaic) {
+    assert.ok(job.width <= job.crop.width, `${job.to} is enlarged`);
+    assert.ok(!job.denoise, `${job.to} is denoised`);
+    const meta = await sharp(`src/images-src/${job.to}.jpg`).metadata();
+    assert.deepEqual([meta.width, meta.height], [job.width, Math.round((job.crop.height * job.width) / job.crop.width)], job.to);
+    assert.ok(Math.max(meta.width, meta.height) <= 2400, `${job.to} is over 2400 on its long side`);
+  }
+});
+test('enhancement never draws: only crop, resize, denoise, levels and sharpen', () => {
+  const src = readFileSync('scripts/enhance.mjs', 'utf8');
+  assert.doesNotMatch(src, /fetch\(|https?:\/\/|composite\(|inpaint|restor/i);
+});
+
 test('the screening card\'s printed number, at the left edge of method-paper, is cut away', async () => {
   // The source shows part of a card's serial number in its left 13%: a sample code, which no
   // published picture may show. The published widths start 16% in.
@@ -154,7 +200,9 @@ test('every placed photograph comes through the picture include: every width, si
       assert.equal(el.attribs.srcset, entry.widths.map((w) => `/assets/img/${base}-${w}.webp ${w}w`).join(', '), `${url}: ${base} srcset`);
       assert.ok(el.attribs.sizes, `${url}: ${base} sizes`);
       // Lazy, but for the first three of Our work's photographs, which are seen at once.
-      if (!$(el).closest('[data-mosaic-tile]').length || $(el).closest('li').index() > 2) assert.equal(el.attribs.loading, 'lazy', `${url}: ${base} loading`);
+      // And for the home opening's first slide, the page's largest picture: fetched first (12 December 2026).
+      if (url === '/' && $(el).closest('.slide').index() === 0 && $(el).closest('[data-slides]').length) assert.equal(el.attribs.fetchpriority, 'high', `${url}: ${base} priority`);
+      else if (!$(el).closest('[data-mosaic-tile]').length || $(el).closest('li').index() > 2) assert.equal(el.attribs.loading, 'lazy', `${url}: ${base} loading`);
       assert.equal(el.attribs.decoding, 'async', `${url}: ${base} decoding`);
       assert.deepEqual([Number(el.attribs.width), Number(el.attribs.height)], [entry.widths[0], entry.height], `${url}: ${base} dimensions`);
       // A photograph's alt describes it; a portrait's (person-, Task 4.5) is the person's name, which

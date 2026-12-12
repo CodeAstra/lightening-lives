@@ -9,6 +9,9 @@
 //      small, and are never upscaled: each is written at the widths above that it is wide enough
 //      for and, below 1280, at its own width as the widest, so that a source under 640 px is written
 //      once, at its own width. Every file is named by its true width. They need no credit.
+//      The one exception: the home hero's three photographs (work-hero-*) are enhanced masters,
+//      upscaled at most 2x from the client's originals by scripts/enhance.mjs (npm run enhance),
+//      which is where they are enlarged; here they are treated like any other of the company's own.
 //   3. src/site/_data/images.json (the widths and the height of the narrowest, read by picture.njk)
 //      and src/site/_data/credits.json (the table in src/assets/img/CREDITS.md, read by the footer).
 // A file is written only when its bytes change, so running it twice changes nothing.

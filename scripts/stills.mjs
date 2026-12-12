@@ -1,11 +1,14 @@
-// Captures the film's stills, the map's stills and the preview card from the running site, so they
-// show this site's own film (its type, its drop, its fifteen sites) and can be taken again the same
-// way whenever the picture changes.
+// Captures the film's stills and the map's stills from the running site, so they show this site's
+// own film (its type, its drop, its fifteen sites) and can be taken again the same way whenever the
+// picture changes.
 //   npm run dev        in one terminal
 //   npm run stills     in another (needs agent-browser: npm i -g agent-browser && agent-browser install)
 // Writes into src/assets/img: site-blank, site-drop, site-sample, site-batch and site-map (the film,
-// held at a moment and cropped round its subject), site-map-sickle, -thal and -work (the drawn map
-// under each layer), and social.png (1200 by 630, the opening at the film's end).
+// held at a moment and cropped round its subject, from Technology, which the film has opened since
+// 12 December 2026), and site-map-sickle, -thal and -work (the home page's drawn map under each layer).
+// The home page's preview card, social.png (1200 by 630, the opening at the film's end), is no longer
+// captured: the home page opens on photographs now, and the existing file is kept as its card (a card
+// with the Prime Minister on it would travel further than the page and without its label).
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -32,11 +35,13 @@ const run = (js) => {
 const pause = (ms) => browser('wait', String(ms));
 const shot = (name) => { const file = path.join(scratch, name); browser('screenshot', file); return file; };
 
-// Opens the page at a window size and waits until the film is drawing and the type has arrived.
-function open(width, height, scale = 1) {
+// Opens a page (Technology, which carries the film, unless another is named) at a window size and
+// waits until the film is drawing, where the page has one (the home page has none since 12 December
+// 2026), and the type has arrived.
+function open(width, height, scale = 1, page = 'technology/') {
   browser('set', 'viewport', String(width), String(height), String(scale));
-  browser('open', `${site}?stills=${Date.now()}`);
-  for (let i = 0; i < 40 && !run('document.documentElement.classList.contains("film-ready")'); i += 1) pause(250);
+  browser('open', `${new URL(page, site)}?stills=${Date.now()}`);
+  for (let i = 0; i < 40 && run('!!document.querySelector("[data-film]") && !document.documentElement.classList.contains("film-ready")'); i += 1) pause(250);
   run('document.fonts.ready.then(() => 1)');
   pause(1500); // the canvas fades in over 0.7 s, and the heading rises in over 0.8 s
 }
@@ -46,10 +51,10 @@ const hold = (seconds) => { run(`window.llFilm.show(${seconds}); window.scrollTo
 
 const webp = (input, crop, file, size) => sharp(input).extract(crop).resize(size).webp({ quality: 78, effort: 6 }).toFile(out(file));
 
-// --- The film: an 1800 by 1000 window, cropped round the film's subject (DESIGN.md: it sits 74% of
+// --- The film, on Technology: an 1800 by 1000 window, cropped round the film's subject (DESIGN.md: it sits 74% of
 // the way across the page's column), as the approved stills were taken.
 open(1800, 1000);
-hide('.site-header, .hero-text, .hero-veil, .film-foot, .hero-foot'); // the partners' row is the page's, not the film's
+hide('.site-header, .hero-text, .hero-veil, .film-foot, .hero-foot, .hero-key'); // the partners' row and the map's key are the page's, not the film's
 const frame = run('const r = document.querySelector("[data-frame]").getBoundingClientRect(); JSON.stringify({ left: r.left, width: r.width })');
 const centre = Math.round(frame.left + frame.width * 0.74);
 const square = { left: centre - 500, top: 0, width: 1000, height: 1000 };
@@ -72,8 +77,8 @@ for (const [file, seconds, crop, places] of [
   console.log(`  ${file}: the film at ${seconds} s`);
 }
 
-// --- The map, drawn, under each layer: a square round it, taken at twice the pixels.
-open(1440, 900, 2);
+// --- The home page's map, drawn, under each layer: a square round it, taken at twice the pixels.
+open(1440, 900, 2, '');
 for (const layer of ['sickle', 'thal', 'work']) {
   run(`document.querySelector('input[value=${layer}]').click(); document.querySelector('[data-map]').scrollIntoView({ block: 'center', behavior: 'instant' }); 1`);
   browser('mouse', 'move', '1', '1');
@@ -84,20 +89,6 @@ for (const layer of ['sickle', 'thal', 'work']) {
   await webp(shot(`map-${layer}.png`), crop, `site-map-${layer}.webp`, { width: 1000, height: 1000 });
   console.log(`  site-map-${layer}.webp: the map under its ${layer} layer`);
 }
-
-// --- The preview card: the opening at the film's end, heading and all, at 1440 by 756 (the card's
-// shape), made 1200 by 630. Only the film's button is left out; it does nothing in a picture.
-open(1440, 756);
-hide('.film-toggle');
-// The partners' logos hold still for the picture, as they do while focused.
-run(`document.querySelector('.logo-cycle')?.dispatchEvent(new FocusEvent('focusin')); 1`);
-// The film runs to its end, as a visitor sees it: only then does the text's veil draw back off the map
-// and the map's key come up (5 November 2026), so a held frame would not show them.
-for (let i = 0; i < 60 && run('document.querySelector("[data-film]").dataset.filmState') !== 'ended'; i += 1) pause(250);
-run('window.scrollTo(0, 0); 1');
-pause(1600); // the veil draws back over 0.9 s, and the key fades in by 0.75 s
-await sharp(shot('social.png')).resize(1200, 630).png({ palette: true, quality: 90, effort: 10 }).toFile(out('social.png'));
-console.log('  social.png: the opening at the film\'s end, 1200 by 630');
 
 browser('close');
 for (const file of readdirSync(staged)) copyFileSync(path.join(staged, file), path.join(root, 'src/assets/img', file));

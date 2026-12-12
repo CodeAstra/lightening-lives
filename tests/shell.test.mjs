@@ -38,7 +38,9 @@ test('every page has the shell', () => {
     const current = $('header nav.site-nav a.nav-link[aria-current=page]').map((i, a) => $(a).attr('href')).get();
     assert.deepEqual(current, NAV.filter(([, href]) => url.startsWith(href)).map(([, href]) => href), url);
     assert.equal($('header .btn-solid').length, 2, `${url}: no call to action in the header beyond the two navs' one`);
-    assert.ok($('main .btn-solid').length <= 2, url);
+    // At most two asks in the page; the film's "Play the film" (Technology's opening since 12 December
+    // 2026, offered only to a reader who asked for less motion) starts the film and asks for nothing.
+    assert.ok($('main .btn-solid:not([data-film-play])').length <= 2, url);
 
     // The footer was made compact on 25 October 2026: the city with its icon; the full addresses live on Contact.
     assert.match($('footer').text(), /Hyderabad, Telangana/, url);

@@ -14,6 +14,8 @@ proof:
 openingActions:
   - { text: "Request the technical dossier", topic: dossier, solid: true }
   - { text: "Book a lab demo", topic: demo, solid: false }
+film: true
+ownOpening: true
 closing:
   h2: 'See it run in your laboratory. <span class="h-mark">Book a lab demo.</span>'
   body: "Our scientists show your team the method on your own equipment."
@@ -22,15 +24,65 @@ closing:
 ---
 {#- Technology (content file 5.2; seven sections since 25 October 2026, the reviewer's site map, 3.1;
     worded to the client review of 27 October 2026 since 5 November, plan 2026-11-05 Task 3):
-    for clinicians and laboratory heads, the page that must survive expert scrutiny. The opening; the
-    method in the poster's six pictures (the company's own, cut from Lightening Lives Poster v9), the
-    sixth, the gel read-out, large, with the controls in a disclosure; the poster's comparison; what a
+    for clinicians and laboratory heads, the page that must survive expert scrutiny. The opening (the
+    film since 12 December 2026); the method in the poster's six pictures (the company's own, cut from
+    Lightening Lives Poster v9), the sixth, the gel read-out, large, with the controls in a disclosure; the poster's comparison; what a
     laboratory needs, an unknown row reading "in the technical dossier"; approvals and patents; the
     documents, on request; the close. Cut: "Where today's testing stops" (the table's first two
     columns say it), REASSURED (one copy, on home) and the card. Brackets never render. -#}
 {%- from "picture.njk" import picture with context %}
 {%- from "gel.njk" import gelDrawing %}
+{%- from "credentials.njk" import credentials %}
 {%- set arrow = '<svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h15M11 1l5 5-5 5"/></svg>' %}
+
+  <!-- 1. The opening (12 December 2026, the client: the film moves here from the home page): the page's
+       own words, and the film beside them, which comes to rest on a map with every state we work in
+       pinned. The home page's film markup (scene.js plays it), less the announcement and the partners'
+       row; the pins' card and the map's key go to the home page's map, since this page has none.
+       hero-tech scopes what this page's longer text column needs (site.css). -->
+  <section class="hero hero-tech" data-film data-film-state="playing" aria-labelledby="hero-h">
+    <div class="hero-veil"></div>
+    <div class="hero-frame" data-frame></div>
+
+    <div class="hero-text" data-hero-text>
+      <p class="label page-kicker rise" style="--i:0">{{ kicker }}</p>
+      <h1 id="hero-h" class="display rise" style="--i:1">{{ h1 | unbracket | safe }}</h1>
+      <p class="hero-lead lead rise" style="--i:2">{{ lead | unbracket }}</p>
+      <div class="hero-actions rise" style="--i:3">
+        {%- for action in openingActions %}
+        <a class="btn {{ 'btn-solid' if action.solid else 'btn-line' }}" {{ { who: action.who, condition: action.condition, topic: action.topic } | enquire | safe }}>{{ action.text }}</a>
+        {%- endfor %}
+      </div>
+      {{ credentials(proof, "hero-note rise", "--i:4") }}
+    </div>
+
+    <!-- After the text in the page, so the keyboard reaches the buttons first; placed beside it by the stylesheet -->
+    <div class="film-screen" data-film-screen>
+      <img class="film-poster" src="/assets/img/site-drop.webp" width="1000" height="1000" alt="A dried blood spot card held open, with a drop of blood falling towards its dashed collection circle. Rows of closed cards fade into the distance behind it." decoding="async">
+      <div class="places-wrap" data-places-wrap inert>
+        <h2 class="sr-only" id="places-h">Where we work: {{ work.film.length }} states</h2>
+        <ol class="places" data-places>
+          {%- for place in work.film %}
+          <li data-place="{{ place.id }}"><button type="button" class="place-pin" aria-expanded="false" aria-controls="place-card" aria-label="{{ place.name }}"><img class="place-emblem" src="/assets/logo/lightening-lives-emblem.svg" alt="" width="60" height="60"></button><b aria-hidden="true">{{ place.name }}</b></li>
+          {%- endfor %}
+        </ol>
+        <div class="place-card" id="place-card" aria-live="polite" hidden>
+          <p class="place-card-h" id="place-card-h" data-place-name></p>
+          <p class="place-card-line" data-place-line></p>
+          <a class="link place-card-link" href="/#map" data-place-link>See on the map
+            {{ arrow | safe }}
+          </a>
+        </div>
+      </div>
+      <button type="button" class="btn btn-solid film-play" data-film-play hidden>
+        <svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><path d="M1 1.2v13.6a.6.6 0 0 0 .92.5l10.7-6.8a.6.6 0 0 0 0-1L1.92.7A.6.6 0 0 0 1 1.2Z"/></svg>
+        Play the film
+      </button>
+    </div>
+
+    <!-- The map's key, under the map once the film ends (scene.js places it on a wide screen) -->
+    <p class="hero-key" data-hero-key>{% icon "map-pin" %}<a class="link" href="/#map">15 sites · 9 states and Delhi</a><span class="hero-key-hint">Choose a state</span></p>
+  </section>
 
   <!-- 2. The method: the poster's six pictures, the read-out large -->
   <section id="method" class="section bg-paper" aria-labelledby="method-h">

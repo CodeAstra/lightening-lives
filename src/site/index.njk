@@ -2,28 +2,33 @@
 name: "Home"
 title: "Precision genetic testing, built in India | Lightening Lives"
 description: "Genetic testing for inherited conditions, from a dried blood spot. Currently for hospitals, diagnostic labs, public health programmes and NGOs in India."
-film: true
+ownOpening: true
+slides: true
+closing: false
 socialAlt: "One test to screen. The same test to confirm. A map of India made of dried blood spot cards, with Delhi, Maharashtra, Jharkhand, Telangana and Tamil Nadu named."
 ---
 {#- The home page (content/website-content.md 5.1, cut to nine sections by the marketing review of 25
-    October 2026): the film; who works with us; Innovate (the gel), Diagnose (the comparison), REASSURED,
-    Transform lives (the testing model); one platform; the need and our work; three ways to partner.
-    The film's markup is unchanged; the film itself is src/js/site/scene.js. -#}
+    October 2026): since 12 December 2026 the opening in the client's photographs (the film moved to
+    Technology), then who works with us; Innovate (the gel), Diagnose (the comparison), REASSURED,
+    Transform lives (the testing model); one platform; the need and our work; three ways to partner. -#}
 {%- set arrow = '<svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h15M11 1l5 5-5 5"/></svg>' -%}
 {%- from "picture.njk" import picture with context %}
+{#- The slides' frame (the user, 12 December 2026: "the hero section is not fully utilised"): about
+    half the window beside the words from 64rem and on a phone on its side, the column's width below. -#}
+{%- set slideSizes = "(min-width: 64rem) 55vw, (min-width: 48rem) and (orientation: landscape) 55vw, calc(100vw - 2.5rem)" -%}
 {%- from "map.njk" import mapSection with context %}
 {%- from "doors.njk" import doorList with context %}
 {%- from "model.njk" import testingModel %}
 {%- from "credentials.njk" import credentials %}
 {%- from "gel.njk" import gelDrawing %}
 
-  <!-- The opening: an announcement when there is one, the heading, and the film beside it, which
-       comes to rest on a map with every state we work in pinned; the partners slide along its foot -->
-  <section class="hero" id="top" data-film data-film-state="playing" aria-labelledby="hero-h">
-    <div class="hero-veil"></div>
-    <div class="hero-frame" data-frame></div>
-
-    <div class="hero-text" data-hero-text>
+  <!-- The opening (12 December 2026): an announcement when there is one, the heading, the lead, the
+       buttons and the proof, then three of the company's own photographs, each with a dated label in
+       the manner of the dried blood spot card's, as slides: the Prime Minister at our stand at ESTIC 2026,
+       the Startup Conclave, the Asian Thalassaemia Conclave. A record of events, not an endorsement: the
+       labels say when, what and where. The text comes first, so the keyboard reaches the buttons before the pictures. -->
+  <section class="record" id="top" aria-labelledby="hero-h">
+    <div class="record-head">
       {%- set news = announcements.items | upcoming %}
       {%- if news.length %}
       <ul class="hero-news rise" style="--i:0" aria-label="Announcements" data-news>
@@ -36,64 +41,83 @@ socialAlt: "One test to screen. The same test to confirm. A map of India made of
       </ul>
       {%- endif %}
       <h1 id="hero-h" class="display rise" style="--i:1">Precision genetic diagnostics, <span class="h-mark">built in India for the world.</span></h1>
-      <p class="hero-lead lead rise" style="--i:2">Genetic and molecular diagnostics for national and global needs, focused on haemoglobinopathies and musculopathies. <span class="whitespace-nowrap">LitLife™-SCA</span> screens and confirms sickle cell, built to the <a class="lead-link" href="#reassured">REASSURED</a> standard.</p>
+    </div>
+    <div class="record-text">
+      <p class="hero-lead lead rise" style="--i:2">One test screens and confirms sickle cell and other inherited conditions from a dried blood spot. No DNA extraction, no cold chain.</p>
       <div class="hero-actions rise" style="--i:3">
         <a class="btn btn-solid" href="{{ site.cta.href }}">{{ site.cta.text }}</a>
         <a class="btn btn-line" href="/technology/">How the test works</a>
       </div>
       {{ credentials([
         { icon: "badge-check", text: "ICMR approved" },
-        { icon: "award", text: "Patents granted in India and Japan" }
+        { icon: "award", text: "Patents granted in India and Japan" },
+        { icon: "map-pin", text: work.reach, href: "#map" }
       ], "hero-note rise", "--i:4") }}
     </div>
 
-    <!-- After the text in the page, so the keyboard reaches the buttons first; placed beside it by the stylesheet -->
-    <div class="film-screen" data-film-screen>
-      <img class="film-poster" src="/assets/img/site-drop.webp" width="1000" height="1000" alt="A dried blood spot card held open, with a drop of blood falling towards its dashed collection circle. Rows of closed cards fade into the distance behind it." decoding="async">
-      <div class="places-wrap" data-places-wrap inert>
-        <h2 class="sr-only" id="places-h">Where we work: {{ work.film.length }} states</h2>
-        <ol class="places" data-places>
-          {%- for place in work.film %}
-          <li data-place="{{ place.id }}"><button type="button" class="place-pin" aria-expanded="false" aria-controls="place-card" aria-label="{{ place.name }}"><img class="place-emblem" src="/assets/logo/lightening-lives-emblem.svg" alt="" width="60" height="60"></button><b aria-hidden="true">{{ place.name }}</b></li>
-          {%- endfor %}
-        </ol>
-        <div class="place-card" id="place-card" aria-live="polite" hidden>
-          <p class="place-card-h" id="place-card-h" data-place-name></p>
-          <p class="place-card-line" data-place-line></p>
-          <a class="link place-card-link" href="#map" data-place-link>See on the map
-            {{ arrow | safe }}
-          </a>
+    <!-- The photographs as slides (the user, 12 December 2026: "can we use a slide in the hero"): one
+         16:9 frame on a track that snaps from one to the next, as large as the opening allows. Without
+         script it is a row to scroll by hand; with it (slides.js) it moves on by itself every 6 seconds
+         until the reader takes over, and three small markers beside the label show which is on and go to
+         each (the user, the same day: "can we remove play button etc."; the arrows and the pause went).
+         Each slide is a group a screen reader hears as "1 of 3", holding a figure, its label under the
+         frame: a record of when, what and where. The track is a row of groups, not a list (a list may
+         hold only list items). -->
+    <div class="record-photos rise" style="--i:2">
+      <div class="slides" data-slides role="group" aria-roledescription="carousel" aria-label="Recent events">
+        <div class="slides-track" role="group" aria-label="Photographs" tabindex="0" data-slides-track>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+            <figure>
+              {{ picture("work-hero-estic", "At the company's stand at ESTIC 2026: a man in a black waistcoat and a man in a brown waistcoat talk across a table of LitLife kit boxes, four people in formal dress listening behind them, before the exhibition's blue backdrop and its ESTIC 2026 sign.", slideSizes, { priority: true }) }}
+              <figcaption class="record-label"><span class="record-bar" aria-hidden="true"></span><span class="record-words"><time datetime="2026-10-27">27 Oct 2026</time><span class="record-sep"> · </span><span>ESTIC 2026, New Delhi</span><span class="record-sep"> · </span><span>Prime Minister Narendra&nbsp;Modi with Dr.&nbsp;Chandak</span></span></figcaption>
+            </figure>
+          </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+            <figure>
+              {{ picture("work-hero-startup", "Five people stand on a stage behind a bank of flowers, the three in the middle holding a small award together, before the Startup Conclave Hyderabad screen; photographers' cameras are raised in the foreground.", slideSizes) }}
+              <figcaption class="record-label"><span class="record-bar" aria-hidden="true"></span><span class="record-words"><time datetime="2025-04">Apr 2025</time><span class="record-sep"> · </span><span>Startup Conclave, Hyderabad</span></span></figcaption>
+            </figure>
+          </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+            <figure>
+              {{ picture("work-hero-atc", "Two women in saris and a man in a black waistcoat hold a trophy together on a stage, before the Asian Thalassaemia Conclave 2026 backdrop.", slideSizes) }}
+              <figcaption class="record-label"><span class="record-bar" aria-hidden="true"></span><span class="record-words"><time datetime="2026-01">Jan 2026</time><span class="record-sep"> · </span><span>At the Asian Thalassaemia Conclave, Hyderabad</span></span></figcaption>
+            </figure>
+          </div>
         </div>
+        <div class="slides-controls" data-slides-controls>
+          <span class="slides-dots">
+            {%- for n in [1, 2, 3] %}
+            <button type="button" class="slides-dot" aria-label="Photograph {{ n }}"{% if n == 1 %} aria-current="true"{% endif %} data-slides-dot="{{ n - 1 }}"><span class="slides-pip"></span></button>
+            {%- endfor %}
+          </span>
+        </div>
+        <p class="sr-only" aria-live="polite" data-slides-status></p>
       </div>
-      <button type="button" class="btn btn-solid film-play" data-film-play hidden>
-        <svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><path d="M1 1.2v13.6a.6.6 0 0 0 .92.5l10.7-6.8a.6.6 0 0 0 0-1L1.92.7A.6.6 0 0 0 1 1.2Z"/></svg>
-        Play the film
-      </button>
     </div>
+  </section>
 
-    <!-- The map's key, under the map once the film ends (5 November 2026: the sites moved here from the
-           proof under the buttons, beside the picture they describe); on a wide screen scene.js places it under the pins; on a phone it is the row under the film -->
-      <p class="hero-key" data-hero-key>{% icon "map-pin" %}<a class="link" href="#map">15 sites · 9 states and Delhi</a><span class="hero-key-hint">Choose a state</span></p>
-
-    <!-- Who works with us, along the foot of the opening: a row of cells whose logos change in place, a
-         few at a time (main.js, initLogos); every name is in the list a screen reader hears -->
-    <div class="hero-foot" id="partners" data-logos>
-      <h2 class="sr-only" id="partners-h">We work with</h2>
-      {%- set shown = partners.logos | selectattr("published") %}
-      <div class="logo-cycle" tabindex="0" role="group" aria-labelledby="partners-h" aria-describedby="partners-note">
-        <p class="sr-only" id="partners-note">The logos change every few seconds. Press Enter to stop or start them.</p>
-        <p class="sr-only" aria-live="polite" data-logo-status></p>
-        <ul class="sr-only">
-          {%- for p in shown %}
-          <li>{{ p.name }}</li>
-          {%- endfor %}
-        </ul>
-        <ul class="logo-cells" aria-hidden="true" data-logo-pool='[{%- for p in shown %}{"src":"/assets/logo/partners/{{ p.file }}","w":{{ p.width }},"h":{{ p.height }},"ratio":{{ (p.width / p.height) | round(3) }}}{{ "," if not loop.last }}{%- endfor %}]'>
-          {%- for p in shown %}{% if loop.index0 < 6 %}
-          <li class="logo-cell"><img src="/assets/logo/partners/{{ p.file }}" width="{{ p.width }}" height="{{ p.height }}" alt="" style="--ratio: {{ (p.width / p.height) | round(3) }}" decoding="async"></li>
-          {%- endif %}{% endfor %}
-        </ul>
-      </div>
+  <!-- Who works with us, a band of its own under the opening (12 December 2026; along the opening's foot
+       until then): a row of cells whose logos change in place, a few at a time (motion.js, cycleLogos);
+       every name is in the list a screen reader hears -->
+  <section class="section logos-band" id="partners" data-logos aria-labelledby="partners-h">
+    <div class="wrap">
+      <h2 class="logos-band-h" id="partners-h">We work with</h2>
+    </div>
+    {%- set shown = partners.logos | selectattr("published") %}
+    <div class="logo-cycle" tabindex="0" role="group" aria-labelledby="partners-h" aria-describedby="partners-note">
+      <p class="sr-only" id="partners-note">The logos change every few seconds. Press Enter to stop or start them.</p>
+      <p class="sr-only" aria-live="polite" data-logo-status></p>
+      <ul class="sr-only">
+        {%- for p in shown %}
+        <li>{{ p.name }}</li>
+        {%- endfor %}
+      </ul>
+      <ul class="logo-cells" aria-hidden="true" data-logo-pool='[{%- for p in shown %}{"src":"/assets/logo/partners/{{ p.file }}","w":{{ p.width }},"h":{{ p.height }},"ratio":{{ (p.width / p.height) | round(3) }}}{{ "," if not loop.last }}{%- endfor %}]'>
+        {%- for p in shown %}{% if loop.index0 < 6 %}
+        <li class="logo-cell"><img src="/assets/logo/partners/{{ p.file }}" width="{{ p.width }}" height="{{ p.height }}" alt="" style="--ratio: {{ (p.width / p.height) | round(3) }}" decoding="async"></li>
+        {%- endif %}{% endfor %}
+      </ul>
     </div>
   </section>
 

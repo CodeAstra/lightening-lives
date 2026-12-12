@@ -186,3 +186,15 @@ export const LAYERS = {
     places: 0,
   },
 };
+
+// The film's "See on the map" (Technology since 12 December 2026, which has no map of its own): the
+// home page's map, with the state chosen on the film carried in the address, which the map reads as
+// it opens (main.js). Only a state's code is carried; anything else is dropped.
+const known = (id) => STATES.some((state) => state.id === id);
+export function mapLink(id) {
+  return known(id) ? `/?state=${id}#map` : '/#map';
+}
+export function stateFromSearch(search) {
+  const id = new URLSearchParams(search).get('state');
+  return id && known(id) ? id : null;
+}

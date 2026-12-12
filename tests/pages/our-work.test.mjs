@@ -60,15 +60,23 @@ test('recent work: the photographs as a mosaic, all at once, a story under some,
   assert.ok(G.slides[0].title, 'the feature tells a story');
   assert.equal($('#recent [data-gallery], #recent [aria-roledescription="slide"], #recent [data-gallery-dot]').length, 0, 'no slideshow and no controls');
   // In sets of six (many more photographs are to come): slot by place in the set, every other set
-  // mirrored; a short last set an even row. Six now: one full set.
-  assert.deepEqual(tiles.map((i, t) => (t.attribs.class.match(/slot-[\w]+/) || [''])[0]).get(), ['slot-1', 'slot-2', 'slot-3', 'slot-4', 'slot-5', 'slot-6']);
+  // mirrored; a short last set an even row. Since 12 December 2026 the six stand-ins and one whole
+  // set of the client's own photographs.
+  const full = Math.floor(G.slides.length / 6) * 6;
+  assert.deepEqual(tiles.map((i, t) => (t.attribs.class.match(/slot-[\w]+/) || [''])[0]).get(), G.slides.map((s, i) => (i < full ? `slot-${(i % 6) + 1}` : 'slot-tail')));
+  assert.deepEqual(tiles.map((i, t) => $(t).hasClass('is-mirror')).get(), G.slides.map((s, i) => i < full && Math.floor(i / 6) % 2 === 1));
   // "Show more photographs" only past twelve.
   assert.equal($('#recent [data-mosaic-more]').length, G.slides.length > 12 ? 1 : 0);
-  // Each opens large in the viewer: a link to its largest file, with its size and every width.
+  // Each opens large in the viewer: a link to its largest file, with its size and every width. A
+  // stand-in is at least 1280 wide; a photograph of the company's own (work-) is never enlarged
+  // (scripts/enhance.mjs), so it opens at the widest file it was written at, its own width under 1280.
+  const IMAGES = JSON.parse(readFileSync('src/site/_data/images.json', 'utf8'));
   tiles.each((i, t) => {
     const a = $(t).find('a.tile-pic');
+    const name = G.slides[i].image;
     assert.match(a.attr('href'), /^\/assets\/img\/[\w-]+-\d+\.webp$/);
-    assert.ok(Number(a.attr('data-pswp-width')) >= 1280 && Number(a.attr('data-pswp-height')) > 0, a.attr('href'));
+    assert.equal(Number(a.attr('data-pswp-width')), IMAGES[name].widths.at(-1), name);
+    assert.ok(Number(a.attr('data-pswp-width')) >= (name.startsWith('work-') ? 900 : 1280) && Number(a.attr('data-pswp-height')) > 0, a.attr('href'));
     assert.match(a.attr('data-pswp-srcset'), /640w/);
   });
   const mainjs = readFileSync('src/js/site/main.js', 'utf8');
@@ -87,6 +95,29 @@ test('recent work: the photographs as a mosaic, all at once, a story under some,
   assert.match(head, /mosaic-pending/);
   assert.match(head, /prefers-reduced-motion: reduce/);
   assert.match(readFileSync('src/css/site.css', 'utf8'), /html\.mosaic-pending \.mosaic \.tile-pic \{[^}]*animation: mosaic-fallback/);
+});
+
+// 12 December 2026 (the user: "Keep the current our work pictures first and also add any relevant
+// images. You do not need to add all the images."): a careful choice of the client's own photographs
+// after the six that were there: one whole set of six (the controller's ruling: quality over count),
+// five from ESTIC 2026 led by the Prime Minister's visit, and the GANSID stand; each captioned with an
+// event, a place and a year read from the photographs themselves. No one is named. Twelve tiles in
+// all, so nothing waits behind "Show more photographs".
+test('the client\'s own photographs follow the six that were there, as one whole set', () => {
+  const { slides } = JSON.parse(readFileSync('src/site/_data/gallery.json', 'utf8'));
+  assert.deepEqual(slides.slice(0, 6).map((s) => s.image), ['gallery-camp', 'gallery-lab', 'gallery-plate', 'gallery-newborn', 'gallery-village', 'gallery-training']);
+  const own = slides.slice(6);
+  assert.equal(own.length, 6);
+  assert.equal(own[0].image, 'work-estic-1', 'the Prime Minister\'s visit leads the set');
+  for (const s of own) {
+    assert.match(s.image, /^work-(estic|gansid)-\d+$/);
+    assert.ok(s.alt.length > 30);
+    assert.doesNotMatch(`${s.caption || ''} ${s.title || ''}`, /Modi|Chandak/);
+    assert.match(s.caption || s.kind, /20\d\d/);
+  }
+  assert.equal($('#recent [data-mosaic-tile]').length, 12);
+  assert.equal($('#recent [data-mosaic-more]').length, 0, 'no "Show more" with nothing to show');
+  assert.equal($('#recent .slot-tail').length, 0, 'no short last set');
 });
 
 test('the field map: every worked state drawn and pinned, a chip and a panel for each, in the page without script', () => {
@@ -156,4 +187,55 @@ test('places by state (R2): no town in the words; nothing unconfirmed renders', 
   assert.doesNotMatch(words, TOWNS);
   assert.doesNotMatch(words, /\[|CONFIRM|TBC/);
   assert.doesNotMatch(`${$('title').text()} ${$('meta[name=description]').attr('content')}`, TOWNS);
+});
+
+// Final review (12 December 2026): the tiles' sizes were in rem, which sizes reads as 16 px while the
+// page's root grows to 24 px from 3040 px wide, so at 5120 a 640 file was drawn 853 px wide though a
+// 1280 exists. Each tile's sizes is now its share of the column, written out as the stylesheet sets
+// the column (the root, --frame and --pad, as the home slides' slideSizes does): never under the
+// tile's drawn width, and never asking for more than about a gap over it.
+const lengthOf = (expr, vw) => {
+  // A sizes length: calc, min, max and clamp over px, vw and rem (16 px in sizes).
+  const js = expr
+    .replace(/(-?\d*\.?\d+)vw/g, (m, n) => `(${n}*${vw / 100})`)
+    .replace(/(-?\d*\.?\d+)rem/g, (m, n) => `(${n}*16)`)
+    .replace(/(-?\d*\.?\d+)px/g, '($1)')
+    .replace(/\bcalc\(/g, '(')
+    .replace(/\bclamp\(/g, 'C(')
+    .replace(/\bmin\(/g, 'Math.min(')
+    .replace(/\bmax\(/g, 'Math.max(');
+  assert.match(js.replace(/Math\.(min|max)/g, ''), /^[\d\s.+\-*/(),C]*$/, `only lengths and arithmetic: ${expr}`);
+  return Function('C', `return ${js};`)((a, b, c) => Math.min(Math.max(a, b), c));
+};
+// The length sizes gives from 64rem (its entries split at the commas outside any brackets).
+const wide = (sizes) => {
+  const parts = [''];
+  let depth = 0;
+  for (const ch of sizes) {
+    if (ch === ',' && depth === 0) { parts.push(''); continue; }
+    if (ch === '(') depth += 1;
+    if (ch === ')') depth -= 1;
+    parts[parts.length - 1] += ch;
+  }
+  return parts.map((s) => s.trim()).find((s) => s.startsWith('(min-width: 64rem)')).replace('(min-width: 64rem)', '').trim();
+};
+test('each tile asks for its drawn width at every window, the page\'s growing root included', () => {
+  const span = { 'slot-1': [8, 8], 'slot-2': [4, 4], 'slot-3': [4, 4], 'slot-4': [5, 4], 'slot-5': [3, 3], 'slot-6': [4, 5] };
+  const clamp = (a, b, c) => Math.min(Math.max(a, b), c);
+  $('#recent [data-mosaic-tile]').each((i, t) => {
+    const slot = t.attribs.class.match(/slot-\d/)[0];
+    const k = span[slot][$(t).hasClass('is-mirror') ? 1 : 0];
+    const sizes = $(t).find('img').attr('sizes');
+    for (const vw of [1024, 1280, 1440, 1920, 2560, 3040, 3840, 5120]) {
+      // As site.css lays it out: the root, the column (--frame, --pad) and twelve columns 1.25rem apart.
+      const R = clamp(16, 0.005 * vw + 8.8, 24);
+      const frame = Math.min(vw, clamp(82 * R, 0.5 * vw + 9 * R, 96 * R));
+      const content = frame - 2 * clamp(1.25 * R, 0.05 * vw, 4.5 * R);
+      const gap = 1.25 * R;
+      const drawn = (k * (content - 11 * gap)) / 12 + (k - 1) * gap;
+      const asked = lengthOf(wide(sizes), vw);
+      assert.ok(asked >= drawn - 0.5, `${slot} at ${vw}: asks ${Math.round(asked)} for ${Math.round(drawn)}`);
+      assert.ok(asked <= drawn + gap, `${slot} at ${vw}: asks ${Math.round(asked)} for ${Math.round(drawn)}`);
+    }
+  });
 });

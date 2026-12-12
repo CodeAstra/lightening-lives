@@ -10,3 +10,6 @@ src/assets/js/
 src/assets/fonts/
 .impeccable
 .claude
+# The client's photographs as sent, and their PDF: read by scripts/enhance.mjs, kept out of the repo
+Images for Website/
+*.docx.pdf

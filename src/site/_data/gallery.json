@@ -1,5 +1,5 @@
 {
-  "_note": "Our work's photographs (since 26 October 2026 a mosaic; our-work.njk). The order here is the order read and seen, in sets of six: the first of a set is its feature (best a wide photograph, and best a story), the next two stand beside it, the next three make a row under them; every other set is mirrored, and a last set short of six is one even row. The first twelve show at once; the rest come a set at a time with 'Show more photographs'. Every photograph opens large in the viewer. To add one: put the original (jpg or png, at most 2400 px on its long side) in src/images-src, named work-<name> if it is the company's own (it needs no credit) or gallery-<name> for a stand-in (give it a row in src/assets/img/CREDITS.md); run npm run images; then add a slide here. A slide is { image, alt, caption, icon } or, to tell a story, { image, alt, kind, icon, title, body, link: { text, href } }; title, body and link are each optional. Captions name a kind of work, never claim a stand-in photograph is the company's.",
+  "_note": "Our work's photographs (since 26 October 2026 a mosaic; our-work.njk). The order here is the order read and seen, in sets of six: the first of a set is its feature (best a wide photograph, and best a story), the next two stand beside it, the next three make a row under them; every other set is mirrored, and a last set short of six is one even row. The first twelve show at once; the rest come a set at a time with 'Show more photographs'. Every photograph opens large in the viewer. To add one: put the original (jpg or png, at most 2400 px on its long side) in src/images-src, named work-<name> if it is the company's own (it needs no credit) or gallery-<name> for a stand-in (give it a row in src/assets/img/CREDITS.md); run npm run images; then add a slide here. A slide is { image, alt, caption, icon } or, to tell a story, { image, alt, kind, icon, title, body, link: { text, href } }; title, body and link are each optional. A slide may add position (CSS object-position, e.g. \"50% 0%\") where its slot would crop a face; check every screen. The client's own photographs (since 12 December 2026, from scripts/enhance.mjs) are captioned with an event or a kind of work, a place (a state for field work) and a year, as read from the photographs, and name no one: one set of six, five from ESTIC 2026 and the GANSID stand (fewer and good rather than a padded set). The three photographs in a row under a feature share one height only when their captions take one line each: from 64rem a row's captions fit one line at 1024 px (about 25 characters in the narrow middle tile, 35 either side), so a short caption may leave the place to its neighbours (12 December 2026: 'Visitors, ESTIC 2026'). Captions name a kind of work, never claim a stand-in photograph is the company's.",
   "slides": [
     {
       "image": "gallery-camp",
@@ -54,6 +54,44 @@
         "text": "For laboratories",
         "href": "/partner-with-us/#laboratories"
       }
+    },
+    {
+      "image": "work-estic-1",
+      "alt": "The Prime Minister at the Lightening Lives stand at ESTIC 2026, looking down at the test kits on the table as the company's founder points to them.",
+      "caption": "ESTIC 2026, New Delhi",
+      "icon": "presentation",
+      "position": "50% 20%"
+    },
+    {
+      "image": "work-estic-2",
+      "alt": "Four people in front of the Lightening Lives stand at ESTIC 2026, its frontage reading 'A Drop of Blood Today, A Disease-Free Tomorrow'.",
+      "caption": "Our stand, ESTIC 2026, New Delhi",
+      "icon": "presentation"
+    },
+    {
+      "image": "work-estic-6",
+      "alt": "The Lightening Lives team together behind the table of test kits at the company's stand at ESTIC 2026.",
+      "caption": "The team, ESTIC 2026, New Delhi",
+      "icon": "users"
+    },
+    {
+      "image": "work-gansid-1",
+      "alt": "Four people at stand S10 under its Lightening Lives sign, beside a banner reading 'One Drop of Blood, Unlimited Genetic Diagnoses', at the GANSID Congress 2026.",
+      "caption": "GANSID Congress 2026, Hyderabad",
+      "icon": "presentation"
+    },
+    {
+      "image": "work-estic-3",
+      "alt": "A member of the team shows two visitors a printed sheet at the stand, the test kits laid out on the table in front of them.",
+      "caption": "Visitors, ESTIC 2026",
+      "icon": "users",
+      "position": "65% 0%"
+    },
+    {
+      "image": "work-estic-4",
+      "alt": "A member of the team explains the tests to four visitors leaning over the table of kits at ESTIC 2026.",
+      "caption": "The tests explained, ESTIC 2026, New Delhi",
+      "icon": "users"
     }
   ]
 }

@@ -1,4 +1,5 @@
-// The film's stills and the preview card, captured from this site's own film and map (Archivo on the
+// The film's stills (from Technology since 12 December 2026) and the preview card (the home page's,
+// a kept file since then), captured from this site's own film and map (Archivo on the
 // cards since 25 October 2026, the drop at 0.027, fifteen sites), not copied from the approved page, whose
 // stills were taken with Roboto Mono and the larger drop (DESIGN.md, Imagery).
 import { test } from 'node:test';
@@ -20,15 +21,19 @@ function size(file) {
 const md5 = (file) => createHash('md5').update(readFileSync(file)).digest('hex');
 const $ = load('/');
 
-test('every still the home page shows is there at the size its markup gives', () => {
-  const stills = $('img[src^="/assets/img/site-"]');
-  // Since 25 October 2026 the home page shows the film's opening still and the map's (the steps moved to Technology).
-  assert.ok(stills.length >= 2);
-  stills.each((i, img) => {
-    const file = `dist${img.attribs.src}`;
-    assert.ok(existsSync(file), file);
-    assert.deepEqual(size(file), [Number(img.attribs.width), Number(img.attribs.height)], file);
-  });
+test('every still the film\'s page and the home page show is there at the size its markup gives', () => {
+  // Since 12 December 2026 the film, and so its opening still, is Technology's; the home page keeps
+  // the map and the map's stills.
+  assert.equal(load('/technology/')('.film-poster').attr('src'), '/assets/img/site-drop.webp');
+  for (const url of ['/technology/', '/']) {
+    const stills = load(url)('img[src^="/assets/img/site-"]');
+    assert.ok(stills.length >= 1, url);
+    stills.each((i, img) => {
+      const file = `dist${img.attribs.src}`;
+      assert.ok(existsSync(file), file);
+      assert.deepEqual(size(file), [Number(img.attribs.width), Number(img.attribs.height)], file);
+    });
+  }
   // The map's stills, one per layer, swapped in by the script while the map is not live.
   const layers = $('input[name=map-layer]').map((i, el) => el.attribs['data-still']).get();
   assert.deepEqual(layers, ['/assets/img/site-map-sickle.webp', '/assets/img/site-map-thal.webp', '/assets/img/site-map-work.webp']);
@@ -52,4 +57,13 @@ test('the preview card is the 1200 x 630 PNG the page names, light enough to sha
   const alt = $('meta[property="og:image:alt"]').attr('content') ?? '';
   assert.match(alt, /One test to screen\. The same test to confirm\./);
   assert.match(alt, /map of India/);
+});
+
+// Final review (12 December 2026): the home page has no film, so it never sets film-ready; npm run
+// stills waited the whole 10 s for it there before taking the map. It waits only where there is a film.
+test('npm run stills waits for the film only on a page that has one', () => {
+  const js = readFileSync('scripts/stills.mjs', 'utf8');
+  const wait = js.split('\n').find((line) => line.includes('film-ready'));
+  assert.ok(wait, 'the wait for film-ready');
+  assert.match(wait, /querySelector\(\\?["']\[data-film\]\\?["']\)/, 'asks whether the page has a film first');
 });

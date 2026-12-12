@@ -1,7 +1,7 @@
 // The opening film and the page's behaviour, ported from designs/src/js/lumen/: two bundles, the film
 // fetched only when it will play, the client's settled drop and take, and nothing of the comparison
-// toolbar. The film's markup on the home page (the gate, the still, "Play the film") is checked in
-// home.test.mjs, with the page that carries it.
+// toolbar. The film's markup (the gate, the still, "Play the film") is checked with the page that
+// carries it: Technology since 12 December 2026 (tests/pages/technology.test.mjs).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -104,5 +104,26 @@ test('on wide windows the film fits its subject into the room the hero\'s text l
   assert.match(scene, /querySelector\('\[data-hero-text\]'\)/);
   assert.match(resize, /textEdge\(\)/);
   assert.doesNotMatch(scene.match(/const WIDE = \{[^}]*\}/)?.[0] ?? '', /\bat:/);
-  assert.match(readFileSync('dist/index.html', 'utf8'), /class="hero-text" data-hero-text/);
+  // The film opens Technology since 12 December 2026 (the client's photographs open the home page).
+  assert.match(readFileSync('dist/technology/index.html', 'utf8'), /class="hero-text" data-hero-text/);
+});
+
+// Final review (12 December 2026): from a 1440 px window the map's key lay over the map's southern
+// tip, since it was placed under the lowest pin or name only, and the mainland runs well south of the
+// southernmost pin (Tamil Nadu). It now clears the map's southern edge across its own width too.
+test('the map\'s key clears the map\'s southern tip, not only the pins', async () => {
+  const { GRID, LABELS, RUNS } = await import('../src/js/map/india-cells.js');
+  // The mainland's southernmost card lies south of the southernmost pin: the pins alone are not enough.
+  let tip = -Infinity;
+  RUNS.forEach((row, r) => {
+    for (let i = 0; i < row.length; i += 3) if (row[i] > 40 && row[i + 1] < 70) tip = Math.max(tip, GRID.z0 + (r + 0.5) * GRID.pitchZ);
+  });
+  assert.ok(tip > Math.max(...LABELS.map((p) => p.z)) + 2, `tip ${tip}`);
+  const scene = source('scene.js');
+  // The southern rim: the southernmost card of each column, at its far edge.
+  assert.match(scene, /const southRim = [^;]*CARD\.h \/ 2/);
+  // Projected as the pins are, and only where the key stands (the islands lie east or west of it).
+  const key = scene.slice(scene.indexOf('if (mapKey && taken.length)'), scene.indexOf("setProperty('--key-y'"));
+  assert.match(key, /southRim\.forEach[\s\S]*?\.project\(camera\)[\s\S]*?Math\.abs\(sx - x\) <= half/);
+  assert.match(key, /Math\.max\(\.\.\.taken\.map\(\(b\) => b\.b\), south\) \+ 0\.75 \* rem/);
 });

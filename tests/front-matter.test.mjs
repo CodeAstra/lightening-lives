@@ -58,10 +58,20 @@ notice: true
 `,
   'film.njk': `---
 title: Film | Lightening Lives
-description: A fixture page standing in for the home page, which opens on the film and writes its own sections.
+description: A fixture page standing in for Technology, which opens on the film and keeps its closing band.
+h1: Without the molecular laboratory's burden.
 film: true
+ownOpening: true
 ---
 <section class="hero"><h1>Genetic testing from a spot of blood on a card.</h1></section>
+`,
+  'own.njk': `---
+title: Own opening | Lightening Lives
+description: A fixture page standing in for the home page, which writes all of its own sections, without the film.
+ownOpening: true
+closing: false
+---
+<section class="record"><h1>Precision genetic diagnostics, built in India for the world.</h1></section>
 `,
   'draft.njk': `---
 title: Draft | Lightening Lives
@@ -153,12 +163,23 @@ test('the notice appears only on pages that ask for it, with or without a closin
   assert.match($('.notice').text(), /We work with institutions and don't test individuals/);
 });
 
-test('the film page writes its own sections and loads the WebGL gate; other pages do neither', () => {
+// Since 12 December 2026 each flag means one thing: film loads the WebGL gate, ownOpening leaves out the
+// standard opening, closing: false leaves out the closing band.
+test('the film page loads the WebGL gate and keeps its closing band; other pages do not load it', () => {
   const film = built['/film/'];
-  assert.equal(film('.section-head').length, 0);
-  assert.equal(film('.closing').length, 0);
+  assert.equal(film('.page-open').length, 0);
+  assert.equal(film('h1').length, 1);
+  assert.equal(film('.closing').length, 1);
   assert.match(film('head').html(), /WebGL2RenderingContext/);
   assert.doesNotMatch(built['/inner/']('head').html(), /WebGL2RenderingContext/);
+});
+
+test('a page with its own opening writes all of its sections, and needs no film for it', () => {
+  const own = built['/own/'];
+  assert.equal(own('.section-head').length, 0);
+  assert.equal(own('.closing').length, 0);
+  assert.equal(own('main > section').length, 1);
+  assert.doesNotMatch(own('head').html(), /WebGL2RenderingContext/);
 });
 
 test('a draft page is not built', () => {

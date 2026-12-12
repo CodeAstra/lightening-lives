@@ -17,7 +17,9 @@ const OPEN_PLACE = 'The condition you need next';
 test('the home lead is short, and each proof under it is a label of six words or fewer', () => {
   const $ = load('/');
   assert.ok(words(text($, '.hero-lead')) <= 25, `lead: ${words(text($, '.hero-lead'))} words`);
-  $('.hero-proof .cred-text').each((i, li) => assert.ok(words(text($, li)) <= 6, `proof: ${text($, li)}`));
+  // The sites' reach is a count, not a label, and is seven words ("15 sites across 9 states and Delhi",
+  // the spec of 12 December 2026); the rest are labels of six words or fewer.
+  $('.hero-proof .cred-text').each((i, li) => assert.ok(words(text($, li)) <= ($(li).closest('.cred-sites').length ? 7 : 6), `proof: ${text($, li)}`));
 });
 
 // Every place on a page whose words run over R1's limit, as "<what> (<n> words): <text>". The bodies
@@ -106,9 +108,11 @@ test('places by state on the home page', () => {
   // The visible copy and what is written for sharing; alt text may still name the exact place.
   assert.doesNotMatch($('main').clone().find('img').remove().end().text(), towns);
   assert.doesNotMatch(`${$('title').text()} ${$('meta[name=description]').attr('content')} ${$('meta[property="og:image:alt"]').attr('content') ?? ''}`, towns);
-  // The film pins every state we work in with the emblem, each named and nothing more.
-  assert.deepEqual($('.places b').map((i, b) => [[$(b).contents().first().text().trim(), $(b).find('small').text().trim()]]).get(), [
+  // The film pins every state we work in with the emblem, each named and nothing more (on Technology
+  // since 12 December 2026, where the film now opens).
+  const tech = load('/technology/');
+  assert.deepEqual(tech('.places b').map((i, b) => [[tech(b).contents().first().text().trim(), tech(b).find('small').text().trim()]]).get(), [
     ['Delhi', ''], ['Rajasthan', ''], ['Gujarat', ''], ['Madhya Pradesh', ''], ['Jharkhand', ''], ['Chhattisgarh', ''],
     ['Maharashtra', ''], ['Telangana', ''], ['Karnataka', ''], ['Tamil Nadu', '']]);
-  assert.equal($('.places li img.place-emblem[src="/assets/logo/lightening-lives-emblem.svg"][alt=""]').length, 10);
+  assert.equal(tech('.places li img.place-emblem[src="/assets/logo/lightening-lives-emblem.svg"][alt=""]').length, 10);
 });

@@ -1,8 +1,10 @@
 {%- from "opening.njk" import opening -%}
 {#- Every page. An inner page sets title, description, label, h1, lead and chips in its front matter,
     and the layout opens it and closes it with the closing band (closing: false leaves the band out;
-    closing: { h2, body, solid, line } replaces its words). The home page sets film: true and writes
-    all of its own sections. notice: true adds the notice for individuals. leadLine is a line under
+    closing: { h2, body, solid, line } replaces its words). Each flag means one thing (12 December
+    2026): ownOpening: true leaves out the standard opening, for a page that writes its own (the home
+    page, Technology); film: true loads the opening film (the head's script below), nothing else.
+    notice: true adds the notice for individuals. leadLine is a line under
     the lead (SMA's, content 5.6). notFound: true (the 404 page) has no canonical, og:url or breadcrumbs
     and is noindex. Brackets never render: a chip that is only a bracket is left out. -#}
 {%- set url = site.domain + page.url -%}
@@ -68,7 +70,7 @@
 {%- if not notFound %}
 <meta property="og:url" content="{{ url }}">
 {%- endif %}
-{#- Every page but the home page has a card of its own (npm run social); the home page's is the film's end. #}
+{#- Every page but the home page has a card of its own (npm run social); the home page's is the film's end, a kept file. #}
 <meta property="og:image" content="{{ site.domain }}{{ social or ('/assets/img/social.png' if page.url == '/' else '/assets/img/social/' + (page.url | socialSlug) + '.png') }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -99,6 +101,14 @@
 })();
 </script>
 {%- endif %}
+{%- if slides %}
+<script>
+/* The home opening's slides (slides.js): with script their controls' row is kept from the first paint,
+   unseen until the controls go live, so the page does not move when they do. Without script nothing
+   is marked, and there is no row (site.css, html.slides-js). */
+document.documentElement.classList.add('slides-js');
+</script>
+{%- endif %}
 {%- if mosaic %}
 <script>
 /* Our work's photographs develop as the page opens (motion.js). Marked before the first paint, so a
@@ -123,11 +133,10 @@ if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matche
 <a class="skip" href="#main">Skip to content</a>
 {% include "header.njk" %}
 <main id="main">
-{%- if not film and not ownOpening %}
+{%- if not ownOpening %}
 {{ opening(label, h1, lead | unbracket, chips | bracketless("text"), leadLine | unbracket, proof, openingActions, openingWide, kicker, openingStacked) }}
 {%- endif %}
 {{ content | safe }}
-{%- if not film %}
 {%- if closing !== false %}
 {% include "closing.njk" %}
 {%- elif notice %}
@@ -136,7 +145,6 @@ if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matche
     {% include "notice.njk" %}
   </div>
 </section>
-{%- endif %}
 {%- endif %}
 </main>
 {% include "footer.njk" %}

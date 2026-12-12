@@ -280,6 +280,29 @@ Each section lists: *purpose*, **key message**, copy, *section notes*.
 
 *Since 5 November 2026: changed by the client review; see Part 10 and the plan it names.*
 
+**Since 12 December 2026 (the client's photographs): nine sections, the film on Technology.** 1 Opening in photographs (`#top`) · 2 We work with (`#partners`, the partners' logos in a band of their own) · 3 Innovate (`#innovate`, the gel) · 4 Diagnose (`#diagnose`, the comparison) · 5 REASSURED (`#reassured`) · 6 Transform lives (`#model`, the testing model) · 7 One platform (`#tests`) · 8 Where the need is, and where we work (`#map`, with Our latest work beneath it) · 9 Partner with us (`#contact`, three doors signed by the founder; no closing band). The film, its pins and the map key left this page for Technology's opening (5.2); the states are still on this page, on the map in section 8. Section 1 below ("Hero (the film, kept)") is superseded by this block. Spec: `docs/superpowers/specs/2026-12-12-client-photos-hero-design.md`.
+
+*The opening, as built:*
+
+- **Announcement:** when one is running (`announcements.json`), as before.
+- **Headline (kept):** Precision genetic diagnostics, built in India for the world.
+- **Lead (22 words):** One test screens and confirms sickle cell and other inherited conditions from a dried blood spot. No DNA extraction, no cold chain.
+- **Primary action:** Partner with us → `/partner-with-us/`
+- **Secondary action:** How the test works → `/technology/`
+- **Credentials:** ICMR approved · Patents granted in India and Japan · 15 sites across 9 states and Delhi → `#map` (the count is the map's own data, never typed)
+- **Photographs, as slides, with their labels** (a date, an event, a place; who, only on the first):
+  1. 27 Oct 2026 · ESTIC 2026, New Delhi · Prime Minister Narendra Modi with Dr. Chandak
+  2. Apr 2025 · Startup Conclave, Hyderabad
+  3. Jan 2026 · At the Asian Thalassaemia Conclave, Hyderabad
+
+*Section notes: the words on the left, the photographs on the right from 64rem (and on a phone on its side); on a phone the photographs stand straight under the heading, then the lead, the buttons and the credentials (final review, 12 December 2026: under the words they began below a phone's first screen). To a screen reader the photographs are "Recent events" (not "Recent recognition", which read nearer an endorsement), each "1 of 3". One 16:9 frame, never wider than 36rem, moving on every 6 seconds with previous, a dot for each, next and pause under it; it holds on hover, keyboard focus and a hidden tab, stops once the reader takes over, and never moves by itself under reduced motion. Each label sits under the frame, in the manner of the dried blood spot card's: a short life-green bar, then the date, the event and place, and who. The labels are a record of events, not an endorsement: they say nothing about the product's merit. DESIGN.md, "The home opening in photographs; the film on Technology (12 December 2026)", holds the rest.*
+
+*The user's choices, 12 December 2026:* the photographs as slides, not one large photograph with two smaller ones laid on it ("Change in approach. Can we use a slide in the hero; for the images"); the ESTIC broadcast frame leads; the labels' words, the Startup Conclave label being a placeholder the user will change and the Asian Thalassaemia Conclave label saying "At the Asian Thalassaemia Conclave", with no "memento"; members of the public may be shown in the company's photographs, never named; Our work's current pictures stay first and only the client's relevant pictures are added; and a free hand on the opening's words ("free to rewrite hero title, remove description etc; think like a marketing expert in India and take a call"), from which the lead and the third credential above are the agent's.
+
+*The user's review of the built page, 12 December 2026:* "The hero section is fully not utilized. I can see half partners" and "can we remove play button etc." The opening is now as tall as the window from 64rem, with the photograph as large as the words leave room for and the logos under the first screen; the slides keep only three small markers beside the label (no arrows, no pause). Details in DESIGN.md. The same day the user asked for the heading on two lines, "Precision genetic diagnostics," and "built in India for the world.", using the full width: from 64rem it runs across both columns (`.record-head`, up to 4rem), with the lead, buttons and proof in a column of 26rem at most under it and the frame beside them; on a phone each half wraps to two lines.*
+
+`[CONFIRM: the Startup Conclave label's final words; whether and how the CII Platinum Award 2026 (best innovation in diagnostics and healthcare) is shown: no photograph of it was supplied, and the site does not claim it; a sharper source for the lead (the broadcast clip or an official still), for the other ESTIC pictures and for the Startup Conclave picture. Part 9, items 43 to 46.]`
+
 **Title tag:** Lightening Lives | REASSURED genetic tests for inherited disorders
 **Meta description (≤ 155 characters):** A Hyderabad healthcare technology company developing REASSURED genetic tests that screen and confirm inherited disorders in one test. Approved by ICMR.
 
@@ -301,6 +324,8 @@ Each section lists: *purpose*, **key message**, copy, *section notes*.
 | Partners, work, founder | 10, 11, 13 |
 
 #### 1. Hero (the film, kept)
+
+*Superseded on 12 December 2026: the opening is the client's photographs and the film opens Technology (see the block at the top of 5.1). Kept as the record of the October draft.*
 
 *Purpose: say in five seconds who the company is, what it invented and why it matters. The existing opening film stays. The text and everything around it is new.*
 
@@ -501,6 +526,8 @@ A compact comparison, three columns: *Today's screening* · *Today's confirmatio
 
 #### 10. Our partners · new
 
+*Since 12 December 2026 the partners' logos are the second section, a band of their own right under the opening, headed "We work with" (they ran along the opening's foot until then); the logos change in place a few at a time.*
+
 *Purpose: show, by name, who already works with the company. For a hospital or a funder, the names of CSIR-CCMB and Tata Trusts beside the company say more than any claim.*
 
 **Key message:** Leading science institutions, foundations and patient organisations already work with us.
@@ -574,6 +601,8 @@ A compact comparison, three columns: *Today's screening* · *Today's confirmatio
 
 *Since 5 November 2026: changed by the client review; see Part 10 and the plan it names.*
 
+**Since 12 December 2026: the film opens this page.** It moved here from the home page, unchanged, when the home page took the client's photographs (5.1). Seven sections, as built: 1 Opening, the film (the kicker "Indigenous molecular diagnosis platform", the heading "Without the molecular laboratory's burden.", the lead, four credentials, "Request the technical dossier" and "Book a lab demo", with the film beside them; it comes to rest on the map with every state we work in pinned, and the pins' card and the map key, "15 sites · 9 states and Delhi", link to the home page's map (the card's link carries the state chosen, `/?state=MH#map`, and the map opens with it picked; the key's is `/#map`); no announcement and no partners' logos) · 2 The method (`#method`) · 3 Compared (`#compared`) · 4 What your laboratory needs (`#laboratory`) · 5 Approved, patented, published (`#approvals`) · 6 The technical dossier, on request (`#documents`) · 7 Closing band: "See it run in your laboratory. Book a lab demo." The page's words are its own; only the opening's picture changed.
+
 **Since 25 October 2026 (3.1): seven sections.** 1 Opening and proof · 2 Method (`#method`, six steps, the gel large; controls and reagents in a disclosure) · 3 Compared (`#compared`) · 4 What your laboratory needs (`#laboratory`; an unknown row reads "in the technical dossier") · 5 Approved, patented, published (`#approvals`: ICMR approved, both patents, papers as one list) · 6 Documents (`#documents`, on request until files exist) · 7 Closing: request the dossier. Cut: "Where today's testing stops" (the table's first two columns say it), REASSURED (one copy, on home) and the 3D kit (it belongs on test pages).
 
 **Title:** How LitLife™ works: extraction-free DBS PCR | Lightening Lives
@@ -588,7 +617,7 @@ A compact comparison, three columns: *Today's screening* · *Today's confirmatio
 - **Lead:** LitLife™ reads disease-causing mutations directly from a dried blood spot. It needs no DNA extraction, no cold chain and no second test.
 - **Proof strip** (4.3)
 
-*Notes: the dried blood spot card in 3D, slowly turning, beside the text. On phones a still image.*
+*Notes: the dried blood spot card in 3D, slowly turning, beside the text. On phones a still image.* (Superseded on 12 December 2026: the opening film stands beside the text, see the top of 5.2; without WebGL, or for a reader who asked for reduced motion, its still with "Play the film".)
 
 #### 2. Where today's testing stops (`#gap`)
 
@@ -1073,8 +1102,10 @@ A gallery of field and laboratory photos, each captioned with state (never the t
 
 Rules for photos:
 - Only the company's own photos, of its own work. Never stock photos, never AI images, never place photos presented as the company's work.
-- Consent recorded for every identifiable person; no children's faces without guardian consent; no patient identified by name or condition.
+- Consent recorded for every identifiable person; no children's faces without guardian consent; no patient identified by name or condition. (The user, 12 December 2026: members of the public may be shown in the company's photographs of its events and work, and are never named.)
 - Each photo has meaningful alt text.
+
+*Since 12 December 2026 the photographs (`#recent`, `src/site/_data/gallery.json`) are the six stand-ins first, with their stories, then one set of six of the company's own: five from ESTIC 2026, New Delhi, and the company's stand at the GANSID Congress 2026, Hyderabad, each captioned with the event or the kind of work, the place and the year, naming no one. Twelve in all, so there is no "Show more" button yet. More field and laboratory photographs are asked of the client (Part 9, item 46).*
 
 #### 8. Entry pages `/our-work/<slug>/`
 
@@ -1286,7 +1317,7 @@ From DESIGN.md, as the company heads chose. Everything else about the visual des
 
 ### 7.3 3D (three.js)
 
-Used in three places only: the hero film (kept), the dried blood spot card (Technology, home step 1), and the kits (test pages, Technology, Solutions shelf). Each scene loads only when near the screen, pauses when off it, and has a still image fallback. The reader can turn a kit by dragging; it never spins by itself for more than one turn.
+Used in three places only: the opening film (the home page's until 12 December 2026, Technology's opening since), the dried blood spot card (Technology, home step 1), and the kits (test pages, Technology, Solutions shelf). Each scene loads only when near the screen, pauses when off it, and has a still image fallback. The reader can turn a kit by dragging; it never spins by itself for more than one turn.
 
 ### 7.4 Components and libraries
 
@@ -1294,7 +1325,7 @@ Used in three places only: the hero film (kept), the dried blood spot card (Tech
 |---|---|
 | Animation | GSAP + ScrollTrigger |
 | 3D | three.js |
-| Carousels (home Our work row, phone tables) | Embla Carousel |
+| Carousels (home Our work row, phone tables) | Embla Carousel (not used on the site so far; the home opening's photographs, 12 December 2026, are the browser's own scroll-snap with a few lines of script, `slides.js`) |
 | Photo lightbox | PhotoSwipe |
 | Menus, dialogs | native `<dialog>` and `<details>`, with focus handling |
 | Map | inline SVG of India's states |
@@ -1306,7 +1337,7 @@ Content is written to survive the full range, from a 320 px phone to a 3840 px t
 - Labels ≤ 4 words, so they never wrap badly on phones.
 - Tables have a phone version (cards or stacked rows).
 - On TVs, type scales with the screen and the line length stays at about 70 characters; the page does not become a thin strip.
-- Hero text never overlaps the film's map at any size.
+- Hero text never overlaps the film's map at any size (Technology's opening since 12 December 2026).
 - Nothing depends on hover: every hover detail can also be tapped.
 
 ---
@@ -1392,6 +1423,13 @@ Each item blocks the section named. Grouped by who is likely to answer.
 40. Hosting that supports redirects (3.3).
 41. Where form submissions go (5.9).
 42. Analytics tool, for the privacy policy.
+
+**Photographs (the client), 12 December 2026**
+
+43. The Startup Conclave label's final words (5.1; "Apr 2025 · Startup Conclave, Hyderabad" is a placeholder).
+44. Whether and how the CII Platinum Award 2026, for best innovation in diagnostics and healthcare, is shown: no photograph of it was supplied, and the site does not claim it (5.1).
+45. Sharper sources: the broadcast clip or an official still for the lead (ESTIC 2026), the other ESTIC pictures, and the Startup Conclave picture (5.1, 5.7).
+46. More field and laboratory photographs for Our work's mosaic (5.7 §7).
 
 ---
 

@@ -196,3 +196,56 @@ test('every weight the stylesheet asks for is one the design names (a variable f
   assert.ok(asked.length > 20);
   assert.deepEqual([...new Set(asked)].filter((w) => ![400, 600, 700, 800].includes(w)), []);
 });
+
+// The home opening in photographs (12 December 2026): two columns in the wrap, as tall as its content,
+// never waiting on the film. Since the amendment the same day, the photographs are slides in one 16:9
+// frame on a scroll-snap track; since the user's review the same day ("the hero section is not fully
+// utilised") the opening is as tall as the window from 64rem and the frame takes all the words leave,
+// that glides between slides, except for a reader who asked for less motion.
+test('the home opening in photographs: no rule ties it to the film; the opening fills the first screen and the slides snap', () => {
+  const css = built().replace(/\s+/g, '');
+  const rules = css.match(/[^{}]*\{[^{}]*\}/g) ?? [];
+  assert.deepEqual(rules.filter((r) => /\.(record|slides?)\b/.test(r.split('{')[0]) && /film-live/.test(r.split('{')[0])), []);
+  assert.doesNotMatch(css, /\.slides\{[^}]*max-width:36rem/, 'the 36rem cap went');
+  assert.match(css, /\.record\{[^}]*min-height:min\(100svh,75vw\)/, 'as tall as the window, so the logos start under it');
+  assert.match(css, /\.record-photos\.slides\{[^}]*max-width:min\(100%,max\(24rem,[^;}]*svh[^;}]*\)\)/, 'never taller than the window has room for');
+  assert.doesNotMatch(css, /\.slides-pause|\.slides-btn/, 'no arrows, no pause');
+  // The heading on its two lines across the full width, over both columns (the user, 12 December 2026).
+  assert.match(css, /\.record\.display\.h-mark\{display:block\}/);
+  assert.match(css, /\.record-head\{grid-column:1\/-1\}/);
+  assert.match(css, /\.slides-track\{[^}]*scroll-snap-type:xmandatory/);
+  assert.match(css, /\.slide\{[^}]*scroll-snap-align:start/);
+  assert.match(css, /\.slides-track\{[^}]*scroll-behavior:smooth/);
+  const reduced = css.split('@media(prefers-reduced-motion:reduce)').slice(1).map((s) => s.slice(0, 3000)).join('');
+  assert.match(reduced, /\.slides-track\{[^}]*scroll-behavior:auto/);
+  assert.doesNotMatch(css, /\.record-lead|\.record-tile/, 'the lead and its tiles are gone');
+});
+
+// Final review (12 December 2026). On a phone the photographs come straight under the heading, as the
+// film did, so one is on the first screen; the page keeps the text first for the keyboard, so the
+// order is the stylesheet's. Two columns from 64rem, and from 48rem on a phone on its side. The
+// controls' row is kept from the first paint where script runs (html.slides-js, set in the head), so
+// nothing moves when they go live; without script there is no row.
+test('the home opening: photographs under the heading in one column, its controls\' row kept from the first paint', () => {
+  const css = built().replace(/\s+/g, '');
+  assert.match(css, /\.record\{[^}]*flex-direction:column/);
+  assert.match(css, /\.record-text\{display:contents\}/);
+  assert.match(css, /\.record-head\{order:1/);
+  assert.match(css, /\.record-photos\{order:2/);
+  assert.match(css, /\.hero-lead\{order:4/);
+  assert.match(css, /@media\(min-width:64rem\),\(min-width:48rem\)and\(orientation:landscape\)\{\.record\{[^}]*display:grid/);
+  assert.match(css, /(^|\})\.slides-controls\{[^}]*display:none/, 'no markers without script');
+  assert.match(css, /(^|\})\.slides-controls\{[^}]*position:absolute/, 'out of the flow: nothing moves when they show');
+  assert.match(css, /html\.slides-js\.slides-controls\{(visibility:hidden;display:flex|display:flex;visibility:hidden)\}/, 'the row kept, unseen, until it goes live');
+  assert.match(css, /\.slides\.is-live\.slides-controls\{(visibility:visible;display:flex|display:flex;visibility:visible)\}/);
+  assert.match(css, /html\.slides-js\.slides-track[^{]*\{[^}]*padding-bottom:0/, 'and the scrollbar\'s room given up from the first paint');
+});
+
+// Final review (12 December 2026): in Our work's row of three, the middle photograph's least height
+// is the height of the photographs either side, so a row of one-line captions is even at every width.
+test('the mosaic\'s row of three: the middle photograph no taller than those either side', () => {
+  const css = built().replace(/\s+/g, '');
+  const side = css.match(/\.slot-4\.tile-pic,\.slot-6\.tile-pic\{[^}]*height:(clamp\([^)]*\))/);
+  assert.ok(side, 'the photographs either side have one height');
+  assert.match(css, new RegExp(`\\.slot-5\\.tile-pic\\{[^}]*min-height:${side[1].replace(/[()]/g, '\\$&')}`));
+});

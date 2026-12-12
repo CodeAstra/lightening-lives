@@ -1,7 +1,8 @@
-// The home page's opening film, ported from the approved design (designs/src/js/lumen/scene.js) with
-// the client's chosen drop (0.027 of the card's length, 23 October 2026) as its own and nothing left
-// that the comparison toolbar could change. The code printed on the cards is set in the page's label
-// typeface (--ff-mono, Nunito), and everything the film shows is read from the page's colour tokens.
+// The opening film (the home page's until 12 December 2026, Technology's since), ported from the
+// approved design (designs/src/js/lumen/scene.js) with the client's chosen drop (0.027 of the card's
+// length, 23 October 2026) as its own and nothing left that the comparison toolbar could change. The
+// code printed on the cards is set in the page's label typeface (--ff-mono, Nunito), and everything
+// the film shows is read from the page's colour tokens.
 //
 // The card and the field of cards are Design 09's, but nothing here follows the scroll, and nothing
 // is left of that design's stops. The scene plays by itself, as one take of six and a half seconds in
@@ -386,7 +387,9 @@ function init(root) {
   const placeList = root.querySelector('[data-places]');
   const placesWrap = root.querySelector('[data-places-wrap]');
   const mapKey = root.querySelector('[data-hero-key]'); // the line under the map once the film ends (5 November 2026)
-  const foot = root.querySelector('.hero-foot'); // the partners' band, laid over the film's foot on a wide screen
+  // The partners' band that lay over the film's foot on the home page until 12 December 2026;
+  // Technology, the film's page since, has none, so this is null there and every use allows it.
+  const foot = root.querySelector('.hero-foot');
   const placeLabels = new Map([...root.querySelectorAll('[data-place]')].map((el) => [el.dataset.place, el]));
 
   const renderer = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -551,6 +554,13 @@ function init(root) {
     Math.hypot(cell.x - place.x, cell.z - place.z) < Math.hypot(best.x - place.x, best.z - place.z) ? cell : best
   ));
   const home = nearest(PLACES.find((place) => place.id === 'hyderabad')); // the open card lies in Hyderabad's cell
+  // The map's southern edge: the far corners of the southernmost card in each column of the grid. The
+  // map's key goes under those the camera draws across its own width, as well as under the pins
+  // (arrangePlaces): the map runs further south than its southernmost pin (final review, 12 December
+  // 2026: the key lay over the southern tip from a 1440 px window).
+  const southmost = new Map();
+  cells.forEach((cell) => { if (!southmost.has(cell.x) || cell.z > southmost.get(cell.x)) southmost.set(cell.x, cell.z); });
+  const southRim = [...southmost].flatMap(([x, z]) => [[x - CARD.w / 2, z + CARD.h / 2], [x + CARD.w / 2, z + CARD.h / 2]]);
   const field = cells.filter((cell) => cell !== home);
 
   const cards = new InstancedMesh(
@@ -1023,7 +1033,8 @@ function init(root) {
         name.style.visibility = 'hidden';
       }
     });
-    // The map's key goes under the lowest pin or name, centred on them (site.css, .hero-key).
+    // The map's key goes under the lowest pin or name and under the map's southern tip, centred on the
+    // pins (site.css, .hero-key).
     if (mapKey && taken.length) {
       const l = Math.min(...taken.map((b) => b.l));
       const rr = Math.max(...taken.map((b) => b.r));
@@ -1031,9 +1042,17 @@ function init(root) {
       const half = (mapKey.offsetWidth || 0) / 2;
       const x = Math.max((l + rr) / 2, (view.textRight ?? -Infinity) + half);
       mapKey.style.setProperty('--key-x', `${x.toFixed(1)}px`);
-      // Under the lowest pin or name, and inside the frame (a phone held sideways has little height).
+      // Under the lowest pin or name and the map's southern edge where the key would stand (the
+      // mainland's tip; the islands further south lie east or west of it), as the camera draws them,
+      // and inside the frame (a phone held sideways has little height).
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-      const y = Math.min(Math.max(...taken.map((b) => b.b)) + 0.75 * rem, view.height - (view.band || 0) - (mapKey.offsetHeight || 0) - 0.5 * rem);
+      let south = -Infinity;
+      southRim.forEach(([wx, wz]) => {
+        point.set(wx, THICKNESS, wz).project(camera);
+        const sx = (point.x * 0.5 + 0.5) * view.width;
+        if (Math.abs(sx - x) <= half + 0.5 * rem) south = Math.max(south, (-point.y * 0.5 + 0.5) * view.height);
+      });
+      const y = Math.min(Math.max(...taken.map((b) => b.b), south) + 0.75 * rem, view.height - (view.band || 0) - (mapKey.offsetHeight || 0) - 0.5 * rem);
       mapKey.style.setProperty('--key-y', `${y.toFixed(1)}px`);
     }
   }

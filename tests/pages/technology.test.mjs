@@ -14,15 +14,36 @@ const texts = (selector) => $(selector).map((i, el) => text(el)).get();
 
 test('the page: title, kicker, the client\'s heading and lead, four credentials, two asks', () => {
   assert.equal($('title').text(), 'Dried blood spot PCR, no DNA extraction | Lightening Lives');
-  // The client review's opening label (U2, 5 November 2026).
-  assert.deepEqual($('.page-open .label').map((i, e) => $(e).text().trim()).get(), ['Indigenous molecular diagnosis platform']);
+  // The client review's opening label (U2, 5 November 2026); since 12 December 2026 the opening is the
+  // film's (the client: the film moves here from the home page), its words still the page's own.
+  assert.deepEqual($('.hero .label').map((i, e) => $(e).text().trim()).get(), ['Indigenous molecular diagnosis platform']);
   assert.equal(text('h1'), "Without the molecular laboratory's burden.");
   assert.equal(text('h1 .h-mark'), "laboratory's burden.");
-  assert.equal(text('.page-open .lead'), 'LitLife™ reads disease-causing mutations directly from a dried blood spot. No DNA extraction. No cold chain. No second confirmatory test. Built for hospitals, diagnostic lab networks and public health programmes.');
-  assert.deepEqual(texts('.page-open .page-proof .cred-text'), ['ICMR approved', 'Patents granted in India and Japan', 'Built on CSIR-CCMB know-how', '100% sensitivity and specificity']);
-  assert.equal($('.page-open .page-proof .cred').last().find('a').attr('href'), '#approvals', 'the 100% says where it comes from');
-  const acts = $('.page-open .page-actions a').map((i, a) => [[text(a), $(a).attr('data-topic'), $(a).is('.btn-solid')]]).get();
+  assert.equal(text('.hero .hero-lead'), 'LitLife™ reads disease-causing mutations directly from a dried blood spot. No DNA extraction. No cold chain. No second confirmatory test. Built for hospitals, diagnostic lab networks and public health programmes.');
+  assert.deepEqual(texts('.hero .hero-proof .cred-text'), ['ICMR approved', 'Patents granted in India and Japan', 'Built on CSIR-CCMB know-how', '100% sensitivity and specificity']);
+  assert.equal($('.hero .hero-proof .cred').last().find('a').attr('href'), '#approvals', 'the 100% says where it comes from');
+  const acts = $('.hero .hero-actions a').map((i, a) => [[text(a), $(a).attr('data-topic'), $(a).is('.btn-solid')]]).get();
   assert.deepEqual(acts, [['Request the technical dossier', 'dossier', true], ['Book a lab demo', 'demo', false]]);
+});
+
+// 12 December 2026 (spec 2026-12-12-client-photos-hero, "Technology hero"): the film opens this page,
+// beside its own words; it comes to rest on the map, whose pins, card and key point to the home
+// page's map, since this page has none. No partners' row here.
+test('the opening is the film: the page\'s own words beside it, the pins, and the still without script', () => {
+  assert.equal($('section.hero[data-film]').length, 1);
+  assert.equal($('.hero h1').text().replace(/\s+/g, ' ').trim(), "Without the molecular laboratory's burden.");
+  assert.equal($('.hero .film-poster').attr('src'), '/assets/img/site-drop.webp');
+  assert.equal($('.hero [data-place]').length, $('.hero [data-places] li').length);
+  assert.ok($('.hero [data-place]').length >= 5);
+  assert.equal($('.hero [data-place-link]').attr('href'), '/#map');
+  assert.equal($('.hero-key a').attr('href'), '/#map');
+  assert.equal($('.hero [data-logos]').length, 0);
+  assert.equal($('.page-open').length, 0);
+  assert.match($.html(), /film-can/);
+});
+
+test('the film does not cost the page its close', () => {
+  assert.match($('main > section').last().text(), /Book a lab demo/);
 });
 
 test('the sections, in the reviewer\'s order', () => {

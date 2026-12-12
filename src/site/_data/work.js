@@ -2,6 +2,11 @@
 // (src/js/map/map-layers.js), so the markup and the map cannot say different things.
 import { FILM_PLACES, LAYERS, LAYER_ORDER } from '../../js/map/map-layers.js';
 import { STATES } from '../../js/map/india-states.js';
+import { readFileSync } from 'node:fs';
+
+// The sites themselves (content 6.1's table), so a count on the page is the data's, not typed.
+const SITES = JSON.parse(readFileSync(new URL('./sites.json', import.meta.url), 'utf8'));
+const STATES_WITH_SITES = new Set(SITES.map((site) => site.state).filter((state) => state !== 'Delhi'));
 
 const name = (id) => STATES.find((state) => state.id === id).n;
 // The states with a site, in the order of content 6.1's table (north to south, as the poster lists them).
@@ -19,6 +24,8 @@ export default {
   // The map's key under each layer, so that the markup a page opens on matches what the script draws
   // (src/site/_includes/map.njk).
   keys: Object.fromEntries(LAYER_ORDER.map((layer) => [layer, LAYERS[layer].key])),
+  // The home opening's third credential (12 December 2026): "15 sites across 9 states and Delhi".
+  reach: `${SITES.length} sites across ${STATES_WITH_SITES.size} states${SITES.some((site) => site.state === 'Delhi') ? ' and Delhi' : ''}`,
   // The states the film pins with the emblem as it comes to rest, Telangana with a note (5.1, R2).
   film: FILM_PLACES.map((place) => ({ id: place.id, name: name(place.id), note: place.note })),
 };

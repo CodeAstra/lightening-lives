@@ -70,8 +70,9 @@ before(async () => {
     cpSync('src/js/map', path.join(dir, 'js', 'map'), { recursive: true });
     writeFileSync(path.join(input, 'index.njk'), `---
 title: Home | Lightening Lives
-description: A fixture home page, which opens on the film and keeps the film's preview card.
-film: true
+description: A fixture home page, which writes its own opening and keeps the film's preview card.
+ownOpening: true
+closing: false
 ---
 <section class="hero"><h1>Genetic testing from a spot of blood on a card.</h1></section>
 `);
@@ -128,7 +129,7 @@ test('a nested page\'s card takes its h1 and a slug from its whole path', () => 
   assert.equal(fixture('/_social/solutions-sickle-cell-anaemia/')('.social-card h1').text().trim(), 'Sickle cell anaemia');
 });
 
-test('the home page keeps the film\'s card, and no card page is made for it, a draft or a card', () => {
+test('the home page\'s card is the kept map still from the film\'s end, and no card page is made for it, a draft or a card', () => {
   assert.equal(fixture('/')('meta[property="og:image"]').attr('content'), `${DOMAIN}/assets/img/social.png`);
   const cards = Object.keys(built ?? {}).filter((u) => u.startsWith('/_social/')).sort();
   assert.deepEqual(cards, ['/_social/solutions-sickle-cell-anaemia/', '/_social/technology/']);

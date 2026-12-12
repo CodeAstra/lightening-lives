@@ -1,16 +1,17 @@
 // The site's behaviour, ported from the approved design (designs/src/js/lumen/main.js): the menu,
-// REASSURED, the map, and loading the opening film; and the enquiry form (enquire.js)
+// REASSURED, the map, and loading the opening film; the home opening's slides (slides.js); and the enquiry form (enquire.js)
 // and the Not found page's old addresses (not-found.js), each a few hundred bytes, so it rides in this bundle rather than costing a request of its own). Each
 // part does nothing on a page without its markup. The film is a separate bundle (it carries three.js) and is only fetched when it will play.
 
 // The map's data: one list of states, their outlines, and what each layer marks.
 import { STATES } from '../map/india-states.js';
 import { BORDERS } from '../map/india-borders.js';
-import { LAYERS, LAYER_ORDER } from '../map/map-layers.js';
+import { LAYERS, LAYER_ORDER, mapLink, stateFromSearch } from '../map/map-layers.js';
 import { initMotion } from './motion.js';
 import { initEnquire } from './enquire.js';
 import { initNotFound, initLostGel } from './not-found.js';
 import { initTabs } from './tabs.js';
+import { initSlides } from './slides.js';
 
 // This file is loaded as a module, where document.currentScript is null: the film's bundle is found
 // beside this one through import.meta.url.
@@ -344,8 +345,9 @@ function initMosaic() {
 // Once the film has pinned every state we work in (scene.js lifts the wrapper's inert), each pin is a
 // button. Pointing at one, focusing it or tapping it opens the card beside it: the state, what was
 // screened there (map-layers.js, the Our work layer's line) and a link down to the map, which opens
-// on Our work with the state picked. A tap goes to the nearest pin, since on a small map the pins'
-// tap areas overlap; the arrow keys step between pins, and Escape, or a tap elsewhere, closes it.
+// on Our work with the state picked (from another page, the home page's map, by its address). A tap
+// goes to the nearest pin, since on a small map the pins' tap areas overlap; the arrow keys step
+// between pins, and Escape, or a tap elsewhere, closes it.
 function initPins() {
   const wrap = document.querySelector('[data-places-wrap]');
   if (!wrap) return;
@@ -375,6 +377,7 @@ function initPins() {
     name.textContent = state ? state.n : id;
     line.textContent = LAYERS.work.note(id);
     link.dataset.state = id;
+    link.href = mapLink(id); // the home page's map, with this state picked (Technology has no map)
     // The card opens to the pin's east, away from the page's text, unless it would leave the film
     // there. On a phone there is no room beside a pin: it is docked along the foot of the map.
     const docked = window.matchMedia('(max-width: 39.99rem)').matches;
@@ -518,6 +521,11 @@ function initMap() {
   const names = document.createElement('ol');
   names.className = 'map-names';
   names.setAttribute('aria-hidden', 'true');
+  // As tall as the drawing, not the figure: on a phone a picked state's card docks under the map
+  // inside the figure, and the names and emblems, placed in shares of this box, would slide south
+  // with it (seen in the final review of 12 December 2026, landing from Technology's "See on the map").
+  names.style.bottom = 'auto';
+  names.style.aspectRatio = `${VIEW.w} / ${VIEW.h}`;
   // Under Our work a picked state's name becomes its chip: the name, then what was screened there
   // (content 6.2). States, not towns, are marked (R2): a state we have worked in carries the
   // emblem, on every layer, with its name under it (25 October 2026, after the poster's map).
@@ -828,14 +836,25 @@ function initMap() {
   document.addEventListener('ll:map-show', () => { seen.disconnect(); figure.classList.remove('is-waiting'); });
 }
 
+// Sent to the map from the film's card on another page (/?state=MH#map, Technology since 12 December
+// 2026): once the map is ready, it opens as that card's link would have opened it on this page. An
+// unknown or missing state does nothing.
+function openMapFromAddress() {
+  const asked = stateFromSearch(location.search);
+  if (!asked || !document.querySelector('[data-map]')) return;
+  document.dispatchEvent(new CustomEvent('ll:map-show', { detail: { layer: 'work', state: asked } }));
+}
+
 ready(() => {
   initMenu();
   initNews();
+  initSlides();
   initPins();
   initFieldMap();
   initTabs(document.querySelector('[data-tabs]'));
   initReassured();
   initMap();
+  openMapFromAddress();
   initGel();
   initCredentials();
   initMosaic();

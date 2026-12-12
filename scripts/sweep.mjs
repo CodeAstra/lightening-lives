@@ -1,7 +1,7 @@
 // The R3 sweep (plan, "Requirements from the Phase 1 review"): every page at every size of the screen
 // matrix, checked for what a reader would trip over.
 //   npm run build                       first: the sweep serves dist/ as it stands
-//   npm run sweep                       the home page at every size
+//   npm run sweep                       Technology, the page the film opens (12 December 2026), at every size
 //   npm run sweep -- / /solutions/      the pages named, at every size
 //   npm run sweep -- / --sizes 1440x900,3440x1440 --out some/folder --jobs 3
 // Needs agent-browser (npm i -g agent-browser && agent-browser install).
@@ -29,6 +29,9 @@
 //              is listed with where it is. The label voice (labels, tags, chips, the tagline) is
 //              counted in the notes, not failed: it keeps DESIGN.md's sizes until the user decides
 //              (Task 2.0 Step 7 ruling)
+//   8 key      where the map's key stands over the film (a wide window), once the film has ended no
+//              pixel of the map is drawn under it (it is hidden with the text for check 3, its box
+//              searched in that picture); the note gives how far under the map it stands
 // --reduced-motion runs every page as a reader who has asked for reduced motion (the film is then
 // the still with "Play the film").
 // Writes a picture of each page at each size (its first screen, and the whole page scaled down) to
@@ -76,7 +79,7 @@ const sizesArg = option('sizes', '');
 const out = path.resolve(option('out', '') || mkdtempSync(path.join(tmpdir(), 'll-sweep-')));
 const jobs = Math.max(1, Number(option('jobs', '3')));
 const urls = args.filter((a) => a.startsWith('/'));
-if (!urls.length) urls.push('/');
+if (!urls.length) urls.push('/technology/');
 const sizes = sizesArg
   ? sizesArg.split(',').flatMap((s) => {
     const [w, h] = s.split('x').map(Number);
@@ -358,7 +361,7 @@ async function sweepOne(page, [kind, width, height], url) {
         for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.textContent.trim()) continue; range.selectNodeContents(n); for (const r of range.getClientRects()) { if (r.width < 1) continue; top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); right = Math.max(right, r.right); } }
         text.querySelectorAll('a').forEach((a) => { const r = a.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); right = Math.max(right, r.right); });
         const s = document.createElement('style'); s.id = 'sweep-hide';
-        s.textContent = '.site-header, .hero-text, .film-foot, .places { visibility: hidden !important; }';
+        s.textContent = '.site-header, .hero-text, .film-foot, .places, .hero-key { visibility: hidden !important; }';
         document.head.append(s);
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         // On a wide screen the partners' band lies over the film's foot, ruled along its top to the
@@ -397,6 +400,42 @@ async function sweepOne(page, [kind, width, height], url) {
     }
     // Back to the end, and let it finish there, so the pictures show the film as a reader leaves it.
     await page.evaluate(`window.llFilm.show(window.llFilm.timing.end); window.llFilm.play(); await new Promise((r) => setTimeout(r, 300)); return 1;`);
+    // 8 (final review, 12 December 2026): the map's key, laid over the film under the map on a wide
+    // window once the film has ended, stands on the page's ice white. Its box is taken, it is hidden
+    // with the text, and the picture is searched there for the map's pixels.
+    if (wide) {
+      const key = await page.evaluate(`
+        const f = document.querySelector('[data-film]');
+        const t0 = Date.now();
+        while (Date.now() - t0 < 5000 && f.dataset.filmState !== 'ended') await new Promise((r) => setTimeout(r, 100));
+        await new Promise((r) => setTimeout(r, 900)); // the key's 0.6 s fade
+        const k = document.querySelector('[data-hero-key]');
+        if (!k) return null;
+        const ks = getComputedStyle(k);
+        if (ks.display === 'none' || ks.visibility === 'hidden' || Number(ks.opacity) < 0.5 || ks.position !== 'absolute') return null;
+        const r = k.getBoundingClientRect();
+        const s = document.createElement('style'); s.id = 'sweep-hide';
+        s.textContent = '.site-header, .hero-text, .film-foot, .places, .hero-key { visibility: hidden !important; }';
+        document.head.append(s);
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+      `);
+      if (key) {
+        const file = path.join(out, `${tag}-film-key.png`);
+        await page.call('screenshot', file);
+        await page.evaluate(`document.getElementById('sweep-hide')?.remove(); return 1;`);
+        const { data, info } = await sharp(file).raw().toBuffer({ resolveWithObject: true });
+        const drawn = (x, y) => { const k = (y * info.width + x) * info.channels; const [r, g, b] = [data[k], data[k + 1], data[k + 2]]; return Math.min(r, g, b) < 215 || Math.max(r, g, b) - Math.min(r, g, b) > 40; };
+        const x0 = Math.max(0, Math.floor(key.left)); const x1 = Math.min(info.width, Math.ceil(key.right));
+        let under = 0;
+        for (let y = Math.max(0, Math.floor(key.top)); y < Math.min(info.height, Math.ceil(key.bottom)); y += 1) for (let x = x0; x < x1; x += 1) if (drawn(x, y)) under += 1;
+        if (under) result.fails.push(`key: the map's key stands over the map (${under} px of the map drawn under it)`);
+        // How far under the map's last drawn row, across the key's width, it stands.
+        let gap = Infinity;
+        for (let y = Math.min(info.height, Math.floor(key.top)) - 1; y >= 0 && gap === Infinity; y -= 1) for (let x = x0; x < x1; x += 1) if (drawn(x, y)) { gap = key.top - y; break; }
+        result.notes.push(`key ${Number.isFinite(gap) ? `${Math.round(gap)} px under the map` : 'clear'}`);
+      }
+    }
   }
 
   // Pictures: the first screen, and the whole page scaled down.

@@ -66,27 +66,32 @@ pillars:
           photograph, never over it. Each photograph opens large in the viewer (main.js, PhotoSwipe);
           without script its link opens the largest file. Past the first twelve the rest wait behind
           "Show more photographs" (all are in the page; without script all show). Each is sized to its
-          slot; a photograph that comes into view develops once (motion.js). -#}
+          slot, and a slide's position (object-position) keeps faces in a slot that crops; a photograph
+          that comes into view develops once (motion.js). -#}
       {%- set n = gallery.slides | length %}
       {%- set full = (n / 6) | int * 6 %}
       {%- set tail = n - full %}
-      {%- set sizes = {
-        "slot-1": "(min-width: 64rem) 52rem, 100vw",
-        "slot-2": "(min-width: 64rem) 26rem, (min-width: 40rem) 50vw, 100vw",
-        "slot-3": "(min-width: 64rem) 26rem, (min-width: 40rem) 50vw, 100vw",
-        "slot-4": "(min-width: 64rem) 33rem, (min-width: 40rem) 50vw, 100vw",
-        "slot-5": "(min-width: 64rem) 20rem, 100vw",
-        "slot-6": "(min-width: 64rem) 26rem, (min-width: 40rem) 50vw, 100vw",
-        "slot-tail": "(min-width: 64rem) 40rem, (min-width: 40rem) 50vw, 100vw"
-      } %}
+      {#- What each tile asks for (sizes): from 64rem its share of the column's twelve columns (span), as
+          site.css sets the column. The page's rem grows from a 1440 px window to 24px, which sizes
+          cannot read (its rem is 16px), so the root is written out, as the home slides' slideSizes
+          does: 1.25rem is clamp(20px, 0.625vw + 11px, 30px), --frame's 82rem, 50vw + 9rem and 96rem,
+          --pad's 1.25rem and 4.5rem likewise; the column is the window or --frame, less --pad twice,
+          and a tile of k columns is k twelfths of it less (12 - k) twelfths of a gap. Two across from
+          40rem (the feature, the middle photograph and a lone last one the full width); one under. -#}
+      {%- set gapLen = "clamp(20px, 0.625vw + 11px, 30px)" %}
+      {%- set column = "min(100vw, clamp(clamp(1312px, 41vw + 721.6px, 1968px), 50vw + clamp(144px, 4.5vw + 79.2px, 216px), clamp(1536px, 48vw + 844.8px, 2304px))) - 2 * clamp(" + gapLen + ", 5vw, clamp(72px, 2.25vw + 39.6px, 108px))" %}
+      {%- set spans = { "slot-1": [8, 8], "slot-2": [4, 4], "slot-3": [4, 4], "slot-4": [5, 4], "slot-5": [3, 3], "slot-6": [4, 5] } %}
       <ul class="mosaic" data-mosaic>
         {%- for slide in gallery.slides %}
         {%- set i = loop.index0 %}
         {%- if i < full %}{% set slot = "slot-" + (i % 6 + 1) %}{% set mirror = ((i / 6) | int) % 2 == 1 %}{% else %}{% set slot = "slot-tail" %}{% set mirror = false %}{% endif %}
+        {%- if slot != "slot-tail" %}{% set k = spans[slot][1 if mirror else 0] %}{% elif tail == 1 %}{% set k = 12 %}{% elif tail == 2 or tail == 4 or (tail == 5 and loop.revindex <= 2) %}{% set k = 6 %}{% else %}{% set k = 4 %}{% endif %}
+        {%- set across = "100vw" if (slot == "slot-1" or slot == "slot-5" or k == 12) else "(min-width: 40rem) 50vw, 100vw" %}
+        {%- set tileSizes = "(min-width: 64rem) calc((" + column + ") * " + k + " / 12 - " + gapLen + " * " + (12 - k) + " / 12), " + across %}
         {%- set entry = images[slide.image] %}
         {%- set big = entry.widths | last %}
         <li class="tile {{ slot }}{{ ' is-mirror' if mirror }}{{ ' tail-' + tail if slot == 'slot-tail' }}{% if slide.title %} tile-story{% else %} tile-photo{% endif %}" data-mosaic-tile>
-          <a class="tile-pic" href="/assets/img/{{ slide.image }}-{{ big }}.webp" data-pswp-width="{{ big }}" data-pswp-height="{{ (entry.height * big / entry.widths[0]) | round }}" data-pswp-srcset="{% for w in entry.widths %}/assets/img/{{ slide.image }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" data-pswp-cropped="true">{{ picture(slide.image, slide.alt, sizes[slot], { class: "tile-img", eager: i < 3 }) }}<span class="tile-open" aria-hidden="true">{% icon "maximize-2" %}</span></a>
+          <a class="tile-pic" href="/assets/img/{{ slide.image }}-{{ big }}.webp" data-pswp-width="{{ big }}" data-pswp-height="{{ (entry.height * big / entry.widths[0]) | round }}" data-pswp-srcset="{% for w in entry.widths %}/assets/img/{{ slide.image }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" data-pswp-cropped="true">{{ picture(slide.image, slide.alt, tileSizes, { class: "tile-img", eager: i < 3, position: slide.position }) }}<span class="tile-open" aria-hidden="true">{% icon "maximize-2" %}</span></a>
           {%- if not slide.title %}
           <p class="tile-caption">{% icon slide.icon or "camera" %}<span>{{ slide.caption }}</span></p>
           {%- else %}

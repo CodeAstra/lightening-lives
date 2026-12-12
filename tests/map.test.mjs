@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { LAYERS, WORK, chip, said, stateChip } from '../src/js/map/map-layers.js';
+import { LAYERS, WORK, chip, said, stateChip, mapLink, stateFromSearch } from '../src/js/map/map-layers.js';
 import { GRID, LABELS, PLACES, RUNS } from '../src/js/map/india-cells.js';
 import { STATES } from '../src/js/map/india-states.js';
 import { load } from './helpers.mjs';
@@ -112,7 +112,9 @@ test('a pin\'s chip says what was screened in the shortest form, and its name sa
 test('the home page says what the map\'s script says, and the film pins every state we work in (R2)', () => {
   const $ = load('/');
   assert.equal($('#map input[value=work]').attr('data-readout'), LAYERS.work.sentence);
-  const named = $('.hero [data-places] [data-place]').map((i, li) => [[li.attribs['data-place'], $(li).find('b').contents().first().text().trim()]]).get();
+  // The film opens Technology since 12 December 2026, with its pins.
+  const tech = load('/technology/');
+  const named = tech('.hero [data-places] [data-place]').map((i, li) => [[li.attribs['data-place'], tech(li).find('b').contents().first().text().trim()]]).get();
   assert.deepEqual(named, [['DL', 'Delhi'], ['RJ', 'Rajasthan'], ['GJ', 'Gujarat'], ['MP', 'Madhya Pradesh'], ['JH', 'Jharkhand'], ['CG', 'Chhattisgarh'], ['MH', 'Maharashtra'], ['TS', 'Telangana'], ['KA', 'Karnataka'], ['TN', 'Tamil Nadu']]);
   assert.deepEqual(named.map(([id]) => id).sort(), Object.keys(LAYERS.work.states).sort(), 'one pin for each state with a site');
   // Each label is placed on its own state.
@@ -123,4 +125,31 @@ test('the home page says what the map\'s script says, and the film pins every st
     assert.ok(label, id);
     assert.ok(cells.some((c) => c.state === id && Math.hypot(c.x - label.x, c.z - label.z) < 0.8), `${id}'s label is not on ${stateName(id)}`);
   }
+});
+
+// Final review (12 December 2026): the film's pins moved to Technology, which has no map, and "See on
+// the map" there lost the state chosen. The link carries it (/?state=MH#map); the home map reads it
+// as it opens and picks the state under Our work, as the link on the same page did. An unknown or
+// missing state does nothing.
+test('"See on the map" carries the chosen state to the home map, which opens with it picked', () => {
+  assert.equal(mapLink('MH'), '/?state=MH#map');
+  assert.equal(mapLink('TS'), '/?state=TS#map');
+  assert.equal(mapLink(''), '/#map');
+  assert.equal(mapLink('XX'), '/#map', 'not a state');
+  assert.equal(stateFromSearch('?state=MH'), 'MH');
+  assert.equal(stateFromSearch('?utm_source=x&state=TN'), 'TN');
+  for (const search of ['', '?', '?state=', '?state=XX', '?state=mh%20', '?other=MH']) assert.equal(stateFromSearch(search), null, search);
+  const main = readFileSync('src/js/site/main.js', 'utf8');
+  assert.match(main, /link\.href = mapLink\(id\)/, 'the card\'s link is written for the state');
+  assert.match(main, /stateFromSearch\(location\.search\)[\s\S]*?dispatchEvent\(new CustomEvent\('ll:map-show', \{ detail: \{ layer: 'work', state/, 'the home map opens on it');
+  assert.match(main, /initMap\(\);\s*openMapFromAddress\(\);/, 'once the map is ready');
+});
+
+// Final review (12 December 2026): on a phone a picked state's card docks under the map inside the
+// figure; the names and emblems, placed in shares of a box the figure's height, slid south with it.
+// Their box is the drawing's: its top, and the map's own proportions.
+test('the map\'s names and emblems keep to the drawing when a picked state\'s card docks under it', () => {
+  const main = readFileSync('src/js/site/main.js', 'utf8');
+  assert.match(main, /names\.style\.bottom = 'auto';\s*names\.style\.aspectRatio = `\$\{VIEW\.w\} \/ \$\{VIEW\.h\}`;/);
+  assert.match(main, /svg\.setAttribute\('viewBox', `\$\{VIEW\.x\} \$\{VIEW\.y\} \$\{VIEW\.w\} \$\{VIEW\.h\}`\)/, 'the same proportions as the drawing');
 });

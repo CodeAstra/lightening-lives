@@ -340,6 +340,41 @@
     ],
     "height": 360
   },
+  "work-estic-1": {
+    "widths": [
+      640,
+      1008
+    ],
+    "height": 427
+  },
+  "work-estic-2": {
+    "widths": [
+      640,
+      904
+    ],
+    "height": 588
+  },
+  "work-estic-3": {
+    "widths": [
+      640,
+      1280
+    ],
+    "height": 480
+  },
+  "work-estic-4": {
+    "widths": [
+      640,
+      1280
+    ],
+    "height": 391
+  },
+  "work-estic-6": {
+    "widths": [
+      640,
+      1068
+    ],
+    "height": 629
+  },
   "work-fullposter-v9": {
     "widths": [
       640,
@@ -347,6 +382,35 @@
       1920
     ],
     "height": 860
+  },
+  "work-gansid-1": {
+    "widths": [
+      640,
+      1280
+    ],
+    "height": 451
+  },
+  "work-hero-atc": {
+    "widths": [
+      640,
+      1184
+    ],
+    "height": 360
+  },
+  "work-hero-estic": {
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "height": 360
+  },
+  "work-hero-startup": {
+    "widths": [
+      640,
+      1152
+    ],
+    "height": 360
   },
   "work-method-1": {
     "widths": [

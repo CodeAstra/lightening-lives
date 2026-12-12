@@ -2332,7 +2332,9 @@
     .slot-6 { grid-column: span 4; }
     .slot-4.is-mirror { grid-column: span 4; }
     .slot-6.is-mirror { grid-column: span 5; }
-    .slot-5 .tile-pic { aspect-ratio: auto; flex: 1 1 auto; min-height: 16rem; }
+    /* At least as tall as the photographs either side (final review, 12 December 2026: at 16rem it
+       stood 2rem taller than they do from 64rem to about 84rem, and its caption a step lower). */
+    .slot-5 .tile-pic { aspect-ratio: auto; flex: 1 1 auto; min-height: clamp(14rem, 19vw, 19rem); }
     /* The row's stories: their photographs one height, so their words line up. */
     .slot-4 .tile-pic, .slot-6 .tile-pic { aspect-ratio: auto; height: clamp(14rem, 19vw, 19rem); flex: none; }
     .slot-tail { grid-column: span 4; }
@@ -2767,7 +2769,11 @@ main p { text-wrap: pretty; }
      the ink; a count is a numeral. They are links where the proof can be checked. */
   .creds { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0; margin-top: 1.35rem; padding: 0; list-style: none; font-size: var(--fs-read); font-weight: 600; line-height: 1.25; color: var(--canopy); }
   .cred { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0 1.1rem; border-left: 0.0625rem solid var(--line); }
-  .cred:first-child, .cred.is-line-start { padding-left: 0; border-left: 0; }
+  .cred:first-child { padding-left: 0; border-left: 0; }
+  /* One that starts a line where the row wraps (main.js marks it) loses its hairline and moves back
+     to the row's edge without changing width: a narrower item could fit the line above again, and
+     the mark would be wrong (seen 12 December 2026, in the home opening's 30rem column). */
+  .cred.is-line-start { left: -1.1625rem; border-left-color: transparent; }
   .cred > a { display: inline-flex; align-items: center; gap: 0.5rem; color: inherit; text-decoration: none; border-radius: 0.25rem; }
   .cred > a:hover .cred-text { text-decoration: underline; text-decoration-color: var(--leaf); text-decoration-thickness: 0.0625rem; text-underline-offset: 0.22em; }
   .cred-mark { display: inline-grid; place-items: center; flex: none; min-width: 1.6rem; height: 1.6rem; }
@@ -2784,6 +2790,7 @@ main p { text-wrap: pretty; }
   @media (max-width: 47.99rem) {
     .creds { gap: 0 1.1rem; font-size: 1rem; }
     .cred, .cred:first-child { padding: 0; border-left: 0; }
+    .cred.is-line-start { left: 0; }
   }
   /* Where they are tapped, each is a touch target of at least 2.75rem. */
   @media (max-width: 47.99rem), (pointer: coarse) { .cred > a { min-height: 2.75rem; } }
@@ -3250,4 +3257,161 @@ main p { text-wrap: pretty; }
     h2, h3, h4 { break-after: avoid; }
     figure, img, li, article, .tcard, .door { break-inside: avoid; }
   }
+}
+
+/* Technology's opening, the film (12 December 2026; the client: the film moves here from the home
+   page). It is the home page's film markup with the page's kicker over the heading in place of the
+   announcement; only what that kicker needs is set here, scoped to .hero-tech, so the home page's
+   opening is untouched. A phone held sideways sets the text in a grid of its own rows beside the film:
+   the kicker takes the first, and everything under it moves down one. */
+@layer components {
+  @media (max-width: 56.2499rem) and (max-height: 30rem) and (min-aspect-ratio: 21/20) {
+    html.film-live .hero-tech { grid-template-rows: repeat(5, auto) 1fr; }
+    html.film-live .hero-tech .page-kicker { grid-column: 1; grid-row: 1; }
+    html.film-live .hero-tech .display { grid-row: 2; }
+    html.film-live .hero-tech .hero-lead { grid-row: 3; }
+    html.film-live .hero-tech .hero-actions { grid-row: 4; }
+    html.film-live .hero-tech .hero-note { grid-row: 5; }
+    html.film-live .hero-tech .film-screen { grid-row: 1 / span 5; }
+  }
+  /* On a phone held upright the film's frame leaves room for the kicker too (36rem is the home page's
+     heading, key, lead and the space between them; the kicker and its gap add 2.5rem), so the first
+     button stays within a screen and a quarter (R3). Never under 11rem, as on the home page. */
+  @media (max-aspect-ratio: 1/1) {
+    html.film-live .hero-tech .film-screen { height: max(11rem, min(76vw, 58vh, calc(125vh - 38.5rem))); }
+  }
+  @supports (height: 100svh) {
+    @media (max-aspect-ratio: 1/1) {
+      html.film-live .hero-tech .film-screen { height: max(11rem, min(76vw, 58svh, calc(125svh - 38.5rem))); }
+    }
+  }
+  /* The still (reduced motion, or no WebGL) keeps to the same room on a phone held upright. */
+  @media (max-aspect-ratio: 1/1) {
+    html:not(.film-live) .hero-tech .film-screen { max-width: max(11rem, min(34rem, calc(125vh - 38.5rem))); }
+  }
+  @supports (height: 100svh) {
+    @media (max-aspect-ratio: 1/1) {
+      html:not(.film-live) .hero-tech .film-screen { max-width: max(11rem, min(34rem, calc(125svh - 38.5rem))); }
+    }
+  }
+  /* And on a phone held sideways it is never taller than the window less the header, so the still and
+     its "Play the film" are seen whole. */
+  @media (max-width: 56.2499rem) and (max-height: 30rem) and (min-aspect-ratio: 21/20) {
+    html:not(.film-live) .hero-tech .film-screen { max-width: max(11rem, calc(100vh - 9rem)); }
+  }
+}
+
+/* The home opening in photographs, 12 December 2026 (the client: the opening shows recognition in
+   their own photographs; the film moved to Technology), as slides since the user's amendment the same
+   day, and filling the first screen since their review of it ("the hero section is not fully utilised.
+   I can see half partners"; "can we remove play button etc."). From 64rem (and on a phone on its side
+   from 48rem) two columns as tall as the window, so the band of logos starts under the first screen:
+   the heading across the full width on two lines, under it the words left in a column of 26rem at most and the photographs taking all the rest and reaching one
+   page pad past the column's right edge on a wide window. Narrower, one column with the photographs
+   under the heading. The photographs share one 16:9 frame with the site's corner, as wide as its
+   column and never taller than the window leaves room for. (It was capped at 36rem so that the
+   Startup Conclave picture, 1152 px wide, showed pixel for pixel on a 2x screen; the user chose size.)
+   The frame is a scroll-snap track (a row to scroll by hand without script); each slide's label sits
+   under the frame, in the manner of the dried blood spot card's: a short life-green bar, then the
+   date in ink, the event and place in ink, and who in grey, each a line of its own. Every slide is as
+   tall as the tallest (the track's row), so nothing under it moves when the label's length changes.
+   The only controls are three small markers on the label's first line, at the frame's right edge
+   (slides.js shows them): no arrows, no pause, nothing on a photograph.
+   Nothing here depends on the film or its classes. */
+@layer components {
+  /* One column under the two-column layout (final review, 12 December 2026): the photographs come
+     straight under the heading, as the film did, so a phone shows one on its first screen. The order
+     is the stylesheet's (the opening's own: announcement 0, heading 1, then the lead 4, buttons 5 and
+     proof 6), not the page's: the text still comes first for the keyboard. On a tablet held upright
+     the frame (46rem at most) stands in the middle of the column, as the film's did. */
+  .record { display: flex; flex-direction: column; background: var(--mist); padding: 6rem var(--gutter) 2.75rem; }
+  .record-head { order: 1; }
+  .record-head > * { max-width: 40rem; }
+  .record .display { font-size: clamp(2.4rem, 3.6vw, 3.25rem); }
+  /* The heading's two halves, each a line of its own wherever it fits. */
+  .record .display .h-mark { display: block; }
+  @media (max-width: 30rem) { .record { padding-top: 5.5rem; } .record .display { font-size: clamp(1.95rem, 9.4vw, 2.6rem); } }
+  .record-text { display: contents; }
+  .record-text > :not(.hero-lead) { max-width: 40rem; } /* the lead keeps the opening's 34rem */
+  .record-text .hero-lead { margin-top: 1.25rem; }
+  .record-text .hero-actions { margin-top: 1.75rem; }
+  .record-photos { order: 2; margin-top: 1.5rem; min-width: 0; }
+  .record-photos .slides { margin-inline: auto; }
+
+  /* The frame and its track. --slide-gap: the ground between two photographs while they move. The
+     frame is the container its markers measure the photograph's height from. */
+  .slides { --slide-gap: 1rem; position: relative; container-type: inline-size; width: 100%; max-width: 46rem; }
+  .slides-track {
+    display: flex; gap: var(--slide-gap); margin: 0; padding: 0 0 0.75rem; list-style: none;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--canopy) 35%, transparent) transparent;
+    border-radius: var(--radius);
+  }
+  .slides .slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+  .slides .slide figure { margin: 0; }
+  .slides .slide img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--sprout); border-radius: var(--radius); outline: var(--edge); outline-offset: -0.0625rem; }
+
+  /* The label. The separators between its parts are in the text, for anything that reads it as one
+     line, and not drawn. Its right end is kept clear for the markers. */
+  .record-label { display: grid; grid-template-columns: 1rem minmax(0, 1fr); column-gap: 0.625rem; align-items: start; margin-top: 0.75rem; padding-right: 5.5rem; font-size: var(--fs-note); line-height: 1.45; color: var(--moss); }
+  .record-bar { height: 0.25rem; margin-top: calc(0.725em - 0.125rem); background: var(--sun); }
+  .record-words { text-wrap: balance; }
+  .record-words > * { display: block; }
+  .record-words > :nth-child(3) { color: var(--canopy); }
+  .record-words > .record-sep { display: none; }
+  .record-label time { font-weight: 600; color: var(--canopy); font-variant-numeric: tabular-nums; }
+
+  /* With script: no scrollbar, and a marker for each photograph on the label's first line, the last
+     one's dot on the frame's right edge. They lie over the label's kept-clear end, out of the flow,
+     so nothing moves when slides.js makes them live: unseen until then wherever the script will run
+     (html.slides-js, set in the head by layout.njk), and not there at all without script, where the
+     track keeps its scrollbar. (Not the hidden attribute: the preflight's [hidden] rule is
+     !important, and would win.) Each marker is a 24 by 28px target around an 8px dot. */
+  html.slides-js .slides-track, .slides.is-live .slides-track { padding-bottom: 0; scrollbar-width: none; }
+  html.slides-js .slides-track::-webkit-scrollbar, .slides.is-live .slides-track::-webkit-scrollbar { display: none; }
+  .slides-controls { display: none; position: absolute; top: calc(100cqi * 9 / 16 + 0.5625rem); right: -0.5rem; }
+  html.slides-js .slides-controls { display: flex; visibility: hidden; }
+  .slides.is-live .slides-controls { display: flex; visibility: visible; }
+  .slides-dots { display: flex; }
+  .slides-dot { display: inline-grid; place-items: center; width: 1.5rem; height: 1.75rem; padding: 0; border: 0; border-radius: var(--radius); background: transparent; cursor: pointer; transition: background-color 0.16s ease; }
+  .slides-pip { width: 0.5rem; height: 0.5rem; border: 0.09375rem solid var(--moss); border-radius: 999px; transition: background-color 0.16s ease, border-color 0.16s ease; }
+  .slides-dot[aria-current="true"] .slides-pip { background: var(--leaf); border-color: var(--leaf); }
+  @media (hover: hover) {
+    .slides-dot:hover { background: var(--sprout); }
+    .slides-dot:hover .slides-pip { border-color: var(--canopy); }
+  }
+  .slides-dot:focus-visible { background: var(--sprout); }
+
+  @media (min-width: 64rem), (min-width: 48rem) and (orientation: landscape) {
+    /* As tall as the window (never taller than three quarters of its width, for a screen stood on its
+       end), its rows centred in it. The heading runs the full width on its two lines (the user, 12
+       December 2026: "Precision genetic diagnostics" in one line and "built in India for the world" in
+       another, "you can use the full width if required"); under it the lead, the buttons and the
+       proof in a column of 26rem at most, and beside them the frame with all the rest, its right
+       edge one page pad past the column's on a window wider than the column. The frame is never so
+       wide that its 16:9 would not fit the window's height with the header, the heading and the label. */
+    .record { display: grid; grid-template-columns: minmax(0, min(26rem, 40%)) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4rem); row-gap: 2.25rem; align-content: center; align-items: start; min-height: min(100svh, 75vw); padding: 6.5rem max(var(--pad), calc((100% - var(--frame)) / 2)) 3.5rem var(--gutter); }
+    .record-head { grid-column: 1 / -1; }
+    .record .display { max-width: none; font-size: clamp(2.4rem, 4.4vw, 4rem); }
+    .record-text { display: block; order: 1; } /* after the heading, before the photographs */
+    .record-text .hero-lead { margin-top: 0; }
+    .record-photos { margin-top: 0; }
+    .record-photos .slides { margin-inline: auto 0; max-width: min(100%, max(24rem, calc((100svh - 25rem) * 16 / 9))); }
+  }
+  /* In a short window (a phone on its side, at any width) the words are taller than the screen: both
+     columns start under the header, so the photograph is on the first screen. */
+  @media (min-width: 48rem) and (orientation: landscape) and (max-height: 36rem) {
+    .record { align-content: start; min-height: 0; padding-top: 6rem; padding-bottom: 2.75rem; column-gap: 2rem; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slides-track { scroll-behavior: auto; }
+}
+
+/* Who works with us, a band of its own under the home opening (12 December 2026; along the opening's
+   foot until then): a paper band between the ice-white opening and the stone page, its heading visible,
+   the row of cells (motion.js, cycleLogos) as it was. */
+@layer components {
+  .section.logos-band { padding-block: clamp(1.75rem, 3vw, 2.5rem) clamp(1.25rem, 2.4vw, 2rem); background: var(--paper); border-block: var(--edge); }
+  .logos-band-h { margin: 0 0 0.75rem; font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 700; font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.15; letter-spacing: var(--display-tracking); color: var(--canopy); }
 }

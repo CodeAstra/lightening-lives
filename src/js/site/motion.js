@@ -266,7 +266,17 @@ function bind(signal) {
   });
   if (location.hash) {
     const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (target) afterScroll(() => ring(target));
+    if (target) {
+      // ScrollTrigger measures the page by scrolling it to the top and back; when that comes before
+      // the browser's own jump to the address's fragment, it cancels the jump and the page opens at
+      // its top (the final review, 12 December 2026: now and then on the home page, landing on its
+      // map from Technology's "See on the map"). Once the page has loaded, it lands there itself,
+      // at once (a glide, the page's smooth scrolling, is cut short by the next measuring).
+      const land = () => { if (window.scrollY < 1 && target.getBoundingClientRect().top > 1) target.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+      if (document.readyState === 'complete') requestAnimationFrame(land);
+      else window.addEventListener('load', () => requestAnimationFrame(land), { once: true, signal });
+      afterScroll(() => ring(target));
+    }
   }
 
   // The type arrives after the page binds; measure the triggers again once it has.
