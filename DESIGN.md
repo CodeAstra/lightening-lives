@@ -341,13 +341,14 @@ One face, **Archivo**, self-hosted as one variable file with a weight and a widt
 
 | Order | Section | Surface |
 | --- | --- | --- |
-| 1 | The opening (`#top`): the heading, a sentence to a line; the six reasons and the buttons beside the photographs as slides, each shown whole; the credentials along the foot | `mist`, the six on `paper` |
-| 2 | REASSURED (`#reassured`) | `stone` |
-| 3 | Transform lives (`#model`): the testing model | `paper` |
-| 4 | One platform (`#tests`): the tests | `stone` |
-| 5 | The map (`#map`): where the need is, and where we work | `paper` |
-| 6 | Partner with us (`#contact`): three ways to partner | `sprout` |
-| 7 | Footer | `paper`, under a 2px `canopy` rule |
+| 1 | The opening (`#top`): the heading, a sentence to a line, the buttons and the credentials, over a scene of red cells with the sickled one found by a ring; the six reasons along the foot | `mist` with pools of `meadow`, the six on `paper` |
+| 2 | Recent events (`#events`): the three photographs, each whole | `paper` |
+| 3 | REASSURED (`#reassured`) | `stone` |
+| 4 | Transform lives (`#model`): the testing model | `paper` |
+| 5 | One platform (`#tests`): the tests | `stone` |
+| 6 | The map (`#map`): where the need is, and where we work | `paper` |
+| 7 | Partner with us (`#contact`): three ways to partner | `sprout` |
+| 8 | Footer | `paper`, under a 2px `canopy` rule |
 
 **A section's opening** is a twelve-column row on wide screens: the `h2` takes seven columns and a `lead` paragraph takes five, **aligned at the top** (`lg:items-start`; the lead drops 0.4em to meet the heading's cap height), with a 1.5rem gap. On small screens they stack. The section's content starts `clamp(1.75rem, 2.8vw, 2.5rem)` below (`--head-gap`).
 
@@ -360,12 +361,12 @@ One face, **Archivo**, self-hosted as one variable file with a weight and a widt
 - 64rem: the header's links replace the "Menu" button.
 - 64rem to 78rem: the name stays beside the emblem but "Every Life Matters" is dropped from the header, and the links tighten, so that everything fits on one line.
 - 56.25rem wide and a window at least 21:20: the film fills the whole opening with the text over its left side. Narrower or taller than that, the film has a frame of its own under the heading. (Technology's opening since 12 December 2026.)
-- 64rem: the home opening's words and photographs stand side by side (12 December 2026), and from 48rem on a phone on its side; narrower, the photographs stand under the heading (since the final review of the same day; they followed the words before).
+- 40rem, in a window wider than it is tall: the home opening's words stand over the scene's left side; in an upright window the scene stands under the buttons (28 December 2026).
 - 40rem, 56rem, 60rem, 72rem and 75rem: lists go from one column to two, three or four.
 
 **Touch.** Every control is at least 2.75rem (44px) tall. Buttons are 3rem.
 
-**Other pages.** The film belonged to the landing page until 12 December 2026; since then it opens Technology, and the home page opens on photographs (see the entry of that date at the end). The inner pages (`content/website-content.md`, Parts 3 to 5) are built from the same header, column, type scale and footer, on `mist` with the same bands, without the film (but Technology, since 12 December 2026): each opens with a label on a row of its own, then the `h1` and a lead in the seven-and-five split, with proof tags under the lead where the page has them. The comparison table, the numbered steps, the rows, the two families, the row of boxes, the questions, the pairs of sections, the accounts from the field, four up, the collaborators, the people (portrait entries) and the facts table are described under Components ("Inner pages"). The sites table and the entries on Our work are described there too; the components still to be agreed and added here are the boxes' 3D view and the enquiry form. On an inner page the bands alternate back from the closing band, which is always `paper`: the opening has 2.5rem under it and the first section 2.5rem above it, whichever surface it is on.
+**Other pages.** The film belonged to the landing page until 12 December 2026; since then it opens Technology, and the home page opened on photographs until 28 December 2026, when it took its scene of cells (see "The home opening as a scene of cells" at the end). The inner pages (`content/website-content.md`, Parts 3 to 5) are built from the same header, column, type scale and footer, on `mist` with the same bands, without the film (but Technology, since 12 December 2026): each opens with a label on a row of its own, then the `h1` and a lead in the seven-and-five split, with proof tags under the lead where the page has them. The comparison table, the numbered steps, the rows, the two families, the row of boxes, the questions, the pairs of sections, the accounts from the field, four up, the collaborators, the people (portrait entries) and the facts table are described under Components ("Inner pages"). The sites table and the entries on Our work are described there too; the components still to be agreed and added here are the boxes' 3D view and the enquiry form. On an inner page the bands alternate back from the closing band, which is always `paper`: the opening has 2.5rem under it and the first section 2.5rem above it, whichever surface it is on.
 
 ## Elevation & Depth
 
@@ -549,14 +550,14 @@ The film is the opening's orchestrated moment and the gel's run is Innovate's. E
 
 | What | Motion |
 | --- | --- |
-| Hero text on load | Rises 14px and fades in over 0.8s, `cubic-bezier(0.2, 0.7, 0.2, 1)`, 90ms apart: the announcement (or Technology's kicker), the heading, the lead, the buttons, the credentials; on home since 12 December 2026 the photographs rise with the lead, once |
+| Hero text on load | Rises 14px and fades in over 0.8s, `cubic-bezier(0.2, 0.7, 0.2, 1)`, 90ms apart: the announcement (or Technology's kicker), the heading, the lead, the buttons, the credentials; on home the heading rises line by line instead |
 | An inner page's opening | The same rise, from the first paint (CSS, so nothing flashes before the script): heading, lead, line, proof, buttons |
 | Hover and selection colour | 0.14s to 0.16s, `ease` (the stylesheet's transitions) |
 | A press (buttons, nav links, tags, contact rows) | Scales to 0.985 on the way down and back on release, 0.18s, `power2.out` |
 | Every "go" arrow (text links, cards, rows, the ticket) | Moves 0.25rem towards where it goes, 0.2s, on pointing or keyboard focus; an arrow that leaves the site (`arrow-up-right`) moves up and out; the contact row slides in 0.75rem |
 | A section's first block, the first time it comes into view | Rises 10px and fades in over 0.5s, once; never one that is already on screen when the page opens |
 | A disclosure | Its height eases open (0.24s) and closed (0.2s), so the rows below glide; its contents fade in |
-| The home opening's photographs (12 December 2026) | Every 6s the frame glides to the next photograph, and its label with it (the browser's smooth scroll along a snapping track). Holds while pointed at, while the keyboard is in it, while off screen and in a hidden tab; stops once the reader uses a control or moves the track, and for good with the pause until play is pressed. Never by itself under reduced motion, and then a change is a cut |
+| The home opening's cells (28 December 2026) | Drift in and settle over 2.6s, 0.07s apart; the ring is drawn round the sickled cell in 1.1s, from 1.3s; its label shows. Once. Then they lean up to about 1% of the window with the mouse and part as the page scrolls (`cells.js`), and rest. Still under reduced motion |
 | The partners' row (along the opening's foot until 12 December 2026, a band of its own under it since) | Every 4.2s the six cells change their logos, cell after cell (0.09s apart), as gsap.com's row does: each rolls its logo up and out as the next rolls up into its place, both by the cell's height on one curve (0.75s, `power3.inOut`), so the two never meet; the next logos are decoded first; all thirteen are seen in turn. Holds while pointed at or focused, stops and starts on a tap, Enter or Space, waits off screen and in a hidden tab |
 | Innovate's gel, once | Every band travels down from its well at once (1.4s, `power3.out`), as DNA moves through a gel; then the three read-outs light in turn (0.85s each: the lane framed in life green, its name filled, the others dimmed), then none. Pointing at or choosing a read-out stops it. No replay |
 | The comparison (home, Technology), once | The LitLife™ column's ground fills down the table, cell after cell (about 1s; on a phone each card fills from the left); the words never move |
@@ -617,7 +618,7 @@ Clear, evidence-led and warm. Short sentences, plain verbs, Indian English (anae
 - Focus is always visible, and nothing is reachable only by pointer: the map answers to the arrow keys and Escape, and the REASSURED letters are buttons.
 - The film itself is hidden from screen readers; its pins are a real list under a heading only they hear ("Where we work: 10 states"), each a button named by its state that opens the card (`aria-expanded`, `aria-controls`; the card is `aria-live`). The partners' row is a focusable group named by its heading, "We work with" (hidden until 12 December 2026, visible over its own band since); Enter or Space stops and starts it. The home opening's photographs are a group named "Recent events" with the role description "carousel" ("Recent recognition" until the final review of 12 December 2026, which read it as nearer an endorsement of the Prime Minister's visit), each slide a group "1 of 3"; the track the keyboard can scroll is a group named "Photographs"; their controls are real buttons with names, Home and End go to the first and last photograph, and a change the reader asked for is said in a polite live region (12 December 2026).
 - The map has a full text summary for screen readers, and its changing sentence is a polite live region.
-- Menus and disclosures are `<details>` elements and work without script. Without script the film and the map are still images, and the home opening's photographs a row to scroll by hand.
+- Menus and disclosures are `<details>` elements and work without script. Without script the film and the map are still images; the home opening's scene drifts in and stays still.
 - `prefers-reduced-motion` is respected throughout (see Motion).
 - A proof name is told apart by colour alone, as a link is; it sits inside a heading that makes sense without it, and the proof tag beside it says the same thing in words.
 
@@ -643,7 +644,7 @@ Clear, evidence-led and warm. Short sentences, plain verbs, Indian English (anae
 - Don't restyle the logo. Its colours stay in the logo; none of them is used in the interface.
 - Don't use partner logos without permission, or photos with identifiable people (the company's own portraits of its people on About and Team are the exception; since 12 December 2026 so are the company's own photographs of its events and work, in which members of the public may be shown but are never named).
 - Don't add a cookie or consent banner. Say what analytics the site uses in the privacy policy.
-- Don't add scroll-scrubbed animation, pinned sections, parallax or another loop: the partners' logos and, since 12 December 2026, the home opening's photographs are the only things that repeat, and both hold on hover and focus and stop when the reader takes over (the photographs have a pause button always in sight while they move). Don't animate what is already on screen when the page opens, split headings into letters, or count numbers up.
+- Don't add scroll-scrubbed animation, pinned sections, parallax or a loop: nothing on the site repeats, and the home opening's cells, which lean with the mouse and part with the scroll, are the one exception to parallax (28 December 2026). Don't animate what is already on screen when the page opens, split headings into letters, or count numbers up.
 
 ## Where things live
 
@@ -656,7 +657,7 @@ Clear, evidence-led and warm. Short sentences, plain verbs, Indian English (anae
 | The map's facts and wording | `designs/src/js/drop/map-layers.js` (Designs 01 and 07 keep a copy in `designs/src/js/sample-card/india-data.js`) |
 | Stills and the preview card | `designs/assets/img/lumen-*.webp`, `designs/assets/img/lumen-social.png`; on the site `src/assets/img/site-*.webp`, `social.png` and `social/*.png` |
 | Photographs and their credits | `src/images-src/` (originals), `src/assets/img/CREDITS.md`, `scripts/images.mjs`; the masters of the client's own photographs, `scripts/enhance.mjs` (`npm run enhance`; the client's folder, `Images for Website/`, stays out of the repo) |
-| The home opening's photographs (12 December 2026) | `src/site/index.njk` (`.record`), `src/js/site/slides.js`, the block "The home opening in photographs" in `src/css/site.css` |
+| The home opening's scene of cells and the photographs under it (28 December 2026) | `src/site/index.njk` (`.scope`, `.events`), `src/js/site/cells.js`, the block "The home opening" in `src/css/site.css`; the cells are drawn by `node scripts/cell-stills.mjs` from `scripts/cells/scene.js` into `src/assets/cells/` |
 | Logo | `designs/assets/logo/` |
 | The site's copy, strategy and open facts | `content/website-content.md` |
 | Steps for going live | `designs/README.md` |
@@ -764,6 +765,17 @@ Compiled files in `designs/assets/css` and `designs/assets/js` are committed; ru
 - **Moved off the home page:** the partners' logos to the foot of Partners' opening (`.logos-band`, the same cells and change); the gel (`#read-out`) and the comparison (`#compared`) to Sickle cell anaemia, through two optional parts of `test-page.njk` (`readout`, `compare`), since both are about that one condition. "Innovate." and "Diagnose." no longer lead those headings.
 - **No data sources in the text** (the user): the table's "Data: …" line on Technology, the map's "Sources" and Our work's source line are gone. The map keeps "Indicative only: frequencies differ more between communities than between states."
 - **Our latest work** shows a sample being taken, the company's stand at ESTIC 2026 and a gel in the laboratory, in place of a landscape, the poster and a drawn seal.
+
+### The home opening as a scene of cells (28 December 2026)
+
+The user: "For homepage, can we show something like https://mylabglobal.com/ hero section. You are free to use, animate or modify". This replaces "The home opening with every photograph whole" above for the opening's layout and motion; the rule on photographs, the heading and the six reasons stand.
+
+- **From Mylab, as ideas only:** a scene of cells with depth behind very few words, and one thing to look at. No artwork, words or code of theirs is used.
+- **The idea:** among round red cells, one is sickled, and a fine ring with four marks finds it: precision, shown. Its label says "One changed letter of DNA does this" and goes to Sickle cell anaemia. It never says the test looks at cells: the test reads DNA.
+- **The cells** are drawn in 3D from the measured shape of a red cell (`scripts/cells/scene.js`), saved as pictures with clear grounds. Three are blurred, for depth. Every cell stands clear of the words at every size; positions are in `index.njk` (`cells`), one set for wide windows and one (`px`, `py`, `ps`) for upright ones.
+- **The layout:** the words at the left, the ring's cell at the right. On a phone: heading, buttons, scene, credentials. The first screen is the opening and the six reasons, or the opening alone where the window is short; never half of the next section.
+- **Motion, about three seconds, once:** the heading's lines rise, the cells drift in and settle, the ring is drawn, the label shows, the six circles fill. After that the cells answer the mouse and the scroll (`cells.js`), near ones more than far ones, and come to rest. With reduced motion the scene is still.
+- **The photographs** left the opening for a band of their own straight after it (`.events`, "On the national stage. Recent events."): the Prime Minister's visit largest, the other two beside it, each whole and 16:9 with its dated label under it. The slider and its script are gone.
 
 ### The client's second list (28 December 2026)
 

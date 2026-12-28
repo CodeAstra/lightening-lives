@@ -101,14 +101,6 @@
 })();
 </script>
 {%- endif %}
-{%- if slides %}
-<script>
-/* The home opening's slides (slides.js): with script their controls' row is kept from the first paint,
-   unseen until the controls go live, so the page does not move when they do. Without script nothing
-   is marked, and there is no row (site.css, html.slides-js). */
-document.documentElement.classList.add('slides-js');
-</script>
-{%- endif %}
 {%- if mosaic %}
 <script>
 /* Our work's photographs develop as the page opens (motion.js). Marked before the first paint, so a

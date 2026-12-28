@@ -3,7 +3,7 @@
     picture of the company's own at its true width). sizes defaults to half the window on wide screens; opts takes
     position (object-position, for a picture its frame crops), class, and one of two ways to skip the lazy
     load: eager (loading="eager": Our work's first three photographs, seen at once) or priority (no loading
-    attribute and fetchpriority="high": the page's largest picture, the home opening's first slide, fetched
+    attribute and fetchpriority="high": the page's largest picture, where a page opens on one, fetched
     before anything else). Import it with context:
     {% from "picture.njk" import picture with context %}. An unknown name stops the build. -#}
 {%- macro picture(name, alt, sizes, opts) -%}

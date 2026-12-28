@@ -3203,75 +3203,61 @@ main p { text-wrap: pretty; }
   }
 }
 
-/* The home opening in photographs (12 December 2026; laid out anew on 28 December 2026). The user liked
-   mylabglobal.com's hero, and of our first version after it, a photograph cropped to the window with the
-   words on a corner of it: "awful. The photos are not visible fully". So: every photograph whole, 16:9
-   as cut, with nothing on it. From Mylab stay the large picture that runs to the window's edge, a line
-   in parts that shows which is on, and a heading that rises line by line. The heading stands over it,
-   a sentence to a line, its label under it, and beside it the six reasons to choose LitLife™ (.spots),
-   each a collection circle of the dried blood spot card, filling in turn, over the buttons; the
-   credentials run along the foot. On a phone or an upright tablet: heading, photograph, buttons, the
-   six, credentials. The track is a scroll-snap row (scrolled by hand without script). Nothing here depends
-   on the film or its classes. */
+/* The home opening (28 December 2026). The user asked for "something like mylabglobal.com's hero". Taken from
+   it: a scene of cells with depth, very few words, one thing to look at. Ours: red cells in our own sky
+   blue, one of them sickled and picked out by a fine ring, which is what the test is for. The words
+   stand clear of every cell. The six reasons to choose LitLife™ (.spots) run along the foot, each a
+   collection circle of the dried blood spot card. The photographs are in a band of their own (.events). */
 @layer components {
-  /* --h1: the heading's size. Each of its two sentences is one line at every width (the user, 28 December
-     2026), so on a small screen it is what the column's width holds (the longer line is 15.2em). */
-  .record {
+  /* --h1: each of the heading's two sentences is one line at every width (the user, 28 December 2026), so on
+     a small screen it is what the column's width holds (the longer line is 15.2em). --u: the scene's unit,
+     a hundredth of the window's width, less where the window is short. */
+  .scope {
     --h1: min(3rem, calc((100vw - 2 * var(--pad)) / 15.9));
-    position: relative; display: flex; flex-direction: column; background: var(--mist); padding-top: var(--header-h);
+    --u: 1vw;
+    position: relative; display: flex; flex-direction: column; background: var(--mist);
   }
-  .record-head { order: 1; display: flex; flex-direction: column; gap: 1rem; padding: 1rem var(--gutter) 1.1rem; }
-  .record-photos { order: 2; min-width: 0; }
-  .record-side { order: 3; display: flex; flex-direction: column; gap: 1.6rem; padding: 1.35rem var(--gutter) 1.6rem; }
-  .record-foot { order: 4; padding: 1.1rem var(--gutter) 1.35rem; border-top: var(--edge); border-bottom: var(--edge); background: var(--paper); }
-  .record .display { font-size: var(--h1); line-height: 1.1; }
-  .record .h-line { display: block; white-space: nowrap; }
-  .record .hero-news, .record .hero-actions, .record .hero-note { margin: 0; }
-  .record-side .hero-actions { order: -1; }
-  @media (max-width: 39.99rem) { .record .hero-actions { gap: 0.5rem; } .record .hero-actions .btn { padding-inline: 0.875rem; } }
-
-  /* The track and its slides. The frame is the container its markers measure the photograph from. */
-  .slides { position: relative; container-type: inline-size; width: 100%; }
-  .slides-track {
-    display: flex; margin: 0; padding: 0 0 0.75rem; list-style: none;
-    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-    scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--canopy) 35%, transparent) transparent;
+  .scope-stage {
+    position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; padding-top: var(--header-h);
+    background:
+      radial-gradient(70% 60% at 85% 62%, color-mix(in srgb, var(--meadow) 88%, transparent), transparent 75%),
+      radial-gradient(55% 45% at 30% 100%, color-mix(in srgb, var(--meadow) 45%, transparent), transparent 80%),
+      var(--mist);
   }
-  .slides .slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
-  .slides .slide figure { margin: 0; }
-  .slides .slide img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--sprout); }
+  .scope-words { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 1.25rem; padding: 1.25rem var(--gutter) 0; }
+  .scope .display { font-size: var(--h1); line-height: 1.1; }
+  .scope .h-line { display: block; white-space: nowrap; }
+  .scope .hero-news, .scope .hero-actions, .scope .scope-proof { margin: 0; }
+  .scope .scope-proof { position: relative; z-index: 1; padding: 0.5rem var(--gutter) 1.35rem; }
+  @media (max-width: 39.99rem) { .scope .hero-actions { gap: 0.5rem; } .scope .hero-actions .btn { padding-inline: 0.875rem; } }
 
-  /* The label: a record of when, what and where. The separators between its parts are in the text, for
-     anything that reads it as one line, and not drawn. Its right end is kept clear for the markers. */
-  .record-label { display: grid; grid-template-columns: 1rem minmax(0, 1fr); column-gap: 0.625rem; align-items: start; padding: 0.75rem calc(var(--pad) + 6rem) 0 var(--gutter); font-size: var(--fs-note); line-height: 1.45; color: var(--moss); }
-  .record-bar { height: 0.25rem; margin-top: calc(0.725em - 0.125rem); background: var(--sun); }
-  .record-words { text-wrap: balance; }
-  .record-words > * { display: block; }
-  .record-words > :nth-child(3) { color: var(--canopy); }
-  .record-words > .record-sep { display: none; }
-  .record-label time { font-weight: 600; color: var(--canopy); font-variant-numeric: tabular-nums; }
+  /* The scene. Each cell stands at --x, --y and leans with the pointer and the scroll (cells.js) by its
+     nearness. It never takes a click from what is around it; only the label does. */
+  .scope-scene { position: relative; flex: 1 0 auto; min-height: max(21rem, 100vw); pointer-events: none; }
+  .cell, .scope-find {
+    position: absolute; left: var(--px, var(--x)); top: var(--py, var(--y)); width: calc(var(--ps, var(--s)) * var(--u));
+    translate:
+      calc(-50% - var(--lean-x, 0) * var(--near) * 0.9 * var(--u))
+      calc(-50% - (var(--lean-y, 0) * 0.7 + var(--lean-past, 0) * 7) * var(--near) * var(--u));
+  }
+  .cell img, .scope-find img { display: block; width: 100%; max-width: none; height: auto; }
+  .cell-near-a { display: none; }
+  .scope-find { --x: 81%; --y: 48%; --s: 12.5; --px: 50%; --py: 38%; --ps: 26; --near: 0.5; }
+  .scope-ring { position: absolute; left: 50%; top: 50%; width: 208%; height: auto; aspect-ratio: 1; translate: -50% -50%; color: var(--canopy); stroke-width: 0.9; }
+  .scope-ring path { stroke-width: 1.5; }
+  @media (max-width: 39.99rem) { .scope-ring { stroke-width: 1.3; } .scope-ring path { stroke-width: 2; } }
+  .scope-tag {
+    position: absolute; left: 50%; top: calc(50% + 78%); translate: -50% 0; pointer-events: auto;
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1rem; white-space: nowrap;
+    border: 0.0625rem solid var(--line); border-radius: var(--round); background: var(--paper);
+    font-size: var(--fs-note); font-weight: 600; color: var(--canopy); text-decoration: none;
+  }
+  .scope-tag .icon { flex: none; width: 1rem; height: 1rem; color: var(--leaf); }
+  @media (max-width: 23rem) { .scope-tag { width: 13rem; justify-content: space-between; padding-block: 0.4rem; white-space: normal; line-height: 1.3; } }
+  @media (hover: hover) { .scope-tag:hover { border-color: var(--leaf); color: var(--leaf); } }
 
-  /* With script: no scrollbar, and a line in three parts on the label's first line, the photograph on
-     show in blue. It lies over the label's kept-clear end, out of the flow, so nothing moves when
-     slides.js makes it live: unseen until then wherever the script will run (html.slides-js, set in the
-     head by layout.njk), and not there at all without script, where the track keeps its scrollbar. (Not
-     the hidden attribute: the preflight's [hidden] rule is !important, and would win.) Each part is a
-     28 by 28px target around a 3px line. */
-  html.slides-js .slides-track, .slides.is-live .slides-track { padding-bottom: 0; scrollbar-width: none; }
-  html.slides-js .slides-track::-webkit-scrollbar, .slides.is-live .slides-track::-webkit-scrollbar { display: none; }
-  .slides-controls { display: none; position: absolute; top: calc(100cqi * 9 / 16 + 0.5625rem); right: var(--pad); }
-  html.slides-js .slides-controls { display: flex; visibility: hidden; }
-  .slides.is-live .slides-controls { display: flex; visibility: visible; }
-  .slides-dots { display: flex; }
-  .slides-dot { display: grid; align-items: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; background: transparent; cursor: pointer; }
-  .slides-pip { display: block; height: 0.1875rem; background: color-mix(in srgb, var(--moss) 72%, var(--mist)); transition: background-color 0.2s ease, height 0.2s ease; }
-  .slides-dot[aria-current="true"] .slides-pip { height: 0.3125rem; background: var(--leaf); }
-  @media (hover: hover) { .slides-dot:hover .slides-pip { background: var(--canopy); } }
-  /* A finger's target on a phone: 44 px, the marker itself where it was. */
-  @media (max-width: 39.99rem) { .slides-controls { margin-top: -0.5rem; } .slides-dot { height: 2.75rem; } }
-
-  /* The six reasons, on the card: a dashed collection circle for each, which fills once. As many
-     columns as their place holds. */
+  /* The six reasons, on the card: a dashed collection circle for each, which fills once. */
+  .scope-why { padding: 1.35rem var(--gutter) 1.5rem; background: var(--paper); border-top: var(--edge); }
   .spots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr)); gap: 0.95rem 1.5rem; margin: 0; padding: 0; list-style: none; }
   .spots li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.9rem; align-items: center; }
   .spots p { margin: 0; font-size: var(--fs-note); line-height: 1.35; color: var(--moss); }
@@ -3280,107 +3266,107 @@ main p { text-wrap: pretty; }
   .spot::before { content: ""; position: absolute; inset: 0.1875rem; border-radius: inherit; background: color-mix(in srgb, var(--sun) 55%, var(--paper)); }
   .spot .icon { position: relative; width: 1.35rem; height: 1.35rem; }
 
-  /* From a laptop up, and on anything lying on its side: the heading across the column, then the six
-     reasons and the buttons beside the photograph, then the credentials along the foot: the first screen,
-     whole. The photograph is always whole too: 16:9 as it was cut, nothing cropped off and nothing on it
-     (the user, 28 December 2026: "The photos are not visible fully"). It runs to the window's right
-     edge, its label below it. Its width is a share of the window, less where the window is too short to
-     hold it with the heading (--h1), its label and the foot (--below). */
-  @media (min-width: 64rem), (min-width: 40rem) and (orientation: landscape) {
-    .record {
-      --h1: clamp(1.75rem, min(3.7vw, 6.6svh), 6.5rem);
-      --below: 8.25rem;
-      --photo-fit: min(62vw, max(44vw, (100svh - var(--header-h) - var(--below) - 2.2 * var(--h1)) * 16 / 9));
-      --photo: var(--photo-fit);
-      display: grid; grid-template: "head head head" 1fr ". side photo" auto "foot foot foot" auto / var(--gutter) minmax(0, 1fr) var(--photo);
-      min-height: min(100svh, 75vw);
-    }
-    /* Whole pixels, or a hairline of the next slide shows at the photograph's edge. */
-    @supports (width: round(down, 1.5px, 1px)) { .record { --photo: round(down, var(--photo-fit), 1px); } }
-    .record-head { grid-area: head; flex-direction: row; justify-content: space-between; align-items: center; gap: 2rem; padding-block: 0.9rem 1.1rem; }
-    .record-head .display { flex: none; order: -1; }
-    /* The announcement as a ticket of two lines, no wider than its words. */
-    .record-head .hero-news { width: fit-content; max-width: 18rem; }
-    .record-photos { grid-area: photo; align-self: start; }
-    .record-side { grid-area: side; justify-content: space-between; gap: 1.35rem; padding: 0 clamp(1rem, 2.4vw, 3rem) 2.75rem 0; }
-    .record-side .hero-actions { order: 2; }
-    .record-side .spots { flex: 1; grid-template-columns: minmax(0, 1fr); gap: 0.5rem 1.5rem; align-content: space-between; }
-    .record-foot { grid-area: foot; padding-block: 0.8rem; }
-    /* The markers end where the header does (a share of the window: a percentage here is the photograph's). */
-    .record-photos { --edge-right: max(var(--pad), calc((100vw - var(--frame)) / 2 + var(--pad))); }
-    .slides-controls { right: var(--edge-right); }
-    .record-label { padding: 0.75rem calc(var(--edge-right) + 6rem) 0.75rem 0; }
-    .record-words > *, .record-words > .record-sep { display: inline; }
+  /* On anything lying on its side: the words at the left, the scene behind the whole of it, the ring's cell
+     at the right. The first screen is the opening, with the six reasons where the window is tall enough
+     to hold them, and without them where it is not: never a half of the next thing. */
+  @media (min-width: 40rem) and (min-aspect-ratio: 1/1) {
+    .scope { --h1: clamp(1.75rem, min(3.6vw, 6.6svh), 7rem); --u: min(1vw, 1.75svh); }
+    .scope-stage { display: grid; grid-template: 1fr auto auto 1.15fr / minmax(0, 1fr); min-height: 100svh; }
+    .scope-words { grid-area: 2 / 1; gap: clamp(1rem, 3.4svh, 2.25rem); padding-top: 0; width: fit-content; }
+    .scope .hero-news { width: fit-content; }
+    .scope-scene { position: absolute; inset: 0; min-height: 0; }
+    .cell, .scope-find { left: var(--x); top: var(--y); width: calc(var(--s) * var(--u)); }
+    .cell-near-a { display: block; }
+    /* An announcement makes the words taller: the cell under them gives way. */
+    .scope-stage:has(.hero-news li:not([hidden])) .cell-round-b { top: 102%; }
+    .scope .scope-proof { grid-area: 3 / 1; justify-self: start; max-width: 66vw; padding: clamp(1rem, 3.4svh, 2.25rem) 0 0; margin-left: var(--gutter); }
+    .spots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64rem) and (min-height: 42rem) and (min-aspect-ratio: 1/1) {
+    .scope { min-height: 100svh; }
+    .scope-stage { flex: 1; min-height: 0; }
+  }
+  /* A small phone on its side: no room for the cells nearest the words, and the label on two lines. */
+  @media (min-width: 40rem) and (max-width: 47.99rem) and (min-aspect-ratio: 1/1) {
+    .scope { --h1: 1.625rem; }
+    .cell-round-b, .cell-round-c, .cell-far-b { display: none; }
+    .cell-round-a { top: 114%; }
+    .scope-find { left: 82%; }
+    .scope-tag { width: 13rem; justify-content: space-between; padding-block: 0.4rem; white-space: normal; line-height: 1.3; }
   }
   /* A narrow one: the buttons close up so that both stay on a line. */
-  @media (min-width: 40rem) and (max-width: 77.99rem) and (orientation: landscape), (min-width: 64rem) and (max-width: 77.99rem) {
-    .record .hero-actions { gap: 0.5rem; }
-    .record .hero-actions .btn { padding-inline: 0.85rem; font-size: var(--fs-note); }
-  }
-  /* A phone on its side: the buttons before the six, so both stand in the first screen. */
-  @media (min-width: 40rem) and (max-height: 30rem) and (orientation: landscape) { .record-side .hero-actions { order: -1; } }
-  /* A laptop's short window: the six a little smaller. */
-  @media (min-width: 64rem) and (max-height: 49.99rem) {
-    .spot { width: 2.75rem; height: 2.75rem; }
+  @media (min-width: 40rem) and (max-width: 63.99rem) and (min-aspect-ratio: 1/1) {
+    .scope .hero-actions { gap: 0.5rem; }
+    .scope .hero-actions .btn { padding-inline: 0.85rem; font-size: var(--fs-note); }
   }
 
   /* Large screens, to a television: the column widens with the window, the header with it. */
   @media (min-width: 64rem) {
-    .record, :root:has(.record) .site-header { --frame: clamp(82rem, 90vw, 160rem); --gutter: max(var(--pad), calc((100% - var(--frame)) / 2 + var(--pad))); }
-  }
-  @media (min-width: 80rem) and (min-height: 50rem) {
-    .spots strong { font-size: 1.1875rem; }
-    .spots p { font-size: var(--fs-note); }
-    .spot { width: 3.375rem; height: 3.375rem; }
-    .spot .icon { width: 1.5rem; height: 1.5rem; }
+    .scope, :root:has(.scope) .site-header { --frame: clamp(82rem, 90vw, 160rem); --gutter: max(var(--pad), calc((100% - var(--frame)) / 2 + var(--pad))); }
   }
   @media (min-width: 100rem) and (min-height: 50rem) {
-    .spots strong { font-size: 1.375rem; }
-    .spots p { font-size: 1.0625rem; }
-    .spot { width: 4rem; height: 4rem; }
-    .spot .icon { width: 1.75rem; height: 1.75rem; }
+    .spots strong { font-size: 1.1875rem; }
     .spots li { gap: 1.1rem; }
-    .record .hero-actions { gap: 0.875rem; }
-    .record .hero-actions .btn { min-height: 3.25rem; padding-inline: 1.6rem; font-size: 1.0625rem; }
+    .spot { width: 3.375rem; height: 3.375rem; }
+    .spot .icon { width: 1.5rem; height: 1.5rem; }
+    .scope .hero-actions { gap: 0.875rem; }
+    .scope .hero-actions .btn { min-height: 3.25rem; padding-inline: 1.6rem; font-size: 1.0625rem; }
+    .scope-why { padding-block: 1.75rem 1.9rem; }
   }
-  /* A television or a 4K monitor: the words grow with the photograph beside them. */
-  @media (min-width: 200rem) and (min-height: 112rem) and (max-aspect-ratio: 22/10) {
+  /* A television or a 4K monitor: the words grow with the scene. */
+  @media (min-width: 200rem) and (min-height: 112rem) {
     .spots li { gap: 1.6rem; }
-    .spots strong { font-size: clamp(1.625rem, 1vw, 2.5rem); }
-    .spots p { font-size: clamp(1.25rem, 0.75vw, 1.75rem); }
-    .spot { width: 6rem; height: 6rem; }
-    .spot .icon { width: 2.6rem; height: 2.6rem; }
-    .record .hero-actions .btn { min-height: 4rem; padding-inline: 2rem; font-size: 1.375rem; }
-    .record .record-foot .cred-text, .record .record-words { font-size: 1.25rem; }
+    .spots strong { font-size: 1.75rem; }
+    .spots p, .scope .cred-text, .scope-tag { font-size: 1.25rem; }
+    .spot { width: 5rem; height: 5rem; }
+    .spot .icon { width: 2.25rem; height: 2.25rem; }
+    .scope .hero-actions .btn { min-height: 4rem; padding-inline: 2rem; font-size: 1.375rem; }
+    .scope-tag { min-height: 3.5rem; padding-inline: 1.35rem; }
   }
-  /* An ultrawide monitor: the photograph ends with the column, so it stays beside its words. */
+  /* An ultrawide monitor: the scene ends with the column, so the ring's cell stays beside the words. */
   @media (min-width: 100rem) and (min-aspect-ratio: 22/10) {
-    .record {
-      --photo-fit: min(50vw, (100svh - var(--header-h) - var(--below) - 2.2 * var(--h1)) * 16 / 9);
-      grid-template: "head head head head" 1fr ". side photo ." auto "foot foot foot foot" auto / var(--gutter) minmax(0, 1fr) var(--photo) var(--gutter);
-    }
-    .record-photos { --edge-right: 0rem; }
-    .record-side .spots { max-width: 56rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.25rem; align-content: center; }
-    .record-side .spots li { gap: 0.9rem; }
-    .record-side .spots strong { font-size: 1.25rem; }
-    .record-side .spots p { font-size: 1rem; }
-    .record-side .spot { width: 3.375rem; height: 3.375rem; }
+    .scope-scene { inset-inline: calc(var(--gutter) - var(--pad)); }
   }
 
-  /* The opening's one moment: the heading rises line by line, then the six spots fill, in the order
-     they are read. */
+  /* The photographs: each whole, 16:9 as it was cut, its label under it and nothing on it (the user, 28
+     December 2026: "The photos are not visible fully"). The first is as tall as the two beside it. */
+  .events-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem 2rem; }
+  .events { display: grid; gap: 1.75rem 1.5rem; margin: clamp(1.5rem, 2.5vw, 2.25rem) 0 0; padding: 0; list-style: none; }
+  .events figure { margin: 0; }
+  .events img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius); background: var(--sprout); }
+  @media (min-width: 40rem) { .events { grid-template-columns: repeat(2, minmax(0, 1fr)); } .events li:first-child { grid-column: 1 / -1; } }
+  @media (min-width: 64rem) {
+    .events { grid-template-columns: minmax(0, 1fr) calc((100% - 9.5rem) / 3); }
+    .events li:first-child { grid-column: 1; grid-row: 1 / span 2; }
+  }
+  /* The label: a record of when, what and where. The separators between its parts are in the text, for
+     anything that reads it as one line, and not drawn. */
+  .record-label { display: grid; grid-template-columns: 1rem minmax(0, 1fr); column-gap: 0.625rem; align-items: start; padding-top: 0.75rem; font-size: var(--fs-note); line-height: 1.45; color: var(--moss); }
+  .record-bar { height: 0.25rem; margin-top: calc(0.725em - 0.125rem); background: var(--sun); }
+  .record-words > * { display: block; }
+  .record-words > :nth-child(3) { color: var(--canopy); }
+  .record-words > .record-sep { display: none; }
+  .record-label time { font-weight: 600; color: var(--canopy); font-variant-numeric: tabular-nums; }
+
+  /* The opening's one moment, about three seconds: the heading rises line by line while the cells drift in
+     and settle, the ring is drawn round the sickled one, and the six spots fill. Then all is still
+     until the reader moves (cells.js). */
   @media (prefers-reduced-motion: no-preference) {
-    .record .h-line { animation: line-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .record .h-line + .h-line { animation-delay: 0.12s; }
+    .scope .h-line { animation: line-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .scope .h-line + .h-line { animation-delay: 0.12s; }
+    .cell img { animation: cell-in 2.6s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 0.07s); }
+    .scope-find img { --fx: 5rem; --fy: -5rem; --t: 38deg; animation: cell-in 2.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .scope-ring circle { stroke-dasharray: 100; animation: ring-draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) 1.3s both; }
+    .scope-ring path { animation: ring-mark 0.4s ease-out 2.2s both; }
+    .scope-tag { animation: ring-mark 0.5s ease-out 2.3s both; }
     .spot::before { animation: spot-fill 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 0.14s + 0.7s); }
   }
 }
 @keyframes line-rise { from { clip-path: inset(0 0 100% 0); translate: 0 55%; } to { clip-path: inset(-10% -5% -20% -5%); translate: none; } }
+@keyframes cell-in { from { opacity: 0; translate: var(--fx) var(--fy); rotate: var(--t); } 35% { opacity: 1; } to { opacity: 1; translate: none; rotate: none; } }
+@keyframes ring-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes ring-mark { from { opacity: 0; } to { opacity: 1; } }
 @keyframes spot-fill { from { scale: 0; } to { scale: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .slides-track { scroll-behavior: auto; }
-  .slides-pip { transition: none; }
-}
 
 @layer components {
   /* Sickle cell's read-out: its heading fits a phone whole, so "unaffected" is not cut in two. */

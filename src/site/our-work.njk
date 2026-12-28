@@ -40,8 +40,8 @@ closing:
       {%- set tail = n - full %}
       {#- What each tile asks for (sizes): from 64rem its share of the column's twelve columns (span), as
           site.css sets the column. The page's rem grows from a 1440 px window to 24px, which sizes
-          cannot read (its rem is 16px), so the root is written out, as the home slides' slideSizes
-          does: 1.25rem is clamp(20px, 0.625vw + 11px, 30px), --frame's 82rem, 50vw + 9rem and 96rem,
+          cannot read (its rem is 16px), so the root is written
+          out: 1.25rem is clamp(20px, 0.625vw + 11px, 30px), --frame's 82rem, 50vw + 9rem and 96rem,
           --pad's 1.25rem and 4.5rem likewise; the column is the window or --frame, less --pad twice,
           and a tile of k columns is k twelfths of it less (12 - k) twelfths of a gap. Two across from
           40rem (the feature, the middle photograph and a lone last one the full width); one under. -#}

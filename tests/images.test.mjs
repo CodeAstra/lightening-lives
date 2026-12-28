@@ -206,9 +206,7 @@ test('every placed photograph comes through the picture include: every width, si
       assert.equal(el.attribs.srcset, entry.widths.map((w) => `/assets/img/${base}-${w}.webp ${w}w`).join(', '), `${url}: ${base} srcset`);
       assert.ok(el.attribs.sizes, `${url}: ${base} sizes`);
       // Lazy, but for the first three of Our work's photographs, which are seen at once.
-      // And for the home opening's first slide, the page's largest picture: fetched first (12 December 2026).
-      if (url === '/' && $(el).closest('.slide').index() === 0 && $(el).closest('[data-slides]').length) assert.equal(el.attribs.fetchpriority, 'high', `${url}: ${base} priority`);
-      else if (!$(el).closest('[data-mosaic-tile]').length || $(el).closest('li').index() > 2) assert.equal(el.attribs.loading, 'lazy', `${url}: ${base} loading`);
+      if (!$(el).closest('[data-mosaic-tile]').length || $(el).closest('li').index() > 2) assert.equal(el.attribs.loading, 'lazy', `${url}: ${base} loading`);
       assert.equal(el.attribs.decoding, 'async', `${url}: ${base} decoding`);
       assert.deepEqual([Number(el.attribs.width), Number(el.attribs.height)], [entry.widths[0], entry.height], `${url}: ${base} dimensions`);
       // A photograph's alt describes it; a portrait's (person-, Task 4.5) is the person's name, which
