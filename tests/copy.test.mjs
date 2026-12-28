@@ -14,9 +14,9 @@ const PROOF_TAGS = ['Approved by ICMR', 'Patented in India and Japan'];
 // last row and carton on the home page and Solutions: five words, its own wording, kept as written.
 const OPEN_PLACE = 'The condition you need next';
 
-test('the home lead is short, and each proof under it is a label of six words or fewer', () => {
+test('the home opening: each reason is a line of nine words or fewer, each proof a label of six', () => {
   const $ = load('/');
-  assert.ok(words(text($, '.hero-lead')) <= 25, `lead: ${words(text($, '.hero-lead'))} words`);
+  $('.spots p > span').each((i, el) => assert.ok(words(text($, el)) <= 9, `reason: ${text($, el)}`));
   // The sites' reach is a count, not a label, and is seven words ("15 sites across 9 states and Delhi",
   // the spec of 12 December 2026); the rest are labels of six words or fewer.
   $('.hero-proof .cred-text').each((i, li) => assert.ok(words(text($, li)) <= ($(li).closest('.cred-sites').length ? 7 : 6), `proof: ${text($, li)}`));
@@ -38,7 +38,8 @@ function overLimits($, url) {
   // the conditions a test also reads (.subs) are written as the condition is, and may run to 60.
   over('.steps li > p:not(.label), .why p, .kinds p, .test-what > p, .proof p, .audiences p, .steps-numbered li p, .rows > :is(li, div) p, .families p:not(.label), .pair p, .spec p, .gaps p, .answers p', home ? 25 : 35, 'body');
   over('.subs p', 60, 'condition body');
-  over('main p', 60, 'paragraph');
+  // The team's bios are the company's own site's, word for word (the user, 28 December 2026).
+  over('main p', 60, 'paragraph', '#team .bio-body');
   // A heading set in the label voice is a heading, not a label. The two proof tags are the content
   // file's own wording (4.3), which its R1 revision kept: "Patented in India and Japan" is five; so
   // is Develop a test's opening label, the open place's name (5.9), on that page's opening only.
@@ -94,12 +95,6 @@ test('no sentence twice on a page, the film captions and step headings aside', (
     const twice = [...seen].filter(([, n]) => n > 1).map(([s]) => s);
     assert.deepEqual(twice, [], url);
   }
-});
-
-test('"We work with" heads the partner strip, once', () => {
-  const $ = load('/');
-  assert.equal(text($, '#partners h2'), 'We work with');
-  assert.equal($('main h2').filter((i, h) => /^We work with/.test(text($, h))).length, 1);
 });
 
 test('places by state on the home page', () => {

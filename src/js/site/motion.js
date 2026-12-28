@@ -32,7 +32,6 @@ export const BOUND = {
   gel: '[data-gel]',
   gelLane: '.lane',
   gelBand: '.lane-band',
-  logos: '[data-logos]',
   model: '.model',
   compare: '.compare-table',
   develop: '.develop-path',
@@ -297,83 +296,6 @@ function bind(signal) {
   }
 }
 
-// The partners along the opening's foot (25 October 2026, evening, after gsap.com's "Brands using
-// GSAP"): a row of cells whose logos change in place, cell after cell, every few seconds, so that all
-// of them are seen in turn without a strip sliding past. Each new logo rises into its cell as the old
-// one leaves upwards, like a roll. It holds while pointed at or focused, stops and starts on a tap, a click, Enter or
-// Space (WCAG 2.2.2), and waits while it is off screen or the tab is hidden. With less motion asked
-// for, this is never bound: the first logos simply stand.
-const LOGO_EVERY = 4200; // ms between waves
-function cycleLogos(signal) {
-  const band = document.querySelector(BOUND.logos);
-  const list = band && band.querySelector('[data-logo-pool]');
-  const group = band && band.querySelector('.logo-cycle');
-  if (!list || !group) return;
-  let pool;
-  try { pool = JSON.parse(list.dataset.logoPool); } catch { return; }
-  const cells = [...list.children];
-  if (pool.length <= cells.length) return;
-  const images = pool.map((logo) => {
-    const img = new Image(logo.w, logo.h);
-    img.decoding = 'async';
-    img.alt = '';
-    img.src = logo.src;
-    img.style.setProperty('--ratio', logo.ratio);
-    return img;
-  });
-  let offset = 0;
-  let timer = 0;
-  let stopped = false;
-  let held = false;
-  let seen = true;
-  const live = () => cells.filter((cell) => cell.offsetParent !== null);
-  // A wave: each cell rolls its logo up and out as the next rolls up into its place, both by the cell's
-  // own height and on one curve, so the two never meet; cell after cell. The next logos are decoded
-  // first, so no cell is ever empty.
-  const wave = async () => {
-    const shown = live();
-    const n = shown.length;
-    if (!n) return;
-    offset = (offset + n) % pool.length;
-    const nexts = shown.map((cell, j) => images[(offset + j) % pool.length].cloneNode());
-    await Promise.all(nexts.map((img) => (img.decode ? img.decode().catch(() => {}) : null)));
-    if (signal.aborted) return;
-    shown.forEach((cell, j) => {
-      const next = nexts[j];
-      const old = [...cell.children];
-      const height = cell.clientHeight;
-      cell.appendChild(next);
-      const roll = { duration: 0.75, delay: j * 0.09, ease: 'power3.inOut' };
-      gsap.fromTo(next, { y: height, opacity: 0 }, { y: 0, opacity: 1, ...roll, clearProps: 'transform' });
-      gsap.to(old, { y: -height, opacity: 0, ...roll, onComplete: () => old.forEach((img) => img.remove()) });
-    });
-  };
-  const schedule = () => {
-    clearTimeout(timer);
-    if (stopped || held || !seen || document.hidden) return;
-    timer = setTimeout(() => { wave(); schedule(); }, LOGO_EVERY);
-  };
-  const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
-  on(group, 'pointerenter', (event) => { if (event.pointerType === 'mouse') { held = true; schedule(); } });
-  on(group, 'pointerleave', (event) => { if (event.pointerType === 'mouse') { held = false; schedule(); } });
-  on(group, 'focusin', () => { held = true; schedule(); });
-  on(group, 'focusout', (event) => { if (!group.contains(event.relatedTarget)) { held = false; schedule(); } });
-  const status = band.querySelector('[data-logo-status]');
-  const toggle = () => {
-    stopped = !stopped;
-    group.classList.toggle('is-paused', stopped);
-    if (status) status.textContent = stopped ? 'Stopped.' : 'Changing again.';
-    schedule();
-  };
-  on(group, 'click', (event) => { if (!event.target.closest('a')) toggle(); });
-  on(group, 'keydown', (event) => { if ((event.key === 'Enter' || event.key === ' ') && event.target === group) { event.preventDefault(); toggle(); } });
-  on(document, 'visibilitychange', schedule);
-  const watch = new IntersectionObserver((entries) => { seen = entries[entries.length - 1].isIntersecting; schedule(); });
-  watch.observe(group);
-  signal.addEventListener('abort', () => { clearTimeout(timer); watch.disconnect(); });
-  schedule();
-}
-
 // Binds the page's motion, unless the reader has asked for less, and undoes it all if they ask later
 // (gsap.matchMedia reverts every tween and trigger made under it).
 export function initMotion({ reduced } = {}) {
@@ -384,7 +306,6 @@ export function initMotion({ reduced } = {}) {
     const stop = new AbortController();
     document.documentElement.classList.add('motion-on');
     bind(stop.signal);
-    cycleLogos(stop.signal);
     return () => {
       stop.abort();
       document.documentElement.classList.remove('motion-on');

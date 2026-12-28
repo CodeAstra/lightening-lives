@@ -40,7 +40,7 @@ test('every page\'s description fits a search result: 50 to 155 characters (cont
 
 test('the home page answers "genetic testing in India" and says who we currently work with', () => {
   const { title, description } = meta('/');
-  assert.equal(title, 'Precision genetic testing, built in India | Lightening Lives');
+  assert.equal(title, 'Precision Genetic Testing, Built in India | Lightening Lives');
   assert.match(description, /^Genetic testing\b/);
   assert.match(description, /\bCurrently for\b/);
   assert.match(description, WHO);
@@ -54,10 +54,10 @@ test('the pages for each kind of partner name them, and Contact asks each of the
 });
 
 test('each test is searched for by its condition, which opens its title', () => {
-  assert.equal(meta('/solutions/sickle-cell-anaemia/').title, 'ICMR-approved sickle cell test | Lightening Lives');
-  assert.equal(meta('/solutions/thalassaemia/').title, 'Thalassaemia carrier test, beta and alpha | Lightening Lives');
-  assert.equal(meta('/solutions/spinal-muscular-atrophy/').title, 'SMA genetic test for newborn screening | Lightening Lives');
-  assert.equal(meta('/solutions/').title, 'Sickle cell, thalassaemia and SMA tests | Lightening Lives');
+  assert.equal(meta('/solutions/sickle-cell-anaemia/').title, 'ICMR-Approved Sickle Cell Test | Lightening Lives');
+  assert.equal(meta('/solutions/thalassaemia/').title, 'Thalassaemia Carrier Test, Beta and Alpha | Lightening Lives');
+  assert.equal(meta('/solutions/spinal-muscular-atrophy/').title, 'SMA Genetic Test for Newborn Screening | Lightening Lives');
+  assert.equal(meta('/solutions/').title, 'Sickle Cell, Thalassaemia and SMA Tests | Lightening Lives');
 });
 
 test('only the sickle cell test claims ICMR approval: no other test\'s title or description does', () => {

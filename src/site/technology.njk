@@ -1,16 +1,15 @@
 ---
 name: "Technology"
 title: "Dried blood spot PCR, no DNA extraction | Lightening Lives"
-description: "How LitLife™ tests screen and confirm from a dried blood spot with no DNA extraction: the patented method, what a laboratory needs, and the approvals."
+description: "How LitLife™ reads disease-causing mutations from a dried blood spot, with no DNA extraction: the method, what a laboratory needs, and the approvals."
 label: Technology
 kicker: "Indigenous molecular diagnosis platform"
 h1: 'Without the molecular <span class="h-mark">laboratory''s burden.</span>'
-lead: "LitLife™ reads disease-causing mutations directly from a dried blood spot. No DNA extraction. No cold chain. No second confirmatory test. Built for hospitals, diagnostic lab networks and public health programmes."
+lead: "LitLife™ reads disease-causing mutations directly from a dried blood spot. No DNA extraction. No cold chain. Built for hospitals, diagnostic lab networks and public health programmes."
 proof:
   - { icon: "badge-check", text: "ICMR approved" }
   - { icon: "award", text: "Patents granted in India and Japan" }
-  - { icon: "landmark", text: "Built on CSIR-CCMB know-how" }
-  - { icon: "target", text: "100% sensitivity and specificity", href: "#approvals" }
+  - { icon: "clipboard-check", text: "CDSCO approvals in progress", href: "#approvals" }
 openingActions:
   - { text: "Request the technical dossier", topic: dossier, solid: true }
   - { text: "Book a lab demo", topic: demo, solid: false }
@@ -25,13 +24,13 @@ closing:
 {#- Technology (content file 5.2; seven sections since 25 October 2026, the reviewer's site map, 3.1;
     worded to the client review of 27 October 2026 since 5 November, plan 2026-11-05 Task 3):
     for clinicians and laboratory heads, the page that must survive expert scrutiny. The opening (the
-    film since 12 December 2026); the method in the poster's six pictures (the company's own, cut from
-    Lightening Lives Poster v9), the sixth, the gel read-out, large, with the controls in a disclosure; the poster's comparison; what a
+    film since 12 December 2026); the method in the poster's pictures (the company's own, cut from
+    Lightening Lives Poster v9); what a
     laboratory needs, an unknown row reading "in the technical dossier"; approvals and patents; the
-    documents, on request; the close. Cut: "Where today's testing stops" (the table's first two
-    columns say it), REASSURED (one copy, on home) and the card. Brackets never render. -#}
+    documents, on request; the close. What is true of the sickle cell test alone (the read-out, the comparison, the
+    100% figures, the CSIR-CCMB know-how) is on its own page since 28 December 2026 (the user). Brackets never render. -#}
 {%- from "picture.njk" import picture with context %}
-{%- from "gel.njk" import gelDrawing %}
+{%- from "flags.njk" import flags %}
 {%- from "credentials.njk" import credentials %}
 {%- set arrow = '<svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h15M11 1l5 5-5 5"/></svg>' %}
 
@@ -84,11 +83,11 @@ closing:
     <p class="hero-key" data-hero-key>{% icon "map-pin" %}<a class="link" href="/#map">15 sites · 9 states and Delhi</a><span class="hero-key-hint">Choose a state</span></p>
   </section>
 
-  <!-- 2. The method: the poster's six pictures, the read-out large -->
+  <!-- 2. The method: the poster's pictures, step by step -->
   <section id="method" class="section bg-paper" aria-labelledby="method-h">
     <div class="wrap">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <h2 id="method-h" class="h2 lg:col-span-7">The six-step method. <span class="h-mark">Nothing hidden.</span></h2>
+        <h2 id="method-h" class="h2 lg:col-span-7">The five-step method. <span class="h-mark">Nothing hidden.</span></h2>
         <p class="lead lg:col-span-5">Textbook PCR and agarose gel electrophoresis. Our patented innovation lets them work directly on a raw dried blood spot, with no DNA extraction.</p>
       </div>
       <div class="method mt-12">
@@ -99,7 +98,7 @@ closing:
             { title: "Punch", body: "A small disc is punched from the spot into a PCR tube.", alt: "A hand punch taking a disc from the dried spot into a PCR tube." },
             { title: "Mix", body: "A ready reaction mix specific to the mutation is added.", alt: "The two LitLife™ reagent tubes, a pipette adding mix to the PCR tube, and a strand of DNA with the mutation marked." },
             { title: "Amplify", body: "PCR runs in a standard thermal cycler, many cards in one run.", alt: "A gloved hand loading a 96-well plate into an open thermal cycler." },
-            { title: "Separate", body: "The product is run on an agarose gel.", alt: "A rack of tubes beside an agarose gel electrophoresis tank, a pipette loading the gel." }
+            { title: "Separate", body: "The product is run on an agarose gel, where the result is read.", alt: "A rack of tubes beside an agarose gel electrophoresis tank, a pipette loading the gel." }
           ] %}
           {%- for step in steps %}
           <li>
@@ -109,72 +108,12 @@ closing:
           </li>
           {%- endfor %}
         </ol>
-        {#- Step 6 is the drawn gel the home page uses (client review, 5 November 2026: the poster's photo
-            "is not clear"), each sample's lane lit from its key. -#}
-        <figure class="method-read gel" data-gel>
-          {{ gelDrawing() }}
-          <figcaption>
-            <h3><span class="sr-only">Step 6: </span>Read and report</h3>
-            <p>Bands read as patient, carrier or unaffected, and the result is reported the same day.</p>
-            <details class="method-controls">
-              <summary>{% icon "list-checks" %}<span>The controls on every run</span>{% icon "chevron-down" %}</summary>
-              <ul>
-                <li><b>Marker:</b> a DNA ladder, to size each band.</li>
-                <li><b>Normal and carrier:</b> known samples beside the patient's, so each result is read against both.</li>
-                <li><b>No-template control (NTC):</b> the lane marked Control. It has no DNA, so any band would show contamination.</li>
-              </ul>
-            </details>
-          </figcaption>
-        </figure>
       </div>
     </div>
   </section>
 
-  <!-- 3. Compared: the poster's table -->
-  <section id="compared" class="section" aria-labelledby="compared-h">
-    <div class="wrap">
-      <div class="section-head grid gap-6 lg:grid-cols-12 lg:items-start">
-        <h2 id="compared-h" class="h2 lg:col-span-7">Compared. <span class="h-mark">One test where there were two.</span></h2>
-        <p class="lead lg:col-span-5">Stop choosing between cheap, inaccurate screening and costly, complex confirmation. <span class="whitespace-nowrap">LitLife™</span> replaces both in a single step.</p>
-      </div>
-      <table class="compare-table mt-12" aria-labelledby="compared-h">
-        <caption>Data: our presentation to the haematology community, October 2026.</caption>
-        <thead>
-          <tr>
-            <td></td>
-            <th scope="col">Existing screening tests</th>
-            <th scope="col">Existing confirmatory tests</th>
-            <th scope="col" class="is-ours">LitLife™</th>
-          </tr>
-        </thead>
-        <tbody>
-          {%- set compared = [
-            ["Sample", "20 to 50 µl of blood", "1 to 2 ml of EDTA blood", "A spot of blood on a card"],
-            ["Collection", "Finger prick", "Venepuncture", "Finger or heel prick"],
-            ["Storage and transport", "Cold chain", "Cold chain", "Room temperature, no cold chain"],
-            ["Pre-processing", "Yes", "Yes", "None: direct to PCR"],
-            ["Throughput", "Low", "Low", "High: scalable for mass screening"],
-            ["A second test to confirm", "Yes", "No", "No: screens and confirms in one go"],
-            ["Adults", "Yes", "Yes", "Yes"],
-            ["Newborns", "No", "After 72 hours of birth", "Yes, at birth"],
-            ["Specificity", "Low", "99 to 100%", "100%"],
-            ["Sensitivity", "Low", "99 to 100%", "100%"]
-          ] %}
-          {%- for row in compared %}
-          <tr>
-            <th scope="row">{{ row[0] }}</th>
-            <td data-label="Existing screening tests">{{ row[1] }}</td>
-            <td data-label="Existing confirmatory tests">{{ row[2] }}</td>
-            <td data-label="LitLife™" class="is-ours">{{ row[3] }}</td>
-          </tr>
-          {%- endfor %}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 4. What your laboratory needs -->
-  <section id="laboratory" class="section bg-paper" aria-labelledby="laboratory-h">
+  <!-- 3. What your laboratory needs -->
+  <section id="laboratory" class="section" aria-labelledby="laboratory-h">
     <div class="wrap">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
         <h2 id="laboratory-h" class="h2 lg:col-span-7">If you run PCR today, <span class="h-mark">you can run LitLife™.</span></h2>
@@ -200,8 +139,8 @@ closing:
     </div>
   </section>
 
-  <!-- 5. Approved, patented, published -->
-  <section id="approvals" class="section" aria-labelledby="approvals-h">
+  <!-- 4. Approved, patented, published -->
+  <section id="approvals" class="section bg-paper" aria-labelledby="approvals-h">
     <div class="wrap">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
         <h2 id="approvals-h" class="h2 lg:col-span-7">Approved. Patented. <span class="h-mark">Published.</span></h2>
@@ -211,10 +150,15 @@ closing:
         <li>
           <span class="approval-mark">{% icon "badge-check" %}</span>
           <h3>ICMR approved</h3>
-          <p>LitLife™-SCA, validated by ICMR with 100% sensitivity and specificity for sickle cell anaemia.</p>
+          <p>LitLife™-SCA, our sickle cell test, is approved by the Indian Council of Medical Research.</p>
         </li>
         <li>
-          <span class="approval-mark">{% icon "award" %}</span>
+          <span class="approval-mark">{% icon "clipboard-check" %}</span>
+          <h3>CDSCO approvals in progress</h3>
+          <p>CDSCO approvals are in progress for all the kits.</p>
+        </li>
+        <li>
+          <span class="approval-mark approval-flags">{{ flags() }}</span>
           <h3>Patents granted in India and Japan</h3>
           <p>For the technology behind our dried blood spot tests.</p>
         </li>
@@ -223,17 +167,12 @@ closing:
           <h3>A globally published patent</h3>
           <p>The method is published internationally.</p>
         </li>
-        <li>
-          <span class="approval-mark">{% icon "landmark" %}</span>
-          <h3>Built on CSIR-CCMB know-how</h3>
-          <p>An MOU with the CSIR-Centre for Cellular and Molecular Biology, Hyderabad, covers developing and commercialising the sickle cell assay.</p>
-        </li>
       </ul>
     </div>
   </section>
 
-  <!-- 6. Documents, on request -->
-  <section id="documents" class="section bg-paper" aria-labelledby="documents-h">
+  <!-- 5. Documents, on request -->
+  <section id="documents" class="section" aria-labelledby="documents-h">
     <div class="wrap">
       <div class="documents">
         <div>

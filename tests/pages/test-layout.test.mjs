@@ -15,9 +15,57 @@ const text = ($, el) => $(el).text().replace(/\s+/g, ' ').trim();
 const bands = ($) => $('main > section').map((i, s) => $(s).attr('id') ?? ($(s).hasClass('page-open') ? 'opening' : $(s).hasClass('closing') ? 'closing' : '?')).get();
 
 test('the seven parts, in order: opening, about the condition, detects, why, laboratory, evidence, questions, close', () => {
-  assert.deepEqual(bands(load(PAGES[0])), ['opening', 'about', 'detects', 'why-dna', 'laboratory', 'evidence', 'questions', 'closing']);
+  assert.deepEqual(bands(load(PAGES[0])), ['opening', 'about', 'detects', 'read-out', 'why-dna', 'compared', 'laboratory', 'evidence', 'questions', 'closing'],
+    'the gel and the comparison are about sickle cell alone, so they moved here from the home page (28 December 2026)');
   assert.deepEqual(bands(load(PAGES[1])), ['opening', 'about', 'detects', 'why-dna', 'laboratory', 'evidence', 'questions', 'closing']);
   assert.deepEqual(bands(load(PAGES[2])), ['opening', 'about', 'detects', 'why-dna', 'laboratory', 'evidence', 'questions', 'closing']);
+});
+
+const texts = ($, selector) => $(selector).map((i, el) => text($, el)).get();
+const links = ($, selector) => $(selector).map((i, a) => [[text($, a), $(a).attr('href')]]).get();
+
+test('Sickle cell, the read-out: the gel as the poster draws it, four icon-led points, and the way to the method', () => {
+  const $ = load(PAGES[0]);
+  // The poster's gel (25 October 2026): its lanes and bands, the control empty.
+  assert.deepEqual(texts($, '#read-out .lane-name'), ['Marker', 'Patient', 'Unaffected', 'Carrier', 'Control']);
+  assert.deepEqual($('#read-out .lane').map((i, l) => $(l).find('.lane-band').length).get(), [12, 2, 2, 3, 0]);
+  assert.ok($('#read-out [role=img]').attr('aria-label').length > 60);
+  // Flat since 26 October 2026 (the user: the 3D gel "does not serve the purpose"; "remove Run
+  // again"): no stage, no WebGL bundle, no replay. The references are marked as such, the empty
+  // control says why, and the key under the gel says which band means what and lights that lane.
+  assert.equal($('#read-out [data-gel-stage], #read-out canvas, #read-out [data-gel-run]').length, 0);
+  assert.doesNotMatch(text($, '#read-out'), /Run again/);
+  assert.deepEqual($('#read-out .lane').map((i, l) => l.attribs.class).get(), ['lane lane-marker', 'lane', 'lane', 'lane', 'lane lane-control']);
+  assert.equal(text($, '#read-out .lane-control .lane-note'), 'No DNA');
+  assert.deepEqual(texts($, '#read-out .gel-key-text strong'), ['Patient', 'Unaffected', 'Carrier']);
+  assert.deepEqual(texts($, '#read-out .gel-key-text > span'), ['Bottom band', 'Middle band', 'Middle and bottom']);
+  assert.deepEqual($('#read-out [data-gel-lane]').map((i, b) => [[b.attribs['data-gel-lane'], b.attribs['aria-pressed']]]).get(), [['1', 'false'], ['2', 'false'], ['3', 'false']]);
+  assert.doesNotMatch(readFileSync('src/js/site/main.js', 'utf8'), /site-gel/);
+  assert.match(readFileSync('src/js/site/main.js', 'utf8'), /ll:gel-ran/);
+  assert.deepEqual(texts($, '#read-out .ticks strong'), ['Screening cum confirmatory.', 'From birth.', 'No cold chain.', 'No DNA extraction.']);
+  assert.equal($('#read-out .ticks svg.icon').length, 4);
+  assert.deepEqual(links($, '#read-out a.link'), [['How the test works', '/technology/']]);
+});
+
+test('Sickle cell, compared: the poster\'s ten rows, ours by its own name, short labels on a phone', () => {
+  const $ = load(PAGES[0]);
+  assert.equal(text($, '#compared h2'), 'Compared. One Test Where There Were Two.');
+  assert.equal(text($, '#compared .lead'), 'Stop choosing between cheap, inaccurate screening and costly, complex confirmation. LitLife™-SCA replaces both in a single step.');
+  assert.deepEqual(texts($, '#compared tbody th'), ['Sample', 'Collection', 'Storage and Transport', 'Pre-Processing', 'Throughput', 'A Second Test to Confirm', 'Adults', 'Newborns', 'Specificity', 'Sensitivity']);
+  assert.deepEqual(texts($, '#compared thead th'), ['Existing Screening Tests', 'Existing Confirmatory Tests', 'LitLife™-SCA']);
+  assert.equal($('#compared td.is-ours').length, 10);
+  assert.deepEqual([...new Set($('#compared td').map((i, td) => td.attribs['data-label']).get())], ['Screening', 'Confirmation', 'LitLife™-SCA']);
+});
+
+test('Sickle cell carries what is true of it alone: read and report, the controls, the 100% and the CSIR-CCMB know-how', () => {
+  const $ = load(PAGES[0]);
+  assert.equal(text($, '#read-out h2'), 'Read and Report. Patient, Carrier or Unaffected, in One Run.');
+  assert.equal(text($, '#read-out .lead'), 'Bands on an agarose gel read as patient, carrier or unaffected, and the result is reported the same day.');
+  assert.equal($('#read-out details.method-controls:not([open]) li').length, 3);
+  assert.deepEqual(texts($, '.page-proof .cred-text'), ['ICMR Approved', '100% Sensitivity and Specificity', 'Built on CSIR-CCMB Know-How', 'Patents Granted in India and Japan']);
+  assert.match(text($, '#evidence'), /validated with 100% sensitivity and specificity/);
+  assert.match(text($, '#evidence'), /Built on CSIR-CCMB Know-How/);
+  for (const url of PAGES.slice(1)) assert.doesNotMatch(load(url)('main').text(), /know-how|100%/i, url);
 });
 
 test('the opening: a two-tone heading, no label over it, the proof with icons', () => {
@@ -25,10 +73,10 @@ test('the opening: a two-tone heading, no label over it, the proof with icons', 
     const $ = load(url);
     assert.equal($('h1 .h-mark').length, 1, url);
     assert.equal($('.page-open .label').length, 0, url);
-    // Each proof is a credential led by its mark (a seal, the countries' codes, or its own icon).
-    assert.equal($('.page-open .page-proof li .cred-mark').length, 3, url);
+    // Each proof is a credential led by its mark (a seal, the countries' flags, or its own icon).
+    assert.equal($('.page-open .page-proof li .cred-mark').length, url === PAGES[0] ? 4 : 3, url);
   }
-  assert.equal(text(load(PAGES[0]), 'h1'), 'Sickle cell anaemia, screened and confirmed in one test.');
+  assert.equal(text(load(PAGES[0]), 'h1'), 'Sickle Cell Anaemia, Screened and Confirmed in One Test.');
 });
 
 test('hide the explanation, never the proof: the condition and the kit open on a click; the rest is in view', () => {
@@ -37,7 +85,7 @@ test('hide the explanation, never the proof: the condition and the kit open on a
     const about = $('#about details.about-condition');
     assert.equal(about.length, 1, url);
     assert.ok(!about.is('[open]'), url);
-    assert.equal(text($, about.find('summary')), 'About the condition', url);
+    assert.equal(text($, about.find('summary')), 'About the Condition', url);
     assert.ok(about.find('p').length >= 1, url);
     assert.ok($('#detects .spec li').length >= 2, url);
     assert.ok($('#evidence .spec li').length >= 1, url);
@@ -71,7 +119,7 @@ test('a row, a question or a line that is only a bracket is left out; a trailing
 
 test('the conditions a test also reads have their anchors, as Solutions links to them', () => {
   const sca = load(PAGES[0]);
-  assert.equal(sca('#sickle-beta h3').text(), 'Sickle-beta thalassaemia');
+  assert.equal(sca('#sickle-beta h3').text(), 'Sickle-Beta Thalassaemia');
   assert.equal(sca('#hbd h3').text(), 'HbD');
   const thal = load(PAGES[1]);
   for (const id of ['beta', 'alpha', 'hbe']) assert.equal(thal(`#${id}`).length, 1, id);

@@ -55,6 +55,11 @@ function widthsFor(name, width) {
     return WIDTHS.filter((w) => w <= 1280 || width >= w);
   }
   const widths = WIDTHS.filter((w) => w <= width);
+  // The home opening's photographs are shown past 1920 px on a large monitor or a television: one more
+  // width for them, where the master has it (21 December 2026).
+  if (/^work-hero-/.test(name) && width >= 2560) widths.push(2560);
+  // One narrower than 1920 is also written at its own width, the sharpest there is (28 December 2026).
+  if (/^work-hero-/.test(name) && width < 1920 && !widths.includes(width)) widths.push(width);
   if (width < 1280 && !widths.includes(width)) widths.push(width);
   return widths;
 }
@@ -85,7 +90,9 @@ for (const file of sources) {
     if (w < width) image = image.resize({ width: w }); // at its own width it is written as it is
     // Quality 80, or less where that would pass the width's weight budget (plan Task 6.4 Step 3b):
     // down in steps of 5, no lower than 60.
-    let quality = 80;
+    // The home opening's photographs start at 90 (21 December 2026; the user: "improve the image
+    // quality"): they are enlarged from small originals and shown large, where 80 softened them more.
+    let quality = /^work-hero-/.test(name) ? 90 : 80;
     let { data, info } = await image.clone().webp({ quality, effort: 5 }).toBuffer({ resolveWithObject: true });
     while (BUDGET[w] && data.length > BUDGET[w] && quality > 60) {
       quality -= 5;

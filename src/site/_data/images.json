@@ -25,6 +25,27 @@
     ],
     "height": 433
   },
+  "box-lineup-dmd": {
+    "widths": [
+      640,
+      1280
+    ],
+    "height": 363
+  },
+  "box-lineup-hbd": {
+    "widths": [
+      640,
+      1280
+    ],
+    "height": 433
+  },
+  "box-lineup-hbe": {
+    "widths": [
+      640,
+      1280
+    ],
+    "height": 433
+  },
   "box-lineup-sca": {
     "widths": [
       640,
@@ -55,6 +76,30 @@
     "height": 512
   },
   "box-render-bthal": {
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "height": 512
+  },
+  "box-render-dmd": {
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "height": 512
+  },
+  "box-render-hbd": {
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "height": 512
+  },
+  "box-render-hbe": {
     "widths": [
       640,
       1280,
@@ -340,6 +385,20 @@
     ],
     "height": 360
   },
+  "work-atc-1": {
+    "widths": [
+      640,
+      1280
+    ],
+    "height": 427
+  },
+  "work-camp-1": {
+    "widths": [
+      640,
+      1280
+    ],
+    "height": 360
+  },
   "work-estic-1": {
     "widths": [
       640,
@@ -375,6 +434,13 @@
     ],
     "height": 629
   },
+  "work-estic-7": {
+    "widths": [
+      640,
+      1280
+    ],
+    "height": 427
+  },
   "work-fullposter-v9": {
     "widths": [
       640,
@@ -390,10 +456,32 @@
     ],
     "height": 451
   },
+  "work-gansid-2": {
+    "widths": [
+      640,
+      900
+    ],
+    "height": 498
+  },
+  "work-gansid-3": {
+    "widths": [
+      640,
+      1280
+    ],
+    "height": 480
+  },
+  "work-gansid-4": {
+    "widths": [
+      640,
+      960
+    ],
+    "height": 567
+  },
   "work-hero-atc": {
     "widths": [
       640,
-      1184
+      1280,
+      1664
     ],
     "height": 360
   },
@@ -401,7 +489,8 @@
     "widths": [
       640,
       1280,
-      1920
+      1920,
+      2560
     ],
     "height": 360
   },
@@ -461,5 +550,26 @@
       1920
     ],
     "height": 400
+  },
+  "work-sma-1": {
+    "widths": [
+      640,
+      1280
+    ],
+    "height": 360
+  },
+  "work-sma-2": {
+    "widths": [
+      640,
+      1280
+    ],
+    "height": 360
+  },
+  "work-twas-1": {
+    "widths": [
+      640,
+      1000
+    ],
+    "height": 410
   }
 }

@@ -9,7 +9,7 @@ const built = () => readFileSync('dist/assets/css/site.css', 'utf8');
 
 test('tokens carry the chosen variation', () => {
   const css = built().replace(/\s+/g, '').toLowerCase();
-  for (const s of ['--ff-display:"Archivo"', '--ff-body:"Archivo"', '--ff-mono:"Archivo"', '--display-stretch:112%', '--display-weight:700', '--display-tracking:-.03em', '--label-weight:700', '--label-tracking:.07em', '--sun:#6ee7b7', '--leaf:#0369a1'])
+  for (const s of ['--ff-display:"Archivo"', '--ff-body:"Archivo"', '--ff-mono:"Archivo"', '--display-stretch:112%', '--display-weight:700', '--display-tracking:-.03em', '--label-weight:700', '--label-tracking:.01em', '--sun:#6ee7b7', '--leaf:#0369a1'])
     assert.ok(css.includes(s.toLowerCase()), s);
 });
 
@@ -201,18 +201,24 @@ test('every weight the stylesheet asks for is one the design names (a variable f
 // never waiting on the film. Since the amendment the same day, the photographs are slides in one 16:9
 // frame on a scroll-snap track; since the user's review the same day ("the hero section is not fully
 // utilised") the opening is as tall as the window from 64rem and the frame takes all the words leave,
-// that glides between slides, except for a reader who asked for less motion.
+// that glides between slides, except for a reader who asked for less motion. Since 28 December
+// 2026 the photograph is always whole ("The photos are not visible fully"): 16:9, nothing on it.
 test('the home opening in photographs: no rule ties it to the film; the opening fills the first screen and the slides snap', () => {
   const css = built().replace(/\s+/g, '');
   const rules = css.match(/[^{}]*\{[^{}]*\}/g) ?? [];
   assert.deepEqual(rules.filter((r) => /\.(record|slides?)\b/.test(r.split('{')[0]) && /film-live/.test(r.split('{')[0])), []);
   assert.doesNotMatch(css, /\.slides\{[^}]*max-width:36rem/, 'the 36rem cap went');
   assert.match(css, /\.record\{[^}]*min-height:min\(100svh,75vw\)/, 'as tall as the window, so the logos start under it');
-  assert.match(css, /\.record-photos\.slides\{[^}]*max-width:min\(100%,max\(24rem,[^;}]*svh[^;}]*\)\)/, 'never taller than the window has room for');
+  const photo = rules.filter((r) => /\.slide(img)?$/.test(r.split('{')[0]) && /\.slideimg/.test(r.split('{')[0]));
+  assert.ok(photo.length && photo.every((r) => !/height:(?!auto)/.test(r)) && photo.some((r) => /aspect-ratio:16\/9/.test(r)), 'every photograph whole, 16:9, at every size');
+  assert.ok(!rules.some((r) => /\.(record-head|record-side|record-foot|record-label)\b/.test(r.split('{')[0]) && /position:absolute|z-index/.test(r)), 'nothing lies on the photograph');
+  // Each sentence of the heading is one line, at every width (the user, 28 December 2026).
+  assert.ok(rules.some((r) => /\.h-line$/.test(r.split('{')[0]) && /white-space:nowrap/.test(r)), 'a sentence to a line');
   assert.doesNotMatch(css, /\.slides-pause|\.slides-btn/, 'no arrows, no pause');
-  // The heading on its two lines across the full width, over both columns (the user, 12 December 2026).
-  assert.match(css, /\.record\.display\.h-mark\{display:block\}/);
-  assert.match(css, /\.record-head\{grid-column:1\/-1\}/);
+  // The heading's two sentences, a line each.
+  assert.match(css, /\.record\.h-line\{[^}]*display:block/);
+  // It rises, and the six spots fill, only where motion is welcome.
+  for (const name of ['line-rise', 'spot-fill']) assert.match(css, new RegExp(`prefers-reduced-motion:no-preference[\\s\\S]*animation:[^;}]*${name}`), name);
   assert.match(css, /\.slides-track\{[^}]*scroll-snap-type:xmandatory/);
   assert.match(css, /\.slide\{[^}]*scroll-snap-align:start/);
   assert.match(css, /\.slides-track\{[^}]*scroll-behavior:smooth/);
@@ -221,19 +227,15 @@ test('the home opening in photographs: no rule ties it to the film; the opening 
   assert.doesNotMatch(css, /\.record-lead|\.record-tile/, 'the lead and its tiles are gone');
 });
 
-// Final review (12 December 2026). On a phone the photographs come straight under the heading, as the
-// film did, so one is on the first screen; the page keeps the text first for the keyboard, so the
-// order is the stylesheet's. Two columns from 64rem, and from 48rem on a phone on its side. The
+// On a phone: the heading, the photograph, the buttons and the six reasons, the credentials (28 December
+// 2026); the page keeps the buttons before the photographs for the keyboard, so the order is the
+// stylesheet's. Two columns from 64rem, and from 40rem on a phone on its side. The
 // controls' row is kept from the first paint where script runs (html.slides-js, set in the head), so
 // nothing moves when they go live; without script there is no row.
-test('the home opening: photographs under the heading in one column, its controls\' row kept from the first paint', () => {
+test('the home opening: heading, photograph, reasons, credentials in one column, its controls\' row kept from the first paint', () => {
   const css = built().replace(/\s+/g, '');
   assert.match(css, /\.record\{[^}]*flex-direction:column/);
-  assert.match(css, /\.record-text\{display:contents\}/);
-  assert.match(css, /\.record-head\{order:1/);
-  assert.match(css, /\.record-photos\{order:2/);
-  assert.match(css, /\.hero-lead\{order:4/);
-  assert.match(css, /@media\(min-width:64rem\),\(min-width:48rem\)and\(orientation:landscape\)\{\.record\{[^}]*display:grid/);
+  ['head', 'photos', 'side', 'foot'].forEach((part, i) => assert.match(css, new RegExp(`\\.record-${part}\\{[^}]*order:${i + 1}`), part));
   assert.match(css, /(^|\})\.slides-controls\{[^}]*display:none/, 'no markers without script');
   assert.match(css, /(^|\})\.slides-controls\{[^}]*position:absolute/, 'out of the flow: nothing moves when they show');
   assert.match(css, /html\.slides-js\.slides-controls\{(visibility:hidden;display:flex|display:flex;visibility:hidden)\}/, 'the row kept, unseen, until it goes live');
@@ -248,4 +250,11 @@ test('the mosaic\'s row of three: the middle photograph no taller than those eit
   const side = css.match(/\.slot-4\.tile-pic,\.slot-6\.tile-pic\{[^}]*height:(clamp\([^)]*\))/);
   assert.ok(side, 'the photographs either side have one height');
   assert.match(css, new RegExp(`\\.slot-5\\.tile-pic\\{[^}]*min-height:${side[1].replace(/[()]/g, '\\$&')}`));
+});
+
+// 28 December 2026 (the user, on titles): main words capitalised, by the build, never full capitals by the stylesheet.
+test('no title is set in capitals by the stylesheet', () => {
+  const src = readFileSync('src/css/site.css', 'utf8');
+  const upper = [...src.matchAll(/([^{}]+)\{[^{}]*text-transform:\s*uppercase[^{}]*\}/g)].map((m) => m[1].trim().split('\n').at(-1).trim());
+  assert.ok(upper.every((s) => !/h[1-6]\b|label|-h\b|title|kicker|sub\b/.test(s)), upper.join(', '));
 });

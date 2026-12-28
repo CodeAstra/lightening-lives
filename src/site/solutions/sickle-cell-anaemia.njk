@@ -8,8 +8,9 @@ h1: 'Sickle cell anaemia, <span class="h-mark">screened and confirmed in one tes
 lead: LitLife™-SCA reads the sickle mutation directly from a dried blood spot. One result separates patients, carriers and unaffected people, from birth onwards.
 proof:
   - { icon: "badge-check", text: "ICMR approved" }
+  - { icon: "target", text: "100% sensitivity and specificity", href: "#evidence" }
+  - { icon: "landmark", text: "Built on CSIR-CCMB know-how", href: "#evidence" }
   - { icon: "award", text: "Patents granted in India and Japan" }
-  - { icon: "baby", text: "From birth" }
 condition:
   paragraphs:
     - Sickle cell anaemia is inherited when a child receives the sickle haemoglobin gene (HbS) from both parents. It causes pain crises, infections and anaemia, and is common in tribal communities of central, western and southern India. A child diagnosed early can be protected with timely care.
@@ -24,12 +25,41 @@ detects:
     - { icon: "users", title: "For programmes and families", body: "Population screening, newborn screening, antenatal and family testing." }
   subs:
     - { id: "sickle-beta", title: "Sickle-beta thalassaemia", body: "LitLife™-SiβThal217 also identifies the compound state, in which one parent passes on HbS and the other a beta thalassaemia mutation. On routine tests it is often read as sickle cell disease or as trait. [CONFIRM: which beta mutation(s) \"217\" refers to]" }
-    - { id: "hbd", title: "HbD", body: "HbD Punjab can look like HbS on some routine methods, and HbS/HbD causes disease. Testing for HbD is available. [CONFIRM: how HbD is tested, and under which product]" }
+    - { id: "hbd", title: "HbD", body: "HbD Punjab can look like HbS on some routine methods, and HbS/HbD causes disease. LitLife™-HbD tests for it, from the same kind of card." }
   who:
     - State and district health programmes screening for sickle cell disease
     - Hospitals and laboratories that confirm a diagnosis
     - Newborn screening programmes in the sickle cell belt
     - NGOs and CSR funders running screening in tribal districts
+readout:
+  h2: 'Read and report. <span class="h-mark">Patient, carrier or unaffected, in one run.</span>'
+  lead: Bands on an agarose gel read as patient, carrier or unaffected, and the result is reported the same day.
+  points:
+    - { icon: "circle-check-big", title: "Screening cum confirmatory.", body: "No second test and no second visit." }
+    - { icon: "baby", title: "From birth.", body: "Newborns can be tested at birth." }
+    - { icon: "thermometer", title: "No cold chain.", body: "Dried cards travel at room temperature." }
+    - { icon: "flask-conical", title: "No DNA extraction.", body: "A punch from the card goes straight into the reaction." }
+  controls:
+    - { title: "Marker:", body: "a DNA ladder, to size each band." }
+    - { title: "Normal and carrier:", body: "known samples beside the patient's, so each result is read against both." }
+    - { title: "No-template control (NTC):", body: "the lane marked Control. It has no DNA, so any band would show contamination." }
+  caption: "How the gel reads: every sample shows the top band; under it, a patient, an unaffected person and a carrier each show their own pattern, read against a size marker, in one run. The control, with no DNA, stays empty."
+  link: { text: How the test works, href: /technology/ }
+compare:
+  h2: 'Compared. <span class="h-mark">One test where there were two.</span>'
+  lead: Stop choosing between cheap, inaccurate screening and costly, complex confirmation. LitLife™-SCA replaces both in a single step.
+  ours: LitLife™-SCA
+  rows:
+    - ["Sample", "20 to 50 µl of blood", "1 to 2 ml of EDTA blood", "A spot of blood on a card"]
+    - ["Collection", "Finger prick", "Venepuncture", "Finger or heel prick"]
+    - ["Storage and transport", "Cold chain", "Cold chain", "Room temperature, no cold chain"]
+    - ["Pre-processing", "Yes", "Yes", "None: direct to PCR"]
+    - ["Throughput", "Low", "Low", "High: scalable for mass screening"]
+    - ["A second test to confirm", "Yes", "No", "No: screens and confirms in one go"]
+    - ["Adults", "Yes", "Yes", "Yes"]
+    - ["Newborns", "No", "After 72 hours of birth", "Yes, at birth"]
+    - ["Specificity", "Low", "99 to 100%", "100%"]
+    - ["Sensitivity", "Low", "99 to 100%", "100%"]
 gap:
   h2: 'Why a DNA test here. <span class="h-mark">Where today''s testing stops.</span>'
   items:
@@ -50,11 +80,12 @@ lab:
       - { items: [A dried blood spot card, A single-use lancet, An alcohol swab, A cotton ball] }
   boxes:
     - { name: box-render-sca, alt: "The LitLife™-SCA box, printed with the Lightening Lives and CSIR-CCMB logos, sickled red blood cells and a strand of DNA.", caption: LitLife™-SCA }
+    - { name: box-render-hbd, alt: "The LitLife™-HbD box, printed with the Lightening Lives logo, red blood cells and a strand of DNA.", caption: LitLife™-HbD }
 evidence:
   rows:
-    - { icon: "badge-check", title: "Approval", body: "Approved by the Indian Council of Medical Research, Department of Health Research, Government of India. [TBC: exact wording]" }
-    - { icon: "award", title: "Patents", body: "Granted in India and Japan, with a patent published internationally." }
-    - { icon: "landmark", title: "The science", body: "Built on CSIR-CCMB know-how, under an MOU with the CSIR-Centre for Cellular and Molecular Biology, Hyderabad, to develop and commercialise the assay." }
+    - { icon: "badge-check", title: "Approval", body: "Approved by the Indian Council of Medical Research, Department of Health Research, Government of India, and validated with 100% sensitivity and specificity. [TBC: exact wording]" }
+    - { icon: "flags", title: "Patents", body: "Granted in India and Japan, with a patent published internationally." }
+    - { icon: "landmark", title: "Built on CSIR-CCMB know-how", body: "Under an MOU with the CSIR-Centre for Cellular and Molecular Biology, Hyderabad, to develop and commercialise the assay." }
   where: Population screening in Delhi, Rajasthan, Gujarat, Maharashtra, Madhya Pradesh, Chhattisgarh, Jharkhand, Telangana, Karnataka and Tamil Nadu. Newborn screening in Rajasthan and Maharashtra.
   link: { text: See all our work, href: /our-work/ }
 questions:
@@ -64,7 +95,7 @@ questions:
   - { q: "Does a positive result need confirmation by another test?", a: "No. LitLife™-SCA is a screening and confirmatory test. [CONFIRM: wording agreed with ICMR approval]" }
   - { q: "Does it support the National Sickle Cell Anaemia Elimination Mission?", a: "[CONFIRM: how the company wishes to describe its relationship to the mission; do not imply an endorsement that does not exist.]" }
 family:
-  - { text: Thalassaemia, href: /solutions/thalassaemia/, note: "LitLife™-βThal and LitLife™-αThal, and HbE." }
+  - { text: Thalassaemia, href: /solutions/thalassaemia/, note: "LitLife™-βThal, LitLife™-αThal and LitLife™-HbE." }
 closing:
   h2: 'Planning sickle cell <span class="h-mark">screening?</span>'
   body: Tell us the district, the numbers and the laboratory you have in mind.

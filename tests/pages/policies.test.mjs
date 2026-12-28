@@ -23,7 +23,7 @@ test('privacy: title, description, h1 and lead (5.16)', () => {
 
 test('privacy: the headings in 5.16\'s order, without the one whose words are only a bracket', () => {
   const $ = load('/privacy/');
-  assert.deepEqual(texts($, 'main h2'), ['Who we are', 'What we collect', 'What we do not collect', 'Why we use it', 'Who sees it', 'Your choices', 'Changes']);
+  assert.deepEqual(texts($, 'main h2'), ['Who We Are', 'What We Collect', 'What We Do Not Collect', 'Why We Use It', 'Who Sees It', 'Your Choices', 'Changes']);
   assert.ok(!/How long we keep it/.test($('main').text()));
 });
 
@@ -63,15 +63,15 @@ test('privacy: sentences that need their missing facts are left out, the rest re
 
 test('terms: title, description, h1 and its lead', () => {
   const $ = load('/terms/');
-  assert.equal($('title').text(), 'Terms of use | Lightening Lives');
+  assert.equal($('title').text(), 'Terms of Use | Lightening Lives');
   assert.equal($('meta[name=description]').attr('content'), 'The terms on which Lightening Lives LLP publishes this website.');
-  assert.equal(text($, 'h1'), 'Terms of use');
+  assert.equal(text($, 'h1'), 'Terms of Use');
   assert.equal(text($, '.page-open .lead'), 'The terms on which Lightening Lives LLP publishes this website.');
 });
 
 test('terms: the headings in 5.17\'s order, each naming its section', () => {
   const $ = load('/terms/');
-  assert.deepEqual(texts($, 'main h2'), ['About this website', 'Not medical advice', 'Our tests', 'No offer', 'Names and marks', 'Using what is here', 'Links to other websites', 'Accuracy', 'Law', 'Contact', 'Photo and map credits']);
+  assert.deepEqual(texts($, 'main h2'), ['About This Website', 'Not Medical Advice', 'Our Tests', 'No Offer', 'Names and Marks', 'Using What Is Here', 'Links to Other Websites', 'Accuracy', 'Law', 'Contact', 'Photo and Map Credits']);
   $('main h2').each((i, h) => assert.equal($(h).closest('section').attr('aria-labelledby'), $(h).attr('id')));
 });
 

@@ -104,7 +104,7 @@ test('an inner page opens with its label, h1, lead and chips in the seven-and-fi
   const head = $('main > section').first().find('.section-head');
   assert.equal(head.length, 1);
   assert.equal(head.find('.label').length, 0, 'the label stays in the front matter, for the breadcrumbs; no line over the heading (25 October 2026)');
-  assert.equal(head.find('h1').text().trim(), 'Diagnostic solutions for inherited conditions');
+  assert.equal(head.find('h1').text().trim(), 'Diagnostic Solutions for Inherited Conditions');
   assert.equal(head.find('.lead').text().trim(), 'We develop molecular tests for inherited blood and muscle conditions.');
   assert.ok(head.find('h1').parent().is('.lg\\:col-span-7'), 'the heading takes seven columns');
   assert.ok(head.find('.lead').parent().is('.lg\\:col-span-5'), 'the lead takes five');
@@ -138,24 +138,24 @@ test('the closing band is the content file\'s 4.5 unless the page asks its own q
   const band = (url) => built[url]('main > section').last();
   const plain = band('/inner/');
   assert.ok(plain.hasClass('closing'));
-  assert.equal(plain.find('h2').text().trim(), 'Tell us what your programme needs');
+  assert.equal(plain.find('h2').text().trim(), 'Tell Us What Your Programme Needs');
   assert.equal(plain.find('p.lead').text().trim(), 'Tell us the condition you need to test for and where the testing will happen. We will take it from there.');
   // Since 26 October 2026 the solid button opens the enquiry form where the reader is (a link to Contact
   // without script).
-  assert.deepEqual([plain.find('.btn-solid').text().trim(), plain.find('.btn-solid').attr('href')], ['Partner with us', '/contact/']);
+  assert.deepEqual([plain.find('.btn-solid').text().trim(), plain.find('.btn-solid').attr('href')], ['Partner with Us', '/contact/']);
   assert.equal(plain.find('.btn-solid').attr('data-enquire'), '');
-  assert.deepEqual([plain.find('.btn-line').text().trim(), plain.find('.btn-line').attr('href')], ['Contact us', '/contact/']);
+  assert.deepEqual([plain.find('.btn-line').text().trim(), plain.find('.btn-line').attr('href')], ['Contact Us', '/contact/']);
 
   const own = band('/asks/');
-  assert.equal(own.find('h2').text().trim(), 'Planning sickle cell screening?');
+  assert.equal(own.find('h2').text().trim(), 'Planning Sickle Cell Screening?');
   assert.equal(own.find('p.lead').text().trim(), 'Tell us the district, the numbers and the laboratory you have in mind.');
-  assert.deepEqual([own.find('.btn-solid').text().trim(), own.find('.btn-solid').attr('href')], ['Ask about LitLife™-SCA', 'mailto:admin@lighteninglives.in?subject=LitLife%E2%84%A2-SCA']);
-  assert.deepEqual([own.find('.btn-line').text().trim(), own.find('.btn-line').attr('href')], ['Partner with us', '/partners/']);
+  assert.deepEqual([own.find('.btn-solid').text().trim(), own.find('.btn-solid').attr('href')], ['Ask About LitLife™-SCA', 'mailto:admin@lighteninglives.in?subject=LitLife%E2%84%A2-SCA']);
+  assert.deepEqual([own.find('.btn-line').text().trim(), own.find('.btn-line').attr('href')], ['Partner with Us', '/partners/']);
 });
 
 test('the notice appears only on pages that ask for it, with or without a closing band', () => {
   assert.equal(built['/inner/']('.notice').length, 1);
-  assert.match(built['/inner/']('.closing .notice').text(), /For individuals/);
+  assert.match(built['/inner/']('.closing .notice').text(), /For Individuals/);
   assert.equal(built['/asks/']('.notice').length, 0);
   const $ = built['/no-closing/'];
   assert.equal($('.closing').length, 0);

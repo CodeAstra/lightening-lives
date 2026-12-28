@@ -11,6 +11,8 @@
 // dialog says so and gives the form's own address and the email; without script every link is a link
 // to Contact, which links to the form.
 
+import { titleCase } from '../../lib/title-case.mjs';
+
 const PARAMS = [['who', 'enquiry'], ['condition', 'condition'], ['topic', 'topic']];
 
 // The parameters a link sends: each value it names, looked up in the labels (an unknown one is left
@@ -25,6 +27,9 @@ export function paramsFor(link, labels, path) {
   out.push(['source', path]);
   return out;
 }
+
+// The dialog's title: the link's own words, unless they are long or say too little.
+export const dialogTitle = (said, fallback) => (said && said.length < 48 && !/^(?:talk to|tell) us$/i.test(said) ? titleCase(said) : fallback);
 
 // The same, from Contact's own address (/contact/?enquiry=laboratory&condition=…), where a link sent
 // the reader without script.
@@ -126,7 +131,7 @@ export function initEnquire(doc = document) {
     const params = paramsFor(link, labels, path);
     // The link's own words title the dialog ("Plan a programme"), so the reader sees what they chose.
     const said = link.textContent.replace(/\s+/g, ' ').trim();
-    if (title) title.textContent = said && said.length < 48 && !/^talk to us$/i.test(said) && !/^tell us$/i.test(said) ? said : defaultTitle;
+    if (title) title.textContent = dialogTitle(said, defaultTitle);
     if (key(params) !== current) {
       current = key(params);
       const el = mountForm(container, formId, params);

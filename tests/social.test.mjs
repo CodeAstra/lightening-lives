@@ -115,7 +115,7 @@ test('an inner page points at its card, and its card page shows its label and ti
   assert.ok($, 'no card page for /technology/');
   assert.match($('meta[name="robots"]').attr('content'), /noindex/);
   assert.equal($('.social-card .label').text().trim(), 'Technology');
-  assert.equal($('.social-card h1').text().trim(), 'Genetic testing from a spot of blood'); // og_title over h1
+  assert.equal($('.social-card h1').text().trim(), 'Genetic Testing from a Spot of Blood'); // og_title over h1
   assert.equal($('.social-card img[src="/assets/logo/lightening-lives-emblem.svg"]').length, 1);
   assert.match($('.social-card').text(), /Lightening Lives/);
   assert.match($('.social-card').text(), /lighteninglives\.in/);
@@ -126,7 +126,7 @@ test('an inner page points at its card, and its card page shows its label and ti
 
 test('a nested page\'s card takes its h1 and a slug from its whole path', () => {
   assert.equal(fixture('/solutions/sickle-cell-anaemia/')('meta[property="og:image"]').attr('content'), `${DOMAIN}/assets/img/social/solutions-sickle-cell-anaemia.png`);
-  assert.equal(fixture('/_social/solutions-sickle-cell-anaemia/')('.social-card h1').text().trim(), 'Sickle cell anaemia');
+  assert.equal(fixture('/_social/solutions-sickle-cell-anaemia/')('.social-card h1').text().trim(), 'Sickle Cell Anaemia');
 });
 
 test('the home page\'s card is the kept map still from the film\'s end, and no card page is made for it, a draft or a card', () => {

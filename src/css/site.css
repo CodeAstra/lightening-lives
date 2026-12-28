@@ -56,7 +56,7 @@
     --display-weight: 700;
     --display-tracking: -0.03em;
     --label-weight: 700;      /* the label voice's weight and tracking */
-    --label-tracking: 0.07em;
+    --label-tracking: 0.01em; /* not capitals, so no open tracking (28 December 2026) */
     --round: 0.5rem;
 
     --pad: clamp(1.25rem, 5vw, 4.5rem);
@@ -131,14 +131,13 @@
   .h3 { font-size: clamp(1.4rem, 1.9vw, 1.7rem); line-height: 1.12; font-stretch: 106%; letter-spacing: -0.012em; }
   .lead { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.5; color: var(--moss); }
 
-  /* The small capital voice used for labels and data. */
+  /* The small voice used for labels and data: title case, never full capitals (the user, 28 December 2026). */
   .label {
     font-family: var(--font-sans);
     font-size: 0.8125rem;
     font-weight: 800;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.01em;
     line-height: 1.3;
-    text-transform: uppercase;
     color: var(--leaf);
   }
 
@@ -362,6 +361,8 @@
     html.film-live .hero-frame { display: block; position: absolute; inset-block: 0; left: var(--gutter); right: var(--gutter); pointer-events: none; }
   }
   /* A short, wide window: the heading gives way so that everything stays above the bar. */
+  /* A short, narrow window (960 by 540): the heading in three lines, so both buttons are on the first screen. */
+  @media (min-width: 56.25rem) and (max-width: 63.99rem) and (min-aspect-ratio: 21/20) and (max-height: 37.5rem) { html.film-live .hero.hero-tech .display { font-size: 2.125rem; } }
   @media (min-width: 56.25rem) and (min-aspect-ratio: 21/20) and (max-height: 48rem) {
     html.film-live .hero .display { font-size: clamp(2.3rem, min(5vw, 7.6vh), 4.75rem); }
     html.film-live .hero-lead { font-size: 1.0625rem; margin-top: 1rem; }
@@ -503,7 +504,7 @@
   .state-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; line-height: 1.15; letter-spacing: var(--display-tracking); }
   .state-facts { display: grid; gap: 0.45rem; margin-top: 0.6rem; font-size: var(--fs-read); line-height: 1.4; }
   .state-facts > div { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 0.75rem; align-items: baseline; }
-  .state-facts dt { font-weight: 800; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--leaf); }
+  .state-facts dt { font-weight: 800; font-size: 0.75rem; letter-spacing: 0.01em; color: var(--leaf); }
   .state-facts dd { color: var(--moss); }
   .state-facts .is-showing dd { color: var(--canopy); font-weight: 600; }
 
@@ -521,20 +522,7 @@
     .hint-point, .hint-tap { display: none; }
     .hint-select { display: inline; }
   }
-  .map-sources { margin-top: 0.3rem; }
-  .map-sources > summary { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; cursor: pointer; list-style: none; }
-  .map-sources > summary::-webkit-details-marker { display: none; }
-  .map-sources > summary::before {
-    content: "";
-    width: 0.6rem;
-    height: 0.6rem;
-    background:
-      linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
-      linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
-  }
-  .map-sources[open] > summary::before { background-size: 100% 2px, 0 0; }
-  .map-sources > p { max-width: 34rem; padding-bottom: 0.5rem; font-size: var(--fs-read); line-height: 1.5; color: var(--moss); }
-  .map-sources a { text-decoration: underline; text-decoration-color: var(--leaf); text-underline-offset: 3px; }
+  .map-note { margin: 0.6rem 0 0; max-width: 34rem; font-size: var(--fs-note); line-height: 1.5; color: var(--moss); }
   @media (max-width: 39.99rem) {
     .map-info { min-height: 11.5rem; }
     .state-facts > div { display: block; }
@@ -900,17 +888,17 @@
   .motion-on .seg label { z-index: 1; }
   .motion-on .seg input:checked + span { background: transparent; transition: color 0.16s ease 0.1s; }
   /* A disclosure's plus turns half a turn as its upright stroke folds away, and back. */
-  .motion-on .map-sources > summary::before, .motion-on .about > summary::before { transition: rotate 0.2s ease, background-size 0.2s ease; }
-  .motion-on .map-sources[open] > summary::before, .motion-on .about[open] > summary::before { rotate: 180deg; }
+  .motion-on .about > summary::before { transition: rotate 0.2s ease, background-size 0.2s ease; }
+  .motion-on .about[open] > summary::before { rotate: 180deg; }
 
   /* Every control is at least 2.75rem tall, and text that is read is never under 16 px on a phone
      (R3, item 7): the map's three choices and REASSURED's letters gain the height; the fine print
-     (the map's key, hint and sources) is set at 1rem under 30rem. The label voice (labels, tags and
+     (the map's key, hint and note) is set at 1rem under 30rem. The label voice (labels, tags and
      chips, a few words in capitals) keeps the design's sizes. */
   .seg span { min-height: 2.75rem; }
   .word button { min-height: 2.75rem; }
   @media (max-width: 30rem) {
-    .map-key, .map-hint, .map-sources > p { font-size: 1rem; }
+    .map-key, .map-hint, .map-note { font-size: 1rem; }
   }
   @media (min-width: 24rem) and (max-width: 30rem) {
     .seg span { font-size: 1rem; }
@@ -1007,7 +995,6 @@
       font-weight: var(--label-weight);
       letter-spacing: var(--label-tracking);
       line-height: 1.3;
-      text-transform: uppercase;
       color: var(--leaf);
     }
     /* Ours is lit edge to edge of a band that reaches 0.8rem into the card's padding, so its label and
@@ -1240,7 +1227,6 @@
     font-weight: var(--label-weight);
     letter-spacing: var(--label-tracking);
     line-height: 1.3;
-    text-transform: uppercase;
     color: var(--leaf);
   }
   .sites thead .sites-site-h { padding-left: 0; text-align: left; }
@@ -1710,7 +1696,7 @@
     html.film-live .hero-foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; margin: 0; padding: 1rem 0 1.1rem; background: var(--mist); }
   }
 
-  /* 2. We work with (25 October 2026, the user: the white strip "is looking pale"): the logos in their
+  /* The partners' logos (Partners' opening since 28 December 2026; 25 October 2026, the user: the white strip "is looking pale"): the logos in their
      own colours, each in a cell of a ruled wall, under its group, institutions first. Seven columns
      from 64rem, the groups spanning 3, 2 and 2; on smaller screens each group is its own row. */
   /* The opening keeps the ice white it always had (the film fades into it); the page under it is stone. */
@@ -1725,7 +1711,7 @@
   .ticks p { margin: 0; color: var(--canopy); }
   .ticks strong { font-weight: 700; }
 
-  /* 3. Innovate: the gel. */
+  /* The gel (Sickle cell anaemia's read-out since 28 December 2026; the home page's Innovate before). */
   .split-gel { display: grid; gap: 2.5rem; align-items: center; }
   @media (min-width: 64rem) { .split-gel { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4.5rem; } }
   /* The gel, lit (25 October 2026): one dark agarose slab, bands glowing life green where the poster
@@ -1751,7 +1737,7 @@
 
   /* 6. Transform lives: six steps, testing then care. */
   .model { display: grid; gap: 0.75rem 1.25rem; }
-  .model-phase { display: none; margin: 0; padding-bottom: 0.5rem; border-bottom: 0.125rem solid var(--canopy); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--canopy); }
+  .model-phase { display: none; margin: 0; padding-bottom: 0.5rem; border-bottom: 0.125rem solid var(--canopy); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.01em; color: var(--canopy); }
   .model-phase-care { border-bottom-color: var(--leaf); color: var(--leaf); }
   .model-steps { display: grid; gap: 1.75rem 1.25rem; margin: 0; padding: 0; list-style: none; grid-column: 1 / -1; }
   @media (min-width: 40rem) { .model-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1772,7 +1758,7 @@
   .platform { display: grid; gap: 2.5rem 3.5rem; }
   @media (min-width: 56rem) { .platform { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .family-head { display: flex; align-items: center; gap: 0.9rem; padding-bottom: 1rem; border-bottom: 0.125rem solid var(--canopy); }
-  .family-sub { margin-top: 0.15rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--moss); }
+  .family-sub { margin-top: 0.15rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.01em; color: var(--moss); }
   .family-list { margin: 0; padding: 0; list-style: none; }
   .family-list a { display: flex; align-items: baseline; gap: 1rem; padding: 0.85rem 0; border-bottom: 0.0625rem solid var(--line); font-weight: 600; color: var(--canopy); text-decoration: none; }
   .family-list a > span:first-child { flex: 1 1 auto; }
@@ -1798,8 +1784,6 @@
   .work-card a:hover, .work-card a:focus-visible { border-color: var(--leaf); }
   .work-pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--sprout); }
   .work-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .work-pic-icon { display: grid; place-items: center; color: var(--leaf); }
-  .work-pic-icon .icon { width: 3rem; height: 3rem; }
   .work-kind { align-self: flex-start; margin: 1rem 1.1rem 0; padding: 0.2rem 0.55rem; border-radius: 0.375rem; background: color-mix(in srgb, var(--sun) 32%, var(--paper)); font-size: 0.75rem; font-weight: 700; color: var(--canopy); }
   .work-title { display: block; padding: 0.55rem 1.1rem 1.2rem; font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 700; font-size: 1.0625rem; line-height: 1.3; letter-spacing: -0.01em; }
 
@@ -1847,7 +1831,7 @@
   .foot-social a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0.0625rem solid var(--line); border-radius: 50%; color: var(--canopy); transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease; }
   .foot-social a:hover, .foot-social a:focus-visible { background: var(--sprout); border-color: var(--leaf); color: var(--leaf); }
   .foot-social .icon { width: 1.05rem; height: 1.05rem; }
-  .foot-h { margin: 0 0 0.5rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--moss); }
+  .foot-h { margin: 0 0 0.5rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.01em; color: var(--moss); }
   .foot-group ul { margin: 0; padding: 0; list-style: none; }
   .site-footer .foot-link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.25rem; font-size: var(--fs-read); color: var(--canopy); text-decoration: none; }
   .site-footer .foot-link:hover, .site-footer .foot-link:focus-visible { color: var(--leaf); text-decoration: underline; text-underline-offset: 0.2em; }
@@ -2037,8 +2021,6 @@
   .kit-card.kit-ask:hover { border-color: var(--leaf); }
   .kit-ask .kit-body { gap: 0.6rem; padding: 1.4rem; }
   .kit-line { color: var(--moss); font-size: var(--fs-read); }
-  .kit-also { display: flex; align-items: center; gap: 0.55rem; margin: 1.25rem 0 0; color: var(--canopy); }
-  .kit-also .icon { color: var(--leaf); }
 
   /* Beyond the kits: four ways in to the Partners page. */
   .beyond { display: grid; gap: 1rem; margin-bottom: 0; padding: 0; list-style: none; }
@@ -2056,8 +2038,6 @@
   @media (max-width: 39.99rem) {
         }
   .page-open .display, .h2 { hyphens: manual; }
-  .kit-also { align-items: flex-start; }
-  .kit-also .icon { margin-top: 0.2em; }
 }
 
 /* Solutions: Develop a test with us and Under development (25 October 2026, second pass). */
@@ -2115,7 +2095,7 @@
 @layer components {
   .page-open + .section.kit-lineup { padding-top: 0; }
   .kit-lineup { background: linear-gradient(180deg, var(--mist) 0%, var(--paper) 26%, var(--paper) 52%, var(--stone) 80%, color-mix(in srgb, var(--stone), #2b2522 5%) 100%); border-bottom: 0.0625rem solid var(--line); }
-  .lineup { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 1fr); gap: 0 1.5rem; align-items: start; }
+  .lineup { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 2fr); gap: 0 1.5rem; align-items: start; }
   .lineup-family-h { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.25rem; font-size: 0.8125rem; font-weight: 700; color: var(--leaf); }
   .lineup-family-h::after { content: ""; flex: 1; height: 0.0625rem; background: color-mix(in srgb, var(--leaf) 30%, transparent); }
   .lineup-kits { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
@@ -2150,14 +2130,8 @@
   @media (min-width: 64rem) { .method-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; } }
   .method-steps li { display: grid; gap: 0.5rem; align-content: start; }
   .method-img { display: block; width: 100%; height: auto; aspect-ratio: 846 / 525; object-fit: cover; border-radius: var(--radius); }
-  .method-steps h3, .method-read h3 { margin: 0.35rem 0 0; font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 700; font-size: 1.125rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--canopy); }
-  .method-steps p, .method-read p { margin: 0; color: var(--moss); font-size: var(--fs-read); }
-  .method-read { display: grid; gap: 1.5rem; margin: 0; padding: clamp(1rem, 2.5vw, 1.5rem); background: var(--stone); border: 0.0625rem solid var(--line); border-radius: var(--radius); }
-  @media (min-width: 64rem) { .method-read { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem; align-items: center; } }
-  .method-gel { display: block; width: 100%; height: auto; border-radius: var(--radius); }
-  .method-read figcaption { display: grid; gap: 0.6rem; align-content: start; }
-  .method-read h3 { font-size: 1.5rem; }
-  .method-read p { font-size: 1.0625rem; }
+  .method-steps h3 { margin: 0.35rem 0 0; font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 700; font-size: 1.125rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--canopy); }
+  .method-steps p { margin: 0; color: var(--moss); font-size: var(--fs-read); }
   .method-controls { margin-top: 0.75rem; background: var(--paper); border: 0.0625rem solid var(--line); border-radius: var(--radius); }
   .method-controls > summary { display: flex; align-items: center; gap: 0.55rem; min-height: 3rem; padding: 0.5rem 1rem; list-style: none; cursor: pointer; font-weight: 700; color: var(--canopy); }
   .method-controls > summary::-webkit-details-marker { display: none; }
@@ -2207,10 +2181,9 @@
 /* Our work and Contact (25 October 2026; the reviewer's site map). */
 @layer components {
   /* Our work: the accounts from the field, the second half on a tap. */
-  .field-note { margin: 0.5rem 0 0; color: var(--moss); }
   .field-stories { display: grid; gap: 1.25rem; margin-bottom: 0; padding: 0; list-style: none; align-items: stretch; }
   @media (min-width: 56rem) { .field-stories { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .field-story { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0.75rem; padding: 1.4rem; background: var(--stone); border: 0.0625rem solid var(--line); border-radius: var(--radius); }
+  .field-story { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0.75rem; padding: 1.4rem; background: var(--stone); border: 0.0625rem solid var(--line); border-radius: var(--radius); }
   .field-story-head { display: flex; align-items: center; gap: 0.75rem; }
   .field-story-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
   .field-story-tags span { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.1rem 0.5rem; border-radius: 0.375rem; background: var(--paper); font-size: 0.75rem; font-weight: 700; color: var(--canopy); }
@@ -2222,33 +2195,7 @@
   .field-impact { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
   .field-impact li { display: flex; gap: 0.55rem; font-size: var(--fs-read); line-height: 1.45; color: var(--canopy); }
   .field-impact .icon { flex: none; width: 1rem; height: 1rem; margin-top: 0.2em; color: var(--leaf); }
-  /* Our work: the patents. */
-  .patents { display: grid; gap: 0.75rem; margin-bottom: 0; padding: 0; list-style: none; }
-  @media (min-width: 56rem) { .patents { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
-  .patents li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 1.15rem 1.25rem; background: var(--paper); border: 0.0625rem solid var(--line); border-radius: var(--radius); }
-  .patent-flag { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--sprout); font-weight: 800; color: var(--leaf); letter-spacing: 0.02em; }
-  .patent-flag .icon { width: 1.35rem; height: 1.35rem; }
-  .patents :is(h3, h4) { margin: 0; font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 700; font-size: 1.0625rem; line-height: 1.2; color: var(--canopy); }
-  .patent-state { padding: 0.15rem 0.55rem; border-radius: 0.375rem; background: color-mix(in srgb, var(--sun) 32%, var(--paper)); font-size: 0.75rem; font-weight: 700; color: var(--canopy); }
-  .patent-state.is-published { background: var(--sprout); color: var(--leaf); }
   /* Our work: the poster and the channel. */
-  .media { display: grid; gap: 2rem; align-items: center; }
-  @media (min-width: 64rem) { .media { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3.5rem; } }
-  .media-poster { display: block; overflow: hidden; border: 0.0625rem solid var(--line); border-radius: var(--radius); transition: border-color 0.16s ease, box-shadow 0.2s ease; }
-  .media-poster:hover, .media-poster:focus-visible { border-color: var(--leaf); box-shadow: 0 1rem 2rem -1.5rem rgba(12, 74, 110, 0.45); }
-  .media-poster-img { display: block; width: 100%; height: auto; }
-  .media-body { display: grid; gap: 0.85rem; align-content: start; }
-  .media-kind { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8125rem; font-weight: 700; color: var(--leaf); }
-  .media-kind .icon { width: 1rem; height: 1rem; }
-  .media-body h3 { margin: 0; font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 700; font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.2; letter-spacing: -0.015em; color: var(--canopy); }
-  .media-body p { margin: 0; color: var(--moss); }
-  .media-act { margin-top: 0.5rem; }
-  .media-channel { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.9rem; align-items: center; margin-top: 1rem; padding: 0.9rem 1.1rem; background: var(--stone); border: 0.0625rem solid var(--line); border-radius: var(--radius); color: var(--canopy); text-decoration: none; transition: border-color 0.16s ease; }
-  .media-channel:hover, .media-channel:focus-visible { border-color: var(--leaf); }
-  .media-channel-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--paper); color: #ff0033; }
-  .media-channel b { display: block; }
-  .media-channel small { display: block; font-size: var(--fs-note); color: var(--moss); }
-  .media-channel > .icon { color: var(--leaf); }
 
   /* Contact: the enquiry form in the page (enquire.njk; styled with the dialog's, at the end). */
   .page-open + .section.contact-form-band { padding-top: 0.5rem; }
@@ -2307,9 +2254,9 @@
     .mosaic { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-flow: row dense; }
     .tile { grid-column: span 3; }
     .slot-1 { grid-column: 1 / -1; }
-    .slot-1 .tile-pic { aspect-ratio: 21 / 9; }
+    .slot-1 .tile-pic { aspect-ratio: 16 / 9; } /* the photograph whole */
     .slot-5 { grid-column: 1 / -1; }
-    .slot-5 .tile-pic { aspect-ratio: 21 / 8; }
+    .slot-5 .tile-pic { aspect-ratio: 2 / 1; }
     .tail-1 { grid-column: 1 / -1; }
   }
   /* The mosaic, from 64rem, on twelve columns, in sets of six: the feature over eight columns and two
@@ -2348,7 +2295,8 @@
   .mosaic-more { display: flex; justify-content: center; margin: 2rem 0 0; }
   .mosaic-more[hidden] { display: none; }
   .mosaic-more .btn { gap: 0.55rem; }
-  .mosaic-more small { font-weight: 600; color: var(--moss); }
+  .mosaic-more small { font-size: var(--fs-read); font-weight: 600; color: var(--moss); }
+  @media (max-width: 39.99rem) { .mosaic-more small { font-size: 1rem; } }
 
   /* Developing (motion.js): marked before the first paint (layout.njk, html.mosaic-pending), the
      photographs wait uncovered-from-nothing and their words wait unseen, until the script takes
@@ -2413,7 +2361,7 @@
   @media (min-width: 72rem) { .news-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .news-item { display: flex; flex-direction: column; gap: 0.6rem; height: 100%; padding: 1.35rem 1.4rem; background: var(--paper); border: 0.0625rem solid var(--line); border-radius: var(--radius); color: var(--canopy); text-decoration: none; transition: border-color 0.16s ease, box-shadow 0.2s ease; }
   .news-item:hover, .news-item:focus-visible { border-color: var(--leaf); box-shadow: 0 1rem 2rem -1.5rem rgba(12, 74, 110, 0.45); }
-  .news-outlet { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: var(--leaf); }
+  .news-outlet { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.01em; color: var(--leaf); }
   .news-outlet small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--moss); }
   .news-outlet .icon { width: 1rem; height: 1rem; }
   .news-headline { font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 700; font-size: 1.1875rem; line-height: 1.25; letter-spacing: -0.01em; }
@@ -2433,10 +2381,6 @@
      line and story, then (the founder's) record. On a phone each stacks: portrait, words, record. The
      portraits stay small (stand-in crops of 400 and 272 px). */
   .page-open + .section.founders-band { padding-top: 1rem; }
-  /* The client's capitals, set as a section title: the display face at its normal width (the wide cut
-     at 800 read as a shout), open tracking, and a hairline running out to the measure. */
-  .founders-h { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.5rem); margin: 0 0 clamp(1.25rem, 2.5vw, 2rem); font-family: var(--font-display); font-stretch: 100%; font-weight: 700; font-size: clamp(1.125rem, 1.7vw, 1.5rem); line-height: 1.2; letter-spacing: 0.16em; text-transform: uppercase; color: var(--canopy); }
-  .founders-h::after { content: ""; flex: 1; height: 0.0625rem; background: color-mix(in srgb, var(--canopy) 28%, transparent); }
   /* One panel for both, a hairline between them, so the room beside the shorter row reads as air. */
   .founders { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-items: start; background: var(--paper); border: 0.0625rem solid var(--line); border-radius: var(--radius); }
   .founder { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; padding: clamp(1.25rem, 3vw, 2.5rem); scroll-margin-top: calc(var(--header-h) + 1rem); }
@@ -2488,16 +2432,14 @@
   .tcard-open .icon { width: 1.05rem; height: 1.05rem; }
   button.tcard-face:hover .tcard-open, button.tcard-face:focus-visible .tcard-open { background: var(--sun); rotate: 90deg; }
   button.tcard-face:focus-visible { outline: 0.1875rem solid var(--canopy); outline-offset: 0.1875rem; }
-  .tgrid.is-lead, .tgrid.is-advisers { grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 48rem) { .tgrid.is-lead { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tgrid.is-advisers { grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 72rem) { .tgrid.is-advisers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  :is(.is-lead, .is-advisers) .tcard-face { flex-direction: row; }
-  :is(.is-lead, .is-advisers) .tcard-pic { width: clamp(6.5rem, 26vw, 10rem); }
-  :is(.is-lead, .is-advisers) .tcard-photo, :is(.is-lead, .is-advisers) .tcard-initials { height: 100%; min-height: 100%; }
-  :is(.is-lead, .is-advisers) .tcard-text { align-self: center; padding: 1.1rem 1.25rem; }
-  :is(.is-lead, .is-advisers) button.tcard-face .tcard-text { padding-right: 3.5rem; }
-  :is(.is-lead, .is-advisers) .tcard-open { top: auto; bottom: 0.95rem; right: 0.85rem; background: var(--sprout); box-shadow: none; }
-  .is-lead .tcard-name { font-size: clamp(1.125rem, 1.8vw, 1.375rem); }
+  .is-advisers .tcard-face { flex-direction: row; }
+  .is-advisers .tcard-pic { width: clamp(6.5rem, 26vw, 10rem); }
+  .is-advisers .tcard-photo, .is-advisers .tcard-initials { height: 100%; min-height: 100%; }
+  .is-advisers .tcard-text { align-self: center; padding: 1.1rem 1.25rem; }
+  .is-advisers button.tcard-face .tcard-text { padding-right: 3.5rem; }
+  .is-advisers .tcard-open { top: auto; bottom: 0.95rem; right: 0.85rem; background: var(--sprout); box-shadow: none; }
 
   /* The bio: a side panel over a dimmed page. */
   .bio-panel { position: fixed; inset: 0 0 0 auto; width: min(30rem, 100vw); height: 100dvh; max-height: none; margin: 0; padding: 0; overflow-y: auto; border: 0; background: var(--paper); color: var(--canopy); box-shadow: -1.5rem 0 3rem -1.5rem rgba(6, 28, 42, 0.45); translate: 100% 0; transition: translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), overlay 0.35s allow-discrete, display 0.35s allow-discrete; }
@@ -2566,7 +2508,7 @@
   .map-tip { position: absolute; z-index: 4; width: min(18rem, calc(100% - 1rem)); padding: 0.85rem 1rem 0.95rem; background: var(--paper); border: 0.0625rem solid var(--canopy); border-top: 0.1875rem solid var(--sun); border-radius: var(--radius); pointer-events: none; opacity: 0; translate: 0 0.25rem; transition: opacity 0.14s ease, translate 0.14s ease, left 0.16s ease-out, top 0.16s ease-out; box-shadow: 0 1rem 2rem -1.25rem rgba(12, 74, 110, 0.45); }
   .map-tip.is-shown { opacity: 1; translate: 0 0; }
   .map-tip[hidden] { display: none; }
-  .map-tip-layer { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--leaf); }
+  .map-tip-layer { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.01em; color: var(--leaf); }
   .map-tip-name { margin: 0.2rem 0 0; font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 700; font-size: 1.125rem; line-height: 1.2; color: var(--canopy); }
   .map-tip-note { margin: 0.35rem 0 0; font-size: var(--fs-note); font-weight: 600; line-height: 1.4; color: var(--canopy); }
   .map-tip-rest { display: grid; gap: 0.35rem; margin: 0.6rem 0 0; padding-top: 0.55rem; border-top: 0.0625rem solid var(--line); }
@@ -2614,9 +2556,6 @@ main p { text-wrap: pretty; }
   .kit-ask .kit-body { justify-content: center; }
   .kit-ask .kit-more { margin-top: 0.4rem; }
   /* 11. HbD · HbE together. */
-  .kit-also { align-items: baseline; }
-  .kit-also .icon { align-self: center; margin-top: 0; }
-  .kit-also-links { white-space: nowrap; }
   /* 12, 14. Long words and big headings on the narrowest phones. */
   @media (max-width: 25.99rem) {
     .h2 { hyphens: auto; -webkit-hyphens: auto; }
@@ -2626,8 +2565,6 @@ main p { text-wrap: pretty; }
   /* 26, 27. Our work: even card heads; patent rows that stack their tag on a phone. */
   .field-story-tags span { white-space: nowrap; }
   @media (max-width: 29.99rem) {
-    .patents li { grid-template-columns: auto minmax(0, 1fr); }
-    .patent-state { grid-column: 2; justify-self: start; }
   }
 }
 @layer components {
@@ -2645,12 +2582,6 @@ main p { text-wrap: pretty; }
   /* Home, Your condition next on a narrow phone: the icon above the words. */
   @media (max-width: 25.99rem) { .next-tile { flex-wrap: wrap; } .next-tile > span:nth-child(2) { flex-basis: calc(100% - 3rem); } }
   /* Home, Our latest work: the patents card drawn as a seal with its three countries, not an empty block. */
-  .work-pic-patents { display: grid; place-items: center; align-content: center; gap: 0.9rem; background: radial-gradient(70% 80% at 50% 40%, #0f557c, var(--canopy)); color: var(--paper); }
-  .patent-seal { display: grid; place-items: center; width: 4.25rem; height: 4.25rem; border-radius: 50%; background: var(--sun); color: var(--canopy); box-shadow: 0 0 0 0.375rem rgba(110, 231, 183, 0.25); }
-  .patent-seal .icon { width: 2.25rem !important; height: 2.25rem !important; }
-  .patent-flags { display: flex; gap: 0.4rem; }
-  .patent-flags span { display: grid; place-items: center; min-width: 2.25rem; height: 1.6rem; padding: 0 0.45rem; border-radius: 0.375rem; background: rgba(240, 249, 255, 0.14); font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.04em; color: var(--paper); }
-  .patent-flags .icon { width: 0.95rem !important; height: 0.95rem !important; }
   /* Contact and the other pages that end on the notice: it fills the column. */
   .notice-band .notice { max-width: none; }
 }
@@ -2781,8 +2712,16 @@ main p { text-wrap: pretty; }
   .cred-seal .icon { width: 1.6rem; height: 1.6rem; vertical-align: 0; }
   .cred-seal .icon path:first-child { fill: var(--sun); stroke: var(--canopy); stroke-width: 1.4; }
   .cred-seal .icon path:last-child { stroke: var(--canopy); stroke-width: 2.1; }
-  .cred-codes { display: inline-flex; gap: 0.125rem; min-width: 0; }
-  .cred-codes b { display: grid; place-items: center; height: 1.375rem; padding: 0 0.3rem; border-radius: 0.25rem; background: var(--sprout); color: var(--canopy); font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.05em; }
+  /* The flags of India and Japan (flags.njk), each in a hairline so the white of Japan's stands on white. */
+  .flags { display: inline-flex; align-items: center; gap: 0.2rem; flex: none; }
+  .flags svg { display: block; width: 1.5rem; height: 1rem; border-radius: 0.125rem; box-shadow: 0 0 0 0.0625rem color-mix(in srgb, var(--canopy) 22%, transparent); }
+  .kit-proof .flags svg { width: 1.3rem; height: 0.867rem; }
+  .icon-tile .flags { flex-direction: column; gap: 0.1875rem; }
+  .icon-tile .flags svg { width: 1.3125rem; height: 0.875rem; }
+  .work-title .flags { display: flex; margin-bottom: 0.5rem; }
+  .approval-mark.approval-flags { width: auto; justify-self: start; background: none; border-radius: 0; }
+  .approval-flags .flags { gap: 0.4rem; }
+  .approval-flags .flags svg { width: 3rem; height: 2rem; border-radius: 0.1875rem; }
   .cred-icon { color: var(--leaf); }
   .cred-icon .icon { width: 1.25rem; height: 1.25rem; vertical-align: 0; }
   .hero-proof.creds li { display: inline-flex; }
@@ -2796,6 +2735,7 @@ main p { text-wrap: pretty; }
   @media (max-width: 47.99rem), (pointer: coarse) { .cred > a { min-height: 2.75rem; } }
   .page-proof.creds { gap: 0.55rem 1.1rem; }
   .page-proof.creds .cred { padding: 0; border-left: 0; }
+  .page-proof.creds .cred.is-line-start { left: 0; }
 
   /* The announcement as a ticket: a life-green stub with the date, a perforation, and the event on
      paper. The stub's notches are cut by a mask; the edge and the shadow are drawn on the list item
@@ -2817,25 +2757,6 @@ main p { text-wrap: pretty; }
   .news-tag::after { content: " ·"; color: var(--moss); font-weight: 400; }
   .news-text { min-width: 0; }
 
-  /* The partners along the opening's foot, as a row of cells whose logos change in place, a few at a
-     time (motion.js, cycleLogos; still for a reader who asked for less motion). Six cells from 64rem,
-     four from 40rem, three on a phone; a hairline between them, so each reads as a place that changes. */
-  .logo-cycle { padding-inline: var(--gutter); outline-offset: -0.1875rem; }
-  .logo-cycle:focus-visible { outline: 0.1875rem solid var(--canopy); box-shadow: none; }
-  .logo-cells { --cells: 6; --cap: 11rem; display: grid; grid-template-columns: repeat(var(--cells), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-  .logo-cell { display: grid; place-items: center; height: 6rem; overflow: hidden; border-left: 0.0625rem solid var(--line); container-type: inline-size; }
-  .logo-cell:first-child { border-left: 0; }
-  .logo-cell img { grid-area: 1 / 1; display: block; max-width: none; width: auto; height: min(clamp(1.75rem, calc(4.25rem * sqrt(1.6 / var(--ratio, 1.6))), 5.25rem), calc(var(--cap) / var(--ratio, 1.6)), calc(84cqi / var(--ratio, 1.6))); mix-blend-mode: multiply; }
-  @media (max-width: 63.99rem) {
-    .logo-cells { --cells: 4; --cap: 8rem; }
-    .logo-cell:nth-child(n + 5) { display: none; }
-  }
-  @media (max-width: 39.99rem) {
-    .logo-cells { --cells: 3; --cap: 7.25rem; }
-    .logo-cell { height: 4.75rem; }
-    .logo-cell:nth-child(n + 4) { display: none; }
-    .logo-cell img { height: min(clamp(1.4rem, calc(3.2rem * sqrt(1.6 / var(--ratio, 1.6))), 4rem), calc(var(--cap) / var(--ratio, 1.6)), calc(88cqi / var(--ratio, 1.6))); }
-  }
 }
 @layer components {
   /* Motion's drawable parts (motion.js). Each is drawn by a custom property whose default is the
@@ -2916,7 +2837,7 @@ main p { text-wrap: pretty; }
 .pswp-ll .pswp__img { border-radius: 0.25rem; }
 .pswp-ll .pswp__words { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: grid; justify-items: center; gap: 0.3rem; padding: 1.25rem 1.5rem 1.6rem; text-align: center; color: #f0f9ff; pointer-events: none; }
 .pswp-ll .pswp__words:empty { display: none; }
-.pswp-ll-kind { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--sun); }
+.pswp-ll-kind { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.01em; color: var(--sun); }
 .pswp-ll-title { font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 700; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.2; letter-spacing: -0.01em; }
 .pswp-ll-body { max-width: 40rem; font-size: var(--fs-read); line-height: 1.45; color: rgba(240, 249, 255, 0.78); }
 @media (max-width: 39.99rem) { .pswp-ll-body { display: none; } }
@@ -3083,18 +3004,9 @@ main p { text-wrap: pretty; }
   }
 }
 
-/* Technology's step 6, the drawn gel (client review, 5 November 2026): on a wide screen the gel on
-   the left, "Read and report" and the gel's key stacked on the right; on a phone the step loses its
-   box so the gel has the width its five lane names need. */
+/* The drawn gel on a phone: the room its five lane names need. */
 @layer components {
-  @media (min-width: 64rem) {
-    .method-read.gel { grid-template-rows: auto auto; align-items: start; row-gap: 1.25rem; }
-    .method-read.gel .gel-slab { grid-column: 1; grid-row: 1 / span 2; }
-    .method-read.gel figcaption { grid-column: 2; grid-row: 1; align-self: end; }
-    .method-read.gel .gel-key { grid-column: 2; grid-row: 2; grid-template-columns: minmax(0, 1fr); margin: 0; align-self: start; }
-  }
   @media (max-width: 29.99rem) {
-    .method-read.gel { padding: 0; background: none; border: 0; }
     .gel .lane-name b { padding-inline: 0.2rem; }
   }
 }
@@ -3141,7 +3053,12 @@ main p { text-wrap: pretty; }
      the whole row, the two asks share the row below. */
   @media (min-width: 40rem) {
     .kit-grid:has(> .kit-asks):not(:has(> .kit-sheet + .kit-sheet)) > .kit-sheet, .kit-grid > .kit-asks { grid-column: 1 / -1; }
-    .kit-asks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kit-asks:has(> :nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* One ask alone: a row across the grid, its mark at one end and the way on at the other. */
+    .kit-ask:only-child .kit-body { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.25rem 1.25rem; align-items: center; }
+    .kit-ask:only-child .icon-tile { grid-row: 1 / span 3; }
+    .kit-ask:only-child :is(.kit-condition, .kit-name, .kit-line) { grid-column: 2; }
+    .kit-ask:only-child .kit-more { grid-column: 3; grid-row: 1 / span 3; margin-top: 0; }
   }
   .beyond li > div { display: flex; flex-direction: column; gap: 0.55rem; height: 100%; padding: 1.25rem; background: var(--stone); border: 0.0625rem solid var(--line); border-radius: var(--radius); color: var(--canopy); }
   .beyond li > div > span:not(.icon-tile) { color: var(--moss); font-size: var(--fs-read); }
@@ -3161,10 +3078,7 @@ main p { text-wrap: pretty; }
   .pillar { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0.85rem; padding: clamp(1.25rem, 2vw, 1.75rem); background: var(--paper); }
   .pillar h3 { margin: 0; font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 700; font-size: 1.1875rem; line-height: 1.25; letter-spacing: -0.01em; color: var(--canopy); text-wrap: balance; }
   .pillar h3 .icon { display: block; width: 1.5rem; height: 1.5rem; margin-bottom: 0.9rem; color: var(--leaf); }
-  .pillar-line { color: var(--leaf); }
   .pillar-body { margin: 0; color: var(--canopy); }
-  .pillar-tag { display: flex; align-self: start; gap: 0.45rem; margin: 0; padding-top: 0.85rem; border-top: 0.0625rem solid var(--line); font-size: 0.875rem; font-weight: 700; color: var(--leaf); }
-  .pillar-tag .icon { flex: none; width: 1rem; height: 1rem; margin-top: 0.15em; }
   /* About's mission: three pillars, each a heading and its words. */
   @media (min-width: 64rem) { .pillars.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .pillars.is-three .pillar { grid-row: span 2; }
@@ -3182,7 +3096,7 @@ main p { text-wrap: pretty; }
   .fieldmap-key i { width: 1.1rem; height: 0.8rem; border: 0.0625rem solid color-mix(in srgb, var(--canopy) 45%, transparent); border-radius: 0.1875rem; }
   .fieldmap-key .is-site { background: color-mix(in srgb, var(--sun) 55%, var(--paper)); }
   .fieldmap-key .is-account { background: repeating-linear-gradient(45deg, var(--sun) 0 0.15rem, var(--paper) 0.15rem 0.35rem); }
-  @media (max-width: 39.99rem) { .pillar-tag, .fieldmap-key, .field-story p.field-led-h { font-size: 1rem; } }
+  @media (max-width: 39.99rem) { .fieldmap-key, .field-story p.field-led-h { font-size: 1rem; } }
   .fm-chip { min-height: 2.75rem; }
   .fm-chip.is-account { border-style: dashed; }
   .fm-chip .icon { width: 1rem; height: 1rem; color: var(--leaf); }
@@ -3191,9 +3105,6 @@ main p { text-wrap: pretty; }
   .fm-account { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; color: var(--leaf); }
   .fm-account .icon { width: 1rem; height: 1rem; }
 
-  .patents-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1rem; margin-bottom: 1.25rem; }
-  .patents-line { margin: 0; color: var(--moss); }
-  .section:not(.bg-paper) .media-channel { background: var(--paper); }
 }
 
 /* Partner With Us and Partners, the client review (27 October 2026; plan 2026-11-05 Task 6). The tab
@@ -3217,15 +3128,6 @@ main p { text-wrap: pretty; }
   .partner-tabs.is-tabbed .tab-panel { padding-top: clamp(2.5rem, 4vw, 3.5rem); }
   .tab-panel:focus-visible { outline: 0.1875rem solid var(--canopy); outline-offset: -0.1875rem; }
 
-  .register { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 0; padding: 0; list-style: none; }
-  @media (min-width: 40rem) { .register { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; } }
-  .register li { display: grid; grid-template-rows: auto 1fr; gap: 0.9rem; justify-items: center; padding: 1.25rem 1rem 1rem; background: var(--paper); border: 0.0625rem solid var(--line); border-radius: var(--radius); text-align: center; }
-  .bg-paper .register li { background: var(--stone); }
-  .register-logo { display: grid; place-items: center; width: 100%; height: 4.5rem; }
-  /* Each logo sized by its own shape (--ratio, width over height), so a wide wordmark and a round seal
-     carry about the same weight. */
-  .register-logo img { display: block; width: auto; height: 3rem; height: min(clamp(2.25rem, calc(4.25rem * sqrt(1.6 / var(--ratio, 1.6))), 4.5rem), calc(13rem / var(--ratio, 1.6))); max-width: 90%; object-fit: contain; mix-blend-mode: multiply; }
-  .register-name { align-self: stretch; display: grid; place-items: center; width: 100%; padding-top: 0.75rem; border-top: 0.0625rem solid var(--line); font-weight: 600; line-height: 1.3; color: var(--canopy); }
 }
 
 
@@ -3301,59 +3203,47 @@ main p { text-wrap: pretty; }
   }
 }
 
-/* The home opening in photographs, 12 December 2026 (the client: the opening shows recognition in
-   their own photographs; the film moved to Technology), as slides since the user's amendment the same
-   day, and filling the first screen since their review of it ("the hero section is not fully utilised.
-   I can see half partners"; "can we remove play button etc."). From 64rem (and on a phone on its side
-   from 48rem) two columns as tall as the window, so the band of logos starts under the first screen:
-   the heading across the full width on two lines, under it the words left in a column of 26rem at most and the photographs taking all the rest and reaching one
-   page pad past the column's right edge on a wide window. Narrower, one column with the photographs
-   under the heading. The photographs share one 16:9 frame with the site's corner, as wide as its
-   column and never taller than the window leaves room for. (It was capped at 36rem so that the
-   Startup Conclave picture, 1152 px wide, showed pixel for pixel on a 2x screen; the user chose size.)
-   The frame is a scroll-snap track (a row to scroll by hand without script); each slide's label sits
-   under the frame, in the manner of the dried blood spot card's: a short life-green bar, then the
-   date in ink, the event and place in ink, and who in grey, each a line of its own. Every slide is as
-   tall as the tallest (the track's row), so nothing under it moves when the label's length changes.
-   The only controls are three small markers on the label's first line, at the frame's right edge
-   (slides.js shows them): no arrows, no pause, nothing on a photograph.
-   Nothing here depends on the film or its classes. */
+/* The home opening in photographs (12 December 2026; laid out anew on 28 December 2026). The user liked
+   mylabglobal.com's hero, and of our first version after it, a photograph cropped to the window with the
+   words on a corner of it: "awful. The photos are not visible fully". So: every photograph whole, 16:9
+   as cut, with nothing on it. From Mylab stay the large picture that runs to the window's edge, a line
+   in parts that shows which is on, and a heading that rises line by line. The heading stands over it,
+   a sentence to a line, its label under it, and beside it the six reasons to choose LitLife™ (.spots),
+   each a collection circle of the dried blood spot card, filling in turn, over the buttons; the
+   credentials run along the foot. On a phone or an upright tablet: heading, photograph, buttons, the
+   six, credentials. The track is a scroll-snap row (scrolled by hand without script). Nothing here depends
+   on the film or its classes. */
 @layer components {
-  /* One column under the two-column layout (final review, 12 December 2026): the photographs come
-     straight under the heading, as the film did, so a phone shows one on its first screen. The order
-     is the stylesheet's (the opening's own: announcement 0, heading 1, then the lead 4, buttons 5 and
-     proof 6), not the page's: the text still comes first for the keyboard. On a tablet held upright
-     the frame (46rem at most) stands in the middle of the column, as the film's did. */
-  .record { display: flex; flex-direction: column; background: var(--mist); padding: 6rem var(--gutter) 2.75rem; }
-  .record-head { order: 1; }
-  .record-head > * { max-width: 40rem; }
-  .record .display { font-size: clamp(2.4rem, 3.6vw, 3.25rem); }
-  /* The heading's two halves, each a line of its own wherever it fits. */
-  .record .display .h-mark { display: block; }
-  @media (max-width: 30rem) { .record { padding-top: 5.5rem; } .record .display { font-size: clamp(1.95rem, 9.4vw, 2.6rem); } }
-  .record-text { display: contents; }
-  .record-text > :not(.hero-lead) { max-width: 40rem; } /* the lead keeps the opening's 34rem */
-  .record-text .hero-lead { margin-top: 1.25rem; }
-  .record-text .hero-actions { margin-top: 1.75rem; }
-  .record-photos { order: 2; margin-top: 1.5rem; min-width: 0; }
-  .record-photos .slides { margin-inline: auto; }
+  /* --h1: the heading's size. Each of its two sentences is one line at every width (the user, 28 December
+     2026), so on a small screen it is what the column's width holds (the longer line is 15.2em). */
+  .record {
+    --h1: min(3rem, calc((100vw - 2 * var(--pad)) / 15.9));
+    position: relative; display: flex; flex-direction: column; background: var(--mist); padding-top: var(--header-h);
+  }
+  .record-head { order: 1; display: flex; flex-direction: column; gap: 1rem; padding: 1rem var(--gutter) 1.1rem; }
+  .record-photos { order: 2; min-width: 0; }
+  .record-side { order: 3; display: flex; flex-direction: column; gap: 1.6rem; padding: 1.35rem var(--gutter) 1.6rem; }
+  .record-foot { order: 4; padding: 1.1rem var(--gutter) 1.35rem; border-top: var(--edge); border-bottom: var(--edge); background: var(--paper); }
+  .record .display { font-size: var(--h1); line-height: 1.1; }
+  .record .h-line { display: block; white-space: nowrap; }
+  .record .hero-news, .record .hero-actions, .record .hero-note { margin: 0; }
+  .record-side .hero-actions { order: -1; }
+  @media (max-width: 39.99rem) { .record .hero-actions { gap: 0.5rem; } .record .hero-actions .btn { padding-inline: 0.875rem; } }
 
-  /* The frame and its track. --slide-gap: the ground between two photographs while they move. The
-     frame is the container its markers measure the photograph's height from. */
-  .slides { --slide-gap: 1rem; position: relative; container-type: inline-size; width: 100%; max-width: 46rem; }
+  /* The track and its slides. The frame is the container its markers measure the photograph from. */
+  .slides { position: relative; container-type: inline-size; width: 100%; }
   .slides-track {
-    display: flex; gap: var(--slide-gap); margin: 0; padding: 0 0 0.75rem; list-style: none;
+    display: flex; margin: 0; padding: 0 0 0.75rem; list-style: none;
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth;
     scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--canopy) 35%, transparent) transparent;
-    border-radius: var(--radius);
   }
   .slides .slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
   .slides .slide figure { margin: 0; }
-  .slides .slide img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--sprout); border-radius: var(--radius); outline: var(--edge); outline-offset: -0.0625rem; }
+  .slides .slide img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--sprout); }
 
-  /* The label. The separators between its parts are in the text, for anything that reads it as one
-     line, and not drawn. Its right end is kept clear for the markers. */
-  .record-label { display: grid; grid-template-columns: 1rem minmax(0, 1fr); column-gap: 0.625rem; align-items: start; margin-top: 0.75rem; padding-right: 5.5rem; font-size: var(--fs-note); line-height: 1.45; color: var(--moss); }
+  /* The label: a record of when, what and where. The separators between its parts are in the text, for
+     anything that reads it as one line, and not drawn. Its right end is kept clear for the markers. */
+  .record-label { display: grid; grid-template-columns: 1rem minmax(0, 1fr); column-gap: 0.625rem; align-items: start; padding: 0.75rem calc(var(--pad) + 6rem) 0 var(--gutter); font-size: var(--fs-note); line-height: 1.45; color: var(--moss); }
   .record-bar { height: 0.25rem; margin-top: calc(0.725em - 0.125rem); background: var(--sun); }
   .record-words { text-wrap: balance; }
   .record-words > * { display: block; }
@@ -3361,57 +3251,168 @@ main p { text-wrap: pretty; }
   .record-words > .record-sep { display: none; }
   .record-label time { font-weight: 600; color: var(--canopy); font-variant-numeric: tabular-nums; }
 
-  /* With script: no scrollbar, and a marker for each photograph on the label's first line, the last
-     one's dot on the frame's right edge. They lie over the label's kept-clear end, out of the flow,
-     so nothing moves when slides.js makes them live: unseen until then wherever the script will run
-     (html.slides-js, set in the head by layout.njk), and not there at all without script, where the
-     track keeps its scrollbar. (Not the hidden attribute: the preflight's [hidden] rule is
-     !important, and would win.) Each marker is a 24 by 28px target around an 8px dot. */
+  /* With script: no scrollbar, and a line in three parts on the label's first line, the photograph on
+     show in blue. It lies over the label's kept-clear end, out of the flow, so nothing moves when
+     slides.js makes it live: unseen until then wherever the script will run (html.slides-js, set in the
+     head by layout.njk), and not there at all without script, where the track keeps its scrollbar. (Not
+     the hidden attribute: the preflight's [hidden] rule is !important, and would win.) Each part is a
+     28 by 28px target around a 3px line. */
   html.slides-js .slides-track, .slides.is-live .slides-track { padding-bottom: 0; scrollbar-width: none; }
   html.slides-js .slides-track::-webkit-scrollbar, .slides.is-live .slides-track::-webkit-scrollbar { display: none; }
-  .slides-controls { display: none; position: absolute; top: calc(100cqi * 9 / 16 + 0.5625rem); right: -0.5rem; }
+  .slides-controls { display: none; position: absolute; top: calc(100cqi * 9 / 16 + 0.5625rem); right: var(--pad); }
   html.slides-js .slides-controls { display: flex; visibility: hidden; }
   .slides.is-live .slides-controls { display: flex; visibility: visible; }
   .slides-dots { display: flex; }
-  .slides-dot { display: inline-grid; place-items: center; width: 1.5rem; height: 1.75rem; padding: 0; border: 0; border-radius: var(--radius); background: transparent; cursor: pointer; transition: background-color 0.16s ease; }
-  .slides-pip { width: 0.5rem; height: 0.5rem; border: 0.09375rem solid var(--moss); border-radius: 999px; transition: background-color 0.16s ease, border-color 0.16s ease; }
-  .slides-dot[aria-current="true"] .slides-pip { background: var(--leaf); border-color: var(--leaf); }
-  @media (hover: hover) {
-    .slides-dot:hover { background: var(--sprout); }
-    .slides-dot:hover .slides-pip { border-color: var(--canopy); }
-  }
-  .slides-dot:focus-visible { background: var(--sprout); }
+  .slides-dot { display: grid; align-items: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .slides-pip { display: block; height: 0.1875rem; background: color-mix(in srgb, var(--moss) 72%, var(--mist)); transition: background-color 0.2s ease, height 0.2s ease; }
+  .slides-dot[aria-current="true"] .slides-pip { height: 0.3125rem; background: var(--leaf); }
+  @media (hover: hover) { .slides-dot:hover .slides-pip { background: var(--canopy); } }
+  /* A finger's target on a phone: 44 px, the marker itself where it was. */
+  @media (max-width: 39.99rem) { .slides-controls { margin-top: -0.5rem; } .slides-dot { height: 2.75rem; } }
 
-  @media (min-width: 64rem), (min-width: 48rem) and (orientation: landscape) {
-    /* As tall as the window (never taller than three quarters of its width, for a screen stood on its
-       end), its rows centred in it. The heading runs the full width on its two lines (the user, 12
-       December 2026: "Precision genetic diagnostics" in one line and "built in India for the world" in
-       another, "you can use the full width if required"); under it the lead, the buttons and the
-       proof in a column of 26rem at most, and beside them the frame with all the rest, its right
-       edge one page pad past the column's on a window wider than the column. The frame is never so
-       wide that its 16:9 would not fit the window's height with the header, the heading and the label. */
-    .record { display: grid; grid-template-columns: minmax(0, min(26rem, 40%)) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4rem); row-gap: 2.25rem; align-content: center; align-items: start; min-height: min(100svh, 75vw); padding: 6.5rem max(var(--pad), calc((100% - var(--frame)) / 2)) 3.5rem var(--gutter); }
-    .record-head { grid-column: 1 / -1; }
-    .record .display { max-width: none; font-size: clamp(2.4rem, 4.4vw, 4rem); }
-    .record-text { display: block; order: 1; } /* after the heading, before the photographs */
-    .record-text .hero-lead { margin-top: 0; }
-    .record-photos { margin-top: 0; }
-    .record-photos .slides { margin-inline: auto 0; max-width: min(100%, max(24rem, calc((100svh - 25rem) * 16 / 9))); }
+  /* The six reasons, on the card: a dashed collection circle for each, which fills once. As many
+     columns as their place holds. */
+  .spots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr)); gap: 0.95rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+  .spots li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.9rem; align-items: center; }
+  .spots p { margin: 0; font-size: var(--fs-note); line-height: 1.35; color: var(--moss); }
+  .spots strong { display: block; font-size: 1.0625rem; font-weight: 700; line-height: 1.25; color: var(--canopy); }
+  .spot { position: relative; display: grid; place-items: center; width: 3rem; height: 3rem; border: 0.09375rem dashed color-mix(in srgb, var(--canopy) 60%, transparent); border-radius: 999px; color: var(--canopy); }
+  .spot::before { content: ""; position: absolute; inset: 0.1875rem; border-radius: inherit; background: color-mix(in srgb, var(--sun) 55%, var(--paper)); }
+  .spot .icon { position: relative; width: 1.35rem; height: 1.35rem; }
+
+  /* From a laptop up, and on anything lying on its side: the heading across the column, then the six
+     reasons and the buttons beside the photograph, then the credentials along the foot: the first screen,
+     whole. The photograph is always whole too: 16:9 as it was cut, nothing cropped off and nothing on it
+     (the user, 28 December 2026: "The photos are not visible fully"). It runs to the window's right
+     edge, its label below it. Its width is a share of the window, less where the window is too short to
+     hold it with the heading (--h1), its label and the foot (--below). */
+  @media (min-width: 64rem), (min-width: 40rem) and (orientation: landscape) {
+    .record {
+      --h1: clamp(1.75rem, min(3.7vw, 6.6svh), 6.5rem);
+      --below: 8.25rem;
+      --photo-fit: min(62vw, max(44vw, (100svh - var(--header-h) - var(--below) - 2.2 * var(--h1)) * 16 / 9));
+      --photo: var(--photo-fit);
+      display: grid; grid-template: "head head head" 1fr ". side photo" auto "foot foot foot" auto / var(--gutter) minmax(0, 1fr) var(--photo);
+      min-height: min(100svh, 75vw);
+    }
+    /* Whole pixels, or a hairline of the next slide shows at the photograph's edge. */
+    @supports (width: round(down, 1.5px, 1px)) { .record { --photo: round(down, var(--photo-fit), 1px); } }
+    .record-head { grid-area: head; flex-direction: row; justify-content: space-between; align-items: center; gap: 2rem; padding-block: 0.9rem 1.1rem; }
+    .record-head .display { flex: none; order: -1; }
+    /* The announcement as a ticket of two lines, no wider than its words. */
+    .record-head .hero-news { width: fit-content; max-width: 18rem; }
+    .record-photos { grid-area: photo; align-self: start; }
+    .record-side { grid-area: side; justify-content: space-between; gap: 1.35rem; padding: 0 clamp(1rem, 2.4vw, 3rem) 2.75rem 0; }
+    .record-side .hero-actions { order: 2; }
+    .record-side .spots { flex: 1; grid-template-columns: minmax(0, 1fr); gap: 0.5rem 1.5rem; align-content: space-between; }
+    .record-foot { grid-area: foot; padding-block: 0.8rem; }
+    /* The markers end where the header does (a share of the window: a percentage here is the photograph's). */
+    .record-photos { --edge-right: max(var(--pad), calc((100vw - var(--frame)) / 2 + var(--pad))); }
+    .slides-controls { right: var(--edge-right); }
+    .record-label { padding: 0.75rem calc(var(--edge-right) + 6rem) 0.75rem 0; }
+    .record-words > *, .record-words > .record-sep { display: inline; }
   }
-  /* In a short window (a phone on its side, at any width) the words are taller than the screen: both
-     columns start under the header, so the photograph is on the first screen. */
-  @media (min-width: 48rem) and (orientation: landscape) and (max-height: 36rem) {
-    .record { align-content: start; min-height: 0; padding-top: 6rem; padding-bottom: 2.75rem; column-gap: 2rem; }
+  /* A narrow one: the buttons close up so that both stay on a line. */
+  @media (min-width: 40rem) and (max-width: 77.99rem) and (orientation: landscape), (min-width: 64rem) and (max-width: 77.99rem) {
+    .record .hero-actions { gap: 0.5rem; }
+    .record .hero-actions .btn { padding-inline: 0.85rem; font-size: var(--fs-note); }
+  }
+  /* A phone on its side: the buttons before the six, so both stand in the first screen. */
+  @media (min-width: 40rem) and (max-height: 30rem) and (orientation: landscape) { .record-side .hero-actions { order: -1; } }
+  /* A laptop's short window: the six a little smaller. */
+  @media (min-width: 64rem) and (max-height: 49.99rem) {
+    .spot { width: 2.75rem; height: 2.75rem; }
+  }
+
+  /* Large screens, to a television: the column widens with the window, the header with it. */
+  @media (min-width: 64rem) {
+    .record, :root:has(.record) .site-header { --frame: clamp(82rem, 90vw, 160rem); --gutter: max(var(--pad), calc((100% - var(--frame)) / 2 + var(--pad))); }
+  }
+  @media (min-width: 80rem) and (min-height: 50rem) {
+    .spots strong { font-size: 1.1875rem; }
+    .spots p { font-size: var(--fs-note); }
+    .spot { width: 3.375rem; height: 3.375rem; }
+    .spot .icon { width: 1.5rem; height: 1.5rem; }
+  }
+  @media (min-width: 100rem) and (min-height: 50rem) {
+    .spots strong { font-size: 1.375rem; }
+    .spots p { font-size: 1.0625rem; }
+    .spot { width: 4rem; height: 4rem; }
+    .spot .icon { width: 1.75rem; height: 1.75rem; }
+    .spots li { gap: 1.1rem; }
+    .record .hero-actions { gap: 0.875rem; }
+    .record .hero-actions .btn { min-height: 3.25rem; padding-inline: 1.6rem; font-size: 1.0625rem; }
+  }
+  /* A television or a 4K monitor: the words grow with the photograph beside them. */
+  @media (min-width: 200rem) and (min-height: 112rem) and (max-aspect-ratio: 22/10) {
+    .spots li { gap: 1.6rem; }
+    .spots strong { font-size: clamp(1.625rem, 1vw, 2.5rem); }
+    .spots p { font-size: clamp(1.25rem, 0.75vw, 1.75rem); }
+    .spot { width: 6rem; height: 6rem; }
+    .spot .icon { width: 2.6rem; height: 2.6rem; }
+    .record .hero-actions .btn { min-height: 4rem; padding-inline: 2rem; font-size: 1.375rem; }
+    .record .record-foot .cred-text, .record .record-words { font-size: 1.25rem; }
+  }
+  /* An ultrawide monitor: the photograph ends with the column, so it stays beside its words. */
+  @media (min-width: 100rem) and (min-aspect-ratio: 22/10) {
+    .record {
+      --photo-fit: min(50vw, (100svh - var(--header-h) - var(--below) - 2.2 * var(--h1)) * 16 / 9);
+      grid-template: "head head head head" 1fr ". side photo ." auto "foot foot foot foot" auto / var(--gutter) minmax(0, 1fr) var(--photo) var(--gutter);
+    }
+    .record-photos { --edge-right: 0rem; }
+    .record-side .spots { max-width: 56rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.25rem; align-content: center; }
+    .record-side .spots li { gap: 0.9rem; }
+    .record-side .spots strong { font-size: 1.25rem; }
+    .record-side .spots p { font-size: 1rem; }
+    .record-side .spot { width: 3.375rem; height: 3.375rem; }
+  }
+
+  /* The opening's one moment: the heading rises line by line, then the six spots fill, in the order
+     they are read. */
+  @media (prefers-reduced-motion: no-preference) {
+    .record .h-line { animation: line-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .record .h-line + .h-line { animation-delay: 0.12s; }
+    .spot::before { animation: spot-fill 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 0.14s + 0.7s); }
   }
 }
+@keyframes line-rise { from { clip-path: inset(0 0 100% 0); translate: 0 55%; } to { clip-path: inset(-10% -5% -20% -5%); translate: none; } }
+@keyframes spot-fill { from { scale: 0; } to { scale: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .slides-track { scroll-behavior: auto; }
+  .slides-pip { transition: none; }
 }
 
-/* Who works with us, a band of its own under the home opening (12 December 2026; along the opening's
-   foot until then): a paper band between the ice-white opening and the stone page, its heading visible,
-   the row of cells (motion.js, cycleLogos) as it was. */
 @layer components {
-  .section.logos-band { padding-block: clamp(1.75rem, 3vw, 2.5rem) clamp(1.25rem, 2.4vw, 2rem); background: var(--paper); border-block: var(--edge); }
-  .logos-band-h { margin: 0 0 0.75rem; font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 700; font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.15; letter-spacing: var(--display-tracking); color: var(--canopy); }
+  /* Sickle cell's read-out: its heading fits a phone whole, so "unaffected" is not cut in two. */
+  #read-out .h2 { hyphens: manual; -webkit-hyphens: manual; }
+}
+
+/* The client's list of 28 December 2026: Partners is one wall of logos; Our work opens on its
+   photographs; About starts with its founders. */
+@layer components {
+  /* Partners: the heading and thirteen logos on white, each sized by its own shape (--ratio, width over
+     height), so a wide wordmark and a round seal carry about the same weight, and a small picture file is never drawn larger than it is (--tall).
+     Five across from 40rem, two on a phone. */
+  .section.partners-wall { padding-top: calc(var(--header-h) + clamp(1.75rem, 3vw, 2.75rem)); background: var(--paper); }
+  .logo-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem 1.5rem; margin: clamp(2.25rem, 4vw, 3.5rem) 0 0; padding: 0; list-style: none; }
+  .logo-wall li { display: grid; place-items: center; height: 6.5rem; container-type: inline-size; }
+  .logo-wall img { display: block; width: auto; max-width: none; height: min(calc(5.25rem * sqrt(1.6 / var(--ratio, 1.6))), 6.5rem, calc(92cqi / var(--ratio, 1.6)), var(--tall, 100rem)); }
+  @media (min-width: 40rem) { .logo-wall { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 3.5vw, 3.5rem); } }
+  @media (min-width: 64rem) { .logo-wall li { height: 8rem; } .logo-wall img { height: min(calc(6.5rem * sqrt(1.6 / var(--ratio, 1.6))), 8rem, calc(96cqi / var(--ratio, 1.6)), var(--tall, 100rem)); } }
+
+  /* Our work: the heading close under the header, the photographs close under it. */
+  .section.work-open { padding-top: calc(var(--header-h) + clamp(1.25rem, 2.2vw, 2rem)); }
+  .work-open .display { margin-bottom: clamp(1.25rem, 2vw, 1.75rem); font-size: clamp(2rem, 3.2vw, 3rem); text-wrap: balance; }
+  /* An account from the field: its title, and the account on a tap. */
+  .field-more > summary { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; list-style: none; cursor: pointer; font-weight: 700; color: var(--leaf); }
+  .field-more > summary::-webkit-details-marker { display: none; }
+  .field-more > summary .icon { width: 1rem; height: 1rem; transition: rotate 0.2s ease; }
+  .field-more[open] > summary .icon { rotate: 180deg; }
+  .field-more > p { margin: 0.25rem 0 1rem; }
+
+  #read-out .method-controls { margin-top: 1.5rem; }
+
+  /* About: straight under the header, no opening. */
+  .section.founders-band { padding-top: calc(var(--header-h) + clamp(1.75rem, 3vw, 2.75rem)); }
+  .founders-band .founders { margin-top: clamp(1.25rem, 2.5vw, 2rem); }
 }

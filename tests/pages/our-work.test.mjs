@@ -1,6 +1,6 @@
-// Our work (content file 5.7; since 25 October 2026 the reviewer's site map, 3.1): the field programmes
-// by state with accounts from the field, the patents, and conferences and media. No filter, no entry
-// pages, no map (one map on the site, the home page's), and no photos until consent is on record.
+// Our work (content file 5.7; a page of photographs since 28 December 2026, the user): the heading, then
+// the photographs at once, a short caption under each; the field programmes as a map by state, with
+// three accounts that open in place. No pillars, no conferences and media section, no patents.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -11,41 +11,24 @@ const text = (el) => $(el).text().replace(/\s+/g, ' ').trim();
 const SITES = JSON.parse(readFileSync('src/site/_data/sites.json', 'utf8'));
 const TOWNS = /Udaipur|Bhopal|Jamshedpur|Bilaspur|Nandurbar|Nagpur|Dhule|Valsad|Chandrapur|Mumbai|Kothagudem|Mysore|Gudalur/;
 
-test('the page: title, the kicker, the client\'s heading and lead, the proof', () => {
-  assert.equal($('title').text(), 'Genetic screening programmes in India | Lightening Lives');
-  assert.equal(text('h1'), 'In the field. In the lab. In print.');
-  assert.equal(text('h1 .h-mark'), 'In print.');
-  assert.equal(text('.page-open .lead'), "Public health screening across India's underserved belts, hands-on laboratory capacity building, and the scientific evidence behind every LitLife™ test.");
-  // The client review's opening label (U2, 5 November 2026).
-  assert.deepEqual($('.page-open .label').map((i, e) => $(e).text().trim()).get(), ['Real-world impact and evidence']);
-  assert.equal($('.page-open .page-proof li').length, 3);
+test('the page: title, and a heading straight above the photographs', () => {
+  assert.equal($('title').text(), 'Genetic Screening Programmes in India | Lightening Lives');
+  assert.equal(text('h1'), 'Our Work. In the Field, in the Lab and on Stage.');
+  assert.equal($('.page-open, .page-proof').length, 0);
+  assert.ok($('main > section').first().is('#recent'));
+  assert.equal($('#recent h1 + .mosaic').length, 1, 'nothing between the heading and the photographs');
+  assert.equal($('#recent p:not(.tile-caption, .mosaic-more)').length, 0, 'no words there but the captions');
+  assert.doesNotMatch($('main').text() + $('meta[name=description]').attr('content'), /patent/i);
 });
 
-test('the sections, in order: the pillars, recent work, the field, media (with the patents); the news only with articles', () => {
+test('the sections, in order: the photographs, the field; the news only with articles', () => {
   const NEWS = JSON.parse(readFileSync('src/site/_data/news.json', 'utf8'));
-  const expected = ['pillars', 'recent', 'field', 'media', ...(NEWS.articles.length ? ['news'] : [])];
+  const expected = ['recent', 'field', ...(NEWS.articles.length ? ['news'] : [])];
   assert.deepEqual($('main > section[id]').map((i, s) => $(s).attr('id')).get(), expected);
   assert.equal($('.map-band, [data-filter]').length, 0, 'not the home page\'s map, and no filter');
 });
 
-test('the pillars: four ways the work happens, each with who it serves or where it runs', () => {
-  assert.equal(text('#pillars h2'), 'Where screening has to reach. How we make it happen.');
-  assert.equal(text('#pillars .lead'), 'From remote tribal villages to district molecular laboratories, we work with state governments, CSR foundations, NGOs and hospitals to build self-sustaining diagnostic programmes.');
-  const cards = $('#pillars .pillar');
-  assert.equal(cards.length, 4);
-  assert.deepEqual(cards.map((i, c) => text($(c).find('h3'))).get(), [
-    'In the community: screening and awareness camps',
-    'Newborn screening: a diagnosis from day one',
-    'In the laboratory: high-throughput batches',
-    'Capacity building: training the people who run the tests',
-  ]);
-  assert.deepEqual(cards.map((i, c) => text($(c).find('.pillar-tag'))).get(), [
-    'For public health and CSR programmes', 'Rajasthan and Maharashtra', 'For hospitals and diagnostic chains', 'For laboratories and health workers',
-  ]);
-  cards.each((i, c) => assert.ok(text($(c).find('.pillar-body')).length > 40));
-});
-
-test('recent work: the photographs as a mosaic, all at once, a story under some, and the representative note', () => {
+test('recent work: the photographs as a mosaic, all at once, a caption under each', () => {
   // 26 October 2026 (the user: the slideshow's progress, pause and arrows "seems old and not modern"):
   // every photograph is on the page together, in the data's order; nothing moves by itself, so there
   // is nothing to pause and nothing to step through.
@@ -57,11 +40,10 @@ test('recent work: the photographs as a mosaic, all at once, a story under some,
   assert.equal($('#recent .tile-photo .tile-caption').length, G.slides.filter((s) => !s.title).length);
   assert.equal($('#recent .tile-pic .tile-caption, #recent .tile-pic .tile-words').length, 0, 'words under the photograph, never over it');
   $('#recent .tile-words a').each((i, a) => assert.ok($(a).attr('href')));
-  assert.ok(G.slides[0].title, 'the feature tells a story');
+  assert.equal(G.slides.filter((s) => s.title || s.body).length, 0, 'captions only (28 December 2026)');
   assert.equal($('#recent [data-gallery], #recent [aria-roledescription="slide"], #recent [data-gallery-dot]').length, 0, 'no slideshow and no controls');
   // In sets of six (many more photographs are to come): slot by place in the set, every other set
-  // mirrored; a short last set an even row. Since 12 December 2026 the six stand-ins and one whole
-  // set of the client's own photographs.
+  // mirrored; a short last set an even row.
   const full = Math.floor(G.slides.length / 6) * 6;
   assert.deepEqual(tiles.map((i, t) => (t.attribs.class.match(/slot-[\w]+/) || [''])[0]).get(), G.slides.map((s, i) => (i < full ? `slot-${(i % 6) + 1}` : 'slot-tail')));
   assert.deepEqual(tiles.map((i, t) => $(t).hasClass('is-mirror')).get(), G.slides.map((s, i) => i < full && Math.floor(i / 6) % 2 === 1));
@@ -97,32 +79,28 @@ test('recent work: the photographs as a mosaic, all at once, a story under some,
   assert.match(readFileSync('src/css/site.css', 'utf8'), /html\.mosaic-pending \.mosaic \.tile-pic \{[^}]*animation: mosaic-fallback/);
 });
 
-// 12 December 2026 (the user: "Keep the current our work pictures first and also add any relevant
-// images. You do not need to add all the images."): a careful choice of the client's own photographs
-// after the six that were there: one whole set of six (the controller's ruling: quality over count),
-// five from ESTIC 2026 led by the Prime Minister's visit, and the GANSID stand; each captioned with an
-// event, a place and a year read from the photographs themselves. No one is named. Twelve tiles in
-// all, so nothing waits behind "Show more photographs".
-test('the client\'s own photographs follow the six that were there, as one whole set', () => {
+// 28 December 2026 (the user: the page "should highlight the images and visuals related to our work"):
+// the company's own photographs first, three whole sets of six; the six stand-ins after them, behind
+// "Show more photographs". Captions give an event, a place or a date read from the photographs. No one
+// is named, and no patient is shown.
+test('the company\'s own photographs come first, three whole sets; the stand-ins wait behind "Show more"', () => {
   const { slides } = JSON.parse(readFileSync('src/site/_data/gallery.json', 'utf8'));
-  assert.deepEqual(slides.slice(0, 6).map((s) => s.image), ['gallery-camp', 'gallery-lab', 'gallery-plate', 'gallery-newborn', 'gallery-village', 'gallery-training']);
-  const own = slides.slice(6);
-  assert.equal(own.length, 6);
-  assert.equal(own[0].image, 'work-estic-1', 'the Prime Minister\'s visit leads the set');
-  for (const s of own) {
-    assert.match(s.image, /^work-(estic|gansid)-\d+$/);
-    assert.ok(s.alt.length > 30);
-    assert.doesNotMatch(`${s.caption || ''} ${s.title || ''}`, /Modi|Chandak/);
-    assert.match(s.caption || s.kind, /20\d\d/);
+  assert.equal(slides.length, 24);
+  assert.ok(slides.slice(0, 18).every((s) => s.image.startsWith('work-')));
+  assert.ok(slides.slice(18).every((s) => s.image.startsWith('gallery-')));
+  assert.equal(slides[0].image, 'work-hero-estic', 'the Prime Minister\'s visit leads');
+  assert.equal(new Set(slides.map((s) => s.image)).size, 24, 'no photograph twice');
+  for (const s of slides) {
+    assert.ok(s.alt.length > 30, s.image);
+    assert.ok(s.caption && s.caption.split(' ').length <= 8, s.image);
+    assert.doesNotMatch(s.caption, /Modi|Chandak/);
   }
-  assert.equal($('#recent [data-mosaic-tile]').length, 12);
-  assert.equal($('#recent [data-mosaic-more]').length, 0, 'no "Show more" with nothing to show');
   assert.equal($('#recent .slot-tail').length, 0, 'no short last set');
 });
 
 test('the field map: every worked state drawn and pinned, a chip and a panel for each, in the page without script', () => {
   const states = [...new Set(SITES.map((s) => s.state))];
-  assert.equal(text('#field .lead'), 'Fifteen sites in nine states and Delhi, concentrated in the sickle cell and thalassaemia belt of central and western India, where the need is greatest.');
+  assert.equal(text('#field .lead'), 'Fifteen sites in nine states and Delhi, where the need is greatest.');
   assert.equal($('#field path.fm-state.is-worked').length, states.length);
   assert.equal($('#field [data-fm-pin]').length, states.length + 1, 'and Odisha, the field account');
   assert.equal($('#field [data-fm-pick]').length, states.length + 1);
@@ -133,7 +111,7 @@ test('the field map: every worked state drawn and pinned, a chip and a panel for
   assert.equal(total, SITES.length);
   assert.equal($('#field [data-fm-panel]:not([hidden])').length, states.length + 1, 'every panel shows without script');
   assert.ok($('#fm-panel-MP a[href="#a-diagnosis-at-three"]').length, 'an account links from its state');
-  assert.match(text('#field .sites-thanks'), /^Source: Lightening Lives field records, 15 sites in 9 states and Delhi\./);
+  assert.equal(text('#field .sites-thanks'), 'We thank the participating individuals, clinicians and frontline health workers at every site.');
 });
 
 test('Odisha: a field account, selectable, marked apart, with no site count and not in the totals', () => {
@@ -149,37 +127,23 @@ test('Odisha: a field account, selectable, marked apart, with no site count and 
   assert.deepEqual($('#field .fieldmap-key li').map((i, l) => text(l)).get(), ['Screening sites', 'Field account']);
 });
 
-test('three accounts from the field, each by its state, with what it led to in sight', () => {
-  assert.equal(text('#field #accounts'), 'From the field: when molecular diagnosis reaches the last mile');
-  assert.equal(text('#field .field-note'), 'Three accounts from our work with partner institutions, NGOs and government programmes. Identifying details have been left out to protect families.');
+test('three accounts from the field, each by its state, opening in place', () => {
+  assert.equal(text('#field #accounts'), 'Three Accounts from the Field');
   const stories = $('#field .field-story');
   assert.deepEqual(stories.map((i, s) => $(s).attr('id')).get(), ['a-diagnosis-at-three', 'two-carriers-one-plan', 'what-had-been-called-fate']);
-  assert.deepEqual(stories.map((i, s) => text($(s).find('h4'))).get(), ['A diagnosis at three, ending the poor-nutrition myth', 'Two carriers, one plan', 'Replacing fate with informed prevention']);
+  assert.deepEqual(stories.map((i, s) => text($(s).find('h4'))).get(), ['A Diagnosis at Three, Ending the Poor-Nutrition Myth', 'Two Carriers, One Plan', 'Replacing Fate with Informed Prevention']);
   assert.deepEqual(stories.map((i, s) => $(s).find('.field-impact li').length).get(), [3, 2, 2]);
-  assert.equal($('#field details').length, 0, 'nothing to open');
+  assert.equal($('#field .field-story details.field-more:not([open])').length, 3);
+  assert.equal(text($(stories[0]).find('summary')), 'Read the Account');
   assert.equal(text($(stories[0]).find('.field-impact li').first()), 'Ended the search for a diagnosis, and treatments that could not help.');
 });
 
-test('conferences, publications and media: the poster, the patents, the channel, in one section', () => {
-  assert.equal(text('#media h2'), 'Conferences, publications and media. Where we have presented.');
-  assert.equal(text('#media .lead'), 'Our patents, our poster to the haematology community, and talks and films from our work.');
-  assert.equal($('#media #patents li').length, 3);
-  assert.equal(text('#media .patents-line'), 'Protecting the direct dried blood spot amplification chemistry behind our tests.');
-  assert.equal($('#media .media-poster').attr('href'), '/assets/img/work-fullposter-v9-1920.webp');
-  assert.equal(text('#media .media-body > p'), 'How LitLife™ meets the WHO REASSURED criteria, the six-step dried blood spot workflow, a comparison with HPLC and point-of-care tests, our hub-and-spoke model and field results from 15 sites.');
-  assert.equal(text('#media .media-act .btn'), 'See the full poster');
-  const yt = $('#media a[href="https://www.youtube.com/@LighteningLivesLLP"]');
-  assert.equal(yt.length, 1);
-  assert.equal(text(yt.find('small')), 'Talks by Dr. Giriraj Ratan Chandak, laboratory demonstrations of the LitLife™ workflow, and films from our screening camps.');
-  assert.equal($('#publications').length, 0);
-});
-
 test('the closing: programmes and CSR in the form, laboratories as the second door', () => {
-  assert.equal(text('.closing h2'), 'Want to run a screening programme like these?');
+  assert.equal(text('.closing h2'), 'Want to Run a Screening Programme Like These?');
   assert.equal(text('.closing .lead'), 'Tell us the community, the condition and the institution you work with. We help design, run and monitor it.');
-  assert.equal(text('.closing .btn-solid'), 'Talk to us about programmes and CSR');
+  assert.equal(text('.closing .btn-solid'), 'Talk to Us About Programmes and CSR');
   assert.equal($('.closing .btn-solid').attr('data-enquire'), 'programme');
-  assert.equal(text('.closing .btn-line'), 'Partner with us: labs and hospitals');
+  assert.equal(text('.closing .btn-line'), 'Partner with Us: Labs and Hospitals');
 });
 
 test('places by state (R2): no town in the words; nothing unconfirmed renders', () => {

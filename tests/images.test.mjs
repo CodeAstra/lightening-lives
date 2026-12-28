@@ -77,6 +77,11 @@ test('the company\'s own pictures are written at their true widths, never upscal
   for (const { file, base } of own()) {
     const { width } = (await sharp(file).metadata()).autoOrient;
     const widths = ownWidths(width);
+    // The home opening's photographs have one more width, 2560, where the master is that wide (21
+    // December 2026: they are shown past 1920 px on a large monitor or a television).
+    if (/^work-hero-/.test(base) && width >= 2560) widths.push(2560);
+    // And one narrower than 1920 is written at its own width too (28 December 2026).
+    if (/^work-hero-/.test(base) && width < 1920 && !widths.includes(width)) widths.push(width);
     assert.deepEqual(images()[base]?.widths, widths, `images.json for ${base}`);
     for (const w of widths) {
       const out = `src/assets/img/${base}-${w}.webp`;
@@ -102,10 +107,11 @@ test('the company\'s own pictures are written at their true widths, never upscal
 // exception to "never upscaled".
 // Since the slides (12 December 2026) all three are 16:9, one frame: the Startup Conclave the five
 // people at the award (576x324 of the original, the Prime Minister's portrait on the screen left out),
-// 2x; the ATC the three people and the trophy, to the waist (592x333: the final review of the same day
-// cut it above the backdrop's address lines, which named a town), 2x; ESTIC as made.
+// 2x; the ATC the three people and the trophy, to the waist (832x468 since 28 December 2026, still cut
+// above the backdrop's address lines, which name a town), 2x; ESTIC as made.
 test('the hero photographs are enhanced masters of the client\'s own, all 16:9', async () => {
-  const want = { 'work-hero-estic': [2400, 1350], 'work-hero-startup': [1152, 648], 'work-hero-atc': [1184, 666] };
+  // 21 December 2026: ESTIC is a kept master, enlarged 4x with Upscayl on this machine, every face put back from the plain enlargement (scripts/enhance.mjs, "Kept masters").
+  const want = { 'work-hero-estic': [3200, 1800], 'work-hero-startup': [1152, 648], 'work-hero-atc': [1664, 936] };
   for (const [name, [w, h]] of Object.entries(want)) {
     const meta = await sharp(`src/images-src/${name}.jpg`).metadata();
     assert.deepEqual([meta.width, meta.height], [w, h], name);
@@ -118,13 +124,13 @@ test('the hero photographs are enhanced masters of the client\'s own, all 16:9',
 // no other: no master without a slide, no slide without a master.
 test('the mosaic\'s masters of the client\'s photographs are crops, never enlarged', async () => {
   const { JOBS } = await import('../scripts/enhance.mjs');
-  // Every job but the home hero's three is the mosaic's, and today those are ESTIC 2026's and the
-  // GANSID stand's (the field, TWAS and NASCO pictures were left out). Any other event's master
+  // Every job but the home hero's three is the mosaic's (fifteen since 28 December 2026: ESTIC, GANSID,
+  // the thalassaemia conclave, TWAS, a camp and the SMA session). Any other event's master
   // (work-<event>-<n>.jpg, whatever the event) or job is caught here, not passed over; the company's
   // other work- pictures (the poster, the method's) are not named that way.
   const mosaic = JOBS.filter((j) => !j.to.startsWith('work-hero-'));
-  assert.equal(mosaic.length, 6);
-  for (const job of mosaic) assert.match(job.to, /^work-(estic|gansid)-\d+$/);
+  assert.equal(mosaic.length, 15);
+  for (const job of mosaic) assert.match(job.to, /^work-(estic|gansid|atc|twas|camp|sma)-\d+$/);
   const shown = JSON.parse(readFileSync('src/site/_data/gallery.json', 'utf8')).slides.map((s) => s.image).filter((n) => /^work-(?!hero-)[a-z]+-\d+$/.test(n));
   assert.deepEqual(mosaic.map((j) => j.to).sort(), [...shown].sort());
   const masters = readdirSync('src/images-src').filter((f) => /^work-(?!hero-)[a-z]+-\d+\.jpg$/.test(f)).map((f) => f.replace(/\.jpg$/, ''));
@@ -215,11 +221,11 @@ test('every placed photograph comes through the picture include: every width, si
   }
 });
 
-test('the home page shows one place photograph, for the field programmes, named by its state', () => {
+test('the home page\'s latest work: a sample being taken, our stand, a gel in the laboratory', () => {
   const $ = load('/');
   const pics = $('#map .work-card img').map((i, img) => baseOf(img.attribs.src)).get();
-  assert.deepEqual(pics, ['place-nandurbar', 'work-poster-v9']);
-  assert.equal($('#map .work-card img').first().attr('alt'), 'A monsoon-green gorge in Maharashtra.');
+  assert.deepEqual(pics, ['method-fingerprick', 'work-estic-4', 'lab-gel']);
+  $('#map .work-card img').each((i, img) => assert.ok(img.attribs.alt.length > 20, baseOf(img.attribs.src)));
 });
 
 test('the credits: none in any footer; every photograph and the map by others credited on Terms (25 October 2026)', () => {

@@ -1,11 +1,12 @@
 {#- The LitLife™ gel, drawn (26 October 2026: the user found the 3D one did not serve the purpose):
     the poster's read-out in HTML and CSS, the size marker, a patient, an unaffected sample, a carrier
     and the no-DNA control, with the key that lights each sample's lane (main.js, initGel; motion.js
-    runs the bands once). Shared by the home page's Innovate and Technology's step 6 (client review,
-    5 November 2026: "It is not clear. Important to use clear picture"). Call it inside a
+    runs the bands once). Shared by Sickle cell anaemia's read-out (the home page's Innovate until 28
+    December 2026) and Technology's step 6 (client review, 5 November 2026: "It is not clear.
+    Important to use clear picture"). Call it inside a
     <figure class="gel" data-gel>, one per page. -#}
 {%- macro gelDrawing() -%}
-  <div class="gel-slab" role="img" aria-label="Illustration of a LitLife™ gel, after our conference poster: a size marker, then a patient, an unaffected sample and a carrier, each with its own pattern of bands, and an empty no-DNA control.">
+  <div class="gel-slab" role="img" aria-label="Illustration of a LitLife™ gel: a size marker, then a patient, an unaffected sample and a carrier, each with its own pattern of bands, and an empty no-DNA control.">
     {%- set lanes = [
       { name: "Marker", kind: "marker", bands: [17.7, 24.6, 30, 35.8, 42.5, 48.3, 54.2, 61.3, 67.3, 73.8, 80.6, 94.2], heavy: [42.5, 67.3] },
       { name: "Patient", bands: [48.5, 80] },

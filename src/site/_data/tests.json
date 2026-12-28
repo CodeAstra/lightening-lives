@@ -33,17 +33,19 @@
   },
   {
     "family": "Haemoglobinopathy",
-    "name": "HbD testing",
-    "for": "The HbD variant",
+    "name": "LitLife™-HbD",
+    "for": "Diagnosis of haemoglobin D",
     "status": "Available",
-    "page": "5.5"
+    "page": "5.5",
+    "sample": "Dried blood spot"
   },
   {
     "family": "Haemoglobinopathy",
-    "name": "HbE testing",
-    "for": "The HbE variant",
+    "name": "LitLife™-HbE",
+    "for": "Diagnosis of haemoglobin E",
     "status": "Available",
-    "page": "5.5"
+    "page": "5.5",
+    "sample": "Dried blood spot"
   },
   {
     "family": "Musculopathy",
@@ -55,9 +57,11 @@
   },
   {
     "family": "Musculopathy",
-    "for": "Duchenne muscular dystrophy",
-    "status": "Solution exists",
-    "page": "5.7"
+    "for": "Diagnosis of Duchenne muscular dystrophy",
+    "status": "Available",
+    "page": "5.7",
+    "name": "LitLife™-DMD",
+    "sample": "Dried blood spot"
   },
   {
     "family": "Musculopathy",

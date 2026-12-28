@@ -1,17 +1,121 @@
 {
-  "_note": "Our work's photographs (since 26 October 2026 a mosaic; our-work.njk). The order here is the order read and seen, in sets of six: the first of a set is its feature (best a wide photograph, and best a story), the next two stand beside it, the next three make a row under them; every other set is mirrored, and a last set short of six is one even row. The first twelve show at once; the rest come a set at a time with 'Show more photographs'. Every photograph opens large in the viewer. To add one: put the original (jpg or png, at most 2400 px on its long side) in src/images-src, named work-<name> if it is the company's own (it needs no credit) or gallery-<name> for a stand-in (give it a row in src/assets/img/CREDITS.md); run npm run images; then add a slide here. A slide is { image, alt, caption, icon } or, to tell a story, { image, alt, kind, icon, title, body, link: { text, href } }; title, body and link are each optional. A slide may add position (CSS object-position, e.g. \"50% 0%\") where its slot would crop a face; check every screen. The client's own photographs (since 12 December 2026, from scripts/enhance.mjs) are captioned with an event or a kind of work, a place (a state for field work) and a year, as read from the photographs, and name no one: one set of six, five from ESTIC 2026 and the GANSID stand (fewer and good rather than a padded set). The three photographs in a row under a feature share one height only when their captions take one line each: from 64rem a row's captions fit one line at 1024 px (about 25 characters in the narrow middle tile, 35 either side), so a short caption may leave the place to its neighbours (12 December 2026: 'Visitors, ESTIC 2026'). Captions name a kind of work, never claim a stand-in photograph is the company's.",
+  "_note": "Our work's photographs (since 26 October 2026 a mosaic; our-work.njk). The order here is the order read and seen, in sets of six: the first of a set is its feature (best a wide photograph, and best a story), the next two stand beside it, the next three make a row under them; every other set is mirrored, and a last set short of six is one even row. The first twelve show at once; the rest come a set at a time with 'Show more photographs'. Every photograph opens large in the viewer. To add one: put the original (jpg or png, at most 2400 px on its long side) in src/images-src, named work-<name> if it is the company's own (it needs no credit) or gallery-<name> for a stand-in (give it a row in src/assets/img/CREDITS.md); run npm run images; then add a slide here. A slide is { image, alt, caption, icon } or, to tell a story, { image, alt, kind, icon, title, body, link: { text, href } }; title, body and link are each optional. A slide may add position (CSS object-position, e.g. \"50% 0%\") where its slot would crop a face; check every screen. Since 28 December 2026 (the user: the page 'should highlight the images and visuals related to our work') the company's own photographs come first, in three sets of six, and the six stand-ins last; every slide is a photograph with a short caption, no story under it. The company's own (from scripts/enhance.mjs) are captioned with an event or a kind of work, a place (a state for field work) and a year, as read from the photographs, and name no one; none shows a patient or a child who can be recognised. The three in a row under a feature share one height only when their captions take one line each (about 25 characters in the narrow middle tile, 35 either side). Captions name a kind of work, never claim a stand-in photograph is the company's.",
   "slides": [
+    {
+      "image": "work-hero-estic",
+      "alt": "The Prime Minister at the Lightening Lives stand at ESTIC 2026, talking with the company's founder across a table of test kits.",
+      "caption": "ESTIC 2026, New Delhi",
+      "icon": "presentation"
+    },
+    {
+      "image": "work-camp-1",
+      "alt": "The company's founder and a member of the team speak at a World Sickle Cell Day camp, three people seated at the table beside them.",
+      "caption": "World Sickle Cell Day camp, Telangana",
+      "icon": "users"
+    },
+    {
+      "image": "work-sma-2",
+      "alt": "A member of the team in gloves prepares dried blood spot cards at a table while a colleague writes up the records.",
+      "caption": "Taking samples, July 2026",
+      "icon": "droplet"
+    },
+    {
+      "image": "work-estic-7",
+      "alt": "The company's founder explains the tests to a group of visitors, five test kits on the table in front of them.",
+      "caption": "The tests explained, ESTIC 2026",
+      "icon": "users"
+    },
+    {
+      "image": "work-gansid-2",
+      "alt": "Test kits for alpha thalassaemia, sickle-beta thalassaemia, beta thalassaemia and sickle cell anaemia on a table, beside a card punch, a lancet and a swab.",
+      "caption": "Our tests on show",
+      "icon": "package"
+    },
+    {
+      "image": "work-hero-startup",
+      "alt": "Five people on a stage behind a bank of flowers, the three in the middle holding an award, at the Startup Conclave, Hyderabad.",
+      "caption": "Startup Conclave, Hyderabad, 2025",
+      "icon": "award"
+    },
+    {
+      "image": "work-sma-1",
+      "alt": "Six people stand together, three of them holding printed sheets about spinal muscular atrophy.",
+      "caption": "SMA awareness session, July 2026",
+      "icon": "megaphone"
+    },
+    {
+      "image": "work-hero-atc",
+      "alt": "Two women in saris and a man in a black waistcoat hold a trophy together on the stage of the Asian Thalassaemia Conclave 2026.",
+      "caption": "Asian Thalassaemia Conclave 2026",
+      "icon": "award"
+    },
+    {
+      "image": "work-gansid-1",
+      "alt": "Four people at stand S10 under its Lightening Lives sign, beside a banner reading 'One Drop of Blood, Unlimited Genetic Diagnoses', at the GANSID Congress 2026.",
+      "caption": "GANSID Congress 2026, Hyderabad",
+      "icon": "presentation"
+    },
+    {
+      "image": "work-estic-4",
+      "alt": "A member of the team explains the tests to four visitors leaning over the table of kits at ESTIC 2026.",
+      "caption": "Visitors at our stand, ESTIC 2026",
+      "icon": "users"
+    },
+    {
+      "image": "work-gansid-4",
+      "alt": "The company's founder points out the poster on the wall to four delegates at the GANSID Congress 2026.",
+      "caption": "Our poster, GANSID 2026",
+      "icon": "presentation"
+    },
+    {
+      "image": "work-estic-6",
+      "alt": "The Lightening Lives team together behind the table of test kits at the company's stand at ESTIC 2026.",
+      "caption": "The team, ESTIC 2026",
+      "icon": "users"
+    },
+    {
+      "image": "work-gansid-3",
+      "alt": "The company's founder talks with a group of delegates beside the stand at the GANSID Congress 2026.",
+      "caption": "With delegates, GANSID Congress 2026",
+      "icon": "users"
+    },
+    {
+      "image": "work-atc-1",
+      "alt": "The company's founder speaks from the lectern at the Asian Thalassaemia Conclave 2026.",
+      "caption": "Speaking at the Asian Thalassaemia Conclave",
+      "icon": "megaphone"
+    },
+    {
+      "image": "work-twas-1",
+      "alt": "The delegates of the TWAS General Conference in Brazil in 2025, in rows on the stage.",
+      "caption": "TWAS General Conference, Brazil, 2025",
+      "icon": "globe"
+    },
+    {
+      "image": "work-estic-3",
+      "alt": "A member of the team shows two visitors a printed sheet at the stand, the test kits laid out on the table in front of them.",
+      "caption": "Reading the test sheet, ESTIC 2026",
+      "icon": "users",
+      "position": "65% 0%"
+    },
+    {
+      "image": "work-estic-1",
+      "alt": "The Prime Minister at the Lightening Lives stand at ESTIC 2026, looking down at the test kits on the table as the company's founder points to them.",
+      "caption": "ESTIC 2026, New Delhi",
+      "icon": "presentation",
+      "position": "50% 20%"
+    },
+    {
+      "image": "work-estic-2",
+      "alt": "Four people in front of the Lightening Lives stand at ESTIC 2026, its frontage reading 'A Drop of Blood Today, A Disease-Free Tomorrow'.",
+      "caption": "Our stand, ESTIC 2026",
+      "icon": "presentation"
+    },
     {
       "image": "gallery-camp",
       "alt": "Women in saris and face masks queueing indoors at a village health camp.",
-      "kind": "In the community",
-      "icon": "users",
-      "title": "Screening and awareness camps",
-      "body": "A camp both explains and tests: the condition, how it is passed on, and a dried blood spot from everyone who comes.",
-      "link": {
-        "text": "For programmes",
-        "href": "/partner-with-us/#programmes"
-      }
+      "caption": "Screening and awareness camps",
+      "icon": "users"
     },
     {
       "image": "gallery-lab",
@@ -28,70 +132,20 @@
     {
       "image": "gallery-newborn",
       "alt": "A newborn's feet cradled in an adult's hands.",
-      "kind": "Newborn screening",
-      "icon": "baby",
-      "title": "Screening from birth",
-      "body": "Newborn screening for sickle cell anaemia in Rajasthan and Maharashtra, from a spot of blood on a card.",
-      "link": {
-        "text": "Sickle cell anaemia",
-        "href": "/solutions/sickle-cell-anaemia/"
-      }
+      "caption": "Newborn screening",
+      "icon": "baby"
     },
     {
       "image": "gallery-village",
       "alt": "A village among dense trees at sunset, seen from above.",
-      "caption": "Where screening has to reach",
+      "caption": "Where we screen",
       "icon": "map-pin"
     },
     {
       "image": "gallery-training",
       "alt": "A full lecture room facing a projector screen at a medical college.",
-      "kind": "Training",
-      "icon": "graduation-cap",
-      "title": "Training the people who run the tests",
-      "body": "Hands-on workshops for laboratory staff and health workers, so a laboratory can run LitLife™ itself.",
-      "link": {
-        "text": "For laboratories",
-        "href": "/partner-with-us/#laboratories"
-      }
-    },
-    {
-      "image": "work-estic-1",
-      "alt": "The Prime Minister at the Lightening Lives stand at ESTIC 2026, looking down at the test kits on the table as the company's founder points to them.",
-      "caption": "ESTIC 2026, New Delhi",
-      "icon": "presentation",
-      "position": "50% 20%"
-    },
-    {
-      "image": "work-estic-2",
-      "alt": "Four people in front of the Lightening Lives stand at ESTIC 2026, its frontage reading 'A Drop of Blood Today, A Disease-Free Tomorrow'.",
-      "caption": "Our stand, ESTIC 2026, New Delhi",
-      "icon": "presentation"
-    },
-    {
-      "image": "work-estic-6",
-      "alt": "The Lightening Lives team together behind the table of test kits at the company's stand at ESTIC 2026.",
-      "caption": "The team, ESTIC 2026, New Delhi",
-      "icon": "users"
-    },
-    {
-      "image": "work-gansid-1",
-      "alt": "Four people at stand S10 under its Lightening Lives sign, beside a banner reading 'One Drop of Blood, Unlimited Genetic Diagnoses', at the GANSID Congress 2026.",
-      "caption": "GANSID Congress 2026, Hyderabad",
-      "icon": "presentation"
-    },
-    {
-      "image": "work-estic-3",
-      "alt": "A member of the team shows two visitors a printed sheet at the stand, the test kits laid out on the table in front of them.",
-      "caption": "Visitors, ESTIC 2026",
-      "icon": "users",
-      "position": "65% 0%"
-    },
-    {
-      "image": "work-estic-4",
-      "alt": "A member of the team explains the tests to four visitors leaning over the table of kits at ESTIC 2026.",
-      "caption": "The tests explained, ESTIC 2026, New Delhi",
-      "icon": "users"
+      "caption": "Training laboratory staff",
+      "icon": "graduation-cap"
     }
   ]
 }

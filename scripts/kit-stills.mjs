@@ -1,9 +1,8 @@
-// Captures each kit's 3D box at rest (src/js/kits/viewer.js) as the box picture the kit cards show
-// (since 5 November 2026 Solutions shows that picture only; see the check below): src/images-src/box-render-<kit>.png; and the same box cut to
+// Captures each kit's 3D box at rest (src/js/kits/viewer.js) as the box picture the kit cards show: src/images-src/box-render-<kit>.png; and the same box cut to
 // its own edges and shadow for the opening's lineup: src/images-src/box-lineup-<kit>.png.
 //   npm run build && node scripts/serve.mjs 8090 & npm run kit-stills     (needs agent-browser)
 import { execFileSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,19 +18,31 @@ const run = (js) => {
   try { return JSON.parse(out); } catch { return out; }
 };
 
+// Solutions shows pictures, not the 3D stages (client review, 5 November 2026), so the stages are put on
+// the page here, from kits.json, and the viewer's own bundle draws them. A second argument names the
+// kits to take (hbe,hbd,dmd); without it, all of them.
+const all = JSON.parse(readFileSync(path.join(root, 'src/site/_data/kits.json'), 'utf8')).families.flatMap((f) => f.kits.map((k) => k.model));
+const only = process.argv[3]?.split(',');
+const models = all.filter((m) => !only || only.includes(m.kit));
+
 browser('set', 'viewport', '1440', '900');
 browser('open', `${site}solutions/?kit-stills=${Date.now()}`);
-// Bring every stage into view so each draws, then wait for all five.
+run(`(() => {
+  const main = document.querySelector('main');
+  main.replaceChildren(...${JSON.stringify(models)}.map((m) => { const s = document.createElement('div'); s.dataset.kit3d = JSON.stringify(m); s.style.cssText = 'width:600px;height:480px'; return s; }));
+  const viewer = document.createElement('script'); viewer.type = 'module'; viewer.src = '/assets/js/site-kits.js'; document.body.append(viewer);
+  return 1;
+})()`);
+browser('wait', '1500');
+// Bring every stage into view so each draws, then wait for all of them.
 run(`(async () => { for (const s of document.querySelectorAll('[data-kit3d]')) { s.scrollIntoView({ block: 'center' }); await new Promise((r) => setTimeout(r, 600)); } return 1; })().then(String)`);
 for (let i = 0; i < 40; i += 1) {
-  if (Number(run(`Object.keys(window.llKits || {}).length`)) === 5) break;
+  if (Number(run(`Object.keys(window.llKits || {}).length`)) === models.length) break;
   browser('wait', '300');
 }
 const kits = run(`Object.keys(window.llKits || {})`);
-// Since the client review (5 November 2026) Solutions shows datasheet cards, not the 3D stages, so this
-// page may have no boxes to draw. Say so and stop, instead of writing nothing and reporting success.
-if (kits.length !== 5) {
-  console.error(`kit-stills: found ${kits.length} of 5 kits drawing at ${site}solutions/. Solutions no longer shows the 3D boxes ([data-kit3d] and site-kits.js); render them on a page of their own before taking stills. Nothing was written.`);
+if (!models.length || kits.length !== models.length) {
+  console.error(`kit-stills: drew ${kits.length} of ${models.length} kits. Nothing was written.`);
   browser('close');
   process.exit(1);
 }

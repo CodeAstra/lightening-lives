@@ -1,33 +1,24 @@
 ---
-name: "About Us"
+name: "About us"
 title: "Genetic diagnostics company in Hyderabad | Lightening Lives"
 description: "Lightening Lives LLP develops REASSURED genetic tests. Founded by Dr. Giriraj Ratan Chandak, formerly Chief Scientist at CSIR-CCMB, and Nidhi Chandak."
-label: About
-kicker: "About Lightening Lives LLP"
-openingStacked: true
-h1: 'The scientists, clinicians and mission <span class="h-mark">behind the tests.</span>'
-lead: "Lightening Lives is a Hyderabad-based healthcare technology company, developing REASSURED genetic tests and healthcare solutions for rare genetic disorders, with a focus on haemoglobinopathies and musculopathies."
-leadLine: "Established in September 2023, on the principle that every life matters."
-proof:
-  - { icon: "microscope", text: "25+ years of research in human genetics" }
-  - { icon: "landmark", text: "Made in India, on CSIR-CCMB know-how" }
-  - { icon: "badge-check", text: "ICMR approved" }
-  - { icon: "award", text: "Patents granted in India and Japan" }
+label: About us
+ownOpening: true
+h1: 'The people <span class="h-mark">behind Lightening Lives.</span>'
 closing:
   h2: 'Work with us. <span class="h-mark">Most of our impact begins as a collaboration.</span>'
   body: "Tell us the condition you need to test for, your institution type, and where the testing will happen."
   solid: { text: "Partner with us", href: "/partner-with-us/" }
   line: { text: "Contact our team", href: "/contact/" }
 ---
-{#- About (content file 5.8; people first since 25 October 2026; since the client review of 27 October
-    2026, plan 2026-11-05 Task 7): the stacked opening with the company's introduction; THE FOUNDERS,
-    two blocks each with a portrait of its own (stand-in crops of the founders' photograph until the
-    client sends single portraits); the leadership; the team in its two groups; the patron and the
-    advisory board, each with what they bring on the card; the mission; the company at a glance. A bio
-    is never on the page itself: a card with one opens it in a side panel, a native popover (the browser
-    opens and closes it, no script; Escape or a click outside closes it). A person without an approved
-    bio has a card that does not open. Each person keeps their slug as an anchor, which the old team
-    addresses forward to. No Mr., Mrs. or Ms. before a name (Dr. and Prof. stay). -#}
+{#- About (content file 5.8). No opening since 28 December 2026 (the user: it "feels redundant"): the page
+    starts with the founders, its own heading kept for screen readers and the preview card, and no
+    patents are mentioned on it. Then the team, finance and operations first; the patron and the
+    advisory board; the mission; the company at a glance. A bio is never on the page itself: a card
+    with one opens it in a side panel, a native popover (the browser opens and closes it, no script;
+    Escape or a click outside closes it). The team's bios are the live site's, in full (the user, the
+    same day). Each person keeps their slug as an anchor, which the old team addresses forward to. No
+    Mr., Mrs. or Ms. before a name (Dr. and Prof. stay). -#}
 {%- from "picture.njk" import picture with context %}
 
 {#- A person's bio in its side panel. -#}
@@ -73,7 +64,8 @@ closing:
   <!-- 1. The founders: one after the other, each a row with its own portrait -->
   <section id="founders" class="section on-mist founders-band" aria-labelledby="founders-h">
     <div class="wrap">
-      <h2 id="founders-h" class="founders-h">The founders</h2>
+      <h1 class="sr-only">{{ h1 | striptags }}</h1>
+      <h2 id="founders-h" class="h2">The founders</h2>
       <div class="founders">
         {%- for p in team.founders %}
         {%- set story = "His story" if loop.first else "Her story" %}
@@ -89,9 +81,9 @@ closing:
           </div>
           {%- if loop.first %}
           <ul class="founder-record">
-            <li><img src="/assets/logo/partners/logo-ccmb.webp" alt="" width="282" height="345" loading="lazy" decoding="async"><span><b>Former Mission Director and Chief Scientist</b>CSIR-Sickle Cell Anaemia Mission, CSIR-CCMB, Hyderabad</span></li>
-            <li>{% icon "graduation-cap" %}<span><b>Former Director</b>CDFD, Hyderabad, founding faculty</span></li>
-            <li>{% icon "award" %}<span><b>Sir J.C. Bose National Fellow</b>Government of India</span></li>
+            <li><img src="/assets/logo/partners/logo-ccmb.webp" alt="" width="282" height="345" loading="lazy" decoding="async"><span><b>Former Chief Scientist and Mission Director</b>CSIR-Sickle Cell Anaemia Mission, CSIR-CCMB, Hyderabad</span></li>
+            <li>{% icon "graduation-cap" %}<span><b>Former Director</b>Founding Faculty, BRICK-CDFD, Hyderabad</span></li>
+            <li>{% icon "award" %}<span><b>Sir J.C. Bose National Fellow</b>ANRF, Government of India</span></li>
             <li>{% icon "users" %}<span><b>Fellow of the four Indian national science academies</b>Indian National Science Academy, Indian Academy of Sciences, National Academy of Sciences, India, and National Academy of Medical Sciences; and The World Academy of Sciences</span></li>
           </ul>
           {%- endif %}
@@ -102,32 +94,19 @@ closing:
     </div>
   </section>
 
-  <!-- 2. The leadership -->
-  <section id="leadership" class="section bg-paper" aria-labelledby="leadership-h">
+  <!-- 2. The team -->
+  <section id="team" class="section bg-paper" aria-labelledby="team-h">
     <div class="wrap">
-      <h2 id="leadership-h" class="h2">The leadership. <span class="h-mark">Strategy, finance and operations.</span></h2>
-      <ul class="tgrid is-lead mt-10">
-        {%- for p in team.leadership %}{{ card(p, "(min-width: 40rem) 11rem, 36vw") }}{% endfor %}
+      <h2 id="team-h" class="h2">Our team. <span class="h-mark">The people behind Lightening Lives.</span></h2>
+      {#- One grid, no categories (the user, 5 November 2026), in the data's order. #}
+      <ul class="tgrid is-team mt-10" style="--n: {{ team.team | length }}">
+        {%- for p in team.team %}{{ card(p, "(min-width: 72rem) 14rem, (min-width: 48rem) 30vw, 5.5rem") }}{% endfor %}
       </ul>
     </div>
   </section>
 
-  <!-- 3. The team, in its groups -->
-  <section id="team" class="section" aria-labelledby="team-h">
-    <div class="wrap">
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <h2 id="team-h" class="h2 lg:col-span-7">The team. <span class="h-mark">Behind our tests and programmes.</span></h2>
-        <p class="lead lg:col-span-5">Molecular scientists, laboratory specialists and operations staff, working together in Hyderabad.</p>
-      </div>
-      {#- One grid, no categories (the user, 5 November 2026); the scientists first, as the data groups them. #}
-      <ul class="tgrid is-team mt-12" style="--n: {{ team.team | length }}">
-        {%- for g in team.groups %}{% for p in team.team %}{% if p.group == g.id %}{{ card(p, "(min-width: 72rem) 14rem, (min-width: 48rem) 19vw, 5.5rem") }}{% endif %}{% endfor %}{% endfor %}
-      </ul>
-    </div>
-  </section>
-
-  <!-- 4. The patron and the advisory board -->
-  <section id="advisers" class="section bg-paper" aria-labelledby="advisers-h">
+  <!-- 3. The patron and the advisory board -->
+  <section id="advisers" class="section" aria-labelledby="advisers-h">
     <div class="wrap">
       <h2 id="advisers-h" class="h2 max-w-[60rem]">Patron and scientific advisory board. <span class="h-mark">Guided by leaders in medicine, genetics and public health.</span></h2>
       <ul class="tgrid is-advisers mt-10">
@@ -137,8 +116,8 @@ closing:
     </div>
   </section>
 
-  <!-- 5. The mission -->
-  <section id="mission" class="section" aria-labelledby="mission-h">
+  <!-- 4. The mission -->
+  <section id="mission" class="section bg-paper" aria-labelledby="mission-h">
     <div class="wrap">
       <h2 id="mission-h" class="h2 max-w-[48rem]">Precision genetic healthcare <span class="h-mark">that crosses every barrier.</span></h2>
       <ul class="pillars is-three mt-10">
@@ -156,20 +135,20 @@ closing:
     </div>
   </section>
 
-  <!-- 6. The company at a glance -->
-  <section id="facts" class="section bg-paper" aria-labelledby="facts-h">
+  <!-- 5. The company at a glance -->
+  <section id="facts" class="section" aria-labelledby="facts-h">
     <div class="wrap">
       <h2 id="facts-h" class="h2 max-w-[44rem]">At a <span class="h-mark">glance.</span></h2>
       <dl class="facts-grid mt-10">
         {%- for row in [
           { icon: "building-2", term: "Legal name", def: site.legalName },
+          { icon: "calendar-days", term: "Established", def: "September 2023" },
           { icon: "map-pin", term: "Headquarters", def: "Hyderabad, Telangana, India" },
           { icon: "user-round", term: "Founder and CEO", def: "Dr. Giriraj Ratan Chandak" },
           { icon: "dna", term: "What we do", def: "Develop REASSURED genetic tests for inherited disorders" },
-          { icon: "package", term: "Tests", def: "LitLife™-SCA, -SiβThal217, -βThal, -αThal and -SMA; HbD and HbE testing" },
+          { icon: "package", term: "Tests", def: "LitLife™-SCA, -SiβThal217, -βThal, -αThal, -HbE, -HbD, -SMA and -DMD" },
           { icon: "hourglass", term: "In development", def: "A blood coagulation panel; pharmacogenomics" },
-          { icon: "badge-check", term: "Approvals", def: "LitLife™-SCA, ICMR approved" },
-          { icon: "award", term: "Patents", def: "Granted in India and Japan; published internationally" }
+          { icon: "badge-check", term: "Approvals", def: "LitLife™-SCA, ICMR approved; CDSCO approvals in progress" }
         ] %}
         <div>
           <dt>{% icon row.icon %}<span>{{ row.term }}</span></dt>

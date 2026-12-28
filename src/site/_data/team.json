@@ -8,7 +8,7 @@
       "photo": "founder-1.jpg",
       "bio": [
         "With over twenty-five years of research into the genetic and nutritional basis of inherited and complex disorders in India, he founded Lightening Lives to turn molecular biology into affordable, field-ready diagnostics for the communities that need them most.",
-        "Dr. Chandak is a physician, scientist and medical researcher who works on molecular diagnostics and genetic disorders. He was Chief Scientist at the CSIR-Centre for Cellular and Molecular Biology (CCMB), Hyderabad, and is a founding faculty member and former Director of the Centre for DNA Fingerprinting and Diagnostics (CDFD). His research on genetic disease includes work on sickle cell anaemia among populations in several states that have had little access to testing.",
+        "Dr. Chandak is a physician, scientist and medical researcher who works on molecular diagnostics and genetic disorders. He was Chief Scientist at the CSIR-Centre for Cellular and Molecular Biology (CCMB), Hyderabad, and is Founding Faculty and former Director of the BRICK-Centre for DNA Fingerprinting and Diagnostics (BRICK-CDFD). His research on genetic disease includes work on sickle cell anaemia among populations in several states that have had little access to testing.",
         "He is a recipient of the Sir J.C. Bose Fellowship, a Fellow of all four Indian national science academies and of The World Academy of Sciences, and a member of national and international consortia that work on non-communicable diseases such as diabetes and cardiovascular disease. He founded Lightening Lives to develop affordable diagnostic tests that reduce the burden of disease."
       ],
       "line": "Twenty-five years of research, innovation and laboratory work on inherited genetic disorders, now reaching the market and communities, with impact on the ground."
@@ -24,33 +24,25 @@
       "line": "Drives the social enterprise vision, institutional partnerships and community-first ethos, so laboratory innovation becomes equitable care on the ground."
     }
   ],
-  "leadership": [
-    {
-      "name": "Dr. Vivek Sharma",
-      "role": "Chief Strategy Advisor",
-      "slug": "vivek-sharma",
-      "initials": "VS"
-    },
+  "team": [
     {
       "name": "Abhishek Chandak",
       "role": "Head, Finance and Operations",
       "slug": "abhishek-chandak",
       "photo": "abhishek-chandak.jpg",
       "bio": [
-        "A finance leader with more than 20 years' experience at PwC, GE, Wipro, SenecaGlobal and Fourth Frontier, in audit and assurance, manufacturing, IT services and start-ups. He was named MSME CFO of the Year by CII Southern Region in 2021, for his work at SenecaGlobal IT Services."
+        "Abhishek is a seasoned, award-winning finance leader with over 20 years of diversified experience across multinational organizations including PwC, GE, Wipro, SenecaGlobal, and Fourth Frontier. He has worked in different capacities and held leadership positions spanning across audit & assurance, manufacturing and industrial IT & ITES sectors, as well as start-ups.",
+        "He was adjudged MSME CFO of the Year by CII Southern Region in 2021, in recognition of his exceptional contributions at SenecaGlobal IT Services."
       ]
-    }
-  ],
-  "team": [
+    },
     {
       "name": "Manisha Arumalla",
       "role": "Scientific Officer",
       "slug": "manisha-arumalla",
       "photo": "manisha-arumalla.jpg",
       "bio": [
-        "A molecular and cell biologist with an MSc in Human Genetics and Genomics from the University of Barcelona, and a background in protein engineering. She spent more than seven years at CCMB, working with Dr. Chandak on the genomics of complex diseases, where she designed experiments, planned projects, managed teams and ran training programmes."
-      ],
-      "group": "science"
+        "Manisha Arumalla is a molecular and cell biologist with a Master of Science in Human Genetics and Genomics from the University of Barcelona, Spain. Her expertise spans a wide range of cutting-edge molecular biology and cell biology techniques along with a strong background in protein engineering. Her career includes over seven years at the Centre for Cellular and Molecular Biology (CCMB), where she worked closely with Dr. G.R. Chandak on genomic research related to complex diseases and developed expertise in experimental design, project planning, and team management, contributing significantly to high-impact research initiatives and smooth execution of research projects as well as skilled programmes for training."
+      ]
     },
     {
       "name": "Punyasri PSKDB",
@@ -58,29 +50,8 @@
       "slug": "punyasri-pskdb",
       "photo": "punyasri-pskdb.jpg",
       "bio": [
-        "Holds a BSc in Microbiology, Genetics and Chemistry and an MSc in Nutrition, and has more than seven years' experience in genetic screening, awareness campaigns and field work. She sets up and runs experiments in the laboratory and helps keep the diagnostic process reliable."
-      ],
-      "group": "science"
-    },
-    {
-      "name": "Mehraj Begum",
-      "role": "Admin and Operations Executive",
-      "slug": "mehraj-begum",
-      "photo": "mehraj-begum.jpg",
-      "bio": [
-        "A commerce graduate who runs the company's administration: materials for the laboratory, social media, and meetings with investors and stakeholders."
-      ],
-      "group": "operations"
-    },
-    {
-      "name": "Pruthvi Bellamkonda",
-      "role": "Accounts Executive",
-      "slug": "pruthvi-bellamkonda",
-      "photo": "pruthvi.png",
-      "bio": [
-        "Looks after the company's day-to-day finances. Holds an MBA in Finance and HR from SK University, Anantapur."
-      ],
-      "group": "operations"
+        "Punyasri is a vital member of the team, bringing a wealth of expertise and experience to the company. With a BSc in Microbiology, Genetics, and Chemistry, along with an MSc in Nutrition, she has a strong scientific foundation in the field of genetic screening, organising awareness campaigns and on field activities that drives her work in setting up and conducting experiments with exceptional accuracy, precision, robustness, and consistency. With over 7 years of experience in the field, she plays a key role in ensuring that the diagnostic processes at Lightening Lives LLP are reliable and efficient."
+      ]
     },
     {
       "name": "Jyothi Vislavath",
@@ -88,9 +59,26 @@
       "slug": "jyothi-vislavath",
       "photo": "jyothi.png",
       "bio": [
-        "A biotechnology graduate with more than nine years in molecular diagnostics: patient counselling, genetic testing and clinical reporting, in government and private healthcare. Has helped develop affordable diagnostic methods for haemoglobinopathies and musculopathies."
-      ],
-      "group": "science"
+        "Jyothi Vislavath is a Biotechnology graduate with over 9 years of experience in molecular diagnostics, specializing in patient counselling, genetic testing, and clinical reporting. She has worked extensively across both government and private healthcare sectors, contributing to the development of affordable, robust, and innovative diagnostic methods, particularly for haemoglobinopathies and musculopathies. Known for her precision and dedication, her near-zero error rate in testing stands out as one of her key professional strengths."
+      ]
+    },
+    {
+      "name": "Mehraj Begum",
+      "role": "Admin and Operations Executive",
+      "slug": "mehraj-begum",
+      "photo": "mehraj-begum.jpg",
+      "bio": [
+        "Mehraj Begum holds a graduation in commerce and manages the company's administrative operations. She ensures a smooth and efficient management of company resources and oversees critical areas such as making materials available for experiments, social media management, and organizing investor or stakeholder meetings thus playing a vital role in maintaining operational efficiency."
+      ]
+    },
+    {
+      "name": "Pruthvi Bellamkonda",
+      "role": "Accounts Executive",
+      "slug": "pruthvi-bellamkonda",
+      "photo": "pruthvi.png",
+      "bio": [
+        "As an Accounts Executive, Pruthvi oversees day-to-day financial operations to ensure smooth, uninterrupted workflows. Pruthvi holds an MBA specialized in Finance and HR from SK University, Anantapur, a unique combination that fuels both an analytical approach to numbers and a people-first mindset. Passionate about team collaboration, Pruthvi focuses on maintaining strong, positive workplace relationships to keep projects moving forward efficiently and harmoniously."
+      ]
     }
   ],
   "patron": [
@@ -116,18 +104,6 @@
       "photo": "prof-krishnaveni.png",
       "role": "Advisory board",
       "line": "Epidemiologist working on the developmental origins of health and disease, maternal-fetal nutrition and cohort studies in India."
-    }
-  ],
-  "groups": [
-    {
-      "id": "science",
-      "name": "Science and laboratory operations",
-      "icon": "flask-conical"
-    },
-    {
-      "id": "operations",
-      "name": "Administration and accounts",
-      "icon": "briefcase"
     }
   ]
 }

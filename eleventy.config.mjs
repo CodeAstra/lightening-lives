@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { icon, brand } from './src/lib/icons.mjs';
 import { upcoming } from './src/lib/announcements.mjs';
+import { titleCasePage } from './src/lib/title-case-page.mjs';
 // Eleventy builds the pages from src/site into dist/. Everything in src/assets (the logo, pictures,
 // type, and the stylesheet and scripts that scripts/build.mjs compiles) is copied to dist/assets.
 
@@ -148,6 +149,9 @@ export default function (eleventyConfig) {
     if (!provider) throw new Error(`site.json analytics: no provider "${config.provider}" (known: ${Object.keys(ANALYTICS).join(', ')})`);
     return { name: provider.name, src: provider.src, attrs: provider.attrs(config.token) };
   });
+
+  // Every title on every page in title case (src/lib/title-case-page.mjs).
+  eleventyConfig.addTransform('titles', (content, outputPath) => (String(outputPath).endsWith('.html') ? titleCasePage(content) : content));
 
   eleventyConfig.setServerOptions({ port: 8080 });
 

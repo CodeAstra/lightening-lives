@@ -3,44 +3,29 @@ name: "Partners"
 title: "Our genetic screening partners in India | Lightening Lives"
 description: "CSIR-CCMB, Tata Trusts, Tata Steel Foundation and patient groups across India: the institutions, foundations and NGOs Lightening Lives works with."
 label: Partners
-kicker: "Our partner network"
-h1: 'Who we work with <span class="h-mark">across science, philanthropy and community care.</span>'
-lead: "Thirteen organisations so far: the scientific institutions behind our tests, the foundations that fund screening, and the patient groups that bring it to families."
+ownOpening: true
+h1: "Our partners"
 closing:
   h2: 'Join them. <span class="h-mark">Partner with us.</span>'
   body: "Tell us about your laboratory, programme or foundation."
   solid: { text: "Partner with us", href: "/partner-with-us/" }
   line: { text: "Our work", href: "/our-work/" }
-groups:
-  - id: science
-    h2: 'Science, R&amp;D and incubation. <span class="h-mark">Where the tests come from.</span>'
-    lead: "Built on know-how and a formal collaboration with the CSIR-Centre for Cellular and Molecular Biology (CCMB), Hyderabad. Our sickle cell test is approved by ICMR."
-  - id: foundations
-    h2: 'Foundations and CSR. <span class="h-mark">Who funds the screening.</span>'
-    lead: "CSR initiatives and foundations fund last-mile screening, newborn testing and nutritional-genetic care across underserved tribal and rural belts."
-  - id: patients
-    h2: 'Patient and community organisations. <span class="h-mark">Who brings it to families.</span>'
-    lead: "NGOs, sickle cell and thalassaemia societies and neuromuscular support groups build trust, run awareness camps and counsel families with us."
 ---
-{#- Partners (since the client review of 27 October 2026, plan 2026-11-05 Task 6): the partner network.
-    Who we work with, in the three groups of src/site/_data/partners.json, each logo with its name
-    printed under it (so the picture's alt is empty). The ways to partner moved to /partner-with-us/;
-    the script below hands an old link to one of them (/partners/#programmes) on there. -#}
+{#- Partners: a heading and the logos, nothing else (28 December 2026, the user: "Make partners page a
+    simple page ... focus on the logo"; before it, three groups with a paragraph each and a cycling
+    row). The logos come from src/site/_data/partners.json in its order: science, foundations, patient
+    groups. No name is printed, so each picture's alt is the partner's name. The ways to partner are on
+    /partner-with-us/; the script hands an old link to one of them (/partners/#programmes) on there. -#}
 <script>if (/^#(laboratories|programmes|funders|how-it-starts|start)$/.test(location.hash)) location.replace('/partner-with-us/' + location.hash);</script>
-{%- for g in groups %}
-{%- set logos = partners.logos | where("group", g.id) | where("published", true) %}
 
-  <section id="{{ g.id }}" class="section{{ ' bg-paper' if loop.index == 2 }}" aria-labelledby="{{ g.id }}-h">
+  <section id="partners" class="section partners-wall" aria-labelledby="page-h">
     <div class="wrap">
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <h2 id="{{ g.id }}-h" class="h2 lg:col-span-7">{{ g.h2 | safe }}</h2>
-        <p class="lead lg:col-span-5">{{ g.lead }}</p>
-      </div>
-      <ul class="register mt-12" style="--cols: {{ 4 if logos.length > 4 else logos.length }}">
-        {%- for p in logos %}
-        <li><span class="register-logo"><img src="/assets/logo/partners/{{ p.file }}" width="{{ p.width }}" height="{{ p.height }}" alt="" style="--ratio: {{ (p.width / p.height) | round(3) }}" loading="lazy" decoding="async"></span><span class="register-name">{{ p.name }}</span></li>
+      <h1 id="page-h" class="display rise" style="--i:0">{{ h1 | safe }}</h1>
+      <!-- [html-validate-disable-next no-redundant-role: preflight's list-style: none drops the list role in Safari/VoiceOver] -->
+      <ul role="list" class="logo-wall">
+        {%- for p in partners.logos | where("published", true) %}
+        <li><img src="/assets/logo/partners/{{ p.file }}" width="{{ p.width }}" height="{{ p.height }}" alt="{{ p.name }}" style="--ratio: {{ (p.width / p.height) | round(3) }}{% if not p.file.endsWith(".svg") %}; --tall: {{ p.height }}px{% endif %}" decoding="async"></li>
         {%- endfor %}
       </ul>
     </div>
   </section>
-{%- endfor %}

@@ -1,8 +1,7 @@
 // The motion module (plan, Task 2.1; DESIGN.md, Motion): everything outside the film either answers the
 // reader, briefly, or shows once, the first time it comes into view, what a section says happening (the
 // testing model, the comparison, the path of a new test); nothing at all for a reader who has asked for
-// less motion. Nothing is scrubbed, and the one thing that repeats, the partners' logos changing in
-// place, stops when pointed at, focused or tapped (25 October 2026, evening).
+// less motion. Nothing is scrubbed and nothing repeats.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -33,16 +32,12 @@ test('bundle budgets', () => {
   assert.ok(gz('dist/assets/js/site.js') + chunks.reduce((sum, js) => sum + gzipSync(js).length, 0) <= 90 * 1024, 'site.js with its chunks');
 });
 
-test('nothing loops: the stylesheet has no endless animation, and the partners\' logos stop when asked (WCAG 2.2.2)', () => {
+test('nothing loops: no endless animation in the stylesheet or the script (WCAG 2.2.2)', () => {
   const css = readFileSync('src/css/site.css', 'utf8');
   const loops = [...css.matchAll(/([^{}]+)\{[^}]*\binfinite\b[^}]*\}/g)].map((m) => m[1].trim());
   assert.deepEqual(loops, [], 'no endless CSS animation');
   assert.doesNotMatch(code(), /repeat:\s*-1|yoyo/);
-  // The logos change every few seconds, only while seen, and hold while pointed at, focused or tapped;
-  // they are bound under the reduced-motion guard, so never for a reader who asked for less.
-  assert.match(code(), /function cycleLogos\(signal\)/);
-  assert.match(code(), /cycleLogos\(stop\.signal\)/);
-  for (const event of ['pointerenter', 'focusin', "'click'", 'visibilitychange', 'IntersectionObserver']) assert.ok(code().includes(event), event);
+  assert.doesNotMatch(code(), /setInterval|cycleLogos/);
 });
 
 test('the one scroll-linked motion settles in once and is never scrubbed (D1, B)', () => {
@@ -82,7 +77,6 @@ test('initMotion binds exactly the listed selectors, and reaches elements only t
     gel: '[data-gel]',
     gelLane: '.lane',
     gelBand: '.lane-band',
-    logos: '[data-logos]',
     model: '.model',
     compare: '.compare-table',
     develop: '.develop-path',
@@ -92,7 +86,7 @@ test('initMotion binds exactly the listed selectors, and reaches elements only t
   });
   // Every query in motion.js goes through all(BOUND.…) or looks inside an element it was given.
   const queries = [...code().matchAll(/\.querySelector(?:All)?\(\s*(['"`][^'"`]*['"`]|[^)'"`]+)/g)].map((m) => m[1]);
-  for (const q of queries) assert.ok(!/^['"`]/.test(q.trim()) || /^['"`](svg|input:checked|label|span|\.menu-panel|:scope > :not\(summary\)|:scope > summary|\[data-logo-pool\]|\.logo-cycle|\[data-logo-status\]|\.model-phase-test|\.model-phase-care|\.model-step|\.is-ours|\.develop-node|\.tile-pic|\.tile-img|\.tile-words)['"`]$/.test(q.trim()), `unlisted query ${q}`);
+  for (const q of queries) assert.ok(!/^['"`]/.test(q.trim()) || /^['"`](svg|input:checked|label|span|\.menu-panel|:scope > :not\(summary\)|:scope > summary|\.model-phase-test|\.model-phase-care|\.model-step|\.is-ours|\.develop-node|\.tile-pic|\.tile-img|\.tile-words)['"`]$/.test(q.trim()), `unlisted query ${q}`);
   assert.doesNotMatch(code(), /document\.querySelectorAll\(\s*['"`]/);
 });
 

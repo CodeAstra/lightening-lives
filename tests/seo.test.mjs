@@ -21,8 +21,8 @@ const NAMES = {
   '/solutions/sickle-cell-anaemia/': 'Sickle cell anaemia',
   '/solutions/thalassaemia/': 'Thalassaemia',
   '/solutions/spinal-muscular-atrophy/': 'Spinal muscular atrophy',
-  '/our-work/': 'Our Work',
-  '/about/': 'About Us', '/partners/': 'Partners', '/partner-with-us/': 'Partner With Us', '/contact/': 'Contact',
+  '/our-work/': 'Our work',
+  '/about/': 'About us', '/partners/': 'Partners', '/partner-with-us/': 'Partner with us', '/contact/': 'Contact',
   '/privacy/': 'Privacy', '/terms/': 'Terms',
 };
 
@@ -105,7 +105,7 @@ test('llms.txt: the company in one paragraph, every public page, then the facts 
     assert.equal(m[1], NAMES[new URL(m[2]).pathname]);
     assert.equal(m[3], $('meta[name=description]').attr('content'));
   }
-  // The three ways to partner (Partner With Us, since the client review of 27 October 2026), each by its tab.
+  // The three ways to partner (Partner with us, since the client review of 27 October 2026), each by its tab.
   const doors = JSON.parse(readFileSync('src/site/_data/doors.json', 'utf8'));
   assert.equal(blocks[5], '## Ways to partner');
   assert.deepEqual(blocks[6].split('\n'), doors.map((d) => `- [${d.who}](${DOMAIN}${d.href}): ${d.line}`));

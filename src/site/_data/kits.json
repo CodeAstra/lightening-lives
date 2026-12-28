@@ -1,5 +1,5 @@
 {
-  "_note": "The LitLife™ kits developed so far (Solutions, 25 October 2026: the user's catalogue grid, grouped by family). Box photographs from content/Design revision request.pdf (SCA, SMA) and the earlier box stills (SiBThal217, BThal, AlphaThal). The user cleared the SCA box, with its CSIR-CCMB logo and printed claims, on 25 October 2026. Features are confirmed facts only (content file 5.3 and 5.4). Since 25 October 2026 each kit is drawn in 3D (src/js/kits/viewer.js) from its print artwork in src/assets/kits/<kit>/: SCA and SMA from their flat panels; SiBThal217 from the photograph's faces, its name set as SiBThal217 (the user); BThal and AlphaThal built on the same box from their photographs' words and cells. model.box is width, height and depth. Since the client review (5 November 2026, plan 2026-11-05 Task 4) Solutions shows each kit as a card that opens, not in 3D (the viewer and model stay for the box stills, npm run kit-stills): name is the display name (β and α for the thalassaemia kits, P1; SiβThal217 too, the user, 5 November 2026), code the Latin name kept for titles, alt texts and search; title is the condition in the client's Title Case (P2); features stand on the card, more opens under Details; enquire is the condition the product-sheet request ticks (none where the form has no matching option).",
+  "_note": "The LitLife™ kits developed so far (Solutions, 25 October 2026: the user's catalogue grid, grouped by family). Box photographs from content/Design revision request.pdf (SCA, SMA) and the earlier box stills (SiBThal217, BThal, AlphaThal). The user cleared the SCA box, with its CSIR-CCMB logo and printed claims, on 25 October 2026. Features are confirmed facts only (content file 5.3 and 5.4). Since 25 October 2026 each kit is drawn in 3D (src/js/kits/viewer.js) from its print artwork in src/assets/kits/<kit>/: SCA and SMA from their flat panels; SiBThal217 from the photograph's faces, its name set as SiBThal217 (the user); BThal and AlphaThal built on the same box from their photographs' words and cells. model.box is width, height and depth. Since the client review (5 November 2026, plan 2026-11-05 Task 4) Solutions shows each kit as a card that opens, not in 3D (the viewer and model stay for the box stills, npm run kit-stills): name is the display name (β and α for the thalassaemia kits, P1; SiβThal217 too, the user, 5 November 2026), code the Latin name kept for titles, alt texts and search; title is the condition in the client's Title Case (P2); features stand on the card, more opens under Details; enquire is the condition the product-sheet request ticks (none where the form has no matching option). On 28 December 2026, at the user's request, LitLife™-HbE, -HbD (the BThal box with their own names) and -DMD (the SMA box's drawings, with muscle in place of the spinal cord, and none of the SMA box's CE, IVD, licence or maker's marks) joined them: their box art is ours until the print files arrive. DMD keeps the anchor #dmd the old addresses forward to, and has no page of its own (no href). Titles are in sentence case (the user, the same day).",
   "families": [
     {
       "id": "haemoglobinopathies",
@@ -14,7 +14,7 @@
           "name": "LitLife™-SCA",
           "short": "SCA",
           "condition": "Sickle cell anaemia",
-          "title": "Sickle Cell Anaemia",
+          "title": "Sickle cell anaemia",
           "image": "box-render-sca",
           "alt": "The LitLife™-SCA box, printed with the Lightening Lives and CSIR-CCMB logos, sickled red blood cells and a strand of DNA.",
           "features": [
@@ -65,7 +65,7 @@
           "name": "LitLife™-SiβThal217",
           "short": "SiBThal217",
           "condition": "Sickle-beta thalassaemia",
-          "title": "Sickle-Beta Thalassaemia",
+          "title": "Sickle-beta thalassaemia",
           "image": "box-render-sibthal217",
           "alt": "The LitLife™-SiBThal217 box, printed with the Lightening Lives logo, sickled red blood cells and a strand of DNA.",
           "features": [
@@ -108,7 +108,7 @@
           "name": "LitLife™-βThal",
           "short": "BThal",
           "condition": "Beta thalassaemia",
-          "title": "Beta Thalassaemia",
+          "title": "Beta thalassaemia",
           "image": "box-render-bthal",
           "alt": "The LitLife™-BThal box, printed with the Lightening Lives logo, red blood cells and a strand of DNA.",
           "features": [
@@ -151,7 +151,7 @@
           "name": "LitLife™-αThal",
           "short": "AlphaThal",
           "condition": "Alpha thalassaemia",
-          "title": "Alpha Thalassaemia",
+          "title": "Alpha thalassaemia",
           "image": "box-render-alphathal",
           "alt": "The LitLife™-AlphaThal box, printed with the Lightening Lives logo, red blood cells and a strand of DNA.",
           "features": [
@@ -186,21 +186,92 @@
             "back": "front",
             "left": "right"
           }
-        }
-      ],
-      "also": {
-        "text": "Also available: targeted molecular testing for HbD and HbE.",
-        "links": [
-          {
-            "text": "HbD",
-            "href": "/solutions/sickle-cell-anaemia/#hbd"
-          },
-          {
-            "text": "HbE",
-            "href": "/solutions/thalassaemia/#hbe"
+        },
+        {
+          "id": "kit-hbe",
+          "code": "LitLife™-HbE",
+          "name": "LitLife™-HbE",
+          "short": "HbE",
+          "condition": "Haemoglobin E",
+          "title": "Haemoglobin E",
+          "image": "box-render-hbe",
+          "alt": "The LitLife™-HbE box, printed with the Lightening Lives logo, red blood cells and a strand of DNA.",
+          "features": [
+            "Detects haemoglobin E from a dried blood spot"
+          ],
+          "more": [
+            "Matters most beside a beta thalassaemia gene, when HbE can cause severe disease"
+          ],
+          "href": "/solutions/thalassaemia/#hbe",
+          "model": {
+            "kit": "hbe",
+            "box": [
+              1.34,
+              1,
+              0.85
+            ],
+            "faces": {
+              "front": [
+                1024,
+                764
+              ],
+              "top": [
+                1024,
+                650
+              ],
+              "right": [
+                650,
+                765
+              ]
+            },
+            "bottom": "#d2c0b3",
+            "back": "front",
+            "left": "right"
           }
-        ]
-      }
+        },
+        {
+          "id": "kit-hbd",
+          "code": "LitLife™-HbD",
+          "name": "LitLife™-HbD",
+          "short": "HbD",
+          "condition": "Haemoglobin D",
+          "title": "Haemoglobin D",
+          "image": "box-render-hbd",
+          "alt": "The LitLife™-HbD box, printed with the Lightening Lives logo, red blood cells and a strand of DNA.",
+          "features": [
+            "Detects haemoglobin D from a dried blood spot"
+          ],
+          "more": [
+            "Matters beside the sickle gene: HbD can look like HbS on some routine methods, and the two together cause disease"
+          ],
+          "href": "/solutions/sickle-cell-anaemia/#hbd",
+          "model": {
+            "kit": "hbd",
+            "box": [
+              1.34,
+              1,
+              0.85
+            ],
+            "faces": {
+              "front": [
+                1024,
+                764
+              ],
+              "top": [
+                1024,
+                650
+              ],
+              "right": [
+                650,
+                765
+              ]
+            },
+            "bottom": "#d2c0b3",
+            "back": "front",
+            "left": "right"
+          }
+        }
+      ]
     },
     {
       "id": "musculopathies",
@@ -215,7 +286,7 @@
           "name": "LitLife™-SMA",
           "short": "SMA",
           "condition": "Spinal muscular atrophy",
-          "title": "Spinal Muscular Atrophy",
+          "title": "Spinal muscular atrophy",
           "image": "box-render-sma",
           "alt": "The LitLife™-SMA box, printed with the Lightening Lives logo and drawings of DNA, muscle and nerve cells.",
           "features": [
@@ -257,14 +328,51 @@
             },
             "bottom": "#d4d8d4"
           }
+        },
+        {
+          "id": "dmd",
+          "code": "LitLife™-DMD",
+          "name": "LitLife™-DMD",
+          "short": "DMD",
+          "condition": "Duchenne muscular dystrophy",
+          "title": "Duchenne muscular dystrophy",
+          "image": "box-render-dmd",
+          "alt": "The LitLife™-DMD box, printed with the Lightening Lives logo and drawings of DNA and muscle.",
+          "features": [
+            "Molecular diagnosis for affected boys, from a dried blood spot"
+          ],
+          "more": [
+            "Carrier testing for mothers and sisters"
+          ],
+          "enquire": "duchenne-muscular-dystrophy",
+          "model": {
+            "kit": "dmd",
+            "box": [
+              1.71,
+              1,
+              1
+            ],
+            "faces": {
+              "front": [
+                1024,
+                599
+              ],
+              "top": [
+                1024,
+                599
+              ],
+              "right": [
+                640,
+                640
+              ]
+            },
+            "bottom": "#d4d8d4",
+            "back": "front",
+            "left": "right"
+          }
         }
       ],
       "ask": [
-        {
-          "id": "dmd",
-          "condition": "Duchenne muscular dystrophy",
-          "line": "Molecular diagnosis for affected boys, and carrier testing for mothers and sisters. [CONFIRM: the clinical edge, P2]"
-        },
         {
           "id": "lgmd",
           "condition": "Limb-girdle muscular dystrophy",

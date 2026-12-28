@@ -1,10 +1,10 @@
 ---
 name: "Solutions"
 title: "Sickle cell, thalassaemia and SMA tests | Lightening Lives"
-description: "LitLife™ tests from a dried blood spot for sickle cell, beta and alpha thalassaemia and SMA, for hospitals, labs and public health. New tests on request."
+description: "LitLife™ tests from a dried blood spot for sickle cell, thalassaemia, HbE, HbD, SMA and DMD, for hospitals, labs and public health. New tests on request."
 label: Solutions
 kicker: "Institutional diagnostic solutions"
-h1: 'Five ready-to-run LitLife™ kits. <span class="h-mark">Custom tests built on request.</span>'
+h1: 'Eight ready-to-run LitLife™ kits. <span class="h-mark">Custom tests built on request.</span>'
 lead: "Molecular tests for inherited blood and muscle disorders that work directly from a dried blood spot, for hospitals, lab chains, CSR initiatives and public health programmes."
 proof:
   - { icon: "badge-check", text: "ICMR approved" }
@@ -22,8 +22,8 @@ closing:
     since the client review (5 November 2026, plan Task 4) each kit a clear card that opens (P2:
     "replace 'Drag to Turn' product boxes with clear expandable cards"): its box as a picture, its
     condition, its name (β and α, P1), the points that matter on the card and Details for the rest,
-    with "Read more" to its test page and "Request product sheet"; DMD and LGMD as cards that ask our
-    scientific team; under development (the client's order: the pipeline, then co-development);
+    with "Read more" to its test page and "Request product sheet"; LGMD as a card that asks our
+    scientific team (DMD, HbE and HbD have kits of their own since 28 December 2026); under development (the client's order: the pipeline, then co-development);
     Develop a test with us (#develop); and Beyond the kits, four things we bring, without buttons. The kits come from src/site/_data/kits.json. The jump links under
     the opening are the page's navigation. -#}
 {%- set arrow = '<svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h15M11 1l5 5-5 5"/></svg>' %}
@@ -101,7 +101,11 @@ closing:
               {%- endfor %}
             </ul>
             <p class="kit-acts">
+              {%- if kit.href %}
               <a class="kit-act kit-act-main" href="{{ kit.href }}">Read more {% icon "arrow-right" %}</a>
+              {%- else %}
+              <a class="kit-act kit-act-main" {{ { condition: kit.enquire } | enquire | safe }}>Talk to us {% icon "arrow-right" %}</a>
+              {%- endif %}
               <a class="kit-act" {{ { condition: kit.enquire, topic: "dossier" } | enquire | safe }}>{% icon "file-text" %}Request product sheet</a>
             </p>
           </div>
@@ -110,7 +114,7 @@ closing:
         {%- if family.ask and family.ask.length %}
         <li class="kit-asks">
           {%- for ask in family.ask %}
-          {%- set askSlug = { dmd: "duchenne-muscular-dystrophy", lgmd: "limb-girdle-muscular-dystrophy" }[ask.id] %}
+          {%- set askSlug = { lgmd: "limb-girdle-muscular-dystrophy" }[ask.id] %}
           <div id="{{ ask.id }}" class="kit-card kit-ask">
             <a class="kit-link" {{ { condition: askSlug } | enquire | safe }}>
               <span class="kit-body">
@@ -126,9 +130,6 @@ closing:
         </li>
         {%- endif %}
       </ul>
-      {%- if family.also %}
-      <p class="kit-also">{% icon "plus" %}<span>{{ family.also.text }} <span class="kit-also-links">{% for l in family.also.links %}<a class="link" href="{{ l.href }}">{{ l.text }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</span></span></p>
-      {%- endif %}
     </div>
   </section>
   {%- endfor %}
@@ -230,7 +231,7 @@ closing:
           { q: "Do you test individuals?", a: "No. We work with hospitals, laboratories, clinicians, NGOs, CSR funders and government health programmes. If you are looking for a test for yourself or your family, please speak to your doctor or visit your nearest government health facility." },
           { q: "What does our laboratory need to run the kits?", a: "A thermal cycler, a gel electrophoresis tank and a punch, a bench, and staff who have run PCR or have been trained. No proprietary system. We help set the method up and train your staff." },
           { q: "How do samples reach the laboratory?", a: "On the card, at room temperature, by ordinary courier or post. No cold chain." },
-          { q: "Are the kits approved?", a: "LitLife™-SCA, our sickle cell kit, is approved by ICMR, which validated it with 100% sensitivity and specificity. The technology behind our kits is patented in India and Japan." },
+          { q: "Are the kits approved?", a: "LitLife™-SCA, our sickle cell kit, is approved by ICMR, which validated it with 100% sensitivity and specificity. CDSCO approvals are in progress for all the kits. The technology behind our kits is patented in India and Japan." },
           { q: "How quickly are results ready?", a: "The same day. Many cards run together, and screening and confirmation come from the same run." },
           { q: "Can you develop a test for a condition that isn't listed?", a: "Yes. Each test we have developed began with an institution that needed it. Tell us the condition and the setting, and we take it from there." }
         ]) }}

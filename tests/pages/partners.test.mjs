@@ -1,6 +1,6 @@
-// Partners (since the client review of 27 October 2026, plan 2026-11-05 Task 6): the partner network.
-// Who we work with, in three groups, each logo with its name under it. The ways to partner moved to
-// /partner-with-us/; an old link to one of them (/partners/#programmes) is handed on there.
+// Partners (since 28 December 2026 a simple page, the user: "focus on the logo"): a heading and one wall
+// of the thirteen logos, then the close. The ways to partner are on /partner-with-us/; an old link to
+// one of them (/partners/#programmes) is handed on there.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -10,28 +10,29 @@ const $ = load('/partners/');
 const text = (el) => $(el).text().replace(/\s+/g, ' ').trim();
 const PARTNERS = JSON.parse(readFileSync('src/site/_data/partners.json', 'utf8'));
 
-test('the page: title, description, kicker, heading, lead; no proof row', () => {
-  assert.equal($('title').text(), 'Our genetic screening partners in India | Lightening Lives');
+test('the page: title, description and a heading, with no lead and no groups', () => {
+  assert.equal($('title').text(), 'Our Genetic Screening Partners in India | Lightening Lives');
   assert.equal($('meta[name=description]').attr('content'), 'CSIR-CCMB, Tata Trusts, Tata Steel Foundation and patient groups across India: the institutions, foundations and NGOs Lightening Lives works with.');
-  assert.deepEqual($('.page-open .label').map((i, e) => $(e).text().trim()).get(), ['Our partner network']);
-  assert.equal(text('h1'), 'Who we work with across science, philanthropy and community care.');
-  assert.equal(text('h1 .h-mark'), 'across science, philanthropy and community care.');
-  assert.equal(text('.page-open .lead'), 'Thirteen organisations so far: the scientific institutions behind our tests, the foundations that fund screening, and the patient groups that bring it to families.');
-  assert.equal($('.page-open .page-proof').length, 0);
+  assert.equal(text('h1'), 'Our Partners');
+  assert.deepEqual($('main > section').map((i, s) => $(s).attr('id') ?? 'closing').get(), ['partners', 'closing']);
+  assert.equal($('#partners p, #partners h2, #partners h3, #partners a, #partners button').length, 0, 'a heading and the logos, nothing else');
 });
 
-test('three groups, each a section with its logos, every logo named under it', () => {
-  assert.deepEqual($('main section[id]').map((i, s) => $(s).attr('id')).get(), ['science', 'foundations', 'patients']);
-  for (const [id, n] of [['science', 3], ['foundations', 2], ['patients', 8]]) {
-    const logos = $(`#${id} .register li`);
-    assert.equal(logos.length, n, id);
-    const want = PARTNERS.logos.filter((p) => p.group === id && p.published).map((p) => p.name);
-    assert.deepEqual(logos.map((i, li) => text($(li).find('.register-name'))).get(), want, id);
-    logos.each((i, li) => assert.equal($(li).find('img').attr('alt'), '', 'the name is printed, so the picture is not read twice'));
-  }
-  assert.equal(text('#science h2'), 'Science, R&D and incubation. Where the tests come from.');
-  assert.equal(text('#foundations h2'), 'Foundations and CSR. Who funds the screening.');
-  assert.equal(text('#patients h2'), 'Patient and community organisations. Who brings it to families.');
+test('one wall of logos: all thirteen in order, each named by its alt and sized by its own shape', () => {
+  const published = PARTNERS.logos.filter((l) => l.published);
+  assert.equal(published.length, 13);
+  const imgs = $('#partners .logo-wall li > img');
+  assert.deepEqual(imgs.map((i, img) => img.attribs.src).get(), published.map((l) => `/assets/logo/partners/${l.file}`));
+  assert.deepEqual(imgs.map((i, img) => img.attribs.alt).get(), published.map((l) => l.name));
+  imgs.each((i, img) => {
+    const l = published[i];
+    assert.deepEqual([Number(img.attribs.width), Number(img.attribs.height)], [l.width, l.height], l.name);
+    assert.ok(img.attribs.style.startsWith(`--ratio: ${Math.round((l.width / l.height) * 1000) / 1000}`), l.name);
+    // A picture file is never drawn larger than it is; a vector may be.
+    assert.equal(img.attribs.style.includes(`--tall: ${l.height}px`), !l.file.endsWith('.svg'), l.name);
+  });
+  // Nothing moves (the cycling row went the same day).
+  assert.doesNotMatch(readFileSync('src/js/site/motion.js', 'utf8'), /cycleLogos/);
 });
 
 test('old links to the ways to partner are handed on to Partner With Us', () => {
@@ -41,7 +42,7 @@ test('old links to the ways to partner are handed on to Partner With Us', () => 
 });
 
 test('the close: join them', () => {
-  assert.equal(text('.closing h2'), 'Join them. Partner with us.');
+  assert.equal(text('.closing h2'), 'Join Them. Partner with Us.');
   assert.equal($('.closing .btn-solid').attr('href'), '/partner-with-us/');
   assert.equal($('.closing .btn-line').attr('href'), '/our-work/');
 });

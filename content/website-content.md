@@ -139,6 +139,8 @@ Confident and plain, the way a senior scientist speaks to a colleague.
 
 **Limits (from the 24 October review, R1):** home hero lead ≤ 25 words, its note ≤ 12; any page's opening or section lead ≤ 30; card or row body ≤ 25 on home and ≤ 35 elsewhere (≤ 60 for a condition's account and FAQ answers); paragraphs ≤ 60; labels ≤ 4 words. Say each thing once per page.
 
+**Titles (28 December 2026, the user):** every title on the site has its main words capitalised, as in "The Founders" and "Precision Genetic Diagnostics": headings, menu, buttons, labels, the names on cards and in tables. Small words (a, the, of, in, for, with) stay small inside a title. The words in this file are written plainly; the build sets the capitals (`src/lib/title-case.mjs`). Paragraphs, captions, text links and questions stay as sentences. Beside "Patents granted in India and Japan" stand the two flags, not IN and JP.
+
 **Places (R2):** field work is named by state, never by town or city, everywhere on the site, including the Our work table, the map, photo captions, entry pages and their URLs. The only town on the site is Hyderabad, as the company's own address and headquarters.
 
 ### 2.6 Words we use, and words we don't
@@ -279,6 +281,15 @@ Each section lists: *purpose*, **key message**, copy, *section notes*.
 ### 5.1 Home `/`
 
 *Since 5 November 2026: changed by the client review; see Part 10 and the plan it names.*
+
+**Since 28 December 2026 (the user's list): six sections.** 1 Opening (`#top`) · 2 REASSURED · 3 Transform lives · 4 One platform · 5 Where the need is, and where we work, with Our latest work · 6 Partner with us. This block supersedes the one of 12 December below where they differ.
+
+- **Headline:** Precision genetic diagnostics. Built in India for the world. (sentence case, a sentence to a line)
+- **No lead** under it.
+- **Six reasons to choose LitLife™**, in the first screen: Low cost per test (One test does the work of two.) · Same-day results (Read and reported the day it is run.) · Easy to scale and adapt (One platform, many conditions.) · Simple blood collection (A finger or heel prick on a card.) · No DNA extraction (The spot goes straight into PCR.) · No big infrastructure (Runs on standard PCR equipment.) `[CONFIRM: a price per test and a turnaround time in hours, so the first two can carry figures]`
+- **Moved:** the partners' logos to the foot of Partners' opening (5.6.0); Innovate (the gel) and Diagnose (the comparison) to Sickle cell anaemia (5.4.1), headed "Patient, carrier or unaffected, read in one run." and "What changes when you switch."
+- **No data sources in the text:** the lines naming the presentation, the map's sources and the field records are gone from Home, Technology and Our work.
+- **Our latest work:** Field programmes · Conferences (Our tests, explained at ESTIC 2026 and the GANSID Congress 2026) · Patents.
 
 **Since 12 December 2026 (the client's photographs): nine sections, the film on Technology.** 1 Opening in photographs (`#top`) · 2 We work with (`#partners`, the partners' logos in a band of their own) · 3 Innovate (`#innovate`, the gel) · 4 Diagnose (`#diagnose`, the comparison) · 5 REASSURED (`#reassured`) · 6 Transform lives (`#model`, the testing model) · 7 One platform (`#tests`) · 8 Where the need is, and where we work (`#map`, with Our latest work beneath it) · 9 Partner with us (`#contact`, three doors signed by the founder; no closing band). The film, its pins and the map key left this page for Technology's opening (5.2); the states are still on this page, on the map in section 8. Section 1 below ("Hero (the film, kept)") is superseded by this block. Spec: `docs/superpowers/specs/2026-12-12-client-photos-hero-design.md`.
 
@@ -601,6 +612,8 @@ A compact comparison, three columns: *Today's screening* · *Today's confirmatio
 
 *Since 5 November 2026: changed by the client review; see Part 10 and the plan it names.*
 
+**Since 28 December 2026 (the user's second list): five sections, and nothing that is true of the sickle cell test alone.** 1 Opening, the film (the lead without "No second confirmatory test."; credentials: ICMR approved, Patents granted in India and Japan, CDSCO approvals in progress) · 2 The method (`#method`, "The five-step method. Nothing hidden.") · 3 What your laboratory needs · 4 Approved, patented, published (ICMR approved, for LitLife™-SCA · "CDSCO approvals are in progress for all the kits." · patents · the published patent) · 5 The technical dossier · Closing. Moved to Sickle cell anaemia (5.4.1): Read and report, with the controls; Compared; 100% sensitivity and specificity; Built on CSIR-CCMB know-how. This block supersedes the two below where they differ.
+
 **Since 12 December 2026: the film opens this page.** It moved here from the home page, unchanged, when the home page took the client's photographs (5.1). Seven sections, as built: 1 Opening, the film (the kicker "Indigenous molecular diagnosis platform", the heading "Without the molecular laboratory's burden.", the lead, four credentials, "Request the technical dossier" and "Book a lab demo", with the film beside them; it comes to rest on the map with every state we work in pinned, and the pins' card and the map key, "15 sites · 9 states and Delhi", link to the home page's map (the card's link carries the state chosen, `/?state=MH#map`, and the map opens with it picked; the key's is `/#map`); no announcement and no partners' logos) · 2 The method (`#method`) · 3 Compared (`#compared`) · 4 What your laboratory needs (`#laboratory`) · 5 Approved, patented, published (`#approvals`) · 6 The technical dossier, on request (`#documents`) · 7 Closing band: "See it run in your laboratory. Book a lab demo." The page's words are its own; only the opening's picture changed.
 
 **Since 25 October 2026 (3.1): seven sections.** 1 Opening and proof · 2 Method (`#method`, six steps, the gel large; controls and reagents in a disclosure) · 3 Compared (`#compared`) · 4 What your laboratory needs (`#laboratory`; an unknown row reads "in the technical dossier") · 5 Approved, patented, published (`#approvals`: ICMR approved, both patents, papers as one list) · 6 Documents (`#documents`, on request until files exist) · 7 Closing: request the dossier. Cut: "Where today's testing stops" (the table's first two columns say it), REASSURED (one copy, on home) and the 3D kit (it belongs on test pages).
@@ -722,6 +735,8 @@ The one place on this page a box appears: a 3D view of a LitLife™ kit that the
 
 *Since 5 November 2026: changed by the client review; see Part 10 and the plan it names.*
 
+**Since 28 December 2026 (the user): eight kits.** "Eight ready-to-run LitLife™ kits. Custom tests built on request." Blood disorders: LitLife™-SCA, -SiβThal217, -βThal, -αThal, -HbE, -HbD. Muscle disorders: LitLife™-SMA and -DMD; LGMD stays a card that asks us. HbE and HbD open their parts of Thalassaemia and Sickle cell anaemia; DMD has no page yet, so its card opens the enquiry form. The question "Are the kits approved?" adds "CDSCO approvals are in progress for all the kits." `[CONFIRM: the three new boxes' print files (ours are drawn after the BThal and SMA boxes), and what each new kit detects]`
+
 **Since 25 October 2026: a kit catalogue (the user).** One page that shows the kits we have developed and says we can meet a wide range of diagnostic needs: 1 Opening ("Kits we have developed. Solutions for a wide range of diagnostic needs."), a jump to each kit and to the two other ways in, and what every kit shares · 2 Blood disorders: LitLife™-SCA, -SiBThal217, -BThal, -AlphaThal, each a card with its box in 3D, its key features and Read more; HbD and HbE also available · 3 Muscle disorders: LitLife™-SMA; DMD and LGMD as cards that ask us (`#dmd`, `#lgmd`) · 4 Develop a test with us (`#develop`, Propose a condition) · 5 Under development: blood coagulation panel, pharmacogenomics · 6 Beyond the kits: testing programmes, awareness and counselling, training, laboratory set-up and consultancy (from the old Services page, without prenatal screening, biobank data, NCD kits or individual testing) · questions · closing. The SCA box, with its CSIR-CCMB logo and printed claims, was cleared by the user on 25 October 2026. The kits are shown in 3D, built from their print artwork; the SiBThal box's name reads SiBThal217 (the user). Print files for BThal and AlphaThal would replace their rebuilt faces.
 
 **Title:** Solutions: REASSURED genetic tests for inherited disorders | Lightening Lives
@@ -811,6 +826,8 @@ Each page carries MedicalWebPage + MedicalCondition + Product schema (Part 6).
 ---
 
 #### 5.4.1 Sickle cell anaemia `/solutions/sickle-cell-anaemia/`
+
+**Since 28 December 2026 (the user):** this page alone carries what is true of LitLife™-SCA alone. Credentials: ICMR approved · 100% sensitivity and specificity · Built on CSIR-CCMB know-how · Patents granted in India and Japan. "Read and report. Patient, carrier or unaffected, in one run." (`#read-out`, the gel, with the controls in a disclosure) · "Compared. One test where there were two." (`#compared`, ten rows, our column headed LitLife™-SCA).
 
 **Title:** Sickle cell anaemia genetic test: screening and confirmation | LitLife™-SCA
 **Meta:** LitLife™-SCA screens and confirms sickle cell anaemia from a dried blood spot, tells patients from carriers and tests newborns at birth. Approved by ICMR.
@@ -955,6 +972,8 @@ Each page carries MedicalWebPage + MedicalCondition + Product schema (Part 6).
 
 #### 5.6.0 The hub `/partners/`
 
+**Since 28 December 2026 (the user: "Make partners page a simple page ... focus on the logo"):** the heading "Our partners", one wall of the thirteen logos in their own colours (science, foundations, patient groups, in that order; no names printed, each logo named for screen readers), and the closing band. No groups, no paragraphs, nothing that moves. The ways to partner stay on `/partner-with-us/`.
+
 **Since 25 October 2026: one page, not four (3.1).** The reviewer found the three audience pages about 70% repetition of Technology and home, with one distinct section each. `/partners/` holds them as sections: 1 Opening, the three doors above the fold (`#start`; the button lands here) · 2 For hospitals and laboratories (`#laboratories`: evaluate on your samples, procurement, when to order; "Talk to our scientific team") · 3 For public health programmes (`#programmes`: screen and confirm in one visit, how a rollout runs, procurement route; "Plan a programme") · 4 For CSR and NGOs (`#funders`: what a funded programme delivers and what you receive; "Fund a programme") · 5 We work with (logos grouped) and how a partnership starts (four steps) · closing. Cut: "What partners say" (none on file). 5.6.1 to 5.6.3 below are the source for sections 2 to 4.
 
 **Title:** Partner with Lightening Lives: hospitals, programmes, CSR and NGOs
@@ -1039,6 +1058,8 @@ Three pages follow, each written for one reader. Each opens with that reader's p
 
 *Since 5 November 2026: changed by the client review; see Part 10 and the plan it names.*
 
+**Since 28 December 2026 (the user: the page "should highlight the images and visuals related to our work"): the photographs first.** 1 "Our work. In the field, in the lab and on stage.", straight above the mosaic (`#recent`): twenty-four photographs, the company's own eighteen first, a caption of a few words under each; twelve show, the rest behind "Show more photographs" · 2 Field programmes (`#field`): the map by state, then three accounts, each a title that opens · In the news, when there is any · Closing. Removed: the four pillars, "Conferences, publications and media. Where we have presented.", and every mention of patents. `[CONFIRM: the captions, read from the photographs]`
+
 **Since 25 October 2026 (3.1): five sections, no filter, no entry pages yet.** 1 Opening (no numbers strip until people screened is confirmed) · 2 Field programmes (`#field`: the state × condition table; each programme a card whose account expands in place; the map stays on home) · 3 Publications and patents (`#publications`, patents first) · 4 Conferences, media and video (`#media`, the poster first; videos load on a click) · 5 Photos, only with consent on record.
 
 *This is the section the brief asks for: photos, publications and media showing the company's achievements and current projects. It gets a header link, a home section (5.1 §11) and links from every test and audience page, so it is seen from everywhere.*
@@ -1120,6 +1141,8 @@ One template for all kinds: heading, kind, date, state (never the town) or journ
 ### 5.8 About `/about/`
 
 *Since 5 November 2026: changed by the client review; see Part 10 and the plan it names.*
+
+**Since 28 December 2026 (the user): no opening, no patents.** 1 The founders · 2 "Our team. The people behind Lightening Lives." (`#team`: Abhishek Chandak first, then Manisha Arumalla, Punyasri PSKDB, Jyothi Vislavath, Mehraj Begum, Pruthvi Bellamkonda; each bio in full, word for word from lighteninglives.in without Mr. or Ms.) · 3 Patron and scientific advisory board · 4 The mission · 5 At a glance · Closing. Dr. Chandak's record: Former Chief Scientist and Mission Director · Former Director, Founding Faculty, BRICK-CDFD, Hyderabad · Sir J.C. Bose National Fellow, ANRF, Government of India. Vivek Sharma and the Leadership section are gone. "BRICK-CDFD" replaces "CDFD" across the site.
 
 **Since 25 October 2026 (3.1): one page, the founder in full, the team by click.** 1 Opening: the one sentence with the fact block beside it · 2 Founder (`#founder`: portrait, a 60-word bio, his story in his own words when he writes it, Scholar and ORCID links) · 3 People (`#team`: co-founder, patron, advisers and team in one grid of portrait, name and role; a tap reveals a 40-word bio where one exists; nothing invented) · 4 Closing. Cut: Mission, Vision and Values as sections (the mission sentence stays in the opening) and "Our story" until the founder writes it. `/about/team/` forwards to `#team`.
 
@@ -1280,17 +1303,17 @@ The user's choices: someone in India types "genetic testing in India", and every
 
 | Page | Title | Description |
 |---|---|---|
-| Home | Precision genetic testing, built in India \| Lightening Lives | Genetic testing for inherited conditions, from a dried blood spot. Currently for hospitals, diagnostic labs, public health programmes and NGOs in India. |
-| Solutions | Sickle cell, thalassaemia and SMA tests \| Lightening Lives | LitLife™ tests from a dried blood spot for sickle cell, beta and alpha thalassaemia and SMA, for hospitals, labs and public health. New tests on request. |
-| Sickle cell | ICMR-approved sickle cell test \| Lightening Lives | LitLife™-SCA screens and confirms sickle cell anaemia in one test from a dried blood spot, newborns included. For hospitals and screening programmes. |
-| Thalassaemia | Thalassaemia carrier test, beta and alpha \| Lightening Lives | LitLife™-BThal and AlphaThal find thalassaemia carriers routine screening misses, from a dried blood spot. For hospitals, labs and screening programmes. |
-| SMA | SMA genetic test for newborn screening \| Lightening Lives | LitLife™-SMA detects the SMN1 deletion behind most spinal muscular atrophy, from a dried blood spot, no DNA extraction. For newborn screening programmes. |
-| Technology | Dried blood spot PCR, no DNA extraction \| Lightening Lives | How LitLife™ tests screen and confirm from a dried blood spot with no DNA extraction: the patented method, what a laboratory needs, and the approvals. |
-| Partners | Our genetic screening partners in India \| Lightening Lives | CSIR-CCMB, Tata Trusts, Tata Steel Foundation and patient groups across India: the institutions, foundations and NGOs Lightening Lives works with. |
-| Partner With Us | Partner for genetic screening in India \| Lightening Lives | Three ways to partner with us for genetic screening in India: hospitals and diagnostic labs, public health programmes, and CSR foundations and NGOs. |
-| Our work | Genetic screening programmes in India \| Lightening Lives | Genetic screening in nine states and Delhi, accounts from the field, patents granted in India and Japan, and where we have presented our work. |
-| About | Genetic diagnostics company in Hyderabad \| Lightening Lives | Lightening Lives LLP develops REASSURED genetic tests. Founded by Dr. Giriraj Ratan Chandak, formerly Chief Scientist at CSIR-CCMB, and Nidhi Chandak. |
-| Contact | Contact our genetic testing team \| Lightening Lives | Talk to our scientific team about genetic testing for your hospital, diagnostic lab, public health programme or NGO. Hyderabad, India. |
+| Home | Precision Genetic Testing, Built in India \| Lightening Lives | Genetic testing for inherited conditions, from a dried blood spot. Currently for hospitals, diagnostic labs, public health programmes and NGOs in India. |
+| Solutions | Sickle Cell, Thalassaemia and SMA Tests \| Lightening Lives | LitLife™ tests from a dried blood spot for sickle cell, thalassaemia, HbE, HbD, SMA and DMD, for hospitals, labs and public health. New tests on request. |
+| Sickle cell | ICMR-Approved Sickle Cell Test \| Lightening Lives | LitLife™-SCA screens and confirms sickle cell anaemia in one test from a dried blood spot, newborns included. For hospitals and screening programmes. |
+| Thalassaemia | Thalassaemia Carrier Test, Beta and Alpha \| Lightening Lives | LitLife™-BThal and AlphaThal find thalassaemia carriers routine screening misses, from a dried blood spot. For hospitals, labs and screening programmes. |
+| SMA | SMA Genetic Test for Newborn Screening \| Lightening Lives | LitLife™-SMA detects the SMN1 deletion behind most spinal muscular atrophy, from a dried blood spot, no DNA extraction. For newborn screening programmes. |
+| Technology | Dried Blood Spot PCR, No DNA Extraction \| Lightening Lives | How LitLife™ reads disease-causing mutations from a dried blood spot, with no DNA extraction: the method, what a laboratory needs, and the approvals. |
+| Partners | Our Genetic Screening Partners in India \| Lightening Lives | CSIR-CCMB, Tata Trusts, Tata Steel Foundation and patient groups across India: the institutions, foundations and NGOs Lightening Lives works with. |
+| Partner With Us | Partner for Genetic Screening in India \| Lightening Lives | Three ways to partner with us for genetic screening in India: hospitals and diagnostic labs, public health programmes, and CSR foundations and NGOs. |
+| Our work | Genetic Screening Programmes in India \| Lightening Lives | Our work in photographs: screening camps, sample collection, conferences and awards, with the nine states and Delhi where we have screened. |
+| About | Genetic Diagnostics Company in Hyderabad \| Lightening Lives | Lightening Lives LLP develops REASSURED genetic tests. Founded by Dr. Giriraj Ratan Chandak, formerly Chief Scientist at CSIR-CCMB, and Nidhi Chandak. |
+| Contact | Contact Our Genetic Testing Team \| Lightening Lives | Talk to our scientific team about genetic testing for your hospital, diagnostic lab, public health programme or NGO. Hyderabad, India. |
 
 Privacy, Terms and the 404 page keep theirs.
 

@@ -282,7 +282,7 @@ async function sweepOne(page, [kind, width, height], url) {
       // The label voice by name: since the production audit (5 November 2026) also the tags, chips,
       // step numbers, kinds and states, the gel's lane names, the map's names and the footer's column
       // heads, each set in DESIGN.md's label sizes (Task 2.0 Step 7 ruling). Reading text is not here.
-      const VOICE = '.label, .tag, .brand-line, .places, .map-names, .state-facts, [class*="label"], [class*="-tag"], [class*="-kind"], .flow-n, .develop-n, .family-code, .family-sub, .patent-state, .patent-flags, .lane-name, .lane-note, .kit-condition, .lineup-condition, .lineup-family-h, .kit-proof, .fm-chip small, .fieldmap-pins, .facts-grid dt, .foot-h';
+      const VOICE = '.label, .tag, .brand-line, .places, .map-names, .state-facts, [class*="label"], [class*="-tag"], [class*="-kind"], .flow-n, .develop-n, .family-code, .family-sub, .lane-name, .lane-note, .kit-condition, .lineup-condition, .lineup-family-h, .kit-proof, .fm-chip small, .fieldmap-pins, .facts-grid dt, .foot-h';
       let voice = 0;
       if (innerWidth === 390) {
         const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

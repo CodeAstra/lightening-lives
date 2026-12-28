@@ -21,6 +21,17 @@
 // its crop at its own size or smaller: width no more than the crop's, 2400 at most on its long side.
 //
 // A file is written only when its bytes change, so running it twice changes nothing.
+//
+// Kept masters (21 December 2026; the user: "enhance the image so it looks good in larger screens").
+// One of the hero's three (ESTIC, 3200x1800) is no longer written here: a job marked `kept` is skipped,
+// and its master in src/images-src is the one made by hand that day (the Asian Thalassaemia Conclave's
+// was another until 28 December 2026, when it was re-cut and came back to this script). How: the job's crop of the original, untouched, was enlarged 4x on this machine with
+// Upscayl's high-fidelity model (nothing was uploaded); every face was then put back from the plain
+// Lanczos enlargement of the same crop through a feathered oval (the model redraws faces, and the
+// client's rule is that no face changes), so only clothes, lettering and background are the model's;
+// then the same levels as before and the master's width. The Startup Conclave picture stays this
+// script's: its faces are about 30 px in the original and the model made cartoons of the picture.
+// To go back, take `kept` off a job and run the script.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -37,6 +48,7 @@ export const JOBS = [
   {
     from: 'ESTIC 2026/WhatsApp Image 2026-10-27 at 17.54.20 (1).jpeg',
     to: 'work-hero-estic',
+    kept: true, // see "Kept masters" below: not written by this script since 21 December 2026
     crop: { left: 168, top: 4, width: 1264, height: 711 },
     width: 2400,
     denoise: false,
@@ -58,19 +70,19 @@ export const JOBS = [
     sharpen: 0.8,
     levels: { lower: 0, upper: 99 },
   },
-  // The award at the Asian Thalassaemia Conclave 2026 (16:9 since 12 December 2026, re-cut from the
-  // original): the three people and the trophy, from just above the tallest head (the man's, y 162) to
-  // the waist, the group about centred (people at x 393 to 882). Tighter since the final review of the
-  // same day: the backdrop's address lines (a town's name and a locality's, from y 480) are below the
-  // crop's foot (473), so no place but the event's own name shows; a 16:9 crop down to the knees could
-  // not leave them out. 592x333, its master 2x.
+  // The award at the Asian Thalassaemia Conclave 2026, re-cut wider on 28 December 2026, so the
+  // three people stand clear of its edges. The foot (473) still stops above the backdrop's address lines (a town's
+  // name and a locality's, from y 480), so no place but the event's own name shows. 832x468, its master
+  // 2x, plainly enlarged: the enlarging model of 21 December drew folds and lines on the clothes and the
+  // hands that are not in the original. The picture is bright already, so its tones are left as they are.
   {
     from: 'WhatsApp Image 2026-01-19 at 9.57.08 AM.jpeg',
     to: 'work-hero-atc',
-    crop: { left: 340, top: 140, width: 592, height: 333 },
-    width: 1184,
+    crop: { left: 228, top: 5, width: 832, height: 468 },
+    width: 1664,
     denoise: false,
     sharpen: 0.8,
+    levels: false,
   },
 
   // Our work's mosaic (12 December 2026): the client's other photographs, chosen few and good: one set
@@ -148,6 +160,99 @@ export const JOBS = [
     sharpen: false,
     levels: false,
   },
+  // Our work, more of the company's own (28 December 2026; the user: the page "should highlight the images
+  // and visuals related to our work"). Cropped, never enlarged. Left out on purpose: the pictures in
+  // which patients or children can be recognised, and those with a town's name on a sign.
+  // World Sickle Cell Day camp, Telangana, 19 June 2026: whole, as shot.
+  {
+    from: 'IMG-20260922-WA0032.jpg',
+    to: 'work-camp-1',
+    crop: { left: 0, top: 0, width: 1599, height: 899 },
+    width: 1599,
+    denoise: false,
+    sharpen: false,
+    levels: false,
+  },
+  // An SMA awareness session, July 2026: the group with the SMA sheets, less the ceiling and the table's foot.
+  {
+    from: 'IMG-20260724-WA0003.jpg',
+    to: 'work-sma-1',
+    crop: { left: 0, top: 230, width: 1600, height: 900 },
+    width: 1600,
+    denoise: false,
+    sharpen: false,
+    levels: false,
+  },
+  // The same day, dried blood spot cards at the table: the foot, with the snacks, is cut.
+  {
+    from: 'IMG-20260724-WA0029.jpg',
+    to: 'work-sma-2',
+    crop: { left: 0, top: 0, width: 1600, height: 900 },
+    width: 1600,
+    denoise: false,
+    sharpen: false,
+    levels: false,
+  },
+  // The tests explained to a group at ESTIC 2026.
+  {
+    from: 'ESTIC 2026/WhatsApp Image 2026-10-28 at 2.46.47 PM.jpeg',
+    to: 'work-estic-7',
+    crop: { left: 0, top: 110, width: 1600, height: 1067 },
+    width: 1600,
+    denoise: false,
+    sharpen: false,
+    levels: false,
+  },
+  // The boxes, the punch and the collection set on the table at GANSID; the right side, with a visiting card, is cut.
+  {
+    from: 'GANSID 2026/IMG-20261023-WA0001.jpg',
+    to: 'work-gansid-2',
+    crop: { left: 0, top: 100, width: 900, height: 700 },
+    width: 900,
+    denoise: false,
+    sharpen: false,
+    levels: false,
+  },
+  // Delegates at the stand, GANSID; the left, with a neighbouring exhibitor's sign, is cut. Smaller than the original, so no name badge can be read.
+  {
+    from: 'GANSID 2026/IMG-20261025-WA0053.jpg',
+    to: 'work-gansid-3',
+    crop: { left: 1005, top: 208, width: 3120, height: 2340 },
+    width: 1600,
+    denoise: false,
+    sharpen: false,
+    levels: false,
+  },
+  // The poster explained at GANSID; the bare wall above is cut.
+  {
+    from: 'GANSID 2026/IMG-20261025-WA0079.jpg',
+    to: 'work-gansid-4',
+    crop: { left: 0, top: 430, width: 960, height: 850 },
+    width: 960,
+    denoise: false,
+    sharpen: false,
+    levels: false,
+  },
+  // The founder speaking at the Asian Thalassaemia Conclave, January 2026: whole, as shot.
+  {
+    from: 'WhatsApp Image 2026-01-19 at 9.57.07 AM.jpeg',
+    to: 'work-atc-1',
+    crop: { left: 0, top: 0, width: 1280, height: 853 },
+    width: 1280,
+    denoise: false,
+    sharpen: false,
+    levels: false,
+  },
+  // The TWAS General Conference, Brazil, 2025; the phone's own mark at the foot is cut.
+  {
+    from: 'WhatsApp Image 2025-12-08 at 10.58.16 AM (2).jpeg',
+    to: 'work-twas-1',
+    crop: { left: 140, top: 190, width: 1000, height: 640 },
+    width: 1000,
+    denoise: false,
+    sharpen: false,
+    levels: false,
+  },
 ];
 
 // One master, as bytes.
@@ -169,6 +274,7 @@ export async function enhance(job) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   let written = 0;
   for (const job of JOBS) {
+    if (job.kept) continue; // a master made by hand, see "Kept masters"
     const file = path.join(root, 'src/images-src', `${job.to}.jpg`);
     const bytes = await enhance(job);
     if (existsSync(file) && readFileSync(file).equals(bytes)) continue;

@@ -1,5 +1,5 @@
 {
-  "_note": "Partner logos, cropped from content/assets/partners/collaborations-collage.png (the company's own collage). strip: shown on the home page's strip, institutions first (marketing review, 25 Oct 2026). Written permission for each logo is still to be confirmed (content 9, item 37). All thirteen are published since 25 October 2026 (the user chose the hero's sliding row of all thirteen); written permission for each is still to be confirmed. On 25 October 2026 nine logos were replaced with the organisations' own files (CCMB, AIC-CCMB vector with its lettering set dark as in the dark-lettered version, Nucleome, Saksham, Cure SMA, IAMD, Blood Warriors, Manasthya, IDO); Tata Trusts, Tata Steel Foundation and TSCS have no better official file online, and NASCO's official logo differs from the one here (to be confirmed).",
+  "_note": "Partner logos, cropped from content/assets/partners/collaborations-collage.png (the company's own collage). Shown on Partners as one wall of logos, in this order (28 December 2026). Written permission for each logo is still to be confirmed (content 9, item 37). All thirteen are published since 25 October 2026 (the user chose the hero's sliding row of all thirteen); written permission for each is still to be confirmed. On 25 October 2026 nine logos were replaced with the organisations' own files (CCMB, AIC-CCMB vector with its lettering set dark as in the dark-lettered version, Nucleome, Saksham, Cure SMA, IAMD, Blood Warriors, Manasthya, IDO); Tata Trusts, Tata Steel Foundation and TSCS have no better official file online, and NASCO's official logo differs from the one here (to be confirmed).",
   "groups": {
     "science": "Science and incubation",
     "foundations": "Foundations",
@@ -12,8 +12,6 @@
       "width": 282,
       "height": 345,
       "group": "science",
-      "strip": true,
-      "shape": "tall",
       "published": true
     },
     {
@@ -22,8 +20,6 @@
       "width": 290,
       "height": 93,
       "group": "science",
-      "strip": true,
-      "shape": "",
       "published": true
     },
     {
@@ -32,8 +28,6 @@
       "width": 380,
       "height": 279,
       "group": "science",
-      "strip": true,
-      "shape": "",
       "published": true
     },
     {
@@ -42,8 +36,6 @@
       "width": 282,
       "height": 36,
       "group": "foundations",
-      "strip": true,
-      "shape": "short",
       "published": true
     },
     {
@@ -52,8 +44,6 @@
       "width": 142,
       "height": 72,
       "group": "foundations",
-      "strip": true,
-      "shape": "",
       "published": true
     },
     {
@@ -62,8 +52,6 @@
       "width": 324,
       "height": 78,
       "group": "patients",
-      "strip": true,
-      "shape": "",
       "published": true
     },
     {
@@ -72,8 +60,6 @@
       "width": 436,
       "height": 215,
       "group": "patients",
-      "strip": true,
-      "shape": "",
       "published": true
     },
     {
@@ -82,8 +68,6 @@
       "width": 450,
       "height": 480,
       "group": "patients",
-      "strip": false,
-      "shape": "tall",
       "published": true
     },
     {
@@ -92,8 +76,6 @@
       "width": 471,
       "height": 354,
       "group": "patients",
-      "strip": false,
-      "shape": "",
       "published": true
     },
     {
@@ -102,8 +84,6 @@
       "width": 334,
       "height": 445,
       "group": "patients",
-      "strip": false,
-      "shape": "tall",
       "published": true
     },
     {
@@ -112,8 +92,6 @@
       "width": 400,
       "height": 401,
       "group": "patients",
-      "strip": false,
-      "shape": "tall",
       "published": true
     },
     {
@@ -122,8 +100,6 @@
       "width": 480,
       "height": 249,
       "group": "patients",
-      "strip": false,
-      "shape": "",
       "published": true
     },
     {
@@ -132,8 +108,6 @@
       "width": 217,
       "height": 53,
       "group": "patients",
-      "strip": false,
-      "shape": "",
       "published": true
     }
   ]

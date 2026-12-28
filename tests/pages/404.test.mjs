@@ -12,9 +12,9 @@ const $ = load('/404.html');
 const text = (el) => $(el).text().replace(/\s+/g, ' ').trim();
 
 test('the page: title, h1 and the sentence (5.18)', () => {
-  assert.equal($('title').text(), 'Page not found | Lightening Lives');
+  assert.equal($('title').text(), 'Page Not Found | Lightening Lives');
   assert.equal($('h1').length, 1);
-  assert.equal(text('h1'), 'We ran the test. No page detected.');
+  assert.equal(text('h1'), 'We Ran the Test. No Page Detected.');
   assert.equal(text('.lost-lead'), 'The address may be from our old website, or the page may have moved.');
   assert.equal(text('.lost-to'), 'These lead to the same things:');
 });

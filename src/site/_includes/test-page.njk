@@ -21,6 +21,11 @@ closing:
                                                    subs [{ id, title, body }], the conditions the
                                                    test also reads, each with its anchor (#sickle-beta);
                                                    who, the list "Who it is for"
+      readout    { h2, lead, points, controls, caption, link }   optional. #read-out: the drawn gel
+                                                   (gel.njk) beside icon-led points [{ icon, title,
+                                                   body }]; controls [{ title, body }] in a disclosure
+      compare    { h2, lead, ours, rows }          optional. #compared: rows of [what, screening,
+                                                   confirmation, ours]; ours, the test's own name
       gap        { h2, items, picture }            optional. #why-dna: the lines where today's
                                                    testing stops; a picture beside them
       lab        { h2, rows, kit, boxes }          required. #laboratory: rows [{ icon, title, body }];
@@ -36,6 +41,8 @@ closing:
 {%- from "picture.njk" import picture with context %}
 {%- from "links.njk" import pageLink %}
 {%- from "faq.njk" import faq %}
+{%- from "gel.njk" import gelDrawing %}
+{%- from "flags.njk" import flags %}
 {%- set boxSizes = "(min-width: 64rem) 18vw, (min-width: 40rem) 30vw, 46vw" %}
 {%- set asideSizes = "(min-width: 64rem) 34vw, 92vw" %}
 
@@ -49,7 +56,9 @@ closing:
 
 {#- Which bands this page has, so each knows its surface: paper first, then stone, in turn. -#}
 {%- set order = ["detects"] %}
+{%- if readout %}{% set order = order.concat(["read-out"]) %}{% endif %}
 {%- if gap %}{% set order = order.concat(["why-dna"]) %}{% endif %}
+{%- if compare %}{% set order = order.concat(["compared"]) %}{% endif %}
 {%- set order = order.concat(["laboratory", "evidence"]) %}
 {%- set asked = (questions or []) | bracketless("a") %}
 {%- if asked.length or (family and family.length) %}{% set order = order.concat(["questions"]) %}{% endif %}
@@ -60,7 +69,7 @@ closing:
 <ul class="spec {{ cls }}">
   {%- for row in rows | bracketless("body") %}
   <li>
-    <span class="icon-tile">{% icon row.icon or "circle-check-big" %}</span>
+    <span class="icon-tile">{% if row.icon == "flags" %}{{ flags() }}{% else %}{% icon row.icon or "circle-check-big" %}{% endif %}</span>
     <div>
       <h3>{{ row.title | unbracket }}</h3>
       <p>{{ row.body }}</p>
@@ -124,6 +133,40 @@ closing:
     </div>
   </section>
 
+  {%- if readout %}
+  <!-- The read-out: the three results in one picture, the gel (from the home page, 28 December 2026) -->
+  <section id="read-out" class="section{{ surface('read-out') }}" aria-labelledby="read-out-h">
+    <div class="wrap split-gel">
+      <div class="split-words">
+        <h2 id="read-out-h" class="h2">{{ readout.h2 | unbracket | safe }}</h2>
+        <p class="lead mt-5">{{ readout.lead | unbracket }}</p>
+        <ul class="ticks mt-7">
+          {%- for point in readout.points %}
+          <li>{% icon point.icon %}<p><strong>{{ point.title }}</strong> {{ point.body }}</p></li>
+          {%- endfor %}
+        </ul>
+        {%- if readout.controls %}
+        <details class="method-controls">
+          <summary>{% icon "list-checks" %}<span>The controls on every run</span>{% icon "chevron-down" %}</summary>
+          <ul>
+            {%- for control in readout.controls %}
+            <li><b>{{ control.title }}</b> {{ control.body }}</li>
+            {%- endfor %}
+          </ul>
+        </details>
+        {%- endif %}
+        {%- if readout.link %}
+        <p class="mt-7">{{ pageLink(readout.link.href, readout.link.text) }}</p>
+        {%- endif %}
+      </div>
+      <figure class="gel" data-gel>
+        {{ gelDrawing() }}
+        <figcaption>{{ readout.caption }}</figcaption>
+      </figure>
+    </div>
+  </section>
+  {%- endif %}
+
   {%- if gap %}
   <!-- Why a DNA test here: where today's testing stops -->
   <section id="why-dna" class="section{{ surface('why-dna') }}" aria-labelledby="why-dna-h">
@@ -141,6 +184,38 @@ closing:
         <div class="aside-picture lg:col-span-5">{{ picture(gap.picture.name, gap.picture.alt, asideSizes) }}</div>
         {%- endif %}
       </div>
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if compare %}
+  <!-- What changes: the comparison with today's two tests (from the home page, 28 December 2026) -->
+  <section id="compared" class="section{{ surface('compared') }}" aria-labelledby="compared-h">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+        <h2 id="compared-h" class="h2 lg:col-span-7">{{ compare.h2 | unbracket | safe }}</h2>
+        <p class="lead lg:col-span-5">{{ compare.lead | unbracket }}</p>
+      </div>
+      <table class="compare-table compare-compact mt-12" aria-labelledby="compared-h">
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">Existing screening tests</th>
+            <th scope="col">Existing confirmatory tests</th>
+            <th scope="col" class="is-ours">{{ compare.ours }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for row in compare.rows %}
+          <tr>
+            <th scope="row">{{ row[0] }}</th>
+            <td data-label="Screening">{{ row[1] }}</td>
+            <td data-label="Confirmation">{{ row[2] }}</td>
+            <td data-label="{{ compare.ours }}" class="is-ours">{{ row[3] }}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
     </div>
   </section>
   {%- endif %}

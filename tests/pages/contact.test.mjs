@@ -5,6 +5,7 @@
 // with what the button knew. No page carries Fillout's script until the form is opened.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { titleCase } from '../../src/lib/title-case.mjs';
 import { readFileSync } from 'node:fs';
 import { load } from '../helpers.mjs';
 import { paramsFor, paramsFromSearch } from '../../src/js/site/enquire.js';
@@ -17,8 +18,8 @@ const ENQUIRE = JSON.parse(readFileSync('src/site/_data/enquire.json', 'utf8'));
 const LABELS = { who: ENQUIRE.who, condition: ENQUIRE.conditions, topic: ENQUIRE.topics };
 
 test('the page: title, a two-tone heading, no label, no closing band asking for contact again', () => {
-  assert.equal($('title').text(), 'Contact our genetic testing team | Lightening Lives');
-  assert.equal(text('h1'), 'Talk to us. Tell us who you are and what you need.');
+  assert.equal($('title').text(), 'Contact Our Genetic Testing Team | Lightening Lives');
+  assert.equal(text('h1'), 'Talk to Us. Tell Us Who You Are and What You Need.');
   assert.equal($('.page-open .label').length, 0);
   assert.equal($('.closing').length, 0);
   assert.deepEqual($('main > section[id]').map((i, s) => $(s).attr('id')).get(), ['enquiry', 'direct']);
@@ -46,7 +47,7 @@ test('every page has the dialog the buttons open, and the buttons say what they 
     const dialog = page('dialog[data-enquire-dialog]');
     assert.equal(dialog.length, 1, url);
     assert.equal(dialog.attr('aria-labelledby'), 'enquire-h', url);
-    assert.equal(page('#enquire-h').text().trim(), ENQUIRE.title, url);
+    assert.equal(page('#enquire-h').text().trim(), titleCase(ENQUIRE.title), url);
     assert.equal(dialog.find('[data-enquire-close]').attr('aria-label'), 'Close the form', url);
     page('[data-enquire]').each((i, a) => {
       const href = page(a).attr('href');

@@ -12,13 +12,13 @@ const text = (el) => $(el).text().replace(/\s+/g, ' ').trim();
 const texts = (selector) => $(selector).map((i, el) => text(el)).get();
 
 test('the page: title, description, kicker, heading, lead and proof', () => {
-  assert.equal($('title').text(), 'Partner for genetic screening in India | Lightening Lives');
+  assert.equal($('title').text(), 'Partner for Genetic Screening in India | Lightening Lives');
   // The three ways to partner, as the tabs name them; the partner network is the Partners page's (5 November 2026).
   assert.equal($('meta[name=description]').attr('content'), 'Three ways to partner with us for genetic screening in India: hospitals and diagnostic labs, public health programmes, and CSR foundations and NGOs.');
-  assert.deepEqual(texts('.page-open .label'), ['Institutional collaboration models']);
-  assert.equal(text('h1'), 'Partner with us. Choose how we work together.');
+  assert.deepEqual(texts('.page-open .label'), ['Institutional Collaboration Models']);
+  assert.equal(text('h1'), 'Partner with Us. Choose How We Work Together.');
   assert.equal(text('.page-open .lead'), 'Diagnostic lab chains, hospitals, national health missions and CSR foundations partner with us to bring confirmed, affordable molecular diagnosis to the people who need it most.');
-  assert.deepEqual(texts('.page-open .page-proof .cred-text'), ['ICMR approved', 'Patents granted in India and Japan', '15 sites, 9 states and Delhi']);
+  assert.deepEqual(texts('.page-open .page-proof .cred-text'), ['ICMR Approved', 'Patents Granted in India and Japan', '15 Sites, 9 States and Delhi']);
   assert.match(text('.notice'), /don't test individuals/);
 });
 
@@ -33,48 +33,48 @@ test('the sections, in order; the three readers\' sections are the tabs', () => 
   const bar = $('[data-tabs] [data-tabbar]');
   assert.ok(bar.is('[hidden]'));
   assert.deepEqual(bar.find('[data-tab-for]').map((i, b) => $(b).attr('data-tab-for')).get(), ['laboratories', 'programmes', 'funders']);
-  assert.deepEqual(bar.find('[data-tab-for]').map((i, b) => text(b)).get(), ['Laboratories and hospitals', 'Public health programmes', 'CSR and NGOs']);
+  assert.deepEqual(bar.find('[data-tab-for]').map((i, b) => text(b)).get(), ['Laboratories and Hospitals', 'Public Health Programmes', 'CSR and NGOs']);
 });
 
 test('three doors, each to its tab; something else opens the form', () => {
   assert.deepEqual($('#start .door').map((i, a) => $(a).attr('href')).get(), ['#laboratories', '#programmes', '#funders']);
-  assert.deepEqual(texts('#start .door-who'), ['Hospitals, standalone labs and diagnostic chains', 'Public health and government programmes', 'CSR foundations and NGOs']);
-  assert.deepEqual(texts('#start .door-go'), ['View lab partnership', 'View programme partnership', 'View CSR and NGO partnership']);
+  assert.deepEqual(texts('#start .door-who'), ['Hospitals, Standalone Labs and Diagnostic Chains', 'Public Health and Government Programmes', 'CSR Foundations and NGOs']);
+  assert.deepEqual(texts('#start .door-go'), ['View Lab Partnership', 'View Programme Partnership', 'View CSR and NGO Partnership']);
   assert.equal(text('#start .doors-else'), 'Looking for something else? Research collaborations, custom test co-development or media enquiries: talk to us');
   assert.equal($('#start .doors-else a').attr('data-enquire'), 'other');
 });
 
 test('laboratories and hospitals: five changes, what a lab needs, three steps, one ask', () => {
-  assert.equal(text('#laboratories h2'), 'Turn any basic PCR room into a high-throughput genetic lab.');
+  assert.equal(text('#laboratories h2'), 'Turn Any Basic PCR Room into a High-Throughput Genetic Lab.');
   assert.deepEqual(texts('#laboratories .ticks strong'), ['Zero DNA extraction.', 'Zero cold chain.', 'One test instead of two.', 'High throughput.', 'Reports clinicians can act on.']);
   assert.equal($('#laboratories .audience-card a').attr('href'), '/technology/#laboratory');
   assert.deepEqual(texts('#laboratories .flow strong'), ['Scientific consultation.', 'Hands-on training.', 'Supply and support.']);
   const act = $('#laboratories .audience-act .btn');
-  assert.deepEqual([text(act), act.attr('data-enquire')], ['Talk to our scientific team', 'laboratory']);
+  assert.deepEqual([text(act), act.attr('data-enquire')], ['Talk to Our Scientific Team', 'laboratory']);
 });
 
 test('public health programmes: three bottlenecks, the testing model, the states, two asks', () => {
-  assert.equal(text('#programmes h2'), 'Removing the three biggest bottlenecks in public health screening.');
+  assert.equal(text('#programmes h2'), 'Removing the Three Biggest Bottlenecks in Public Health Screening.');
   assert.equal($('#programmes .answers li').length, 3);
   assert.equal($('#programmes .model-step').length, 6, 'the testing model');
   assert.match(text('#programmes .audience-where'), /15 sites in nine states and Delhi/);
   const act = $('#programmes .audience-act .btn');
-  assert.deepEqual([text(act), act.attr('data-enquire')], ['Plan a public health programme', 'programme']);
+  assert.deepEqual([text(act), act.attr('data-enquire')], ['Plan a Public Health Programme', 'programme']);
   assert.equal($('#programmes .audience-act a.link').attr('href'), '/our-work/');
-  assert.equal(text('#programmes .audience-act a.link'), 'Explore our field work');
+  assert.equal(text('#programmes .audience-act a.link'), 'Explore Our Field Work');
 });
 
 test('CSR and NGOs: from testing to complete care, three answers, one ask', () => {
-  assert.equal(text('#funders h2'), 'From testing to complete care.');
+  assert.equal(text('#funders h2'), 'From Testing to Complete Care.');
   assert.equal($('#funders .ticks li').length, 3);
   assert.equal($('#funders .faq details').length, 3);
   const act = $('#funders .audience-act .btn');
-  assert.deepEqual([text(act), act.attr('data-enquire')], ['Fund or co-design a programme', 'funder']);
+  assert.deepEqual([text(act), act.attr('data-enquire')], ['Fund or Co-Design a Programme', 'funder']);
 });
 
 test('how a partnership starts, and the close opening the form', () => {
   assert.equal($('#how-it-starts .start-steps > li').length, 4);
-  assert.equal(text('.closing .btn-solid'), 'Start a conversation');
+  assert.equal(text('.closing .btn-solid'), 'Start a Conversation');
   assert.equal($('.closing .btn-solid').attr('data-enquire'), '');
 });
 

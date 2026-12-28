@@ -33,7 +33,7 @@ test('every page has the shell', () => {
       // To the page for partners (client review, 27 October 2026; plan 2026-11-05 Task 6), a plain link.
       assert.equal($(`header ${nav} .btn-solid`).attr('href'), '/partner-with-us/', url);
       assert.equal($(`header ${nav} .btn-solid`).attr('data-enquire'), undefined, url);
-      assert.equal($(`header ${nav} .btn-solid`).text().trim(), 'Partner with us', url);
+      assert.equal($(`header ${nav} .btn-solid`).text().trim(), 'Partner with Us', url);
     }
     const current = $('header nav.site-nav a.nav-link[aria-current=page]').map((i, a) => $(a).attr('href')).get();
     assert.deepEqual(current, NAV.filter(([, href]) => url.startsWith(href)).map(([, href]) => href), url);
@@ -69,7 +69,7 @@ test('the notice for individuals appears where the content file says', () => {
   assert.match(load('/')('footer').text(), /We don't offer testing to individuals/);
 });
 
-test('the footer links Partner With Us; no page links the old ways to partner on /partners/', () => {
+test('the footer links Partner with us; no page links the old ways to partner on /partners/', () => {
   for (const url of pages()) {
     const $ = load(url);
     assert.equal($('footer a[href="/partner-with-us/"]').length, 1, url);

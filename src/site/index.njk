@@ -7,26 +7,25 @@ slides: true
 closing: false
 socialAlt: "One test to screen. The same test to confirm. A map of India made of dried blood spot cards, with Delhi, Maharashtra, Jharkhand, Telangana and Tamil Nadu named."
 ---
-{#- The home page (content/website-content.md 5.1, cut to nine sections by the marketing review of 25
-    October 2026): since 12 December 2026 the opening in the client's photographs (the film moved to
-    Technology), then who works with us; Innovate (the gel), Diagnose (the comparison), REASSURED,
-    Transform lives (the testing model); one platform; the need and our work; three ways to partner. -#}
+{#- The home page (content/website-content.md 5.1): the opening in the client's photographs with the six
+    reasons to choose LitLife™ along its foot; REASSURED; Transform lives (the testing model); one
+    platform; the need and our work; three ways to partner. On 28 December 2026, at the user's request,
+    the partners' row moved to Partners, and the gel and the comparison to Sickle cell anaemia. -#}
 {%- set arrow = '<svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h15M11 1l5 5-5 5"/></svg>' -%}
 {%- from "picture.njk" import picture with context %}
-{#- The slides' frame (the user, 12 December 2026: "the hero section is not fully utilised"): about
-    half the window beside the words from 64rem and on a phone on its side, the column's width below. -#}
-{%- set slideSizes = "(min-width: 64rem) 55vw, (min-width: 48rem) and (orientation: landscape) 55vw, calc(100vw - 2.5rem)" -%}
+{#- The photograph's share of the window beside the words, the whole of it above them (28 December 2026). -#}
+{%- set slideSizes = "(min-width: 64rem) 62vw, 100vw" -%}
+{%- set workSizes = "(min-width: 64rem) 24rem, 90vw" -%}
 {%- from "map.njk" import mapSection with context %}
 {%- from "doors.njk" import doorList with context %}
 {%- from "model.njk" import testingModel %}
 {%- from "credentials.njk" import credentials %}
-{%- from "gel.njk" import gelDrawing %}
+{%- from "flags.njk" import flags %}
 
-  <!-- The opening (12 December 2026): an announcement when there is one, the heading, the lead, the
-       buttons and the proof, then three of the company's own photographs, each with a dated label in
-       the manner of the dried blood spot card's, as slides: the Prime Minister at our stand at ESTIC 2026,
-       the Startup Conclave, the Asian Thalassaemia Conclave. A record of events, not an endorsement: the
-       labels say when, what and where. The text comes first, so the keyboard reaches the buttons before the pictures. -->
+  <!-- The opening: the heading, a sentence to a line (the user, 28 December 2026), with an
+       announcement when there is one; the six reasons and the buttons beside the company's own
+       photographs, each shown whole with a dated label under it; the credentials along the foot. A record of events, not an endorsement: the labels say when, what and where. The text
+       comes first, so the keyboard reaches the buttons before the pictures. -->
   <section class="record" id="top" aria-labelledby="hero-h">
     <div class="record-head">
       {%- set news = announcements.items | upcoming %}
@@ -40,30 +39,35 @@ socialAlt: "One test to screen. The same test to confirm. A map of India made of
         {%- endfor %}
       </ul>
       {%- endif %}
-      <h1 id="hero-h" class="display rise" style="--i:1">Precision genetic diagnostics, <span class="h-mark">built in India for the world.</span></h1>
+      <h1 id="hero-h" class="display"><span class="h-line">Precision genetic diagnostics.</span> <span class="h-line h-mark">Built in India for the world.</span></h1>
     </div>
-    <div class="record-text">
-      <p class="hero-lead lead rise" style="--i:2">One test screens and confirms sickle cell and other inherited conditions from a dried blood spot. No DNA extraction, no cold chain.</p>
+    <div class="record-side">
       <div class="hero-actions rise" style="--i:3">
         <a class="btn btn-solid" href="{{ site.cta.href }}">{{ site.cta.text }}</a>
         <a class="btn btn-line" href="/technology/">How the test works</a>
       </div>
-      {{ credentials([
-        { icon: "badge-check", text: "ICMR approved" },
-        { icon: "award", text: "Patents granted in India and Japan" },
-        { icon: "map-pin", text: work.reach, href: "#map" }
-      ], "hero-note rise", "--i:4") }}
+      <!-- Why choose it (the user, 28 December 2026: "highlight our USP in the hero"): six reasons in the
+           user's order, each a spot on the card, whose dashed collection circles fill in turn, once. -->
+      <ul class="spots">
+      {%- for s in [
+        { icon: "indian-rupee", name: "Low cost per test", line: "One test does the work of two." },
+        { icon: "timer", name: "Same-day results", line: "Read and reported the day it is run." },
+        { icon: "layers", name: "Easy to scale and adapt", line: "One platform, many conditions." },
+        { icon: "droplet", name: "Simple blood collection", line: "A finger or heel prick on a card." },
+        { icon: "flask-conical-off", name: "No DNA extraction", line: "The spot goes straight into PCR." },
+        { icon: "microscope", name: "No big infrastructure", line: "Runs on standard PCR equipment." }
+      ] %}
+      <li style="--i:{{ loop.index0 }}"><span class="spot" aria-hidden="true">{% icon s.icon %}</span><p><strong>{{ s.name }}</strong> <span>{{ s.line }}</span></p></li>
+      {%- endfor %}
+    </ul>
     </div>
 
-    <!-- The photographs as slides (the user, 12 December 2026: "can we use a slide in the hero"): one
-         16:9 frame on a track that snaps from one to the next, as large as the opening allows. Without
-         script it is a row to scroll by hand; with it (slides.js) it moves on by itself every 6 seconds
-         until the reader takes over, and three small markers beside the label show which is on and go to
-         each (the user, the same day: "can we remove play button etc."; the arrows and the pause went).
-         Each slide is a group a screen reader hears as "1 of 3", holding a figure, its label under the
-         frame: a record of when, what and where. The track is a row of groups, not a list (a list may
-         hold only list items). -->
-    <div class="record-photos rise" style="--i:2">
+    <!-- The photographs as slides, never cropped or covered (the user, 28 December 2026): a track that snaps from one to the next. Without script it is a
+         row to scroll by hand; with it (slides.js) it moves on by itself every 6 seconds until the
+         reader takes over, and a short line in three parts shows which is on and goes to each. Each
+         slide is a group a screen reader hears as "1 of 3", holding a figure and its label: a record of
+         when, what and where. The track is a row of groups, not a list (a list may hold only list items). -->
+    <div class="record-photos">
       <div class="slides" data-slides role="group" aria-roledescription="carousel" aria-label="Recent events">
         <div class="slides-track" role="group" aria-label="Photographs" tabindex="0" data-slides-track>
           <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
@@ -95,101 +99,20 @@ socialAlt: "One test to screen. The same test to confirm. A map of India made of
         <p class="sr-only" aria-live="polite" data-slides-status></p>
       </div>
     </div>
-  </section>
 
-  <!-- Who works with us, a band of its own under the opening (12 December 2026; along the opening's foot
-       until then): a row of cells whose logos change in place, a few at a time (motion.js, cycleLogos);
-       every name is in the list a screen reader hears -->
-  <section class="section logos-band" id="partners" data-logos aria-labelledby="partners-h">
-    <div class="wrap">
-      <h2 class="logos-band-h" id="partners-h">We work with</h2>
-    </div>
-    {%- set shown = partners.logos | selectattr("published") %}
-    <div class="logo-cycle" tabindex="0" role="group" aria-labelledby="partners-h" aria-describedby="partners-note">
-      <p class="sr-only" id="partners-note">The logos change every few seconds. Press Enter to stop or start them.</p>
-      <p class="sr-only" aria-live="polite" data-logo-status></p>
-      <ul class="sr-only">
-        {%- for p in shown %}
-        <li>{{ p.name }}</li>
-        {%- endfor %}
-      </ul>
-      <ul class="logo-cells" aria-hidden="true" data-logo-pool='[{%- for p in shown %}{"src":"/assets/logo/partners/{{ p.file }}","w":{{ p.width }},"h":{{ p.height }},"ratio":{{ (p.width / p.height) | round(3) }}}{{ "," if not loop.last }}{%- endfor %}]'>
-        {%- for p in shown %}{% if loop.index0 < 6 %}
-        <li class="logo-cell"><img src="/assets/logo/partners/{{ p.file }}" width="{{ p.width }}" height="{{ p.height }}" alt="" style="--ratio: {{ (p.width / p.height) | round(3) }}" decoding="async"></li>
-        {%- endif %}{% endfor %}
-      </ul>
+    <div class="record-foot">
+      {{ credentials([
+        { icon: "badge-check", text: "ICMR approved" },
+        { icon: "award", text: "Patents granted in India and Japan" },
+        { icon: "map-pin", text: work.reach, href: "#map" }
+      ], "hero-note rise", "--i:4") }}
     </div>
   </section>
 
-  <!-- 3. Innovate: the invention in one picture, the gel read-out -->
-  <section id="innovate" class="section" aria-labelledby="innovate-h">
-    <div class="wrap split-gel">
-      <div class="split-words">
-        <h2 id="innovate-h" class="h2"><span class="h-mark">Innovate.</span> Patient, carrier or unaffected, read in one run.</h2>
-        <p class="lead mt-5">Mutation-specific PCR, read on an agarose gel, separates the three in a single test. Screening and confirmation happen together, from a dried blood spot.</p>
-        <ul class="ticks mt-7">
-          <li>{% icon "circle-check-big" %}<p><strong>Screening cum confirmatory.</strong> No second test and no second visit.</p></li>
-          <li>{% icon "baby" %}<p><strong>From birth.</strong> Newborns can be tested at birth.</p></li>
-          <li>{% icon "thermometer" %}<p><strong>No cold chain.</strong> Dried cards travel at room temperature.</p></li>
-          <li>{% icon "flask-conical" %}<p><strong>No DNA extraction.</strong> A punch from the card goes straight into the reaction.</p></li>
-        </ul>
-        <a class="link mt-7" href="/technology/">How the test works
-          {{ arrow | safe }}
-        </a>
-      </div>
-      <figure class="gel" data-gel>
-        {#- The gel, flat (26 October 2026: the user found the 3D one did not serve the purpose): the
-            poster's read-out drawn in HTML and CSS. The three samples are the subject; the marker and
-            the control are the references they are read against, set quieter. -#}
-        {{ gelDrawing() }}
-        <figcaption>How a LitLife™ gel reads, after our conference poster: every sample shows the top band; under it, a patient, an unaffected person and a carrier each show their own pattern, read against a size marker, in one run. The control, with no DNA, stays empty.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- 4. Diagnose: the problem and the proof in one place (the poster's comparison) -->
-  <section id="diagnose" class="section bg-paper" aria-labelledby="diagnose-h">
-    <div class="wrap">
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <h2 id="diagnose-h" class="h2 lg:col-span-7"><span class="h-mark">Diagnose.</span> What changes when you switch.</h2>
-        <p class="lead lg:col-span-5">Today, screening and confirmation are two tests and two visits, and liquid blood needs a cold chain. Many people screened are never confirmed.</p>
-      </div>
-      <table class="compare-table compare-compact mt-12" aria-labelledby="diagnose-h">
-        <caption>From our presentation to the haematology community, October 2026.</caption>
-        <thead>
-          <tr>
-            <td></td>
-            <th scope="col">Conventional screening tests</th>
-            <th scope="col">Conventional confirmatory tests</th>
-            <th scope="col" class="is-ours">LitLife™</th>
-          </tr>
-        </thead>
-        <tbody>
-          {%- set compared = [
-            ["Sample", "20 to 50 µl of blood", "1 to 2 ml of EDTA blood", "A spot of blood on a card"],
-            ["Storage and transport", "Cold chain", "Cold chain", "Room temperature"],
-            ["Pre-processing", "Yes", "Yes", "None"],
-            ["A second test to confirm", "Yes", "No", "No"],
-            ["Newborns", "No", "After 72 hours of birth", "At birth"],
-            ["Throughput", "Low", "Low", "High"]
-          ] %}
-          {%- for row in compared %}
-          <tr>
-            <th scope="row">{{ row[0] }}</th>
-            <td data-label="Screening">{{ row[1] }}</td>
-            <td data-label="Confirmation">{{ row[2] }}</td>
-            <td data-label="LitLife™" class="is-ours">{{ row[3] }}</td>
-          </tr>
-          {%- endfor %}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 5. REASSURED, as the client likes it, in the poster's words -->
+  <!-- 2. REASSURED -->
   {% include "reassured.njk" %}
 
-  <!-- 6. Transform lives: the poster's testing model -->
+  <!-- 3. Transform lives: the testing model -->
   <section id="model" class="section bg-paper" aria-labelledby="model-h">
     <div class="wrap">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
@@ -200,7 +123,7 @@ socialAlt: "One test to screen. The same test to confirm. A map of India made of
     </div>
   </section>
 
-  <!-- 7. One platform: what we test for, and the open place for the next condition -->
+  <!-- 4. One platform: what we test for, and the open place for the next condition -->
   <section id="tests" class="section" aria-labelledby="tests-h">
     <div class="wrap">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
@@ -214,11 +137,12 @@ socialAlt: "One test to screen. The same test to confirm. A map of India made of
             { name: "Sickle-beta thalassaemia", code: "LitLife™-SiβThal217", href: "/solutions/sickle-cell-anaemia/" },
             { name: "Beta thalassaemia", code: "LitLife™-βThal", href: "/solutions/thalassaemia/" },
             { name: "Alpha thalassaemia", code: "LitLife™-αThal", href: "/solutions/thalassaemia/" },
-            { name: "HbD and HbE", code: "Also available", href: "/solutions/thalassaemia/" }
+            { name: "Haemoglobin E", code: "LitLife™-HbE", href: "/solutions/#kit-hbe" },
+            { name: "Haemoglobin D", code: "LitLife™-HbD", href: "/solutions/#kit-hbd" }
           ] },
           { icon: "activity", name: "Muscle disorders", sub: "Musculopathies", href: "/solutions/#musculopathies", tests: [
             { name: "Spinal muscular atrophy", code: "LitLife™-SMA", href: "/solutions/spinal-muscular-atrophy/" },
-            { name: "Duchenne muscular dystrophy", code: "Talk to us", href: "/solutions/#dmd" },
+            { name: "Duchenne muscular dystrophy", code: "LitLife™-DMD", href: "/solutions/#dmd" },
             { name: "Limb-girdle muscular dystrophy", code: "Talk to us", href: "/solutions/#lgmd" }
           ] }
         ] %}
@@ -244,30 +168,30 @@ socialAlt: "One test to screen. The same test to confirm. A map of India made of
     </div>
   </section>
 
-  <!-- 8. The need and our work, with the latest work beneath the map -->
+  <!-- 5. The need and our work, with the latest work beneath the map -->
   {%- call mapSection({ h2: 'Where the need is, <span class="h-mark">and where we work</span>' }) %}
       <div class="work-row">
         <h3 class="work-row-h">Our latest work</h3>
         <ul class="work-cards">
           <li class="work-card">
             <a href="/our-work/#sites">
-              <span class="work-pic">{{ picture("place-nandurbar", "A monsoon-green gorge in Maharashtra.", "(min-width: 64rem) 24rem, 90vw", { position: "62% 50%" }) }}</span>
+              <span class="work-pic">{{ picture("method-fingerprick", "A health worker's gloved hands press a small lancet against a fingertip.", workSizes, { position: "50% 45%" }) }}</span>
               <span class="work-kind">Field programmes</span>
               <span class="work-title">Population and newborn screening in nine states and Delhi</span>
             </a>
           </li>
           <li class="work-card">
             <a href="/our-work/">
-              <span class="work-pic">{{ picture("work-poster-v9", "The top of the company's conference poster on screening and confirming sickle cell anaemia and other haemoglobinopathies in one test.", "(min-width: 64rem) 24rem, 90vw", { position: "50% 0%" }) }}</span>
-              <span class="work-kind">Conference poster</span>
-              <span class="work-title">One test to screen and confirm sickle cell anaemia, presented to haematologists</span>
+              <span class="work-pic">{{ picture("work-estic-4", "A member of the team explains the tests to four visitors leaning over the table of kits at ESTIC 2026.", workSizes, { position: "50% 35%" }) }}</span>
+              <span class="work-kind">Conferences</span>
+              <span class="work-title">Our tests, explained at ESTIC 2026 and the GANSID Congress 2026</span>
             </a>
           </li>
-          <li class="work-card work-card-plain">
+          <li class="work-card">
             <a href="/technology/#patents">
-              <span class="work-pic work-pic-icon work-pic-patents" aria-hidden="true"><span class="patent-seal">{% icon "award" %}</span><span class="patent-flags"><span>IN</span><span>JP</span><span>{% icon "globe" %}</span></span></span>
+              <span class="work-pic">{{ picture("lab-gel", "An agarose gel glows blue under gloved hands, its rows of DNA bands lit.", workSizes, { position: "50% 40%" }) }}</span>
               <span class="work-kind">Patents</span>
-              <span class="work-title">Patents granted in India and Japan, and published internationally</span>
+              <span class="work-title">{{ flags() }}Patents granted in India and Japan, and published internationally</span>
             </a>
           </li>
         </ul>
@@ -277,7 +201,7 @@ socialAlt: "One test to screen. The same test to confirm. A map of India made of
       </div>
   {%- endcall %}
 
-  <!-- 9. Three ways to partner, signed by the founder -->
+  <!-- 6. Three ways to partner, signed by the founder -->
   <section id="contact" class="section closing-home" aria-labelledby="contact-h">
     <div class="wrap">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
@@ -287,7 +211,7 @@ socialAlt: "One test to screen. The same test to confirm. A map of India made of
       {{ doorList(false, "mt-12") }}
       <div class="signed">
         {{ picture("person-founders", "Dr. Giriraj Ratan Chandak and Nidhi Chandak", "5rem", { class: "signed-pic" }) }}
-        <p><strong>Dr. Giriraj Ratan Chandak</strong>, MD, PhD, DNB. Founder and CEO; formerly Chief Scientist at CSIR-CCMB and Director of CDFD. <a class="link" href="/about/">About us {{ arrow | safe }}</a></p>
+        <p><strong>Dr. Giriraj Ratan Chandak</strong>, MD, PhD, DNB. Founder and CEO; formerly Chief Scientist at CSIR-CCMB and Director of BRICK-CDFD. <a class="link" href="/about/">About us {{ arrow | safe }}</a></p>
         <p class="signed-reach"><a href="mailto:{{ site.email }}">{% icon "mail" %}{{ site.email }}</a><a href="tel:{{ site.tel }}">{% icon "phone" %}{{ site.phone | replace(" ", "&nbsp;") | safe }}</a></p>
       </div>
     </div>

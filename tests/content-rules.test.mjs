@@ -17,7 +17,10 @@ function copy($) {
 
 test('banned words never render', () => {
   for (const url of pages()) {
-    const text = copy(load(url)).toLowerCase();
+    const $ = load(url);
+    // A team member's bio is the company's own site's, word for word (the user, 28 December 2026).
+    $('#team .bio-body').remove();
+    const text = copy($).toLowerCase();
     for (const w of BANNED) assert.doesNotMatch(text, new RegExp(`\\b${w}`), `${url}: ${w}`);
   }
 });
@@ -37,7 +40,7 @@ test('"kit" only where the content file allows', () => {
   for (const url of pages().filter((u) => u !== '/solutions/')) {
     const $ = load(url);
     $('#laboratory').remove();
-    $('#media .media-body h3').remove(); // the poster's own title, quoted on Our work
+    if (url === '/technology/') $('#approvals').remove(); // "CDSCO approvals are in progress for all the kits", the user's words (28 December 2026)
     assert.doesNotMatch($('main').text(), /\bkits?\b/i, url);
   }
 });
