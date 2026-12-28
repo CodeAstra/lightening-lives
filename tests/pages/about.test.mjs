@@ -95,10 +95,10 @@ test('patron and advisers: what each brings, on the card', () => {
   assert.equal($('#advisers button').length, 0);
 });
 
-test('the mission: three items; the facts; the close', () => {
-  assert.equal(text('#mission h2'), 'Precision Genetic Healthcare That Crosses Every Barrier.');
-  assert.deepEqual(texts('#mission .pillar h3'), ['From Elite Laboratories to the Last Mile', 'Beyond Screening: Complete Care', 'Genetics, Early Nutrition and Epigenetics']);
-  assert.equal($('#facts .facts-grid > div').length, 8);
+test('the mission: nutrition beside genetics; three facts; the close', () => {
+  assert.equal(text('#mission h2'), 'Genetics, Early Nutrition and Epigenetics.');
+  assert.match(text('#mission .lead'), /^Genes and early nutrition together shape the risk of anaemia/);
+  assert.deepEqual(texts('#facts .facts-grid dt'), ['Legal Name', 'Established', 'Headquarters']);
   assert.equal(text('.closing h2'), 'Work with Us. Most of Our Impact Begins as a Collaboration.');
   assert.equal($('.closing .btn-solid').attr('href'), '/partner-with-us/');
   assert.deepEqual([text('.closing .btn-line'), $('.closing .btn-line').attr('href')], ['Contact Our Team', '/contact/']);

@@ -1,6 +1,5 @@
 ---
 layout: layout.njk
-notice: true
 closing:
   line: { text: Partner with us, href: /partner-with-us/ }
 ---
@@ -12,8 +11,9 @@ closing:
     kit's contents open on a click; what the test detects, the laboratory, the evidence and the action
     stay in view.
 
-    layout.njk opens the page (h1, lead, proof, openingActions) and closes it with the closing band and
-    the notice for individuals (notice: true, set here). This layout writes the sections between:
+    layout.njk opens the page (h1, lead, proof, openingActions) and closes it with the closing band. What
+    is true of every test (the patents, the method, the equipment, no cold chain) is on Technology, and
+    #laboratory links there (28 December 2026). This layout writes the sections between:
 
       condition  { paragraphs, source }            required. "About the condition", a disclosure
                                                    under the opening, on its ice white (#about)
@@ -21,18 +21,18 @@ closing:
                                                    subs [{ id, title, body }], the conditions the
                                                    test also reads, each with its anchor (#sickle-beta);
                                                    who, the list "Who it is for"
-      readout    { h2, lead, points, controls, caption, link }   optional. #read-out: the drawn gel
-                                                   (gel.njk) beside icon-led points [{ icon, title,
-                                                   body }]; controls [{ title, body }] in a disclosure
+      readout    { h2, lead, controls, caption, link }   optional. #read-out: the drawn gel (gel.njk);
+                                                   controls [{ title, body }] in a disclosure
       compare    { h2, lead, ours, rows }          optional. #compared: rows of [what, screening,
                                                    confirmation, ours]; ours, the test's own name
       gap        { h2, items, picture }            optional. #why-dna: the lines where today's
                                                    testing stops; a picture beside them
-      lab        { h2, rows, kit, boxes }          required. #laboratory: rows [{ icon, title, body }];
+      lab        { h2, rows, kit, boxes }          required. #laboratory: rows [{ icon, title, body }], optional;
                                                    kit { title, body, lists [{ title, items }] } in a
                                                    disclosure; boxes [{ name, alt, caption }]
-      evidence   { rows, where, link }             required. #evidence: approvals, patents and the
-                                                   science as rows; where, the states, in words
+      evidence   { h2, rows, where, link }         required. #evidence: approvals and the science as
+                                                   rows; where, the states, in words. No band until
+                                                   one of them is confirmed
       questions  [{ q, a }]                        optional. #questions, beside the family's links
       family     [{ text, href, note }]            the rest of the family; Develop a test follows
       closing    { h2, body, solid: { text, condition } }   the solid button is the email asking
@@ -59,7 +59,10 @@ closing:
 {%- if readout %}{% set order = order.concat(["read-out"]) %}{% endif %}
 {%- if gap %}{% set order = order.concat(["why-dna"]) %}{% endif %}
 {%- if compare %}{% set order = order.concat(["compared"]) %}{% endif %}
-{%- set order = order.concat(["laboratory", "evidence"]) %}
+{%- set order = order.concat(["laboratory"]) %}
+{%- set proven = (evidence.rows or []) | bracketless("body") %}
+{%- set evidenced = proven.length or (evidence.where | unbracket) %}
+{%- if evidenced %}{% set order = order.concat(["evidence"]) %}{% endif %}
 {%- set asked = (questions or []) | bracketless("a") %}
 {%- if asked.length or (family and family.length) %}{% set order = order.concat(["questions"]) %}{% endif %}
 {%- macro surface(id) %}{{ " bg-paper" if order.indexOf(id) % 2 == 0 else "" }}{% endmacro %}
@@ -140,11 +143,6 @@ closing:
       <div class="split-words">
         <h2 id="read-out-h" class="h2">{{ readout.h2 | unbracket | safe }}</h2>
         <p class="lead mt-5">{{ readout.lead | unbracket }}</p>
-        <ul class="ticks mt-7">
-          {%- for point in readout.points %}
-          <li>{% icon point.icon %}<p><strong>{{ point.title }}</strong> {{ point.body }}</p></li>
-          {%- endfor %}
-        </ul>
         {%- if readout.controls %}
         <details class="method-controls">
           <summary>{% icon "list-checks" %}<span>The controls on every run</span>{% icon "chevron-down" %}</summary>
@@ -226,7 +224,11 @@ closing:
       <h2 id="laboratory-h" class="h2 max-w-[44rem]">{{ (lab.h2 or 'In the laboratory, <span class="h-mark">with the kit.</span>') | unbracket | safe }}</h2>
       <div class="lab mt-12{{ ' has-boxes' if lab.boxes and lab.boxes.length }}">
         <div>
+          <p class="lead lab-lead">It runs on the PCR equipment most laboratories already have.</p>
+          <div class="lab-link">{{ pageLink("/technology/#laboratory", "What your laboratory needs") }}</div>
+          {%- if lab.rows %}
           {{ iconRows(lab.rows, "spec-list") }}
+          {%- endif %}
           {%- if lab.kit %}
           <details class="kit-contents">
             <summary>{% icon "package" %}<span>{{ (lab.kit.title or "What comes in the kit") | unbracket }}</span>{% icon "chevron-down" %}</summary>
@@ -271,11 +273,14 @@ closing:
     </div>
   </section>
 
+  {%- if evidenced %}
   <!-- Evidence, and where it is used -->
   <section id="evidence" class="section{{ surface('evidence') }}" aria-labelledby="evidence-h">
     <div class="wrap">
       <h2 id="evidence-h" class="h2 max-w-[44rem]">{{ (evidence.h2 or 'Evidence, <span class="h-mark">and where it is used.</span>') | unbracket | safe }}</h2>
-      {{ iconRows(evidence.rows, "spec-cards spec-three mt-12") }}
+      {%- if proven.length %}
+      {{ iconRows(evidence.rows, "spec-cards mt-12" + (" spec-three" if proven.length > 2 else "")) }}
+      {%- endif %}
       {%- if evidence.where | unbracket %}
       <div class="audience-foot mt-10">
         <p class="audience-where">{% icon "map-pin" %}<span>{{ evidence.where | unbracket }}</span></p>
@@ -283,16 +288,19 @@ closing:
         <div class="audience-act">{{ pageLink(evidence.link.href, evidence.link.text | unbracket) }}</div>
         {%- endif %}
       </div>
+      {%- elif evidence.link %}
+      <div class="mt-7">{{ pageLink(evidence.link.href, evidence.link.text | unbracket) }}</div>
       {%- endif %}
     </div>
   </section>
+  {%- endif %}
 
   {%- if order.indexOf("questions") != -1 %}
   <!-- Questions, beside the rest of the family -->
   <section id="questions" class="section{{ surface('questions') }}" aria-labelledby="questions-h">
     <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-5">
-        <h2 id="questions-h" class="h2">Questions <span class="h-mark">we are asked.</span></h2>
+        <h2 id="questions-h" class="h2">{% if asked.length == 1 %}A question{% else %}Questions{% endif %} <span class="h-mark">we are asked.</span></h2>
         <div class="family-box mt-8">
           <h3 class="audience-h">Also in this family</h3>
           <ul class="family-links family-of-test mt-4">
@@ -310,7 +318,7 @@ closing:
       </div>
       <div class="lg:col-span-7">
         {%- if asked.length %}
-        {{ faq(asked) }}
+        {{ faq(asked, asked.length == 1) }}
         {%- endif %}
       </div>
     </div>

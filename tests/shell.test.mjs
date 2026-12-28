@@ -60,13 +60,13 @@ test('every page has the shell', () => {
   assert.ok(existsSync('dist/favicon.ico') && existsSync('dist/favicon.svg') && existsSync('dist/site.webmanifest'));
 });
 
-test('the notice for individuals appears where the content file says', () => {
-  // These pages arrive in Phase 4; each is checked once it exists.
-  for (const url of ['/solutions/', '/partner-with-us/', '/contact/'].filter(exists))
-    assert.match(load(url)('.notice').text(), /don't test individuals/, url);
-  // The home page no longer carries it (nine sections, 25 October 2026); the footer says it on every page.
-  assert.equal(load('/')('main .notice').length, 0);
-  assert.match(load('/')('footer').text(), /We don't offer testing to individuals/);
+test('the notice for individuals: on Contact, and in every footer; nowhere else (28 December 2026)', () => {
+  for (const url of pages()) {
+    assert.equal(load(url)('main .notice').length, url === '/contact/' ? 1 : 0, url);
+    assert.match(load(url)('footer').text(), /We don't offer testing to individuals/, url);
+  }
+  assert.match(load('/contact/')('.notice').text(), /don't test individuals/);
+  assert.match(load('/solutions/')('#faq').text(), /Do you test individuals\?/);
 });
 
 test('the footer links Partner with us; no page links the old ways to partner on /partners/', () => {

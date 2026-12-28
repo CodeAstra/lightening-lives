@@ -18,13 +18,13 @@ test('the seven parts, in order: opening, about the condition, detects, why, lab
   assert.deepEqual(bands(load(PAGES[0])), ['opening', 'about', 'detects', 'read-out', 'why-dna', 'compared', 'laboratory', 'evidence', 'questions', 'closing'],
     'the gel and the comparison are about sickle cell alone, so they moved here from the home page (28 December 2026)');
   assert.deepEqual(bands(load(PAGES[1])), ['opening', 'about', 'detects', 'why-dna', 'laboratory', 'evidence', 'questions', 'closing']);
-  assert.deepEqual(bands(load(PAGES[2])), ['opening', 'about', 'detects', 'why-dna', 'laboratory', 'evidence', 'questions', 'closing']);
+  assert.deepEqual(bands(load(PAGES[2])), ['opening', 'about', 'detects', 'why-dna', 'laboratory', 'questions', 'closing'], 'SMA: no evidence band until its validation is confirmed');
 });
 
 const texts = ($, selector) => $(selector).map((i, el) => text($, el)).get();
 const links = ($, selector) => $(selector).map((i, a) => [[text($, a), $(a).attr('href')]]).get();
 
-test('Sickle cell, the read-out: the gel as the poster draws it, four icon-led points, and the way to the method', () => {
+test('Sickle cell, the read-out: the gel as the poster draws it, and the way to the method', () => {
   const $ = load(PAGES[0]);
   // The poster's gel (25 October 2026): its lanes and bands, the control empty.
   assert.deepEqual(texts($, '#read-out .lane-name'), ['Marker', 'Patient', 'Unaffected', 'Carrier', 'Control']);
@@ -42,8 +42,7 @@ test('Sickle cell, the read-out: the gel as the poster draws it, four icon-led p
   assert.deepEqual($('#read-out [data-gel-lane]').map((i, b) => [[b.attribs['data-gel-lane'], b.attribs['aria-pressed']]]).get(), [['1', 'false'], ['2', 'false'], ['3', 'false']]);
   assert.doesNotMatch(readFileSync('src/js/site/main.js', 'utf8'), /site-gel/);
   assert.match(readFileSync('src/js/site/main.js', 'utf8'), /ll:gel-ran/);
-  assert.deepEqual(texts($, '#read-out .ticks strong'), ['Screening cum confirmatory.', 'From birth.', 'No cold chain.', 'No DNA extraction.']);
-  assert.equal($('#read-out .ticks svg.icon').length, 4);
+  assert.equal($('#read-out .ticks').length, 0, 'the page says each of the four elsewhere');
   assert.deepEqual(links($, '#read-out a.link'), [['How the test works', '/technology/']]);
 });
 
@@ -62,9 +61,10 @@ test('Sickle cell carries what is true of it alone: read and report, the control
   assert.equal(text($, '#read-out h2'), 'Read and Report. Patient, Carrier or Unaffected, in One Run.');
   assert.equal(text($, '#read-out .lead'), 'Bands on an agarose gel read as patient, carrier or unaffected, and the result is reported the same day.');
   assert.equal($('#read-out details.method-controls:not([open]) li').length, 3);
-  assert.deepEqual(texts($, '.page-proof .cred-text'), ['ICMR Approved', '100% Sensitivity and Specificity', 'Built on CSIR-CCMB Know-How', 'Patents Granted in India and Japan']);
+  assert.deepEqual(texts($, '.page-proof .cred-text'), ['ICMR Approved', '100% Sensitivity and Specificity', 'Built on CSIR-CCMB Know-How']);
   assert.match(text($, '#evidence'), /validated with 100% sensitivity and specificity/);
   assert.match(text($, '#evidence'), /Built on CSIR-CCMB Know-How/);
+  assert.equal(text($, '#evidence h2'), 'The Evidence Behind It.');
   for (const url of PAGES.slice(1)) assert.doesNotMatch(load(url)('main').text(), /know-how|100%/i, url);
 });
 
@@ -74,7 +74,7 @@ test('the opening: a two-tone heading, no label over it, the proof with icons', 
     assert.equal($('h1 .h-mark').length, 1, url);
     assert.equal($('.page-open .label').length, 0, url);
     // Each proof is a credential led by its mark (a seal, the countries' flags, or its own icon).
-    assert.equal($('.page-open .page-proof li .cred-mark').length, url === PAGES[0] ? 4 : 3, url);
+    assert.equal($('.page-open .page-proof li .cred-mark').length, url === PAGES[1] ? 0 : 3, url);
   }
   assert.equal(text(load(PAGES[0]), 'h1'), 'Sickle Cell Anaemia, Screened and Confirmed in One Test.');
 });
@@ -88,7 +88,6 @@ test('hide the explanation, never the proof: the condition and the kit open on a
     assert.equal(text($, about.find('summary')), 'About the Condition', url);
     assert.ok(about.find('p').length >= 1, url);
     assert.ok($('#detects .spec li').length >= 2, url);
-    assert.ok($('#evidence .spec li').length >= 1, url);
   }
   assert.equal(load(PAGES[0])('#laboratory details.kit-contents li').length, 4);
   assert.equal(load(PAGES[2])('#laboratory details.kit-contents .kit-h').length, 2);
@@ -109,12 +108,28 @@ test('a row, a question or a line that is only a bracket is left out; a trailing
     const words = $('main').clone().find('script').remove().end().text();
     assert.doesNotMatch(words, /\[|\]|CONFIRM|TBC|PLACEHOLDER/, url);
   }
-  assert.equal(load(PAGES[0])('#questions .faq details').length, 4, 'SCA: the question about the national mission waits');
-  assert.equal(load(PAGES[1])('#questions .faq details').length, 2, 'Thalassaemia: two questions wait');
+  assert.equal(load(PAGES[0])('#questions .faq details').length, 1, 'SCA: the question about the national mission waits');
+  assert.equal(load(PAGES[1])('#questions .faq details').length, 1, 'Thalassaemia: two questions wait');
+  // One question left: it stands open, under a heading that says there is one.
+  for (const url of PAGES) {
+    assert.equal(text(load(url), '#questions h2'), 'A Question We Are Asked.', url);
+    assert.ok(load(url)('#questions .faq details').is('[open]'), url);
+  }
   const sma = load(PAGES[2]);
   assert.equal(sma('#detects .spec li').length, 2, 'SMA: the families row waits');
-  assert.equal(sma('#evidence .spec li').length, 1, 'SMA: patents only, until validation is confirmed');
-  assert.equal(sma('#evidence .audience-where').length, 0, 'SMA: no states until they are confirmed');
+  assert.equal(sma('#evidence').length, 0, 'SMA: nothing to show until validation is confirmed');
+});
+
+// 28 December 2026: each fact on one page. The patents, the method and the equipment are Technology's; a
+// test's page links there. Only the comparison on Sickle cell still speaks of the cold chain.
+test('no test page repeats the patents, the equipment or the cold chain', () => {
+  for (const url of PAGES) {
+    const main = load(url)('main').clone();
+    main.find('script, #compared').remove();
+    assert.doesNotMatch(main.text(), /patent|cold chain|room temperature|thermal cycler/i, url);
+    assert.equal(load(url)('#laboratory a.link[href="/technology/#laboratory"]').length, 1, url);
+  }
+  assert.doesNotMatch(load(PAGES[0])('main').text(), /Chhattisgarh/, 'the states are on Our work');
 });
 
 test('the conditions a test also reads have their anchors, as Solutions links to them', () => {
@@ -134,7 +149,6 @@ test('the family and Develop a test, beside the questions; the close asks for th
     assert.match($('.closing .btn-solid').attr('href'), /^\/contact\/\?condition=[a-z-]+$/, url);
     assert.ok($('.closing .btn-solid').is('[data-enquire][data-condition]'), url);
     assert.equal($('.closing .btn-line').attr('href'), '/partner-with-us/', url);
-    assert.equal($('.closing .notice').length, 1, url);
   }
   assert.deepEqual(load(PAGES[2])('#questions .family-links a').map((i, a) => load(PAGES[2])(a).attr('href')).get(), ['/solutions/#dmd', '/solutions/#lgmd', '/solutions/#develop']);
 });

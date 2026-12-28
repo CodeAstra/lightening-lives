@@ -342,13 +342,12 @@ One face, **Archivo**, self-hosted as one variable file with a weight and a widt
 | Order | Section | Surface |
 | --- | --- | --- |
 | 1 | The opening (`#top`): the heading, a sentence to a line, the buttons and the credentials, over a scene of red cells with the sickled one found by a ring; the six reasons along the foot | `mist` with pools of `meadow`, the six on `paper` |
-| 2 | Recent events (`#events`): the three photographs, each whole | `paper` |
-| 3 | REASSURED (`#reassured`) | `stone` |
-| 4 | Transform lives (`#model`): the testing model | `paper` |
-| 5 | One platform (`#tests`): the tests | `stone` |
-| 6 | The map (`#map`): where the need is, and where we work | `paper` |
-| 7 | Partner with us (`#contact`): three ways to partner | `sprout` |
-| 8 | Footer | `paper`, under a 2px `canopy` rule |
+| 2 | Recent events (`#events`): the three photographs, each whole | `stone` |
+| 3 | REASSURED (`#reassured`) | `paper` |
+| 4 | One platform (`#tests`): the tests | `stone` |
+| 5 | The map (`#map`): where the need is, and where we work | `paper` |
+| 6 | Partner with us (`#contact`): three ways to partner | `sprout` |
+| 7 | Footer | `paper`, under a 2px `canopy` rule |
 
 **A section's opening** is a twelve-column row on wide screens: the `h2` takes seven columns and a `lead` paragraph takes five, **aligned at the top** (`lg:items-start`; the lead drops 0.4em to meet the heading's cap height), with a 1.5rem gap. On small screens they stack. The section's content starts `clamp(1.75rem, 2.8vw, 2.5rem)` below (`--head-gap`).
 
@@ -776,6 +775,27 @@ The user: "For homepage, can we show something like https://mylabglobal.com/ her
 - **The layout:** the words at the left, the ring's cell at the right. On a phone: heading, buttons, scene, credentials. The first screen is the opening and the six reasons, or the opening alone where the window is short; never half of the next section.
 - **Motion, about three seconds, once:** the heading's lines rise, the cells drift in and settle, the ring is drawn, the label shows, the six circles fill. After that the cells answer the mouse and the scroll (`cells.js`), near ones more than far ones, and come to rest. With reduced motion the scene is still.
 - **The photographs** left the opening for a band of their own straight after it (`.events`, "On the national stage. Recent events."): the Prime Minister's visit largest, the other two beside it, each whole and 16:9 with its dated label under it. The slider and its script are gone.
+
+### Each thing said once (28 December 2026)
+
+The user approved an outline of repeated content and asked for its removals. Each message now has one home; other pages link to it. Before adding a line, look here first.
+
+| Message | Its page |
+| --- | --- |
+| Patents | The home opening's strip; Technology `#patents` |
+| No cold chain, room temperature | Technology `#laboratory`; Sickle cell's comparison; the programmes tab on Partner with us, as one of its three bottlenecks |
+| Method and laboratory equipment | Technology; a test's page links to `#laboratory` |
+| The six steps (`.model`) | Partner with us, programmes tab |
+| The three partner cards (`.doors`) | Home |
+| The notice for individuals (`.notice`) | Contact; the footer says it on every page, and Solutions answers it as a question |
+| The states, by name | Our work; the home map |
+| Training, counselling, nutrition, laboratory set-up, proposals | Partner with us ("Beyond the kits" left Solutions) |
+| Technical dossier | Technology `#documents`; each kit's product sheet on Solutions |
+
+- About keeps the nutrition part of its mission and three facts: legal name, year, headquarters.
+- Partner with us has no closing band: its last section holds the first step and "Looking for something else?".
+- A test page shows no evidence band until it has evidence; a question that stands alone is open, under "A question we are asked."
+- REASSURED keeps the client's wording, "Designed for individual testing and for large-scale public health programmes" included: it is the definition.
 
 ### The client's second list (28 December 2026)
 

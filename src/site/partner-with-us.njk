@@ -8,14 +8,8 @@ h1: 'Partner with us. <span class="h-mark">Choose how we work together.</span>'
 lead: "Diagnostic lab chains, hospitals, national health missions and CSR foundations partner with us to bring confirmed, affordable molecular diagnosis to the people who need it most."
 proof:
   - { icon: "badge-check", text: "ICMR approved" }
-  - { icon: "award", text: "Patents granted in India and Japan" }
   - { icon: "map-pin", text: "15 sites, 9 states and Delhi" }
-notice: true
-closing:
-  h2: 'Tell us about your laboratory, <span class="h-mark">programme or community.</span>'
-  body: "Tell us the condition you need to test for and where the testing will happen. We will take it from there."
-  solid: { text: "Start a conversation", enquire: true }
-  line: { text: "How the test works", href: "/technology/" }
+closing: false
 tabs:
   - { id: "laboratories", icon: "hospital", label: "Laboratories and hospitals" }
   - { id: "programmes", icon: "landmark", label: "Public health programmes" }
@@ -23,24 +17,16 @@ tabs:
 ---
 {#- Partner With Us (client review of 27 October 2026, plan 2026-11-05 Task 6; before it, the ways to
     partner were on /partners/, which is now the partner network and hands an old link to one of them
-    on here). Where every "Partner with us" leads. The three doors under the opening; then one tab for
-    each reader, a plain section each without script (src/js/site/tabs.js makes them tabs, the tab bar
-    drawn here and hidden until then); how a partnership starts; the close. /partnerships/ and
+    on here). Where every "Partner with us" leads. One tab for each reader under the opening, a plain section each without script (src/js/site/tabs.js makes them tabs, the tab bar
+    drawn here and hidden until then); how a partnership starts, with the first step. The three
+    cards are the home page's, and the patents, the equipment and the states are on Technology and Our
+    work: each said once (28 December 2026). /partnerships/ and
     /programmes/ forward here (src/site/_data/forwards.json). -#}
 {%- set arrow = '<svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h15M11 1l5 5-5 5"/></svg>' %}
-{%- from "doors.njk" import doorList with context %}
 {%- from "model.njk" import testingModel %}
 {%- from "faq.njk" import faq %}
 
-  <!-- 1. The three ways to partner, under the opening, on its ice white -->
-  <section id="start" class="section on-mist partner-start" aria-label="Three ways to partner">
-    <div class="wrap">
-      {{ doorList(true) }}
-      <p class="doors-else">{% icon "message-circle" %}<span>Looking for something else? Research collaborations, custom test co-development or media enquiries: <a class="link" {{ { who: "other" } | enquire | safe }}>talk to us {{ arrow | safe }}</a></span></p>
-    </div>
-  </section>
-
-  <!-- 2. One tab for each reader -->
+  <!-- 1. One tab for each reader -->
   <div class="partner-tabs bg-paper" data-tabs>
     <div class="tabbar-band"><div class="wrap">
       <div class="tabbar" data-tabbar role="tablist" aria-label="Ways to partner" hidden>
@@ -60,8 +46,6 @@ tabs:
           <div>
             <h3 class="audience-h">What changes for your laboratory</h3>
             <ul class="ticks mt-5">
-              <li>{% icon "flask-conical" %}<p><strong>Zero DNA extraction.</strong> A tiny punch from the card goes straight into the PCR tube: no extraction step, hours saved.</p></li>
-              <li>{% icon "thermometer" %}<p><strong>Zero cold chain.</strong> Cards arrive at room temperature in ordinary envelopes from remote centres and clinics, with no leaking tubes or haemolysed samples to reject.</p></li>
               <li>{% icon "circle-check-big" %}<p><strong>One test instead of two.</strong> Screening and definitive molecular confirmation in a single run.</p></li>
               <li>{% icon "layers" %}<p><strong>High throughput.</strong> Dozens of cards in one run, with same-day turnaround.</p></li>
               <li>{% icon "stethoscope" %}<p><strong>Reports clinicians can act on.</strong> Affected patient, carrier (trait) or unaffected, without ambiguity.</p></li>
@@ -70,7 +54,7 @@ tabs:
           <div class="audience-card" role="group" aria-labelledby="lab-needs-h">
             <span class="icon-tile">{% icon "microscope" %}</span>
             <h3 id="lab-needs-h" class="audience-h">What your laboratory needs</h3>
-            <p>A thermal cycler, a gel tank, a card punch, and technicians who have run basic PCR or whom we train.</p>
+            <p>The PCR equipment you already have, and technicians we can train.</p>
             <a class="link" href="/technology/#laboratory">The full list {{ arrow | safe }}</a>
           </div>
         </div>
@@ -108,13 +92,9 @@ tabs:
         </ul>
         <h3 class="audience-h mt-12">How a programme runs</h3>
         {{ testingModel("mt-5") }}
-        <div class="audience-foot mt-12">
-          {%- set names = [] %}{% for st in work.states %}{% set names = (names.push(st.name), names) %}{% endfor %}
-          <p class="audience-where">{% icon "map-pin" %}<span>Population and newborn screening at 15 sites in nine states and Delhi: {{ names.slice(0, -1).join(", ") }} and {{ names | last }}.</span></p>
-          <div class="audience-act">
-            <a class="btn btn-line" {{ { who: "programme" } | enquire | safe }}>Plan a public health programme</a>
-            <a class="link" href="/our-work/">Explore our field work {{ arrow | safe }}</a>
-          </div>
+        <div class="audience-act">
+          <a class="btn btn-line" {{ { who: "programme" } | enquire | safe }}>Plan a public health programme</a>
+          <a class="link" href="/our-work/">Explore our field work {{ arrow | safe }}</a>
         </div>
       </div>
     </section>
@@ -132,6 +112,8 @@ tabs:
               <li>{% icon "circle-check-big" %}<p><strong>Every rupee reaches a definitive answer.</strong> Screening that stops at a possible case leaves families in limbo; one confirmatory test gives a life-changing answer at low cost.</p></li>
               <li>{% icon "megaphone" %}<p><strong>A camp that explains and tests.</strong> Awareness and genetic screening run together, collecting finger-prick spots while educating the community.</p></li>
               <li>{% icon "heart-handshake" %}<p><strong>Families are never left alone with a result.</strong> Every patient or carrier family is counselled, referred for prenatal diagnosis where needed, and linked to clinical care.</p></li>
+              <li>{% icon "apple" %}<p><strong>Nutrition alongside genetics.</strong> Nutritional assessment runs with the screening of patients, carriers and newborns, with custom panels for a community.</p></li>
+              <li>{% icon "microscope" %}<p><strong>Laboratories and proposals.</strong> We help set up cost-effective district or hospital molecular laboratories, and plan the technical side of government and CSR proposals.</p></li>
             </ul>
           </div>
           <div class="audience-faq">
@@ -150,7 +132,7 @@ tabs:
     </section>
   </div>
 
-  <!-- 3. How a partnership starts: four steps -->
+  <!-- 2. How a partnership starts: four steps, the first of them here -->
   <section id="how-it-starts" class="section" aria-labelledby="how-it-starts-h">
     <div class="wrap">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
@@ -163,5 +145,9 @@ tabs:
         <li><span class="icon-tile">{% icon "dna" %}</span><h3><span class="model-n">3</span> We develop or adapt the test</h3><p>A test we have, or a new one for the mutations your population carries.</p></li>
         <li><span class="icon-tile">{% icon "graduation-cap" %}</span><h3><span class="model-n">4</span> We train and stay with you</h3><p>Through reporting, counselling and follow-up.</p></li>
       </ol>
+      <div class="audience-act">
+        <a class="btn btn-solid" {{ {} | enquire | safe }}>Start a conversation</a>
+      </div>
+      <p class="doors-else">{% icon "message-circle" %}<span>Looking for something else? Research collaborations, custom test co-development or media enquiries: <a class="link" {{ { who: "other" } | enquire | safe }}>talk to us {{ arrow | safe }}</a></span></p>
     </div>
   </section>

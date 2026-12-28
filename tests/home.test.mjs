@@ -22,12 +22,12 @@ test('the page: title, description, and no inner-page opening or closing band', 
   assert.equal($('.closing').length, 0);
 });
 
-test('seven sections, in order, each labelled by its own heading', () => {
+test('six sections, in order, each labelled by its own heading', () => {
   assert.deepEqual($('main > section').map((i, s) => $(s).attr('id')).get(),
-    ['top', 'events', 'reassured', 'model', 'tests', 'map', 'contact']);
+    ['top', 'events', 'reassured', 'tests', 'map', 'contact']);
   assert.deepEqual(texts('main h2'), [
     'On the National Stage. Recent Events.',
-    'The Standard We Design To, Letter by Letter', 'Transform Lives. Six Steps, from a Finger Prick to a Family in Care.',
+    'The Standard We Design To, Letter by Letter',
     'One Platform. Built for Any Inherited Condition.', 'Where the Need Is, and Where We Work',
     'Partner with Us. Tell Us What You Need to Test For.']);
   $('main > section').each((i, s) => assert.equal($(`#${$(s).attr('aria-labelledby')}`).closest('section').attr('id'), $(s).attr('id'), $(s).attr('id')));
@@ -35,7 +35,7 @@ test('seven sections, in order, each labelled by its own heading', () => {
 
 test('two-tone headings: the key phrase in DNA blue, never life green, and no eyebrow labels', () => {
   assert.equal(text('h1 .h-mark'), 'Built in India for the World.'); // title case, a sentence to a line (the user, 28 December 2026)
-  assert.deepEqual(texts('main h2 .h-mark'), ['On the National Stage.', 'Letter by Letter', 'Transform Lives.', 'Built for Any Inherited Condition.', 'and Where We Work', 'Tell Us What You Need to Test For.']);
+  assert.deepEqual(texts('main h2 .h-mark'), ['On the National Stage.', 'Letter by Letter', 'Built for Any Inherited Condition.', 'and Where We Work', 'Tell Us What You Need to Test For.']);
   const css = readFileSync('dist/assets/css/site.css', 'utf8').replace(/\s+/g, '');
   assert.match(css, /\.h-mark\{color:var\(--leaf\)/);
 });
@@ -174,13 +174,6 @@ test('REASSURED: nine letters as buttons over nine criteria in the poster\'s wor
   assert.doesNotMatch(text('#reassured'), /^Criteria:|Criteria: Land/, 'the source line went at the user\'s request');
 });
 
-test('Transform lives: the poster\'s six steps, testing then care, each with its icon', () => {
-  assert.deepEqual(texts('#model .model-step h3'), ['1 Collect', '2 Transport', '3 Test', '4 Report', '5 Treat and Counsel', '6 Follow Up']);
-  assert.equal($('#model .model-step .icon-tile svg.icon').length, 6);
-  assert.equal($('#model .model-step.is-care').length, 2);
-  assert.deepEqual(texts('#model .model-phase'), ['Testing', 'Care']);
-});
-
 test('one platform: two families of tests, what is in development, and the open place', () => {
   assert.deepEqual(texts('#tests .family h3'), ['Blood Disorders', 'Muscle Disorders']);
   assert.deepEqual($('#tests .family-list a > span:first-child').map((i, s) => text(s)).get(), [
@@ -211,10 +204,10 @@ test('the map: three layers, each with its sentence, and a still without script'
   assert.equal($('#map [aria-live=polite]').length, 1);
 });
 
-test('our latest work, under the map: three real items, each a compact card with its kind', () => {
+test('our latest work, under the map: two real items, each a compact card with its kind', () => {
   assert.equal(text('#map .work-row-h'), 'Our Latest Work');
-  assert.deepEqual(texts('#map .work-kind'), ['Field Programmes', 'Conferences', 'Patents']);
-  assert.deepEqual($('#map .work-card a').map((i, a) => a.attribs.href).get(), ['/our-work/#sites', '/our-work/', '/technology/#patents']);
+  assert.deepEqual(texts('#map .work-kind'), ['Field Programmes', 'Conferences']);
+  assert.deepEqual($('#map .work-card a').map((i, a) => a.attribs.href).get(), ['/our-work/#sites', '/our-work/']);
   assert.deepEqual(links('#map .work-row > a.link'), [['All Our Work', '/our-work/']]);
 });
 
@@ -230,6 +223,8 @@ test('copy rules: no "one drop", no town in the copy, no kit headline, no placeh
   const copy = text('main');
   assert.doesNotMatch(copy, /single drop|one drop|drop of blood/i);
   assert.doesNotMatch(copy, /\[(CONFIRM|TBC)|PLACEHOLDER/);
+  // Said once: the patents are in the opening's strip and nowhere else on the page (28 December 2026).
+  assert.equal((copy.match(/patent/gi) ?? []).length, 1);
   for (const town of ['Udaipur', 'Bhopal', 'Jamshedpur', 'Bilaspur', 'Nandurbar', 'Nagpur', 'Dhule', 'Chandrapur', 'Mumbai', 'Valsad', 'Kothagudem', 'Mysuru', 'Mysore', 'Gudalur', 'Toranmal'])
     assert.ok(!copy.includes(town) && !$('main img').toArray().some((img) => (img.attribs.alt || '').includes(town)), town);
   assert.doesNotMatch(texts('main h2, main h3').join(' '), /\bkits?\b/i);

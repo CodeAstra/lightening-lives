@@ -1,6 +1,6 @@
 // Solutions (content file 5.3), since 25 October 2026 the user's catalogue grid, grouped by family;
 // since the client review (5 November 2026, plan Task 4) each kit a clear card that opens, not a box
-// in 3D; LGMD as a card that asks us (HbE, HbD and DMD have kits since 28 December 2026); Under development; Develop a test with us; Beyond the kits.
+// in 3D; LGMD as a card that asks us (HbE, HbD and DMD have kits since 28 December 2026); Under development; Develop a test with us. "Beyond the kits" went to Partner with us (28 December 2026).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { titleCase } from '../../src/lib/title-case.mjs';
@@ -22,7 +22,7 @@ test('the page: the client\'s heading under its label, the lead, the proof', () 
 });
 
 test('the sections, in the client\'s order: the pipeline before co-development', () => {
-  assert.deepEqual($('main > section[id]').map((i, s) => $(s).attr('id')).get(), ['kits', 'haemoglobinopathies', 'musculopathies', 'in-development', 'develop', 'beyond', 'faq']);
+  assert.deepEqual($('main > section[id]').map((i, s) => $(s).attr('id')).get(), ['kits', 'haemoglobinopathies', 'musculopathies', 'in-development', 'develop', 'faq']);
 });
 
 test('the opening: every kit standing in its family, each to its card, named with β and α', () => {
@@ -32,8 +32,7 @@ test('the opening: every kit standing in its family, each to its card, named wit
   $('#kits .lineup-kit img').each((i, img) => assert.equal(img.attribs.alt, '', 'the name beside it says which kit'));
   assert.deepEqual($('#kits .lineup-name').map((i, s) => text(s)).get(), ['SCA', 'SiβThal217', 'βThal', 'αThal', 'HbE', 'HbD', 'SMA', 'DMD']);
   assert.deepEqual($('#kits .lineup-condition').map((i, s) => text(s)).get(), ['Sickle Cell Anaemia', 'Sickle-Beta Thalassaemia', 'Beta Thalassaemia', 'Alpha Thalassaemia', 'Haemoglobin E', 'Haemoglobin D', 'Spinal Muscular Atrophy', 'Duchenne Muscular Dystrophy']);
-  assert.deepEqual($('#kits .lineup-more a').map((i, a) => $(a).attr('href')).get(), ['#in-development', '#develop']);
-  assert.deepEqual($('#kits .kit-shared li').map((i, li) => text(li)).get(), ['A dried blood spot', 'Room temperature transport', 'No DNA extraction', 'Standard PCR equipment']);
+  assert.deepEqual($('#kits .lineup-more a').map((i, a) => $(a).attr('href')).get(), ['/technology/#laboratory', '#in-development', '#develop']);
 });
 
 // P2: "Please replace 'Drag to Turn' product boxes with clear expandable cards"; then the user (5
@@ -107,19 +106,18 @@ test('the pipeline, then co-development: the client\'s words, an early-access as
   assert.match(text('#develop .develop-act .link'), /^Write to Our R&D Team/);
 });
 
-test('Beyond the kits: four things we bring, without the three buttons', () => {
-  assert.equal($('#beyond a').length, 0, 'P2: remove For Programmes, For Funders, For Laboratories');
-  assert.deepEqual($('#beyond li b').map((i, b) => text(b)).get(), ['Testing and Nutrition Programmes', 'Awareness and Genetic Counselling', 'Hands-On Technical Training', 'Lab Set-Up and Grant Consultancy']);
+test('what other pages say is not said here: no patents, no cold chain, no equipment list', () => {
+  assert.doesNotMatch(text('main'), /patent|cold chain|room temperature|thermal cycler/i);
   const words = $('main').clone().find('script').remove().end().text();
   assert.doesNotMatch(words, /biobank|individual level|\bNCDs?\b/i);
   assert.doesNotMatch(words, /\[|CONFIRM|TBC/);
 });
 
-test('the questions are a FAQPage, word for word what the page shows; six, reviewed; the old pages forward here', () => {
+test('the questions are a FAQPage, word for word what the page shows; four, reviewed; the old pages forward here', () => {
   const shown = $('#faq .faq details').map((i, d) => [[text($(d).find('summary')), text($(d).find('p'))]]).get();
   const faq = JSON.parse($('#faq script[type="application/ld+json"]').html());
   assert.deepEqual(faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]), shown);
-  assert.equal(shown.length, 6);
+  assert.equal(shown.length, 4);
   assert.ok(shown.some(([q]) => q === 'How quickly are results ready?'));
   const forwards = Object.fromEntries(JSON.parse(readFileSync('src/site/_data/forwards.json', 'utf8')).map((f) => [f.from, f.to]));
   assert.equal(forwards['/solutions/develop-a-test/'], '/solutions/#develop');

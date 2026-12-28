@@ -306,12 +306,12 @@ async function sweepOne(page, [kind, width, height], url) {
 
   // 4, the first screen.
   const first = await page.evaluate(`
-    const hero = document.querySelector('.hero');
+    const hero = document.querySelector('.hero, .scope'); // Technology's opening, and the home page's
     if (!hero) return null;
     const r = (s) => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return { top: b.top, bottom: b.bottom, left: b.left, right: b.right }; };
     const btns = [...document.querySelectorAll('.hero-actions a')].map((a) => a.getBoundingClientRect());
     const chips = [...document.querySelectorAll('.places b')].map((b) => b.getBoundingClientRect()).map((b) => ({ top: b.top, bottom: b.bottom, left: b.left, right: b.right }));
-    return { ih: innerHeight, iw: innerWidth, h1: r('.hero h1'), lead: r('.hero-lead'), b1: btns[0] && { top: btns[0].top, bottom: btns[0].bottom }, b2: btns[1] && { top: btns[1].top, bottom: btns[1].bottom }, screen: r('.film-screen'), text: r('.hero-text') || r('.hero h1'), chips, live: document.documentElement.classList.contains('film-live') };
+    return { ih: innerHeight, iw: innerWidth, h1: r('.hero h1'), lead: r('.hero-lead'), b1: btns[0] && { top: btns[0].top, bottom: btns[0].bottom }, last: btns.length ? { top: btns.at(-1).top, bottom: btns.at(-1).bottom } : null, screen: r('.film-screen'), text: r('.hero-text') || r('.hero h1'), chips, live: document.documentElement.classList.contains('film-live') };
   `);
   if (first) {
     const { ih } = first;
@@ -320,7 +320,7 @@ async function sweepOne(page, [kind, width, height], url) {
     const upright = kind === 'tablet' && first.iw < ih;
     if (upright && (!first.b1 || first.b1.top > ih * 1.25)) result.fails.push(`first screen: first button's top at ${Math.round(first.b1?.top)}, over 1.25 screens (${Math.round(ih * 1.25)})`);
     if (kind === 'tv' || kind === 'laptop' || kind === 'desktop' || kind === 'ultrawide' || (kind === 'tablet' && !upright)) {
-      if (!first.b2 || first.b2.bottom > ih) result.fails.push(`first screen: second button's bottom at ${Math.round(first.b2?.bottom)} of ${ih}`);
+      if (!first.last || first.last.bottom > ih) result.fails.push(`first screen: the last button's bottom at ${Math.round(first.last?.bottom)} of ${ih}`);
     }
     if (kind === 'phone' && (!first.b1 || first.b1.top > ih * 1.25)) result.fails.push(`first screen: first button's top at ${Math.round(first.b1?.top)}, over 1.25 screens (${Math.round(ih * 1.25)})`);
     // A phone held sideways: the film and its labels whole on the first screen, beside the text or
@@ -335,7 +335,7 @@ async function sweepOne(page, [kind, width, height], url) {
       if (!whole) result.fails.push(`first screen: the film's frame ends at ${Math.round(first.screen.bottom)} of ${ih}, or a label leaves it`);
       result.notes.push(filling ? 'film fills the opening' : first.screen.left >= first.h1.right - 1 ? 'film beside the text' : 'film under the heading');
     }
-    result.notes.push(`button 2 at ${Math.round(first.b2?.bottom ?? 0)}/${ih}`);
+    result.notes.push(`last button at ${Math.round(first.last?.bottom ?? 0)}/${ih}`);
   }
 
   // 2 again on the hero at four moments, and 3 at those moments and at the end.

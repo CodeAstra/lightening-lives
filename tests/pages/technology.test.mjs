@@ -22,7 +22,7 @@ test('the page: title, kicker, the client\'s heading and lead, four credentials,
   assert.deepEqual(texts('.hero .hero-proof .cred-text'), ['ICMR Approved', 'Patents Granted in India and Japan', 'CDSCO Approvals in Progress']);
   assert.equal($('.hero .hero-proof .cred').last().find('a').attr('href'), '#approvals');
   const acts = $('.hero .hero-actions a').map((i, a) => [[text(a), $(a).attr('data-topic'), $(a).is('.btn-solid')]]).get();
-  assert.deepEqual(acts, [['Request the Technical Dossier', 'dossier', true], ['Book a Lab Demo', 'demo', false]]);
+  assert.deepEqual(acts, [['Book a Lab Demo', 'demo', true]]);
 });
 
 // 12 December 2026 (spec 2026-12-12-client-photos-hero, "Technology hero"): the film opens this page,

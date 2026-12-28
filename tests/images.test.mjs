@@ -219,10 +219,10 @@ test('every placed photograph comes through the picture include: every width, si
   }
 });
 
-test('the home page\'s latest work: a sample being taken, our stand, a gel in the laboratory', () => {
+test('the home page\'s latest work: a sample being taken, our stand', () => {
   const $ = load('/');
   const pics = $('#map .work-card img').map((i, img) => baseOf(img.attribs.src)).get();
-  assert.deepEqual(pics, ['method-fingerprick', 'work-estic-4', 'lab-gel']);
+  assert.deepEqual(pics, ['method-fingerprick', 'work-estic-4']);
   $('#map .work-card img').each((i, img) => assert.ok(img.attribs.alt.length > 20, baseOf(img.attribs.src)));
 });
 

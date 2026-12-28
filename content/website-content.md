@@ -296,6 +296,8 @@ Each section lists: *purpose*, **key message**, copy, *section notes*.
 - **The ring's label:** One changed letter of DNA does this → `/solutions/sickle-cell-anaemia/`
 - **Section 2, Recent events (`#events`):** "On the national stage. Recent events." The three photographs side by side, not slides, with the labels listed below; link: All our work → `/our-work/`
 
+**Repeats removed, the same day (the user's approval of the outline):** six sections. Transform lives (the six steps) is on Partner with us alone; Our latest work has two cards, the patents card gone. Across the site each message now has one page: DESIGN.md, "Each thing said once", lists them, and supersedes the page sections in this file where they differ.
+
 **Since 12 December 2026 (the client's photographs): nine sections, the film on Technology.** 1 Opening in photographs (`#top`) · 2 We work with (`#partners`, the partners' logos in a band of their own) · 3 Innovate (`#innovate`, the gel) · 4 Diagnose (`#diagnose`, the comparison) · 5 REASSURED (`#reassured`) · 6 Transform lives (`#model`, the testing model) · 7 One platform (`#tests`) · 8 Where the need is, and where we work (`#map`, with Our latest work beneath it) · 9 Partner with us (`#contact`, three doors signed by the founder; no closing band). The film, its pins and the map key left this page for Technology's opening (5.2); the states are still on this page, on the map in section 8. Section 1 below ("Hero (the film, kept)") is superseded by this block. Spec: `docs/superpowers/specs/2026-12-12-client-photos-hero-design.md`.
 
 *The opening, as built:*

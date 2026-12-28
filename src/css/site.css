@@ -1779,7 +1779,7 @@
   .map-after { padding-top: clamp(2.5rem, 4vw, 3.5rem); }
   .work-row-h { margin: 0 0 1.25rem; font-size: 1.25rem; font-stretch: var(--display-stretch); }
   .work-cards { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
-  @media (min-width: 56rem) { .work-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 40rem) { .work-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .work-card a { display: flex; flex-direction: column; height: 100%; background: var(--stone); border: 0.0625rem solid var(--line); border-radius: var(--radius); overflow: hidden; color: var(--canopy); text-decoration: none; transition: border-color 0.16s ease; }
   .work-card a:hover, .work-card a:focus-visible { border-color: var(--leaf); }
   .work-pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--sprout); }
@@ -1963,6 +1963,8 @@
   .lab { display: grid; gap: 2.5rem; align-items: start; }
   @media (min-width: 64rem) { .lab.has-boxes { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem; } }
   .lab:not(.has-boxes) { max-width: 52rem; }
+  .lab-link { margin: 0.9rem 0 0; }
+  .lab-link + * { margin-top: 1.75rem; }
   .kit-contents { margin-top: 1.5rem; background: var(--stone); border: 0.0625rem solid var(--line); border-radius: var(--radius); }
   .section:not(.bg-paper) .kit-contents { background: var(--paper); }
   .kit-contents-body { padding: 0 1.1rem 1.15rem 2.95rem; }
@@ -1979,9 +1981,6 @@
 
 /* Solutions, the kit catalogue (25 October 2026: the user's grid, grouped by family). */
 @layer components {
-  .kit-shared { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; font-size: var(--fs-read); font-weight: 600; color: var(--canopy); }
-  .kit-shared li { display: inline-flex; align-items: center; gap: 0.45rem; }
-  .kit-shared .icon { color: var(--leaf); width: 1.125rem; height: 1.125rem; }
 
   /* The kits: a card each, the box on a lit stage, drawn in 3D (src/js/kits/viewer.js) over its photograph. */
   .kit-grid { display: grid; gap: 1.25rem; margin-bottom: 0; padding: 0; list-style: none; }
@@ -2023,13 +2022,6 @@
   .kit-line { color: var(--moss); font-size: var(--fs-read); }
 
   /* Beyond the kits: four ways in to the Partners page. */
-  .beyond { display: grid; gap: 1rem; margin-bottom: 0; padding: 0; list-style: none; }
-  @media (min-width: 40rem) { .beyond { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 64rem) { .beyond { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .beyond a { display: flex; flex-direction: column; gap: 0.55rem; height: 100%; padding: 1.25rem; background: var(--stone); border: 0.0625rem solid var(--line); border-radius: var(--radius); color: var(--canopy); text-decoration: none; transition: border-color 0.16s ease; }
-  .beyond a:hover, .beyond a:focus-visible { border-color: var(--leaf); }
-  .beyond b { margin-top: 0.3rem; font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 700; font-size: 1.0625rem; }
-  .beyond a > span:not(.icon-tile):not(.kit-more) { color: var(--moss); font-size: var(--fs-read); }
 
 }
 
@@ -2108,7 +2100,6 @@
   .lineup-condition { font-size: 0.8125rem; line-height: 1.3; color: var(--moss); }
   .lineup-kit:hover .lineup-name, .lineup-kit:focus-visible .lineup-name { color: var(--leaf); }
   .lineup-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 0.0625rem solid var(--line); }
-  .lineup-foot .kit-shared { margin: 0; }
   .lineup-more { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 0; padding: 0; list-style: none; }
   /* Below a laptop, the families side by side become one row that scrolls sideways. */
   @media (max-width: 63.99rem) {
@@ -2172,6 +2163,8 @@
   .facts-grid { display: grid; gap: 0.0625rem; margin: 0; background: var(--line); border: 0.0625rem solid var(--line); border-radius: var(--radius); overflow: hidden; }
   @media (min-width: 40rem) { .facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 72rem) { .facts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .facts-grid.is-three { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 40rem) { .facts-grid.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .facts-grid > div { display: grid; gap: 0.35rem; align-content: start; padding: 1rem 1.15rem 1.1rem; background: var(--paper); }
   .facts-grid dt { display: flex; align-items: center; gap: 0.45rem; font-size: 0.8125rem; font-weight: 700; color: var(--leaf); }
   .facts-grid dt .icon { width: 1rem; height: 1rem; }
@@ -2551,6 +2544,7 @@ main p { text-wrap: pretty; }
   /* 8, 9. Cards beside a taller panel fill its height instead of leaving a hole. */
   .detects, .audience { align-items: stretch; }
   .detects .spec-cards { align-content: stretch; }
+  @media (min-width: 40rem) { .detects .spec-cards > li:nth-child(3):last-child { grid-column: 1 / -1; } }
   .audience > .audience-card, .audience > .who { align-self: stretch; }
   /* 10. Muscle disorders: three across, the ask cards centred, not stretched empty. */
   .kit-ask .kit-body { justify-content: center; }
@@ -3060,29 +3054,13 @@ main p { text-wrap: pretty; }
     .kit-ask:only-child :is(.kit-condition, .kit-name, .kit-line) { grid-column: 2; }
     .kit-ask:only-child .kit-more { grid-column: 3; grid-row: 1 / span 3; margin-top: 0; }
   }
-  .beyond li > div { display: flex; flex-direction: column; gap: 0.55rem; height: 100%; padding: 1.25rem; background: var(--stone); border: 0.0625rem solid var(--line); border-radius: var(--radius); color: var(--canopy); }
-  .beyond li > div > span:not(.icon-tile) { color: var(--moss); font-size: var(--fs-read); }
   .next-act { margin-top: 1.75rem; }
 }
 
-/* Our work, the client review (27 October 2026; plan 2026-11-05 Task 5): the four pillars as one panel
-   in ruled columns (who each serves, or where it runs, at its foot); Odisha, a field account with no
+/* Our work, the client review (27 October 2026; plan 2026-11-05 Task 5): Odisha, a field account with no
    site of ours, marked apart on the map (hatched, a ring pin, a dashed chip and panel edge, and a key);
    the patents under the poster in #media. */
 @layer components {
-  .pillars { display: grid; gap: 0.0625rem; margin-bottom: 0; padding: 0; list-style: none; background: var(--line); border: 0.0625rem solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  @media (min-width: 40rem) { .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 72rem) { .pillars { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  /* Each pillar spans three rows of the panel's grid (heading, words, who it serves), so across a row
-     the headings, the words and the feet line up. */
-  .pillar { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0.85rem; padding: clamp(1.25rem, 2vw, 1.75rem); background: var(--paper); }
-  .pillar h3 { margin: 0; font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 700; font-size: 1.1875rem; line-height: 1.25; letter-spacing: -0.01em; color: var(--canopy); text-wrap: balance; }
-  .pillar h3 .icon { display: block; width: 1.5rem; height: 1.5rem; margin-bottom: 0.9rem; color: var(--leaf); }
-  .pillar-body { margin: 0; color: var(--canopy); }
-  /* About's mission: three pillars, each a heading and its words. */
-  @media (min-width: 64rem) { .pillars.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .pillars.is-three .pillar { grid-row: span 2; }
-
   .fm-hatch-ground { fill: var(--paper); }
   .fm-hatch-line { fill: var(--sun); }
   .fm-state.is-account, .fm-state.is-account.is-on { fill: url(#fm-hatch); fill-opacity: 1; stroke-opacity: 0.5; }
