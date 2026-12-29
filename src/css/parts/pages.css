@@ -5,6 +5,8 @@
 .method-steps li { position: relative; display: grid; grid-template-columns: 38% minmax(0, 1fr); column-gap: 1.1rem; align-items: center; padding-block: 1.1rem 1.25rem; counter-increment: step; }
 .method-steps li + li { background: var(--score); } .method-steps li:first-child { padding-top: 0; } .method-steps li:last-child { padding-bottom: 0; }
 .method-img { display: block; width: 100%; height: auto; }
+/* Set moving (steps.js): a canvas lies exactly on each drawing, which keeps its room under it. */
+.method-live { position: absolute; display: block; pointer-events: none; } .method-steps.is-live .method-img { visibility: hidden; }
 .method-steps h3 { display: flex; align-items: center; gap: 0.75rem; font-size: clamp(1.3rem, 1.1rem + 0.55vw, 1.65rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
 .method-steps h3::before {
   content: counter(step) / ""; flex: none; display: grid; place-items: center; width: 2.2rem; aspect-ratio: 1; padding-top: 0.1em; border-radius: 50%;
@@ -16,8 +18,9 @@
   .method-steps { --between: clamp(1.25rem, 2vw, 2.5rem); grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--between); padding-block: clamp(1.5rem, 2.6vw, 2.75rem) calc(var(--in) + 0.4rem); }
   .method-steps li, .method-steps li + li { grid-template: none / minmax(0, 1fr); align-content: start; padding: 0; background: none; }
   .method-steps li > * { grid-area: auto; } .method-steps h3 { position: relative; display: grid; gap: 0.75rem; margin-top: 1rem; } .method-steps p { margin-top: 0.45rem; max-width: 34ch; }
-  /* From each number to the next. */
-  .method-steps li:not(:last-child) h3::after { content: ""; position: absolute; left: 2.75rem; right: calc(0.55rem - var(--between)); top: 1.05rem; height: 0.125rem; background: var(--score); }
+  /* From each number to the next: scored, and filled in blue as that step's action ends (steps.js, .is-done). */
+  .method-steps li:not(:last-child) h3::after { content: ""; position: absolute; left: 2.75rem; right: calc(0.55rem - var(--between)); top: 1.05rem; height: 0.125rem; background: linear-gradient(var(--act), var(--act)) 0 0 / 0 100% no-repeat, var(--score); transition: background-size 0.6s ease-in-out; }
+  .method-steps li.is-done:not(:last-child) h3::after { background-size: 100% 100%, 100% 0.125rem; }
 }
 
 /* What a laboratory needs: a question, its answer large enough to be read in passing, and the rest of it. */
@@ -127,23 +130,24 @@
 .develop-path p { margin-top: 0.5rem; font-size: var(--fs-body); line-height: 1.4; max-width: 40ch; }
 @media (min-width: 62rem) { .develop { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(3rem, 7vw, 9rem); } }
 
-/* ---- A test's page --------------------------------------------------------------------------------------------------------- */
+/* ---- A test's page, and Partner with us's opening --------------------------------------------------------------------------------------------------------- */
 /* The condition, a click away, on the foot of the opening's own sheet. */
-.open:has(+ .test-about) { --cut: min(38vw, 36rem, 64svh); padding-bottom: 5.25rem; }
+.open.has-scene { --cut: min(38vw, 36rem, 64svh); }
+.open:has(+ .test-about) { padding-bottom: 5.25rem; }
 .test-about { position: relative; z-index: 1; margin-top: -4.9rem; padding-bottom: 2.6rem; }
 .test-about[data-paper] { background: none; } /* its own paper starts where the opening's ends, so the piece's shadow is never cut */
 .test-about::before { content: ""; position: absolute; z-index: -1; inset: 4.9rem 0 0; background-color: var(--ground); }
-/* What the condition is, in the round (conditions.js), beside the words and about their middle line. The opening is only as tall as
+/* What the condition is, or on Partner with us who works with us, in the round (conditions.js), beside the words and about their middle line. The opening is only as tall as
    its words: the picture's square is larger than what is drawn in it, so it reaches past their row, above and below. On a phone it
    is small, over the title, so that the title and the first words are seen at once. */
-.open:has(+ .test-about) .open-cut { translate: none; }
-@media (max-width: 61.99rem) { .open:has(+ .test-about) .open-cut { width: min(60vw, 17rem); margin-block: -0.75rem -0.5rem; } }
-@media (min-width: 48rem) and (max-width: 61.99rem) { .open:has(+ .test-about) .open-cut { width: 20rem; } }
-@media (min-width: 40rem) and (max-width: 61.99rem) and (max-height: 32rem) { .open:has(+ .test-about) .open-cut { width: min(34vw, 80svh); margin: -1.5rem -0.5rem; } }
+.open.has-scene .open-cut { translate: none; }
+@media (max-width: 61.99rem) { .open.has-scene .open-cut { width: min(60vw, 17rem); margin-block: -0.75rem -0.5rem; } }
+@media (min-width: 48rem) and (max-width: 61.99rem) { .open.has-scene .open-cut { width: 20rem; } }
+@media (min-width: 40rem) and (max-width: 61.99rem) and (max-height: 32rem) { .open.has-scene .open-cut { width: min(34vw, 80svh); margin: -1.5rem -0.5rem; } }
 @media (min-width: 62rem) {
-  .open:has(+ .test-about) .open-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; min-height: calc(var(--cut) * 0.7); }
-  .open:has(+ .test-about) .open-words { align-content: center; }
-  .open:has(+ .test-about) .open-cut { width: var(--cut); margin: calc(var(--cut) * -0.5) -1.5rem; }
+  .open.has-scene .open-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; min-height: calc(var(--cut) * 0.7); }
+  .open.has-scene .open-words { align-content: center; }
+  .open.has-scene .open-cut { width: var(--cut); margin: calc(var(--cut) * -0.5) -1.5rem; }
 }
 .about-condition-body { display: grid; gap: 1rem; padding-block: 1.1rem 1rem; max-width: 62ch; font-size: 1.1rem; line-height: 1.5; }
 .about-condition-body .source { font-size: var(--fs-small); color: var(--soft); }

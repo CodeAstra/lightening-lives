@@ -1,29 +1,19 @@
-// The piece cut from blue paper on a page's opening (src/js/site/fold.js; DESIGN.md, "Motion"): it folds up off the sheet
-// once, where the browser can draw it and the reader welcomes motion. Everywhere else, and whenever anything goes wrong, a
-// finished picture of the same piece stands in the same place. The three condition pages have what the condition is, in the round,
-// in its place (conditions.test.mjs), as Solutions has its boxes.
+// What stands in a page's opening moves only where it can and where it is welcome (layout.njk, .folds). Until 29 December 2026 it was
+// a piece cut from blue paper (src/js/site/fold.js), which the user found blurred; now each is in the round: conditions.test.mjs,
+// boxes.test.mjs, home.test.mjs. fold.js only draws the pictures some share cards still use.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { KINDS } from '../src/js/site/fold.js';
 import { load, pages, styles } from './helpers.mjs';
 
-const source = readFileSync('src/js/site/fold.js', 'utf8');
-const withPiece = pages().filter((url) => load(url)('[data-fold]').length);
-
-test('one piece to a page, on the pages that have one, each with its finished picture and room kept for it', () => {
-  assert.deepEqual(withPiece, ['/contact/', '/partner-with-us/']);
-  for (const url of withPiece) {
-    const $ = load(url); const host = $('[data-fold]');
-    assert.equal(host.length, 1, url);
-    assert.ok(KINDS.includes(host.attr('data-fold')), url);
-    const img = host.find('img');
-    assert.equal(img.attr('src'), `/assets/paper/cut-${host.attr('data-fold')}-1200.webp`, url);
-    for (const src of img.attr('srcset').split(', ').map((s) => s.split(' ')[0])) assert.ok(existsSync(`dist${src}`), src);
-    assert.ok(img.attr('width') && img.attr('height') && img.attr('alt') !== undefined, url);
-  }
+test('no page has a piece cut from blue paper, and no page fetches what drew it', () => {
+  assert.deepEqual(pages().filter((url) => load(url)('[data-fold]').length), []);
+  assert.doesNotMatch(readFileSync('src/js/site/main.js', 'utf8'), /fold\.js/);
+  const card = readFileSync('src/site/_social/card.njk', 'utf8');
+  for (const [, figure] of card.matchAll(/"\/[\w-]+\/": "([\w-]+)"/g)) assert.ok(existsSync(`dist/assets/paper/cut-${figure}-1200.webp`), figure);
   assert.match(styles(), /\.cut \{[^}]*aspect-ratio: 1/);
+  assert.match(styles(), /@media print \{[\s\S]*\.cut/, 'it is left out of print');
 });
 
 // The few lines before first paint, run as the browser would, for each kind of reader.
@@ -46,25 +36,8 @@ test('the piece moves only where it can and where it is welcome; if the script n
   assert.deepEqual(opens({ arrives: false }), [true, false], 'the script did not come');
   assert.match(styles(), /\.folds \.cut:not\(\.is-still\) img \{ opacity: 0; \}/);
   // Home has slides of solid objects in its place (hero.js), Solutions its boxes (boxes.js) and a condition's page its cells or its
-  // nerve (conditions.js): they ask the same question first.
-  const solid = ['/', '/solutions/', '/solutions/sickle-cell-anaemia/', '/solutions/spinal-muscular-atrophy/', '/solutions/thalassaemia/'];
+  // nerve, as Partner with us its partners and Contact its letter (conditions.js): they ask the same question first.
+  const solid = ['/', '/contact/', '/partner-with-us/', '/solutions/', '/solutions/sickle-cell-anaemia/', '/solutions/spinal-muscular-atrophy/', '/solutions/thalassaemia/'];
   for (const url of solid) assert.ok(load(url).html().includes("'folds'"), url);
-  for (const url of pages().filter((u) => !solid.includes(u) && !withPiece.includes(u))) assert.ok(!load(url).html().includes("'folds'"), url);
-});
-
-// The user, 29 December 2026: "can we add some 3d animations to it to make it more liverly". After it has folded up the
-// piece floats: it rises over its shadow, sways and turns. "i do not want to show 'pause' button in hero sections": there
-// is none, and a reader who has asked their device for less motion gets the finished picture.
-test('it folds once and then floats: nothing follows the scroll, nothing is drawn unseen, and a lost or slow drawing gives way', () => {
-  const code = source.replace(/\/\/.*$/gm, '');
-  assert.doesNotMatch(code, /setInterval|addEventListener\('scroll'|scrollY|scrollTop/);
-  assert.equal((code.match(/requestAnimationFrame\(/g) ?? []).length, 1, 'a frame is asked for in one place');
-  assert.match(code, /if \(busy \|\| float\) wake\(\)/, 'and only while something moves');
-  assert.match(code, /if \(done \|\| !seen\) \{ last = 0; return; \}/, 'out of view, nothing is drawn');
-  assert.match(code, /const drifting = \(\) => !weak && lift\.to === 1/, 'it floats only while the device keeps up');
-  assert.match(code, /webglcontextlost/);
-  assert.match(code, /failIfMajorPerformanceCaveat/);
-  assert.match(code, /IntersectionObserver/);
-  assert.match(code, /\(hover: hover\) and \(pointer: fine\)/, 'the tilt is for a mouse');
-  assert.match(styles(), /@media print \{[\s\S]*\.cut/, 'and it is left out of print');
+  for (const url of pages().filter((u) => !solid.includes(u))) assert.ok(!load(url).html().includes("'folds'"), url);
 });

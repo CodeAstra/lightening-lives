@@ -1,13 +1,6 @@
-// A piece cut from blue paper that folds up off the page once, as the page opens, and then floats: it rises and settles
-// over its own shadow, sways and turns a little as paper does in moving air, and leans to the pointer (29 December 2026;
-// DESIGN.md, "The cut piece"). The home page has slides of solid
-// objects instead (hero.js).
-//
-//   <div class="cut" data-fold="sickle"><img src="/assets/paper/cut-sickle-900.webp" …></div>
-//
-// The picture inside is the finished piece, drawn by this same file (scripts/paper-stills.mjs), and it is what stays for a
-// reader who has asked for less motion or to save data, and wherever WebGL2 is missing, slow or lost. Nothing
-// follows the scroll, and nothing is drawn while the piece is out of view.
+// A piece cut from blue paper and folded up off the page. Until 29 December 2026 one stood in the opening of each inner page;
+// now those openings are drawn in the round (conditions.js, boxes.js), and this file is only what draws the finished pictures
+// cut-<kind>-*.webp that some share cards use (scripts/paper-stills.mjs, src/site/_social/card.njk). No page fetches it.
 //
 // How it is drawn: one grid of points covers the piece's square. Each shape below gives, for a point, how far it is
 // from the cut (negative inside) and how high the paper stands there. The shadow is the same grid laid on the page
@@ -147,62 +140,4 @@ export function paper(canvas, kind, options = {}) {
       gl.enable(gl.DEPTH_TEST); gl.drawElements(gl.TRIANGLES, faces.length, gl.UNSIGNED_SHORT, 0);
     },
   };
-}
-
-// How a piece floats: how high it rises (in the shapes' units), and how far it sways and turns.
-const FLOAT = { rise: 0.3, sway: 0.05, turn: 0.045 };
-
-// The pieces on the page. layout.njk's head script has already set .folds where a piece may move, which hides its picture.
-export function initFold() {
-  const root = document.documentElement;
-  if (!root.classList.contains('folds')) return;
-  for (const host of document.querySelectorAll('[data-fold]')) {
-    const canvas = document.createElement('canvas');
-    canvas.setAttribute('aria-hidden', 'true');
-    let piece = null;
-    try { piece = paper(canvas, host.dataset.fold); } catch { /* the picture stays */ }
-    if (piece) live(host, canvas, piece); else host.classList.add('is-still');
-  }
-}
-
-function live(host, canvas, piece) {
-  const lift = { at: 0, by: 0, to: 0 }; const x = { at: 0, by: 0, to: 0 }; const y = { at: 0, by: 0, to: 0 };
-  const up = { at: 0, by: 0, to: 0 }; const turn = { at: 0, by: 0, to: 0 }; const point = { x: 0, y: 0 };
-  const spring = (s, stiff, damp, dt) => { s.by += ((s.to - s.at) * stiff - s.by * damp) * dt; s.at += s.by * dt; return Math.abs(s.to - s.at) + Math.abs(s.by) > 0.0015; };
-  let raf = 0; let last = 0; let seen = false; let slow = 0; let heavy = 0; let weak = false; let done = false; let clock = 0;
-  // The finished picture, and nothing more to draw.
-  const still = () => { done = true; cancelAnimationFrame(raf); canvas.remove(); host.classList.add('is-still'); };
-  const drifting = () => !weak && lift.to === 1;
-  function frame(now) {
-    raf = 0;
-    if (done || !seen) { last = 0; return; }
-    const gap = last ? now - last : 16; last = now;
-    if (gap > 50 && gap < 400 && lift.at < 1 && (slow += 1) > 8) { still(); return; } // too much for this device
-    if (lift.at >= 1) { heavy = gap > 42 && gap < 400 ? heavy + 1 : Math.max(heavy - 1, 0); if (heavy > 45) weak = true; } // it folds, but floating is too much: it rests
-    const float = drifting();
-    if (float) clock += Math.min(gap, 50);
-    const t = clock / 1000;
-    up.to = float ? FLOAT.rise * (0.55 + 0.45 * Math.sin(t * 0.62)) : 0;
-    turn.to = float ? FLOAT.turn * Math.sin(t * 0.29 + 0.7) : 0;
-    x.to = point.x + (float ? FLOAT.sway * Math.sin(t * 0.41 + 1.3) : 0); y.to = point.y + (float ? FLOAT.sway * 0.8 * Math.sin(t * 0.53) : 0);
-    let busy = false;
-    for (let left = Math.min(gap, 50) / 1000; left > 0; left -= 0.008) { const dt = Math.min(left, 0.008); busy = [spring(lift, 34, 7.4, dt), spring(x, 30, 9, dt), spring(y, 30, 9, dt), spring(up, 9, 5.5, dt), spring(turn, 9, 5.5, dt)].some(Boolean); }
-    piece.draw(Math.max(lift.at, 0), x.at, y.at, Math.max(up.at, 0), turn.at);
-    if (busy || float) wake(); else last = 0;
-  }
-  function wake() { if (!raf && !done) raf = requestAnimationFrame(frame); }
-  const measure = () => { const px = Math.round(Math.min(host.clientWidth * Math.min(window.devicePixelRatio || 1, 2), 1500)); if (!px || done) return; if (px !== canvas.width) piece.size(px); piece.draw(Math.max(lift.at, 0), x.at, y.at, Math.max(up.at, 0), turn.at); };
-  canvas.addEventListener('webglcontextlost', (event) => { event.preventDefault(); still(); });
-  host.append(canvas); host.classList.add('is-live');
-  measure();
-  new ResizeObserver(measure).observe(host);
-  new IntersectionObserver(([entry]) => {
-    seen = entry.isIntersecting;
-    if (!seen) return;
-    if (!lift.to) setTimeout(() => { lift.to = 1; wake(); }, 350); else wake();
-  }, { threshold: 0.2 }).observe(host);
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    window.addEventListener('pointermove', (event) => { if (!seen || !lift.to) return; point.x = (event.clientX / window.innerWidth - 0.5) * 0.16; point.y = (event.clientY / window.innerHeight - 0.5) * 0.14; wake(); }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { point.x = 0; point.y = 0; wake(); });
-  }
 }

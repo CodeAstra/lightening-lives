@@ -62,6 +62,8 @@ test('the method: five steps in a row, a drawing to each, all of one family', ()
   // 29 December 2026: drawings in the slides' own materials (scripts/paper/drawings.mjs), in place of the poster's panels, which were
   // cartoon, cut-out and photograph by turns.
   assert.deepEqual($('#method img').map((i, img) => $(img).attr('src')).get(), ['spot', 'punch', 'mix', 'amplify', 'separate'].map((d) => `/assets/paper/drawing-${d}-640.webp`));
+  // Set moving once for a reader who welcomes it (tests/steps.test.mjs); the pictures are the page either way.
+  assert.equal($('#method .method-steps[data-steps] > li > img').length, 5);
   $('#method img').each((i, img) => { assert.equal($(img).attr('alt'), '', 'the name and the sentence say what it shows'); for (const w of [640, 1200]) assert.ok(existsSync(`dist${$(img).attr('src').replace('640', w)}`)); });
 });
 

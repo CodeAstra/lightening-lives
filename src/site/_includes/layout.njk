@@ -104,9 +104,9 @@
 {%- endif %}
 {%- if cut %}
 <script>
-/* The page's piece of paper folds up off it once, where the browser can draw it and the reader has not asked for less
-   motion or to save data (fold.js). Decided before first paint, so the finished picture never shows and then goes; it
-   comes back if the script never arrives. */
+/* What stands in the page's opening may move where the browser can draw it and the reader has not asked for less motion or
+   to save data (boxes.js, conditions.js, hero.js). Decided before first paint; the finished picture comes back if the script
+   never arrives. */
 (function () {
   var root = document.documentElement, net = navigator.connection;
   if (!window.WebGL2RenderingContext || (net && net.saveData) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -128,7 +128,7 @@
 {%- endif %}
 </head>
 <body>
-{# The design (DESIGN.md has it in full): Pressed Paper. Sheets of soft, warm paper lit by one low sun from the upper left, each torn along its foot over the next (data-paper, .sheet); on a main page one piece is cut from blue paper and folds up off it. #}
+{# The design (DESIGN.md has it in full): Pressed Paper. Sheets of soft, warm paper lit by one low sun from the upper left, each torn along its foot over the next (data-paper, .sheet); on a main page one piece stands over it in its opening. #}
 <a class="skip" href="#main">Skip to content</a>
 {% include "header.njk" %}
 <main id="main">

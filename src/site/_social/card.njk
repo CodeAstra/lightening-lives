@@ -20,8 +20,8 @@ layout: false
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 {#- The card is its page's own paper, with the page's own piece on it; a page that has none takes the one nearest its
-    subject (a sample card for the method, the sickled cell for the field, three petals for partners). -#}
-{%- set figure = target.data.cut or { "/technology/": "card", "/our-work/": "sickle", "/partners/": "petals", "/about/": "cell" }[target.url] %}
+    subject (a sample card for the method, the sickled cell for the field, the partners' piece for partners). -#}
+{%- set figure = target.data.cut or { "/technology/": "card", "/our-work/": "sickle", "/partners/": "partners", "/about/": "cell" }[target.url] %}
 <body class="social-body">
 <div class="social-card" data-paper="{{ target.data.paper or "white" }}">
   {%- if figure %}

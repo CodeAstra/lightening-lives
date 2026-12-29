@@ -1,4 +1,4 @@
-// The motion module (DESIGN.md, Motion): one piece of paper folds up as its page opens (fold.test.mjs). Nothing follows the
+// The motion module (DESIGN.md, Motion): what stands in a page's opening drifts a little (conditions.test.mjs, boxes.test.mjs). Nothing follows the
 // scroll; the gel runs once; a landing is ringed; the rest answers the reader, in the
 // stylesheet. Nothing at all for a reader who has asked for less motion, and nothing repeats.
 import { test } from 'node:test';

@@ -1,4 +1,4 @@
-// The three condition pages' openings (/solutions/thalassaemia/, /solutions/sickle-cell-anaemia/, /solutions/spinal-muscular-atrophy/):
+// Partner with us, Contact, and the three condition pages' openings (/solutions/thalassaemia/, /solutions/sickle-cell-anaemia/, /solutions/spinal-muscular-atrophy/):
 // what the condition is, seen at a glance, in the home page's slides' own materials and light (hero-objects.js: solid, matte, the
 // page's sun at the upper left, each thing over its own soft shadow on the sheet). They took the place of the single pieces cut
 // from blue paper (fold.js: a ring, a crescent, a nerve), which the user found blurred and which said little
@@ -7,6 +7,8 @@
 //   cells-thal     red cells as thalassaemia makes them: a few full and red, the others small and pale, one with a target's middle
 //   cells-sickle   round red cells, and two that have sickled, in a stronger red
 //   nerve-muscle   a motor nerve cell, its long fibre in its sheath, reaching the fibres of a muscle; teal and mint, the muscle warm
+//   partners       Partner with us: a sample card among the three who work with us, a laboratory's tubes, a health centre, a heart
+//   reach          Contact: a letter in its envelope, a phone, the pin that marks an address
 //
 //   const piece = scene(canvas, 'cells-thal');      null where WebGL is missing or slow
 //   piece.size(px); piece.draw(t, leanX, leanY);    t: seconds since it was first seen; Infinity: at rest (the still)
@@ -17,7 +19,7 @@
 // so nothing jumps when it takes over; then each thing drifts a little, slowly. Nothing follows the scroll.
 import {
   BufferGeometry, CatmullRomCurve3, Color, DirectionalLight, DoubleSide, Float32BufferAttribute, Group, HemisphereLight, LatheGeometry, Mesh, NoToneMapping,
-  PerspectiveCamera, PlaneGeometry, SRGBColorSpace, Scene, ShadowMaterial, SphereGeometry, Vector2, Vector3, VSMShadowMap, WebGLRenderer,
+  PerspectiveCamera, PlaneGeometry, SRGBColorSpace, Scene, ShadowMaterial, Shape, SphereGeometry, Vector2, Vector3, VSMShadowMap, WebGLRenderer,
 } from 'three';
 import { kit } from './hero-objects.js';
 
@@ -129,10 +131,91 @@ const MAKE = {
     return { node, tick() {} };
   },
 };
+// Partner with us: a sample card, and round it the three who work with us, as the tabs under it name them.
+MAKE.partners = ({ mesh, group, turned, box, slab, mat }) => {
+  const plain = (name, color, extra) => mat(name, { color: new Color(color), roughness: 0.62, bumpScale: 0, ...extra });
+  const white = plain('white', 0xfffdfa); const blue = plain('blue', 0x3c78be); const sky = plain('blue', 0xa9c6ea); const slate = plain('slate', 0x2e3950); const grey = plain('grey', 0xd9dfea); const dried = plain('dried', 0x9a3a2c); const coral = plain('orange', 0xe58a4e);
+  // The card: a dried spot in each of its four rings (the home page's, hero-objects.js).
+  const card = (() => {
+    const X = [-1.2, -0.4, 0.4, 1.2]; const Y = -0.36; const flat = (m) => { m.castShadow = false; return m; };
+    return group(mesh(box(3.7, 2.5, 0.12, 0.05), white), mesh(box(3.7, 0.52, 0.16, 0.05), blue, [0, 1.0, 0]),
+      flat(mesh(box(1.5, 0.09, 0.03, 0.014), grey, [-0.86, 0.46, 0.065])), flat(mesh(box(1.0, 0.09, 0.03, 0.014), grey, [-1.11, 0.24, 0.065])),
+      ...Array.from({ length: 13 }, (_, i) => flat(mesh(box(i % 3 ? 0.03 : 0.06, 0.34, 0.02, 0.004), slate, [0.72 + i * 0.075, 0.36, 0.065]))),
+      ...X.flatMap((x) => Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * TAU; return flat(mesh(box(0.1, 0.025, 0.02, 0.004), blue, [x + Math.cos(a) * 0.33, Y + Math.sin(a) * 0.33, 0.065], [0, 0, a + Math.PI / 2])); })),
+      ...X.map((x) => flat(mesh(turned([[0, -0.012], [0.27, -0.012], [0.265, 0.012, 0.008], [0, 0.012]], 64), dried, [x, Y, 0.072], [Math.PI / 2, 0, 0]))));
+  })();
+  // Laboratories and hospitals: a rack of four tubes.
+  const rack = (() => {
+    const glass = mat('grey', { color: new Color(0xd6e8fb), emissive: new Color(0x8fb8e6), emissiveIntensity: 0.3, transparent: true, opacity: 0.46, side: DoubleSide, depthWrite: false, roughness: 0.14, bumpScale: 0 });
+    const tube = (x) => {
+      const wall = mesh(turned([[0, -0.86], [0.07, -0.85, 0.05], [0.12, -0.76, 0.05], [0.24, -0.16, 0.08], [0.25, 0.42, 0.02]], 48), glass); wall.renderOrder = 2; wall.receiveShadow = false;
+      const mix = mesh(turned([[0, -0.82], [0.05, -0.81, 0.03], [0.095, -0.74, 0.04], [0.19, -0.26, 0.02], [0, -0.26]], 40), plain('orange', 0xd2553f, { roughness: 0.4 })); mix.receiveShadow = false;
+      const cap = mesh(turned([[0, 0.38], [0.31, 0.38, 0.03], [0.31, 0.56, 0.06], [0, 0.56]], 48), blue);
+      return group(...[wall, mix, cap].map((m) => { m.position.x = x; return m; }));
+    };
+    return group(mesh(box(2.75, 0.16, 0.78, 0.06), white, [0, 0.26, 0]), mesh(box(2.75, 0.2, 0.9, 0.07), white, [0, -1.0, 0]), mesh(box(0.17, 1.3, 0.62, 0.05), white, [-1.27, -0.38, 0]), mesh(box(0.17, 1.3, 0.62, 0.05), white, [1.27, -0.38, 0]), ...[-0.9, -0.3, 0.3, 0.9].map(tube));
+  })();
+  // Public health programmes: a health centre. Its cross is blue: a red one on white is the Red Cross's own.
+  const centre = (() => {
+    const gable = new Shape(); gable.moveTo(-1.12, 0); gable.lineTo(1.12, 0); gable.lineTo(0, 0.78); gable.closePath();
+    const wall = new Shape(); wall.moveTo(-0.9, -0.62); wall.lineTo(0.9, -0.62); wall.lineTo(0.9, 0.44); wall.lineTo(0, 1.06); wall.lineTo(-0.9, 0.44); wall.closePath();
+    const front = 0.6; const house = mesh(slab(wall, 1.1, 0.03), white, [0, 0, -0.55]);
+    const side = (s) => { const m = mesh(box(1.36, 0.13, 1.5, 0.05), coral, [s * 0.53, 0.8, 0]); m.rotation.z = -s * Math.atan2(0.62, 0.9); return m; };
+    const pane = (x) => group(mesh(box(0.36, 0.36, 0.05, 0.02), sky, [x, -0.08, front]));
+    return group(house, side(-1), side(1), mesh(box(0.42, 0.74, 0.07, 0.03), blue, [0, -0.27, front]), pane(-0.56), pane(0.56), mesh(box(0.13, 0.4, 0.07, 0.025), blue, [0, 0.52, front]), mesh(box(0.4, 0.13, 0.072, 0.025), blue, [0, 0.52, front]), mesh(box(2.3, 0.14, 1.6, 0.05), grey, [0, -0.7, 0.05]));
+  })();
+  // CSR and NGOs: a heart, full and round.
+  const heart = (() => {
+    // Taubin's: the surface is found outwards from the middle along each direction, and its slope there is the light's.
+    const F = (x, y, z) => x * x + 2.25 * z * z + y * y - 1 - y * Math.cbrt(x * x + 0.1125 * z * z + 0.003);
+    const U = 144; const V = 96; const at = []; const nm = []; const f = []; const n = new Vector3(); const h = 0.002;
+    for (let v = 0; v <= V; v += 1) for (let u = 0; u <= U; u += 1) {
+      const e = (v / V) * Math.PI; const a = (u / U) * TAU; const x = Math.sin(e) * Math.cos(a); const y = Math.sin(e) * Math.sin(a); const z = Math.cos(e);
+      let lo = 0; let hi = 1.6; for (let i = 0; i < 26; i += 1) { const mid = (lo + hi) / 2; if (F(x * mid, y * mid, z * mid) < 0) lo = mid; else hi = mid; }
+      const p = [x * lo, y * lo, z * lo]; at.push(...p);
+      n.set(F(p[0] + h, p[1], p[2]) - F(p[0] - h, p[1], p[2]), F(p[0], p[1] + h, p[2]) - F(p[0], p[1] - h, p[2]), F(p[0], p[1], p[2] + h) - F(p[0], p[1], p[2] - h)).normalize(); nm.push(n.x, n.y, n.z);
+    }
+    for (let v = 0; v < V; v += 1) for (let u = 0; u < U; u += 1) { const q = v * (U + 1) + u; f.push(q, q + U + 1, q + 1, q + 1, q + U + 1, q + U + 2); }
+    const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(at, 3)); g.setAttribute('normal', new Float32BufferAttribute(nm, 3)); g.setIndex(f);
+    return group(mesh(g, plain('red', 0xd2553f, { roughness: 0.58 })));
+  })();
+  const all = [[card, 0.68, -1.05, -1.15, 0.05, -0.3, 0.26, 0.08], [rack, 0.78, -1.5, 1.4, 0.05, 0.42, 0.42, 0.05], [centre, 0.96, 1.36, 0.92, 0.05, 0.3, -0.42, -0.03], [heart, 0.78, 1.3, -1.62, 0.1, 0.1, -0.32, -0.14]].map(([thing, size, x, y, z, rx, ry, rz], i) => { thing.scale.setScalar(size); return { seat: group(thing), x, y, z, rx, ry, rz, i }; });
+  const node = group(...all.map((c) => c.seat)); node.scale.setScalar(0.94); node.position.set(-0.24, 0.26, 0);
+  return { node, tick(w) { for (const { seat, x, y, z, rx, ry, rz, i } of all) { seat.position.set(x + 0.04 * drift(w, 0.23, i * 2), y + 0.08 * drift(w, 0.31, i * 1.7), z + 0.06 * drift(w, 0.4, i)); seat.rotation.set(rx + 0.05 * drift(w, 0.27, i * 1.3), ry + 0.12 * drift(w, 0.25, i * 2.1), rz + 0.03 * drift(w, 0.21, i * 3)); } } };
+};
+// Contact: the ways to reach us, as the page gives them: a letter in its open envelope, a phone with a conversation on it, and the
+// pin that marks an address.
+MAKE.reach = ({ mesh, group, turned, box, slab, mat }) => {
+  const plain = (name, color, extra) => mat(name, { color: new Color(color), roughness: 0.62, bumpScale: 0, ...extra });
+  const white = plain('white', 0xfffdfa); const blue = plain('blue', 0x3c78be); const deep = plain('deep', 0x336aab); const light = plain('blue', 0x4f8ace); const sky = plain('blue', 0xc3d7f1); const grey = plain('grey', 0xd9dfea); const slate = plain('slate', 0x2e3950); const orange = plain('orange', 0xe58a4e);
+  const flat = (m) => { m.castShadow = false; return m; };
+  const outline = (points) => { const s = new Shape(); points.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); s.closePath(); return s; };
+  const plate = (w, h, r) => { const s = new Shape(); const x = w / 2; const y = h / 2; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0); s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2); s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5); return s; };
+  const letter = (() => {
+    const flap = mesh(slab(outline([[-1.46, 0], [1.46, 0], [0.14, 1.02], [-0.14, 1.02]]), 0.03, 0.03), sky, [0, 0.96, -0.05]); flap.rotation.x = -0.3;
+    const rule = (w, y, m = grey) => flat(mesh(box(w, 0.08, 0.03, 0.013), m, [-1.02 + w / 2, y, 0.16]));
+    return group(mesh(box(3.0, 2.0, 0.1, 0.04), deep), flap, mesh(box(2.6, 1.9, 0.06, 0.025), white, [0, 0.66, 0.11]), rule(0.8, 1.32, blue), rule(2.04, 1.06), rule(2.04, 0.84), rule(1.4, 0.62),
+      mesh(slab(outline([[-1.47, -0.97], [1.47, -0.97], [1.47, 0.95], [0.1, -0.1], [-0.1, -0.1], [-1.47, 0.95]]), 0.05, 0.03), blue, [0, 0, 0.18]),
+      mesh(slab(outline([[-1.4, -0.95], [1.4, -0.95], [0.12, 0.04], [-0.12, 0.04]]), 0.03, 0.03), light, [0, 0, 0.27]));
+  })();
+  const phone = (() => {
+    const says = (w, h, x, y, m) => flat(mesh(slab(plate(w, h, 0.1), 0.03, 0.012), m, [x, y, 0.17]));
+    return group(mesh(slab(plate(1.24, 2.4, 0.2), 0.12, 0.04), slate), flat(mesh(slab(plate(1.08, 2.24, 0.14), 0.01, 0.006), sky, [0, 0, 0.158])), says(0.66, 0.32, -0.14, 0.66, white), says(0.7, 0.32, 0.12, 0.2, blue), says(0.56, 0.32, -0.19, -0.26, white), flat(mesh(slab(plate(0.86, 0.2, 0.09), 0.02, 0.01), white, [0, -0.86, 0.17])), flat(mesh(turned([[0, 0], [0.07, 0], [0.07, 0.03, 0.01], [0, 0.03]], 24), orange, [0.32, -0.86, 0.2], [Math.PI / 2, 0, 0])));
+  })();
+  const pin = (() => {
+    const R = 0.62; const TIP = -1.25; const lean = Math.asin(R / -TIP); const line = [new Vector2(0, TIP), new Vector2(0.035, TIP + 0.03)];
+    for (let i = 0; i <= 64; i += 1) { const a = -lean + (i / 64) * (Math.PI / 2 + lean); line.push(new Vector2(Math.max(Math.cos(a) * R, 0), Math.sin(a) * R)); }
+    const eye = mesh(new SphereGeometry(0.27, 48, 32), white, [0, 0.02, 0.5]); eye.scale.z = 0.5; eye.castShadow = false;
+    return group(mesh(new LatheGeometry(line, 96), plain('red', 0xd2553f, { roughness: 0.56 })), eye);
+  })();
+  const all = [[letter, 0.98, -1.0, -0.3, 0.05, -0.16, 0.3, 0.09], [phone, 0.98, 1.62, 1.12, 0.05, -0.12, -0.36, -0.1], [pin, 0.9, 1.5, -1.42, 0.1, 0.12, -0.2, -0.1]].map(([thing, size, x, y, z, rx, ry, rz], i) => { thing.scale.setScalar(size); return { seat: group(thing), x, y, z, rx, ry, rz, i }; });
+  const node = group(...all.map((c) => c.seat)); node.scale.setScalar(0.94); node.position.set(-0.2, 0.22, 0);
+  return { node, tick(w) { for (const { seat, x, y, z, rx, ry, rz, i } of all) { seat.position.set(x + 0.04 * drift(w, 0.23, i * 2), y + 0.08 * drift(w, 0.31, i * 1.7), z + 0.06 * drift(w, 0.4, i)); seat.rotation.set(rx + 0.05 * drift(w, 0.27, i * 1.3), ry + 0.12 * drift(w, 0.25, i * 2.1), rz + 0.03 * drift(w, 0.21, i * 3)); } } };
+};
 export const NAMES = Object.keys(MAKE);
 // The sheet each lies on (the pages' front matter), and that sheet's colour with the sun taken out of it, for the shadow.
-export const PAPER = { 'cells-thal': 'cream', 'cells-sickle': 'apricot', 'nerve-muscle': 'teal' };
-const SHADE = { cream: 0x8a5a36, apricot: 0x7d4521, teal: 0x2e5f5b };
+export const PAPER = { 'cells-thal': 'cream', 'cells-sickle': 'apricot', 'nerve-muscle': 'teal', partners: 'butter', reach: 'apricot' };
+const SHADE = { cream: 0x8a5a36, apricot: 0x7d4521, teal: 0x2e5f5b, butter: 0x85592a };
 
 // ---- The sheet they hang over: the home page's slides' own (hero-objects.js, stage) ------------------------------------------------
 const SPAN = 7; // the square's side, in the scenes' own units

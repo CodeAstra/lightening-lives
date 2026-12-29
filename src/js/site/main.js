@@ -1,5 +1,5 @@
 // The site's behaviour, ported from the approved design (designs/src/js/lumen/main.js): the menu,
-// REASSURED, the map, and loading the opening film; the pieces of paper that fold up in the pages' openings (fold.js); and the enquiry form (enquire.js)
+// REASSURED, the map, and loading the opening film and the drawings in the pages' openings (boxes.js, conditions.js); and the enquiry form (enquire.js)
 // and the Not found page's old addresses (not-found.js), each a few hundred bytes, so it rides in this bundle rather than costing a request of its own). Each
 // part does nothing on a page without its markup. The film is a separate bundle (it carries three.js) and is only fetched when it will play.
 
@@ -11,7 +11,6 @@ import { initMotion } from './motion.js';
 import { initEnquire } from './enquire.js';
 import { initNotFound, initLostGel } from './not-found.js';
 import { initTabs } from './tabs.js';
-import { initFold } from './fold.js';
 import { initHero } from './hero.js';
 
 // This file is loaded as a module, where document.currentScript is null: the film's bundle is found
@@ -45,6 +44,26 @@ function initConditions() {
   const still = () => host.classList.add('is-still');
   if (!root.classList.contains('folds') || !window.matchMedia('(min-width: 62rem)').matches) { still(); return; }
   import(conditionsUrl).then(({ mount }) => mount(host)).catch(still);
+}
+
+// Technology's five steps, each doing its one action in turn, once (steps.js, a script of its own): only for a reader who
+// welcomes motion and is not saving data, and nothing is fetched for it until the page's opening is ready and the steps are about
+// a window away. Everyone else, and everyone until then, has the finished pictures.
+const stepsUrl = '/assets/js/site-steps.js';
+function initSteps() {
+  const list = document.querySelector('[data-steps]');
+  const net = navigator.connection;
+  if (!list || reducedMotion.matches || !window.WebGL2RenderingContext || !('IntersectionObserver' in window) || (net && net.saveData)) return;
+  let near = false; let asked = false;
+  const opening = () => root.classList.contains('film-live') && !root.classList.contains('film-ready'); // the film is still on its way
+  const go = () => {
+    if (asked || !near || opening()) return;
+    asked = true; look.disconnect(); wait.disconnect();
+    import(stepsUrl).then(({ mount }) => mount(list)).catch(() => {});
+  };
+  const wait = new MutationObserver(go); wait.observe(root, { attributes: true, attributeFilter: ['class'] });
+  const look = new IntersectionObserver(([entry]) => { near = entry.isIntersecting; go(); }, { rootMargin: '100% 0px' });
+  look.observe(list);
 }
 
 // Mobile menu: a <details> element, closed again after choosing a link or pressing Escape.
@@ -759,9 +778,9 @@ function openMapFromAddress() {
 ready(() => {
   initMenu();
   initNews();
-  initFold();
   initBoxes();
   initConditions();
+  initSteps();
   initHero();
   initPins();
   initFieldMap();

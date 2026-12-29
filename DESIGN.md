@@ -1,6 +1,6 @@
 ---
 name: Lightening Lives
-description: "Pressed Paper: sheets of soft, warm pastel paper lit by one low sun, each torn along its foot over the next, with one piece folded up from blue paper, for a company that reads inherited conditions from a dried blood spot."
+description: "Pressed Paper: sheets of soft, warm pastel paper lit by one low sun, each torn along its foot over the next, with one solid, matte thing standing over each opening, for a company that reads inherited conditions from a dried blood spot."
 colors:
   white: "#FFFDFA"
   white-soft: "#576178"
@@ -133,7 +133,7 @@ Recorded on 29 December 2026 from the finished source and build. The client aske
 
 Every test this company makes begins with a piece of paper: blood dried on a card. So the site is made of paper. Each page is a stack of soft, warm sheets lit by one low sun from the upper left. Each sheet is torn along its foot and lies over the next, and drops a soft shadow on it. What is quiet is pressed or scored into the sheet. What matters is cut from it.
 
-On a main page one thing names the page's subject and is the only strong colour in its opening. On Contact and Partner with us it is cut from blue paper and folded up off the sheet: an envelope, three petals. It folds up once, as the page opens, and then floats a little over its own shadow. Where the subject is a thing that can be shown, it is shown solid and matte instead, in the same light: the home page's slides, Solutions' boxes, and on each condition's page the condition itself (see The conditions).
+On a main page one thing names the page's subject and is the strongest colour in its opening. It is shown solid and matte, in the page's own light, over its own soft shadow: the home page's slides, Solutions' boxes, on each condition's page the condition itself, on Partner with us those who work with us, on Contact the ways to reach us (see The conditions).
 
 It is warm, calm and tactile. It is not a craft-shop collage: no tape, pins, curled corners, handwriting or tilted cards. Nor is it a medical-blue site, a card grid or a page of glass panels.
 
@@ -141,7 +141,7 @@ It is warm, calm and tactile. It is not a craft-shop collage: no tape, pins, cur
 
 - Seven named papers, all pastel. Apricot, cream and butter lead, sky is a rest between them, and teal and mint belong to the muscle disorders.
 - One light, from the upper left. Every shadow on the site falls down and to the right.
-- One piece on a main page, cut from blue paper or solid, and no other ornament.
+- One piece on a main page, and no other ornament.
 - One typeface, Anek Latin, 700 against 300 inside a single title.
 - Rows are scored lines; places are pressed circles; sheets end in a torn edge.
 - Labels sit under their headings.
@@ -368,13 +368,13 @@ Shadows are warm brown (`rgb(120 62 24)`), never grey or black. Nothing glows, n
 | **Drawing** | `drawing-*.webp`, in `.kit-shot`, `.method-steps` and `.family-shot` | a test that has no box yet (a muscle, a drop of blood with DNA, a capsule with DNA), a step of the method, or a family of tests (round cells and a sickled one, a muscle) |
 | **Dash** | `.points`, `.kit-points`, `.develop-when` | a list item |
 | **Plus** | two bars; open, it loses its upright | this opens (`.faq`, `.opens`, a team card) |
-| **Cut piece** | `.cut` with `data-fold`, see Motion | the page's subject |
+| **Opening piece** | `.cut` with `data-scene` or `data-boxes`, see Motion | the page's subject |
 
 `npm run paper` draws the grain, the edges and the cut pieces' finished pictures; `npm run paper -- drawings` draws only the drawings that stand on white sheets (three on Solutions, one of them also on Home, five on Technology, and the blood cells on Home), and `npm run paper -- kits` only its boxes; `npm run paper -- sheets` also draws the home page's opening sheet, with the round cells pressed into it (`scripts/paper`, a small path tracer; about four minutes).
 
 A grained thing must have a `background-color`, set with that property and not with the `background` shorthand: the grain is blended with it, and over nothing it shows as grey.
 
-**The One Cut Rule.** A page has at most one piece in its opening, cut from blue paper (on Solutions, the boxes themselves; on a condition's page, its cells or its nerve), and it names the page's subject. Never use one as decoration, never put words over it, and never recolour it.
+**The One Cut Rule.** A page has at most one piece in its opening, in the round (on Solutions, the boxes; on a condition's page, its cells or its nerve; on Partner with us and Contact, a few small things that belong together), and it names the page's subject. Never use one as decoration, never put words over it, and never recolour it.
 
 **The Honest Number Rule.** Numerals joined by a scored line mean a sequence. Use them only where the order is real: the method, developing a test, each partner's steps, the testing model. Plain small numerals (`.gap-n` on a test page) only count.
 
@@ -458,7 +458,7 @@ The client asked for them on 29 December 2026: "i want slide which says 'Low Cos
 
 Every group of facts lies on one white sheet, as the kits do on Solutions, or directly on the band between scored lines (29 December 2026; the user: "similarly can you see if you can improve our-work and technology page as well").
 
-- **The method** (`.method-steps`): five drawings in a row, their numbers joined by a scored line; on a small window the drawing beside the name and the sentence under both. The drawings are in the slides' own materials (`spot`, `punch`, `mix`, `amplify`, `separate` in `scripts/paper/drawings.mjs`; `npm run paper -- drawings`). They took the place of the poster's five panels, which were cartoon, cut-out and photograph by turns. Their card, tube and PCR machine repeat the home page's; a change to those in `hero-objects.js` has to be made there too.
+- **The method** (`.method-steps`): five drawings in a row, their numbers joined by a scored line; on a small window the drawing beside the name and the sentence under both. The drawings are in the slides' own materials (`spot`, `punch`, `mix`, `amplify`, `separate`, made in `src/js/site/step-objects.js` and drawn by `scripts/paper/drawings.mjs`; `npm run paper -- drawings`). They took the place of the poster's five panels, which were cartoon, cut-out and photograph by turns. Their card, tube and PCR machine repeat the home page's; a change to those in `hero-objects.js` has to be made there too. **Each does its one action, once** (the owner, 29 December 2026: "Play once, step by step"): the drop lands and fills the third place, the disc falls into the tube, the pipette's drop falls and the level rises, the lid closes and the run draws itself, the bands travel through the gel; the line to the next number fills in `--act` as each ends, and then everything is still. `src/js/site/steps.js` draws the same objects live on a canvas laid exactly over each picture (`CUT` in `step-objects.js` is where `paper-stills.mjs` cuts each one; `node scripts/paper/step-views.mjs` prints it again after a picture changes). The words never wait for it. The pictures stay, untouched, with reduced motion or data saving, without WebGL, if the script is slow or fails, if the drawing is lost, and if the row has already been seen when the script is ready: a picture is never swapped under a reader's eyes. No pause button, no replay (under five seconds; the user). `tests/steps.test.mjs` holds it to this.
 - **What a laboratory needs** (`.lab-needs`): eight cells, four across. A small question, its answer large enough to be read in passing, then the rest of it.
 - **Approvals** (`.approvals`): ICMR approval first and large, with a filled seal; the other three beside it.
 - **The dossier** (`.doc-list`): three sheets laid one over another, one button for all three. "On request" is said once, in the title.
@@ -494,19 +494,18 @@ Fillout's script is fetched when the form is first opened. If the form has not c
 
 ## Motion
 
-One piece of paper folds up as its page opens and then floats, at the client's request of 29 December 2026 ("add some 3d animations to it to make it more lively"), and the home page's slides change and their objects move. Everything else answers the reader. Nothing else loops except the form's loading ring, which stops after 20 turns. The curve for most of it is `--ease`, `cubic-bezier(0.16, 1, 0.3, 1)`.
+What stands in a page's opening drifts a little, at the client's request of 29 December 2026 ("add some 3d animations to it to make it more lively"), and the home page's slides change and their objects move. Everything else answers the reader. Nothing else loops except the form's loading ring, which stops after 20 turns. The curve for most of it is `--ease`, `cubic-bezier(0.16, 1, 0.3, 1)`.
 
 | What | When | How long | With reduced motion |
 | --- | --- | --- | --- |
 | Solutions' boxes are set down one after another, then the card | once, when first seen, on a wide window | about 1.9s | the finished picture |
 | They turn about 3 degrees each way, and lean with the mouse | after that, while in view | a period of 17s | none |
-| A condition's cells, or its nerve and muscle, drift: a few hundredths of their size, and a few degrees | from the finished picture, while in view, on a wide window | slow, periods of 13 to 30s | the finished picture |
-| The cut piece folds up off the sheet | once, when first seen | about 1.2s, on a spring | the finished picture |
-| It floats: rises and settles over its shadow, sways, turns a few degrees | after folding, while in view | slow, periods of 10 to 27s | none |
+| A condition's cells, its nerve and muscle, the partners' things and Contact's drift: a few hundredths of their size, and a few degrees | from the finished picture, while in view, on a wide window | slow, periods of 13 to 30s | the finished picture |
 | A home slide slides in over the last | every 4.5s until the reader chooses one, or when chosen | 0.85s | changes at once, only when chosen |
 | A strip of paper is ripped off a slide's photograph, which draws back a little | its slide is shown | 0.9s; 5s | already open |
 | A slide's title comes a word at a time | its slide is shown | 0.65s a word, 0.045s apart | in place |
 | A slide's object arrives, then floats and does its one thing | its slide is shown | about 1.1s, and its story within 4.5s | the finished picture |
+| Technology's five steps each do their one action, and the line to the next number fills | once: a third of the row in view on a wide window, one after another; each as it comes into view on a narrow one | about 1s each, 4.5s in all | the finished pictures and the scored line |
 | It tilts a few degrees with the mouse | mouse only | follows it | none |
 | `.rise`: an opening's words | page opens | 0.7s, 0.08s apart | in place |
 | One page gives way to the next | following a link, where the browser can | 0.28s | plain change |
@@ -526,22 +525,22 @@ One piece of paper folds up as its page opens and then floats, at the client's r
 
 **The Still Page Rule.** Every page is complete before anything moves. Content is never hidden waiting for script.
 
-### The cut piece
+### What stands in an opening
 
-`src/js/site/fold.js` draws it in WebGL 2 with no library: a flat shape whose surface lifts along its fold, lit by the page's sun, with a soft shadow of its own and nothing behind it, so it lies on any sheet. Floating is three numbers given to the same drawing (how far it has risen, its lean, its turn), so the shadow parts from the piece and softens as it rises. The site chooses it in a page's front matter.
+The site chooses it in a page's front matter (`cut`). Until 29 December 2026 each was one shape cut from blue paper; the user found them blurred, and they said little. `src/js/site/fold.js` still draws those shapes for the share cards named below; no page fetches it.
 
 | Page | `cut` | Sheet |
 | --- | --- | --- |
 | Solutions | `kits`: the eight boxes, see below | apricot |
 | Sickle cell, Thalassaemia, Spinal muscular atrophy | `cells-sickle`, `cells-thal`, `nerve-muscle`: see The conditions | apricot, cream, teal |
-| Partner with us | `petals`: three partners, joined | butter |
-| Contact | `envelope` | apricot |
+| Partner with us | `partners`: in the round, not cut (see The conditions) | butter |
+| Contact | `reach`: see The conditions | apricot |
 
-The other pages have none; Home has The slides. Share cards use the finished pictures, and pages without a piece borrow the nearest: `sickle`, one sickled cell, for Our work, and `cell`, a round pale cell, for About. `fold.js` still draws `nerve`, which no page uses now.
+The other pages have none; Home has The slides. Share cards use the finished pictures, and pages without a piece borrow the nearest: `cut-sickle` for Our work, `cut-cell` for About, `cut-card` for Technology, and `partners` for Partners.
 
-**It may never cost a reader the page.** The finished picture (`cut-<kind>-1200.webp`) is always in the markup. A few lines before first paint (`layout.njk`) decide whether it may move: WebGL 2, no reduced motion, no data saving. The picture comes back if the script has not arrived in four seconds, if the browser would draw in software, if the first frames are slow, or if the drawing is lost. Its room is kept, so nothing shifts. It draws only while it is on screen, and either floating or still settling; if floating is too much for a device, it rests. It is left out of print. `tests/fold.test.mjs` holds it to this.
+**It may never cost a reader the page.** The finished picture (`cut-<kind>-1200.webp`) is always in the markup. A few lines before first paint (`layout.njk`) decide whether it may move: WebGL 2, no reduced motion, no data saving. The picture comes back if the script has not arrived in four seconds, if the browser would draw in software, if the first frames are slow, or if the drawing is lost. Its room is kept, so nothing shifts. It draws only while it is on screen, and it gives way to the picture if it is too much for a device. It is left out of print. `tests/fold.test.mjs` and `tests/conditions.test.mjs` hold it to this.
 
-A new piece is one entry in `fold.js`, and then `npm run paper`; it must name the page's subject. `card`, a sample card with its four places, is now on Technology's share card only.
+A new piece is one entry in `conditions.js`, and then `npm run paper -- conditions`; it must name the page's subject.
 
 ### The conditions
 
@@ -552,6 +551,10 @@ Each condition's page opens on what the condition is, seen at a glance (29 Decem
 | Thalassaemia | `cells-thal` | Red cells as the condition makes them: three full and red, four small and pale, one of those with a target's raised middle |
 | Sickle cell | `cells-sickle` | Round red cells in the softer red, and two that have sickled, in the stronger one. No helix: that is the home page's first slide |
 | Spinal muscular atrophy | `nerve-muscle` | A motor nerve cell in teal, its long fibre in lengths of pale sheath, its ends lying on three fibres of muscle, which are the one warm colour |
+| Partner with us | `partners` | A sample card with its four dried spots, and with it the three who work with us, as the tabs under it name them: a rack of tubes for a laboratory, a health centre for a programme, a heart for CSR and NGOs (29 December 2026, the user: "fix partner with us page too"; until then three petals of blue paper). The centre's cross is blue: a red one on white is the Red Cross's own |
+| Contact | `reach` | The ways to reach us, as the page gives them: a letter in its open blue envelope, a phone with a conversation on it, and the pin that marks an address (29 December 2026, the user: "do the contact page too") |
+
+The five openings share one layout, `.open.has-scene`: the words and the picture about one middle line, no taller than the words, so what comes next (the tests, the partners' tabs, the enquiry form) is on the first screen.
 
 `src/js/site/conditions.js` draws them with three.js in the slides' own materials and light (`kit()` of `hero-objects.js`, the same sun, the same soft shadow in the sheet's own shade: teal's is `#2E5F5B`). Solid, matte, natural shapes; no gloss, no people, no needles. A cell takes no shadow from another cell, which read as a fault.
 

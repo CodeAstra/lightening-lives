@@ -1,10 +1,11 @@
-{#- An inner page's opening: the title, what it adds under it, and beside them the page's own piece, cut from blue paper
-    (fold.js; it and the page's paper are named in the page's front matter). Solutions has its boxes there instead, "kits" (boxes.js),
-    and a condition's page what the condition is, in the round (conditions.js: "cells-thal", "cells-sickle", "nerve-muscle"). The words come first in the page. Each block is
+{#- An inner page's opening: the title, what it adds under it, and beside them the page's own piece, in the round
+    (it and the page's paper are named in the page's front matter). Solutions has its boxes there, "kits" (boxes.js),
+    and a condition's page what the condition is, in the round (conditions.js: "cells-thal", "cells-sickle", "nerve-muscle"), Partner with us those who work with us ("partners") and Contact the ways to reach us ("reach"). The words come first in the page. Each block is
     left out when it has nothing to say. o: { h1, lead, line, chips, proof, actions, kicker, paper, cut }. -#}
 {%- from "credentials.njk" import credentials %}
 {%- macro opening(o) %}
-<section class="open{{ ' has-cut' if o.cut }}" data-paper="{{ o.paper or 'white' }}" aria-labelledby="page-h">
+{%- set scene = o.cut in ["cells-thal", "cells-sickle", "nerve-muscle", "partners", "reach"] %}
+<section class="open{{ ' has-cut' if o.cut }}{{ ' has-scene' if scene }}" data-paper="{{ o.paper or 'white' }}" aria-labelledby="page-h">
   <div class="wrap open-grid">
     <div class="open-words">
       <h1 id="page-h" class="giant open-h rise" style="--i:0">{{ o.h1 | unbracket | safe }}</h1>
@@ -39,10 +40,10 @@
       {{ credentials(o.proof, "page-proof rise", "--i:4") }}
       {%- endif %}
     </div>
-    {%- if o.cut in ["cells-thal", "cells-sickle", "nerve-muscle"] %}
+    {%- if scene %}
     <div class="cut open-cut" data-scene="{{ o.cut }}" aria-hidden="true"><img src="/assets/paper/cut-{{ o.cut }}-1200.webp" srcset="/assets/paper/cut-{{ o.cut }}-640.webp 640w, /assets/paper/cut-{{ o.cut }}-1200.webp 1200w, /assets/paper/cut-{{ o.cut }}-1800.webp 1800w" sizes="(min-width: 190rem) 864px, (min-width: 99rem) calc(18vw + 317px), (min-width: 62rem) 38vw, (min-width: 48rem) 20rem, min(60vw, 17rem)" width="1200" height="1200" alt=""></div>
     {%- elif o.cut %}
-    <div class="cut open-cut" {% if o.cut == "kits" %}data-boxes{% else %}data-fold="{{ o.cut }}"{% endif %} aria-hidden="true"><img src="/assets/paper/cut-{{ o.cut }}-1200.webp" srcset="/assets/paper/cut-{{ o.cut }}-640.webp 640w, /assets/paper/cut-{{ o.cut }}-1200.webp 1200w" sizes="(min-width: 62rem) 46vw, 26rem" width="1200" height="1200" alt=""></div>
+    <div class="cut open-cut" data-boxes aria-hidden="true"><img src="/assets/paper/cut-{{ o.cut }}-1200.webp" srcset="/assets/paper/cut-{{ o.cut }}-640.webp 640w, /assets/paper/cut-{{ o.cut }}-1200.webp 1200w" sizes="(min-width: 62rem) 46vw, 26rem" width="1200" height="1200" alt=""></div>
     {%- endif %}
   </div>
 </section>

@@ -1,4 +1,4 @@
-// The three condition pages' openings (src/js/site/conditions.js; DESIGN.md, "The conditions"): red cells as thalassaemia makes
+// Partner with us, Contact and the three condition pages open in the round (src/js/site/conditions.js; DESIGN.md, "The conditions"): red cells as thalassaemia makes
 // them, round cells with sickled ones among them, and a motor nerve reaching a muscle. The user, 29 December 2026: "the 3d image
 // seems to be blurred and also see the hero section has a lot of empty space". The finished picture is in the page, large enough
 // for a double-density screen; a wide window that can draw it, for a reader who welcomes motion, gets it in 3D from that same picture.
@@ -9,16 +9,16 @@ import sharp from 'sharp';
 import { NAMES, PAPER } from '../src/js/site/conditions.js';
 import { load, pages, styles } from './helpers.mjs';
 
-const PAGES = { '/solutions/sickle-cell-anaemia/': 'cells-sickle', '/solutions/spinal-muscular-atrophy/': 'nerve-muscle', '/solutions/thalassaemia/': 'cells-thal' };
+const PAGES = { '/contact/': 'reach', '/partner-with-us/': 'partners', '/solutions/sickle-cell-anaemia/': 'cells-sickle', '/solutions/spinal-muscular-atrophy/': 'nerve-muscle', '/solutions/thalassaemia/': 'cells-thal' };
 const source = readFileSync('src/js/site/conditions.js', 'utf8').replace(/\/\/.*$/gm, '');
 
-test('each condition page opens on its own picture, on its own paper, and no other page has one', () => {
+test('each condition page, Partner with us and Contact open on their own picture, on their own paper, and no other page has one', () => {
   assert.deepEqual(pages().filter((url) => load(url)('[data-scene]').length), Object.keys(PAGES));
   assert.deepEqual([...NAMES].sort(), Object.values(PAGES).sort());
   for (const [url, name] of Object.entries(PAGES)) {
     const $ = load(url); const host = $('.open [data-scene]');
     assert.equal(host.length, 1, url); assert.equal(host.attr('data-scene'), name, url); assert.ok(host.is('.cut[aria-hidden=true]'), url);
-    assert.equal($('[data-fold], [data-boxes]').length, 0, 'one piece to a page');
+    assert.equal($('[data-boxes]').length, 0, 'one piece to a page');
     assert.equal($('.open').attr('data-paper'), PAPER[name], 'its shadow is the colour of its sheet');
     const img = host.find('img'); assert.equal(img.attr('src'), '/assets/paper/cut-' + name + '-1200.webp', url);
     assert.ok(img.attr('width') && img.attr('height') && img.attr('alt') === '', url);
@@ -27,7 +27,7 @@ test('each condition page opens on its own picture, on its own paper, and no oth
 
 test('the picture is sharp on a double-density screen at every width, and light', async () => {
   const sheet = styles();
-  assert.match(sheet, /\.open:has\(\+ \.test-about\) \{ --cut: min\(38vw, 36rem, 64svh\);/, 'at most 36rem wide: 864px on the largest screens, where 1rem is 24px');
+  assert.match(sheet, /\.open\.has-scene \{ --cut: min\(38vw, 36rem, 64svh\);/, 'at most 36rem wide: 864px on the largest screens, where 1rem is 24px');
   for (const name of NAMES) {
     const $ = load(Object.keys(PAGES).find((url) => PAGES[url] === name)); const img = $('[data-scene] img');
     assert.deepEqual(img.attr('srcset').split(', ').map((s) => s.split(' ')[1]), ['640w', '1200w', '1800w'], 'twice 864px and a little over');
@@ -60,8 +60,8 @@ test('it is drawn in 3D only on a wide window that welcomes it, from the picture
 
 test('the opening is only as tall as its words, the picture about their middle line, and the condition a line under them', () => {
   const sheet = styles();
-  assert.match(sheet, /\.open:has\(\+ \.test-about\) \.open-words \{ align-content: center; \}/);
-  assert.match(sheet, /\.open:has\(\+ \.test-about\) \.open-cut \{ width: var\(--cut\); margin: calc\(var\(--cut\) \* -0\.5\) -1\.5rem; \}/, 'the picture adds no height of its own');
+  assert.match(sheet, /\.open\.has-scene \.open-words \{ align-content: center; \}/);
+  assert.match(sheet, /\.open\.has-scene \.open-cut \{ width: var\(--cut\); margin: calc\(var\(--cut\) \* -0\.5\) -1\.5rem; \}/, 'the picture adds no height of its own');
   assert.match(sheet, /\.test-about \{[^}]*margin-top: -4\.9rem/); assert.match(sheet, /\.test-about::before \{[^}]*inset: 4\.9rem 0 0/);
-  assert.match(sheet, /@media \(max-width: 61\.99rem\) \{ \.open:has\(\+ \.test-about\) \.open-cut \{ width: min\(60vw, 17rem\);/, 'small on a phone, so the title is seen at once');
+  assert.match(sheet, /@media \(max-width: 61\.99rem\) \{ \.open\.has-scene \.open-cut \{ width: min\(60vw, 17rem\);/, 'small on a phone, so the title is seen at once');
 });

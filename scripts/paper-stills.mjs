@@ -3,7 +3,7 @@
 //   node scripts/paper-stills.mjs slides     only the objects of the home page's slides, at rest (hero-objects.js draws them)
 //   node scripts/paper-stills.mjs drawings   only Solutions' drawings, for the tests that have no box yet (scripts/paper/drawings.mjs)
 //   node scripts/paper-stills.mjs kits       only Solutions' boxes standing together, and the small copies of their print (src/js/site/boxes.js)
-//   node scripts/paper-stills.mjs conditions  only the condition pages' openings: cells-thal, cells-sickle, nerve-muscle (src/js/site/conditions.js)
+//   node scripts/paper-stills.mjs conditions  only the openings in the round: cells-thal, cells-sickle, nerve-muscle, partners, reach (src/js/site/conditions.js)
 //   node scripts/paper-stills.mjs sheets     the home page's opening sheet too, wide, tall and for a phone; about four
 //                                            minutes on a laptop's graphics chip (scripts/paper/sheet.html, a path tracer)
 // Needs agent-browser: npm i -g agent-browser && agent-browser install

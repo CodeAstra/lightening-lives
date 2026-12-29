@@ -175,9 +175,9 @@ for (let n = walker.nextNode(); n; n = walker.nextNode()) {
 const things = 'img, button:not(.place-pin), input, select, textarea, summary, .tag, .places b, .map-names li.is-shown b';
 // The home page's sheet of paper is the ground its words stand on (home.css, .hero-paper). A piece cut from blue paper is
 // measured by the piece, not by its square, which is mostly room for its shadow: the part of the square it fills, by kind.
-const PIECE = {"sickle":[0.28,0.11,0.6,0.71],"cell":[0.14,0.14,0.7,0.69],"nerve":[0.13,0.11,0.7,0.71],"card":[0.09,0.18,0.74,0.67],"petals":[0.14,0.17,0.69,0.68],"envelope":[0.1,0.2,0.72,0.64],"kits":[0.11,0.1,0.8,0.9],"cells-thal":[0.12,0.16,0.86,0.92],"cells-sickle":[0.12,0.13,0.85,0.9],"nerve-muscle":[0.06,0.11,0.9,0.92]};
-for (const el of scope.querySelectorAll('.cut[data-fold], .cut[data-boxes], .cut[data-scene]')) if (seen(el)) {
-  const r = el.getBoundingClientRect(); const [l, t, rr, b] = PIECE[el.dataset.fold ?? el.dataset.scene ?? 'kits'];
+const PIECE = {"sickle":[0.28,0.11,0.6,0.71],"cell":[0.14,0.14,0.7,0.69],"nerve":[0.13,0.11,0.7,0.71],"card":[0.09,0.18,0.74,0.67],"petals":[0.14,0.17,0.69,0.68],"envelope":[0.1,0.2,0.72,0.64],"kits":[0.11,0.1,0.8,0.9],"cells-thal":[0.12,0.16,0.86,0.92],"cells-sickle":[0.12,0.13,0.85,0.9],"nerve-muscle":[0.06,0.11,0.9,0.92],"partners":[0.1,0.16,0.89,0.88],"reach":[0.12,0.14,0.86,0.88]};
+for (const el of scope.querySelectorAll('.cut[data-boxes], .cut[data-scene]')) if (seen(el)) {
+  const r = el.getBoundingClientRect(); const [l, t, rr, b] = PIECE[el.dataset.scene ?? 'kits'];
   add(el, { left: r.left + l * r.width, top: r.top + t * r.height, right: r.left + rr * r.width, bottom: r.top + b * r.height }, 'piece');
 }
 for (const el of scope.querySelectorAll(things)) if (seen(el) && !el.closest('.hero-paper, .cut')) add(el, el.getBoundingClientRect(), el.matches('.places b, .map-names b') ? 'chip' : el.tagName.toLowerCase());
