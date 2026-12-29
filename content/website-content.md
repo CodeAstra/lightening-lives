@@ -280,6 +280,8 @@ Each section lists: *purpose*, **key message**, copy, *section notes*.
 
 ### 5.1 Home `/`
 
+**Since 29 December 2026 (the user: "see if there is anything to improve in home page"):** the sections in order: the opening, recent events, One platform, REASSURED, the map with our latest work, Partner with us. One platform's lead ends "So far it reads inherited blood and muscle disorders."; coagulation and pharmacogenomics are named once, at the foot of its sheet. Partner with us has the button "Talk to our scientific team". The credentials, "One changed letter of DNA does this" and the two items of latest work are statements, not links; the field programmes' photograph is the company's own. "Home" is first in the phone's menu and in the footer.
+
 *Since 5 November 2026: changed by the client review; see Part 10 and the plan it names.*
 
 **Since 28 December 2026 (the user's list): six sections.** 1 Opening (`#top`) · 2 REASSURED · 3 Transform lives · 4 One platform · 5 Where the need is, and where we work, with Our latest work · 6 Partner with us. This block supersedes the one of 12 December below where they differ.
@@ -632,6 +634,8 @@ A compact comparison, three columns: *Today's screening* · *Today's confirmatio
 ### 5.2 Technology `/technology/`
 
 *Since 5 November 2026: changed by the client review; see Part 10 and the plan it names.*
+
+**Since 29 December 2026 (the user: "see if you can improve our-work and technology page as well"): the same five sections and words, easier to read at a glance.** The method's five pictures are drawings of one family, in place of the poster's panels; each of a laboratory's eight needs has its answer first and large; ICMR approval leads the approvals; "On request" is said once.
 
 **Since 28 December 2026 (the user's second list): five sections, and nothing that is true of the sickle cell test alone.** 1 Opening, the film (the lead without "No second confirmatory test."; credentials: ICMR approved, Patents granted in India and Japan, CDSCO approvals in progress) · 2 The method (`#method`, "The five-step method. Nothing hidden.") · 3 What your laboratory needs · 4 Approved, patented, published (ICMR approved, for LitLife™-SCA · "CDSCO approvals are in progress for all the kits." · patents · the published patent) · 5 The technical dossier · Closing. Moved to Sickle cell anaemia (5.4.1): Read and report, with the controls; Compared; 100% sensitivity and specificity; Built on CSIR-CCMB know-how. This block supersedes the two below where they differ.
 
@@ -1084,6 +1088,8 @@ Three pages follow, each written for one reader. Each opens with that reader's p
 *Since 5 November 2026: changed by the client review; see Part 10 and the plan it names.*
 
 **Since 28 December 2026 (the user: the page "should highlight the images and visuals related to our work"): the photographs first.** 1 "Our work. In the field, in the lab and on stage.", straight above the mosaic (`#recent`): twenty-four photographs, the company's own eighteen first, a caption of a few words under each; twelve show, the rest behind "Show more photographs" · 2 Field programmes (`#field`): the map by state, then three accounts, each a title that opens · In the news, when there is any · Closing. Removed: the four pillars, "Conferences, publications and media. Where we have presented.", and every mention of patents. `[CONFIRM: the captions, read from the photographs]`
+
+**Since 29 December 2026 (the user: "see if you can improve our-work and technology page as well"):** the photographs stand in albums, one to an event, whose title says where it was ("ESTIC 2026. New Delhi.", "In the field. Camps, sampling and awareness.", "On stage. Awards and conferences.", "GANSID Congress 2026. Hyderabad.", "In the lab. From plate to gel."), twenty-two in all and every one the company's own: the six stand-ins are off the page, two pictures of the laboratory are on it. No "Show more". The map opens on Maharashtra. "Three accounts from the field." is a section of its own: how each begins, then "Read the account".
 
 **Since 25 October 2026 (3.1): five sections, no filter, no entry pages yet.** 1 Opening (no numbers strip until people screened is confirmed) · 2 Field programmes (`#field`: the state × condition table; each programme a card whose account expands in place; the map stays on home) · 3 Publications and patents (`#publications`, patents first) · 4 Conferences, media and video (`#media`, the poster first; videos load on a click) · 5 Photos, only with consent on record.
 

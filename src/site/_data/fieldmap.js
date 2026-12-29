@@ -50,5 +50,7 @@ export default {
   worked: ORDER.map((id) => states.find((s) => s.id === id)).filter((s) => s && s.worked),
   // What the reader can choose: the worked states, then the field accounts.
   picks: [...ORDER, ...Object.keys(ACCOUNTS)].map((id) => states.find((s) => s.id === id)).filter((s) => s && (s.worked || s.account)),
+  // The map opens on the state with the most sites, so that its panel has the most to say.
+  start: [...states].sort((a, b) => b.sites - a.sites)[0].id,
   totals: { sites: sites.length, states: ORDER.length - 1 },
 };

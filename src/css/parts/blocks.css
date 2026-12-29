@@ -20,6 +20,14 @@
 .hint-tap, .hint-select { display: none; }
 @media (hover: none) { .hint-point { display: none; } .hint-tap { display: inline; } }
 @media (pointer: none) { .hint-point, .hint-tap { display: none; } .hint-select { display: inline; } }
+/* On a narrow window the map comes straight after its layers, so what a layer changes is seen as it is chosen, and the map stays where
+   it is; what it says, the key and the notes follow it. */
+@media (max-width: 61.99rem) {
+  .map-layout { gap: 0; } .map-words, .map-info, [data-map-country] { display: contents; }
+  .map-figure { order: 1; margin-top: 1.5rem; } :is(.map-readout, .map-key, .map-key-emblem, .map-hint, .map-note) { order: 2; }
+  .map-readout { margin-top: 1.5rem; min-height: 0; }
+}
+@media (max-width: 39.99rem) { .map-layers .seg { display: flex; } .map-layers label { flex: 1 1 auto; } .map-layers .seg span { justify-content: center; padding-inline: 0.5rem; } }
 .map-note { margin-top: 0.35rem; font-size: var(--fs-small); color: var(--soft); max-width: 44ch; }
 .map-figure { position: relative; align-self: start; container-type: inline-size; }
 .map-still { width: 100%; height: auto; }
@@ -57,19 +65,19 @@
   .map-figure { width: min(100%, calc((100svh - var(--head-h)) * 0.86)); min-width: 30rem; justify-self: end; margin-top: -1rem; }
 }
 
-/* Our latest work, under the map: two pictures, whole. */
+/* Our latest work, under the map: two photographs, whole and of one height. Their words are plain; the link beside the title leads on
+   (29 December 2026: what looks like a statement is not a link). */
 .map-after { margin-top: clamp(3rem, 6vw, 6.5rem); }
 .work-row { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1.5rem 2rem; }
 .work-row-h { font-size: var(--fs-h2); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
 .work-row > .link { padding-bottom: 0.5rem; }
 .work-cards { grid-column: 1 / -1; grid-row: 2; display: grid; gap: 2rem var(--gap); }
-.work-card a { display: grid; gap: 0.35rem; color: inherit; text-decoration: none; }
+.work-card { display: grid; align-content: start; gap: 0.35rem; }
 .work-pic { overflow: clip; margin-bottom: 0.7rem; }
-.work-pic img { display: block; width: 100%; height: auto; transition: scale 0.9s var(--ease); }
+.work-pic img { display: block; width: 100%; height: auto; }
 .work-kind { font-weight: 600; color: var(--point); }
 .work-title { font-size: var(--fs-h3); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; max-width: 26ch; text-wrap: balance; }
-.work-card a:hover .work-title { text-decoration: underline 0.07em; text-underline-offset: 0.2em; }
-@media (min-width: 48rem) { .work-cards { grid-template-columns: 1.08fr 1fr; } }
+@media (min-width: 48rem) { .work-cards { grid-template-columns: 1.089fr 1fr; } }
 
 /* ---- Questions ------------------------------------------------------------------------------------------------- */
 .asked { display: grid; gap: 2.5rem var(--gap); }

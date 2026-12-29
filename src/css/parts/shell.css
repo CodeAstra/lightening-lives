@@ -89,7 +89,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .menu[open] .menu-panel { animation: lay-down 0.4s var(--ease) both; }
   .menu[open] .menu-list li { animation: rise 0.5s calc(0.12s + 0.045s * var(--n, 0)) var(--ease) both; }
-  .menu-list li:nth-child(2) { --n: 1; } .menu-list li:nth-child(3) { --n: 2; } .menu-list li:nth-child(4) { --n: 3; } .menu-list li:nth-child(5) { --n: 4; } .menu-list li:nth-child(6) { --n: 5; }
+  .menu-list li:nth-child(2) { --n: 1; } .menu-list li:nth-child(3) { --n: 2; } .menu-list li:nth-child(4) { --n: 3; } .menu-list li:nth-child(5) { --n: 4; } .menu-list li:nth-child(6) { --n: 5; } .menu-list li:nth-child(7) { --n: 6; }
 }
 @keyframes lay-down { from { translate: 0 -100%; } }
 
@@ -202,7 +202,7 @@
   html { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   /* Whatever a script had yet to show is shown. */
   [style*="opacity"] { opacity: 1 !important; transform: none !important; }
-  .skip, .site-nav, .menu, .tabbar-band, .hero-key, .cut, .slide-piece, .rail, .mosaic-more { display: none !important; }
+  .skip, .site-nav, .menu, .tabbar-band, .hero-key, .cut, .slide-piece, .rail { display: none !important; }
   .site-header { position: static; margin-bottom: 0; }
   .tab-panel[hidden] { display: block !important; }
   .band, .open, .hero-home { min-height: 0; padding-block: 2rem; }

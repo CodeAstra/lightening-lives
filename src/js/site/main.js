@@ -180,7 +180,7 @@ function initFieldMap() {
   const panels = new Map([...root.querySelectorAll('[data-fm-panel]')].map((p) => [p.dataset.fmPanel, p]));
   const paths = new Map([...root.querySelectorAll('[data-fm-state]')].map((p) => [p.dataset.fmState, p]));
   const pins = new Map([...root.querySelectorAll('[data-fm-pin]')].map((p) => [p.dataset.fmPin, p]));
-  let current = chips[0] && chips[0].dataset.fmPick;
+  let current = (chips.find((chip) => chip.getAttribute('aria-pressed') === 'true') || chips[0]).dataset.fmPick;
   root.classList.add('is-live');
   const select = (id, focus) => {
     if (!panels.has(id)) return;
@@ -205,51 +205,28 @@ function initFieldMap() {
   const svg = root.querySelector('.fieldmap-svg');
   svg.addEventListener('click', (e) => { const id = e.target.closest('[data-fm-state]')?.dataset.fmState; if (id) select(id); });
   svg.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; const id = e.target.closest('[data-fm-state]')?.dataset.fmState; if (id) select(id); });
+  // A state's link to its account opens the account it goes to.
+  root.addEventListener('click', (e) => { const more = document.querySelector(`${e.target.closest('.fm-story a')?.hash || '#none'} details`); if (more) more.open = true; });
   select(current);
 }
 
 // ---- Our work's photographs -----------------------------------------------------------------------
-// A mosaic in groups of three (our-work.njk, photo-groups.mjs). Past the first twelve the rest wait behind "Show more
-// photographs", two groups at a time, so the groups keep their shape (all are in the page; without script all
-// show); focus moves to the first new photograph. Each opens large in PhotoSwipe, fetched on this page
-// only and its core only when one is opened: it grows out of its tile, is swiped, dragged or stepped
-// with the arrow keys through all of them, carries its words under it, and goes back to its tile with
-// Escape or the close button, where the focus returns. A click before the viewer is ready waits for it.
-const MOSAIC_FIRST = 12;
-const MOSAIC_STEP = 6;
+// Albums, one to an event (our-work.njk, photo-groups.mjs), all in the page. Each photograph opens large in PhotoSwipe, fetched
+// on this page only and its core only when one is opened: it grows out of its tile, is swiped, dragged or stepped
+// with the arrow keys through all the albums, carries its words and its album's title under it, and goes back to its tile
+// with Escape or the close button, where the focus returns. A click before the viewer is ready waits for it.
 const CHEVRON = (d) => `<svg aria-hidden="true" class="pswp__icn" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 function initMosaic() {
   const mosaic = document.querySelector('[data-mosaic]');
   if (!mosaic) return;
-  const tiles = [...mosaic.querySelectorAll('[data-mosaic-tile]')];
-  const more = document.querySelector('[data-mosaic-more]');
-  if (more && tiles.length > MOSAIC_FIRST) {
-    const left = more.querySelector('[data-mosaic-left]');
-    let shown = MOSAIC_FIRST;
-    const count = () => {
-      const rest = tiles.length - shown;
-      if (left) left.textContent = `${rest} more`;
-      more.hidden = rest <= 0;
-    };
-    tiles.slice(shown).forEach((tile) => { tile.hidden = true; });
-    count();
-    more.querySelector('button').addEventListener('click', () => {
-      const next = tiles.slice(shown, shown + MOSAIC_STEP);
-      next.forEach((tile) => { tile.hidden = false; });
-      shown += next.length;
-      count();
-      const first = next[0] && next[0].querySelector('a.tile-pic');
-      if (first) first.focus({ preventScroll: true });
-    });
-  }
-
   // The viewer.
   const links = () => [...mosaic.querySelectorAll('a.tile-pic')];
   let viewer = null;
   const words = (link) => {
     const tile = link && link.closest('[data-mosaic-tile]');
     const read = (sel) => (tile && tile.querySelector(sel) ? tile.querySelector(sel).textContent.trim() : '');
-    return { kind: read('.tile-kind span'), title: read('.tile-words h3') || read('.tile-caption span'), body: read('.tile-body') };
+    const album = tile && tile.closest('[data-album]');
+    return { kind: album ? album.querySelector('h2').textContent.trim() : '', title: read('.tile-caption span'), body: '' };
   };
   const ready = () => {
     if (viewer) return viewer;

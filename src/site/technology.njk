@@ -10,7 +10,7 @@ lead: "LitLife™ reads disease-causing mutations directly from a dried blood sp
 proof:
   - { icon: "badge-check", text: "ICMR approved" }
   - { icon: "award", text: "Patents granted in India and Japan" }
-  - { icon: "clipboard-check", text: "CDSCO approvals in progress", href: "#approvals" }
+  - { icon: "clipboard-check", text: "CDSCO approvals in progress" }
 openingActions:
   - { text: "Book a lab demo", topic: demo, solid: true }
 film: true
@@ -80,37 +80,33 @@ closing:
     </div>
 
     <!-- The map's key, under the map once the film ends (scene.js places it on a wide screen) -->
-    <p class="hero-key" data-hero-key>{% icon "map-pin" %}<a class="link" href="/#map">15 sites · 9 states and Delhi</a><span class="hero-key-hint">Choose a state</span></p>
+    <p class="hero-key" data-hero-key>{% icon "map-pin" %}<span class="hero-key-sites">15 sites · 9 states and Delhi</span><span class="hero-key-hint">Choose a state</span></p>
   </section>
 
-  <!-- 2. The method: the poster's pictures, step by step -->
-  <section id="method" class="band sheet" data-paper="white" aria-labelledby="method-h">
+  <!-- 2. The method: five drawings in a row on one sheet -->
+  <section id="method" class="band sheet" data-paper="sky" aria-labelledby="method-h">
     <div class="wrap">
       <div class="head head-split">
         <h2 id="method-h" class="h2">The five-step method. <span class="h-mark">Nothing hidden.</span></h2>
         <p class="lead">Textbook PCR and agarose gel electrophoresis. Our patented innovation lets them work directly on a raw dried blood spot, with no DNA extraction.</p>
       </div>
-      <div class="method">
-        <!-- [html-validate-disable-next no-redundant-role, prefer-native-element: preflight's list-style: none drops the list role in Safari/VoiceOver] -->
-        <ol role="list" class="method-steps">
-          {%- set steps = [
-            { title: "Spot", body: "A finger-prick sample is spotted on a barcoded card and dried.", alt: "A finger pricked with a lancet, and a drop of blood going to the circle on a barcoded dried blood spot card." },
-            { title: "Punch", body: "A small disc is punched from the spot into a PCR tube.", alt: "A hand punch taking a disc from the dried spot into a PCR tube." },
-            { title: "Mix", body: "A ready reaction mix specific to the mutation is added.", alt: "The two LitLife™ reagent tubes, a pipette adding mix to the PCR tube, and a strand of DNA with the mutation marked." },
-            { title: "Amplify", body: "PCR runs in a standard thermal cycler, many cards in one run.", alt: "A gloved hand loading a 96-well plate into an open thermal cycler." },
-            { title: "Separate", body: "The product is run on an agarose gel, where the result is read.", alt: "A rack of tubes beside an agarose gel electrophoresis tank, a pipette loading the gel." }
-          ] %}
-          {%- for step in steps %}
-          <li>
-            <div class="method-pic">{{ picture("work-method-" + loop.index, step.alt, "(min-width: 62rem) 30vw, (min-width: 40rem) 46vw, 92vw", { class: "method-img" }) }}</div>
-            <div class="method-words">
-              <h3><span class="sr-only">Step {{ loop.index }}: </span>{{ step.title }}</h3>
-              <p>{{ step.body }}</p>
-            </div>
-          </li>
-          {%- endfor %}
-        </ol>
-      </div>
+      <!-- [html-validate-disable-next no-redundant-role, prefer-native-element: preflight's list-style: none drops the list role in Safari/VoiceOver] -->
+      <ol role="list" class="method-steps" data-paper="white">
+        {%- set steps = [
+          { title: "Spot", body: "A finger-prick sample is spotted on a barcoded card and dried.", drawing: "spot" },
+          { title: "Punch", body: "A small disc is punched from the spot into a PCR tube.", drawing: "punch" },
+          { title: "Mix", body: "A ready reaction mix specific to the mutation is added.", drawing: "mix" },
+          { title: "Amplify", body: "PCR runs in a standard thermal cycler, many cards in one run.", drawing: "amplify" },
+          { title: "Separate", body: "The product is run on an agarose gel, where the result is read.", drawing: "separate" }
+        ] %}
+        {%- for step in steps %}
+        <li>
+          <img class="method-img" src="/assets/paper/drawing-{{ step.drawing }}-640.webp" srcset="/assets/paper/drawing-{{ step.drawing }}-640.webp 640w, /assets/paper/drawing-{{ step.drawing }}-1200.webp 1200w" sizes="(min-width: 62rem) 18vw, 36vw" width="1200" height="800" alt="" loading="lazy" decoding="async">
+          <h3><span><span class="sr-only">Step {{ loop.index }}: </span>{{ step.title }}</span></h3>
+          <p>{{ step.body }}</p>
+        </li>
+        {%- endfor %}
+      </ol>
     </div>
   </section>
 
@@ -123,18 +119,18 @@ closing:
       </div>
       <dl class="lab-needs">
         {%- for row in [
-          { term: "Equipment needed", def: "A thermal cycler, a gel electrophoresis tank and a card punch. No proprietary system." },
-          { term: "DNA extraction", def: "None. A disc from the card goes straight into the reaction." },
-          { term: "Sample logistics", def: "Cards keep and travel at room temperature. Zero cold chain." },
-          { term: "Throughput", def: "High. Many cards in a single run, for mass screening." },
-          { term: "Time to result", def: "Same-day turnaround.", link: "Full protocol timing in the technical dossier.", dossier: true },
-          { term: "Storage and shelf life", def: "Long-term stability for dried samples and kits.", link: "Full data in the technical dossier.", dossier: true },
-          { term: "Staff and training", def: "Any technician who has run basic PCR. We provide hands-on training and certification." },
-          { term: "Monitoring", def: "Every card is barcoded, so each sample can be followed from collection to report." }
+          { term: "Equipment needed", answer: "No proprietary system.", more: "A thermal cycler, a gel electrophoresis tank and a card punch." },
+          { term: "DNA extraction", answer: "None.", more: "A disc from the card goes straight into the reaction." },
+          { term: "Sample logistics", answer: "Zero cold chain.", more: "Cards keep and travel at room temperature." },
+          { term: "Throughput", answer: "High.", more: "Many cards in a single run, for mass screening." },
+          { term: "Time to result", answer: "Same-day turnaround.", link: "Full protocol timing in the technical dossier." },
+          { term: "Storage and shelf life", answer: "Long-term stability", more: "for dried samples and kits.", link: "Full data in the technical dossier." },
+          { term: "Staff and training", answer: "Any technician who has run basic PCR.", more: "We provide hands-on training and certification." },
+          { term: "Monitoring", answer: "Every card is barcoded,", more: "so each sample can be followed from collection to report." }
         ] %}
-        <div{% if row.dossier %} class="is-dossier"{% endif %}>
+        <div{% if row.link %} class="is-dossier"{% endif %}>
           <dt>{{ row.term }}</dt>
-          <dd>{{ row.def }}{% if row.dossier %} <a class="link" href="#documents">{{ row.link }}</a>{% endif %}</dd>
+          <dd><b>{{ row.answer }}</b>{% if row.more %} {{ row.more }}{% endif %}{% if row.link %} <a class="link" href="#documents">{{ row.link }}</a>{% endif %}</dd>
         </div>
         {%- endfor %}
       </dl>
@@ -148,7 +144,7 @@ closing:
         <h2 id="approvals-h" class="h2">Approved. Patented. <span class="h-mark">Published.</span></h2>
         <p class="lead">The clinical and regulatory evidence that hospital purchase committees, NABL-accredited labs and government technical bodies ask for.</p>
       </div>
-      <ul class="approvals" id="patents">
+      <ul class="approvals" id="patents" data-paper="white">
         <li>
           <span class="approval-mark">{% icon "badge-check" %}</span>
           <h3>ICMR approved</h3>
@@ -183,9 +179,9 @@ closing:
           <a class="btn btn-line" {{ { topic: "dossier" } | enquire | safe }}>Request the technical dossier</a>
         </div>
         <ul class="doc-list">
-          <li><span><b>Instructions for use</b><small>How to run the test, step by step</small></span><span class="doc-tag">On request</span></li>
-          <li><span><b>Product sheet</b><small>Each test, what it detects and what comes with it</small></span><span class="doc-tag">On request</span></li>
-          <li><span><b>Validation summary</b><small>How the test was validated, and against what</small></span><span class="doc-tag">On request</span></li>
+          <li><span><b>Instructions for use</b><small>How to run the test, step by step</small></span></li>
+          <li><span><b>Product sheet</b><small>Each test, what it detects and what comes with it</small></span></li>
+          <li><span><b>Validation summary</b><small>How the test was validated, and against what</small></span></li>
         </ul>
       </div>
     </div>

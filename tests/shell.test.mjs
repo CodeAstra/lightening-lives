@@ -25,11 +25,11 @@ test('every page has the shell', () => {
     assert.ok($('body').children().first().is('a.skip[href="#main"]'), `${url}: the skip link comes first`);
     assert.equal($('main#main').length, 1, url);
 
-    // The header has two navs: the links on wide screens and the same links in the Menu panel, every
+    // The header has two navs: the links on wide screens and, in the Menu panel, Home and the same links, every
     // one a plain link (Solutions too, since 25 October 2026), each nav with one solid button.
     for (const nav of ['nav.site-nav', 'details.menu .menu-panel']) {
       const links = $(`header ${nav} a:not(.btn)`);
-      assert.deepEqual(links.map((i, a) => [[$(a).text().trim(), $(a).attr('href')]]).get(), NAV, `${url} ${nav}`);
+      assert.deepEqual(links.map((i, a) => [[$(a).text().trim(), $(a).attr('href')]]).get(), nav.startsWith('nav') ? NAV : [['Home', '/'], ...NAV], `${url} ${nav}`);
     }
     assert.equal($('header details.nav-drop, header .menu-sub').length, 0, `${url}: no dropdown`);
     for (const nav of ['nav.site-nav', 'details.menu .menu-panel']) {
@@ -79,5 +79,18 @@ test('the footer links Partner with us; no page links the old ways to partner on
     const $ = load(url);
     assert.equal($('footer a[href="/partner-with-us/"]').length, 1, url);
     assert.equal($('a[href^="/partners/#"]').length, 0, url);
+  }
+});
+
+// 29 December 2026 (the user): Home in the phone's menu and in the footer; on a wide window the emblem and name lead there.
+test('Home is first in the menu panel and in the footer, and not in the bar', () => {
+  for (const url of pages({ include404: true })) {
+    const $ = load(url);
+    const first = $('details.menu .menu-list li').first().find('a');
+    assert.deepEqual([first.text().trim(), first.attr('href')], ['Home', '/'], url);
+    assert.equal(first.attr('aria-current'), url === '/' ? 'page' : undefined, url);
+    const foot = $('footer nav[aria-label="Company"] li').first().find('a');
+    assert.deepEqual([foot.text().trim(), foot.attr('href')], ['Home', '/'], url);
+    assert.equal($('nav.site-nav a[href="/"]').length, 0, url);
   }
 });

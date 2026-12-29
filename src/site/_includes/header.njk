@@ -2,7 +2,8 @@
     under it (the script at the foot of layout.njk). Below 62rem the links
     move into the Menu panel, a <details> that works without script. A link is marked current when the
     page is in its section. Every item is a plain link (since 25 October 2026: Solutions is one
-    catalogue page whose own jump links lead to each kit). -#}
+    catalogue page whose own jump links lead to each kit). Home is in the panel and the footer only (the user, 29
+    December 2026): on a wide window the emblem and name lead there. -#}
 <header class="site-header" data-paper="{{ paper or "white" }}">
   <a href="/" class="brand" aria-label="{{ site.name }} home">
     <img class="brand-mark" src="/assets/logo/lightening-lives-emblem.svg" alt="" width="60" height="60">
@@ -18,6 +19,7 @@
     <summary class="btn btn-line" aria-label="Menu"><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
     <nav class="menu-panel" aria-label="Main (mobile)">
       <ul class="menu-list">
+        <li><a class="nav-link" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
         {%- for link in site.nav %}
         <li><a class="nav-link" href="{{ link.href }}"{% if page.url.startsWith(link.href) %} aria-current="page"{% endif %}>{{ link.text }}</a></li>
         {%- endfor %}

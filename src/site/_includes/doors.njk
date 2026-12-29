@@ -1,7 +1,7 @@
 {#- The three ways to partner (src/site/_data/doors.json): the home page's close, and nowhere
     else (28 December 2026: on Partner with us the tabs do their work). Import with context. -#}
 {%- macro doorList(cls = "") -%}
-<ul class="doors{{ ' ' + cls if cls }}">
+<ul class="doors{{ ' ' + cls if cls }}" data-paper="white">
   {%- for door in doors %}
   <li><a class="door" href="{{ door.href }}">
     <span class="door-mark" aria-hidden="true">{% icon door.icon %}</span>

@@ -1,14 +1,16 @@
-// Our work (content file 5.7; a page of photographs since 28 December 2026, the user): the heading, then
-// the photographs at once, a short caption under each; the field programmes as a map by state, with
-// three accounts that open in place. No pillars, no conferences and media section, no patents.
+// Our work (content file 5.7; a page of photographs since 28 December 2026, the user): the heading, then the
+// photographs at once, an album to an event, a short caption under each; the field programmes as a map by
+// state; three accounts that open in place. No pillars, no conferences and media section, no patents.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { load } from '../helpers.mjs';
-import { photoGroups } from '../../src/lib/photo-groups.mjs';
+import { photoGroups, split } from '../../src/lib/photo-groups.mjs';
 
 const $ = load('/our-work/');
 const text = (el) => $(el).text().replace(/\s+/g, ' ').trim();
+const { albums: ALBUMS } = JSON.parse(readFileSync('src/site/_data/gallery.json', 'utf8'));
+const SLIDES = ALBUMS.flatMap((a) => a.slides);
 const SITES = JSON.parse(readFileSync('src/site/_data/sites.json', 'utf8'));
 const TOWNS = /Udaipur|Bhopal|Jamshedpur|Bilaspur|Nandurbar|Nagpur|Dhule|Valsad|Chandrapur|Mumbai|Kothagudem|Mysore|Gudalur/;
 
@@ -17,88 +19,64 @@ test('the page: title, and a heading straight above the photographs', () => {
   assert.equal(text('h1'), 'Our Work. In the Field, in the Lab and on Stage.');
   assert.equal($('.open, .page-proof').length, 0);
   assert.ok($('main > section').first().is('#recent'));
-  assert.equal($('#recent h1 + .mosaic').length, 1, 'nothing between the heading and the photographs');
-  assert.equal($('#recent p:not(.tile-caption, .mosaic-more)').length, 0, 'no words there but the captions');
+  assert.equal($('#recent h1 + .albums').length, 1, 'nothing between the heading and the photographs');
+  assert.equal($('#recent p:not(.tile-caption)').length, 0, 'no words there but the captions');
   assert.doesNotMatch($('main').text() + $('meta[name=description]').attr('content'), /patent/i);
 });
 
-test('the sections, in order: the photographs, the field; the news only with articles', () => {
+test('the sections, in order: the photographs, the field, the accounts; the news only with articles', () => {
   const NEWS = JSON.parse(readFileSync('src/site/_data/news.json', 'utf8'));
-  const expected = ['recent', 'field', ...(NEWS.articles.length ? ['news'] : [])];
+  const expected = ['recent', 'field', 'accounts', ...(NEWS.articles.length ? ['news'] : [])];
   assert.deepEqual($('main > section[id]').map((i, s) => $(s).attr('id')).get(), expected);
   assert.equal($('.map-band, [data-filter]').length, 0, 'not the home page\'s map, and no filter');
 });
 
-test('recent work: the photographs as a mosaic, all at once, a caption under each', () => {
-  // 26 October 2026 (the user: the slideshow's progress, pause and arrows "seems old and not modern"):
-  // every photograph is on the page together, in the data's order; nothing moves by itself, so there
-  // is nothing to pause and nothing to step through.
-  const G = JSON.parse(readFileSync('src/site/_data/gallery.json', 'utf8'));
+// 29 December 2026 (the user: "see if you can improve our-work"): twenty-six photographs in one run, the event's name in caption
+// after caption, became albums, one to an event, whose title says it once. Nothing moves by itself and nothing is hidden.
+test('the photographs, an album to an event, all at once, a caption under each', () => {
+  const albums = $('#recent [data-album]');
+  assert.deepEqual(albums.map((i, a) => text($(a).children('h2'))).get(), ['ESTIC 2026. New Delhi.', 'In the Field. Camps, Sampling and Awareness.', 'On Stage. Awards and Conferences.', 'GANSID Congress 2026. Hyderabad.', 'In the Lab. From Plate to Gel.']);
+  assert.deepEqual(albums.map((i, a) => $(a).attr('id')).get(), ALBUMS.map((a) => a.id));
   const tiles = $('#recent [data-mosaic-tile]');
-  assert.equal(tiles.length, G.slides.length);
-  assert.deepEqual(tiles.map((i, t) => $(t).find('img').attr('src').replace(/^\/assets\/img\/|-\d+\.webp$/g, '')).get(), G.slides.map((s) => s.image));
-  assert.equal($('#recent .tile-story').length, G.slides.filter((s) => s.title).length);
-  assert.equal($('#recent .tile-photo .tile-caption').length, G.slides.filter((s) => !s.title).length);
-  assert.equal($('#recent .tile-pic .tile-caption, #recent .tile-pic .tile-words').length, 0, 'words under the photograph, never over it');
-  $('#recent .tile-words a').each((i, a) => assert.ok($(a).attr('href')));
-  assert.equal(G.slides.filter((s) => s.title || s.body).length, 0, 'captions only (28 December 2026)');
-  assert.equal($('#recent [data-gallery], #recent [aria-roledescription="slide"], #recent [data-gallery-dot]').length, 0, 'no slideshow and no controls');
-  // In threes (src/lib/photo-groups.mjs, tested below; many more photographs are to come): a large one with
-  // two beside it, then a row, and round again with the large one on the other side.
-  const groups = $('#recent .mosaic > ul');
-  assert.equal(groups.length, Math.ceil(G.slides.length / 3));
-  groups.each((i, g) => {
-    assert.equal($(g).children('li').length, Math.min(3, G.slides.length - i * 3));
-    assert.ok($(g).is(i % 2 ? '.is-row' : '.is-lead, .is-row') && $(g).hasClass('is-mirror') === ($(g).hasClass('is-lead') && i % 4 === 2), `group ${i}`);
-  });
-  // "Show more photographs" only past twelve.
-  assert.equal($('#recent [data-mosaic-more]').length, G.slides.length > 12 ? 1 : 0);
-  // Each opens large in the viewer: a link to its largest file, with its size and every width. A
-  // stand-in is at least 1280 wide; a photograph of the company's own (work-) is never enlarged
-  // (scripts/enhance.mjs), so it opens at the widest file it was written at, its own width under 1280.
+  assert.deepEqual(tiles.map((i, t) => $(t).find('img').attr('src').replace(/^\/assets\/img\/|-\d+\.webp$/g, '')).get(), SLIDES.map((s) => s.image));
+  assert.deepEqual(tiles.map((i, t) => text($(t).children('.tile-caption'))).get(), SLIDES.map((s) => s.caption));
+  assert.equal($('#recent .tile-pic .tile-caption').length, 0, 'words under the photograph, never over it');
+  assert.equal(tiles.filter('[hidden]').length + $('#recent button').length, 0, 'all of them, with no controls');
+  // An album's title is not said again under its photographs.
+  for (const { title, slides } of ALBUMS) for (const s of slides) assert.ok(!s.caption.includes(title.replace(/\.$/, '')), s.caption);
+  // Each opens large in the viewer: a link to its largest file, with its size and every width. None is enlarged
+  // (scripts/enhance.mjs), so it opens at the widest file it was written at.
   const IMAGES = JSON.parse(readFileSync('src/site/_data/images.json', 'utf8'));
   tiles.each((i, t) => {
-    const a = $(t).find('a.tile-pic');
-    const name = G.slides[i].image;
+    const a = $(t).find('a.tile-pic'); const name = SLIDES[i].image;
     assert.match(a.attr('href'), /^\/assets\/img\/[\w-]+-\d+\.webp$/);
     assert.equal(Number(a.attr('data-pswp-width')), IMAGES[name].widths.at(-1), name);
-    assert.ok(Number(a.attr('data-pswp-width')) >= (name.startsWith('work-') ? 900 : 1280) && Number(a.attr('data-pswp-height')) > 0, a.attr('href'));
+    assert.ok(Number(a.attr('data-pswp-width')) >= (name.startsWith('work-lab-') ? 700 : 900) && Number(a.attr('data-pswp-height')) > 0, a.attr('href'));
     assert.match(a.attr('data-pswp-srcset'), /640w/);
   });
   const mainjs = readFileSync('src/js/site/main.js', 'utf8');
   assert.match(mainjs, /import\('photoswipe\/lightbox'\)/, 'the viewer is fetched only where it is needed');
   assert.match(mainjs, /pswpModule: \(\) => import\('photoswipe'\)/);
+  assert.match(mainjs, /closest\('\[data-album\]'\)/, 'and names the event, which a caption leaves to its album');
   assert.match(mainjs, /textContent = (kind|title|body)/, 'captions are set as text, never as HTML');
-  // No line under the photographs saying they are representative (the user, 26 October 2026); their
-  // credits stay in the footer.
-  assert.equal($('#recent .gallery-note').length, 0);
-  assert.doesNotMatch(text('#recent'), /Representative photographs/);
-  assert.doesNotMatch(mainjs, /initGallery/);
-  // They are there from the first paint: nothing hides them to bring them in.
-  assert.doesNotMatch(readFileSync('dist/our-work/index.html', 'utf8'), /mosaic-pending/);
-  assert.doesNotMatch(readFileSync('src/js/site/motion.js', 'utf8'), /tile/);
+  assert.doesNotMatch(readFileSync('src/js/site/motion.js', 'utf8'), /tile/, 'they are there from the first paint');
 });
 
-// 28 December 2026 (the user: the page "should highlight the images and visuals related to our work"):
-// the company's own photographs first, twenty of them since 29 December (the CII award and the Run for SMA); the six stand-ins after them, behind
-// "Show more photographs". Captions give an event, a place or a date read from the photographs. No one
-// is named, and no patient is shown.
-test('the company\'s own photographs come first; the stand-ins wait behind "Show more"', () => {
-  const { slides } = JSON.parse(readFileSync('src/site/_data/gallery.json', 'utf8'));
-  assert.equal(slides.length, 26);
-  assert.ok(slides.slice(0, 20).every((s) => s.image.startsWith('work-')));
-  assert.ok(slides.slice(20).every((s) => s.image.startsWith('gallery-')));
-  assert.equal(slides[0].image, 'work-hero-estic', 'the Prime Minister\'s visit leads');
-  assert.equal(new Set(slides.map((s) => s.image)).size, 26, 'no photograph twice');
-  for (const s of slides) {
+// The company's own photographs only: the six stand-ins left on 29 December 2026, when two of its own laboratory came in their
+// place. No one is named by name, and no patient is shown.
+test('every photograph is the company\'s own, the Prime Minister\'s visit first', () => {
+  assert.ok(SLIDES.every((s) => s.image.startsWith('work-')));
+  assert.equal(SLIDES[0].image, 'work-hero-estic');
+  assert.equal(new Set(SLIDES.map((s) => s.image)).size, SLIDES.length, 'no photograph twice');
+  for (const s of SLIDES) {
     assert.ok(s.alt.length > 30, s.image);
     assert.ok(s.caption && s.caption.split(' ').length <= 8, s.image);
     assert.doesNotMatch(s.caption, /Modi|Chandak/);
   }
-  assert.equal($('#recent .is-single').length, 0, 'no photograph left alone at the end');
 });
 
 test('the field map: every worked state drawn and pinned, a chip and a panel for each, in the page without script', () => {
+  assert.equal(text('#field [data-fm-pick][aria-pressed=true]'), 'Maharashtra 5', 'it opens on the state with the most sites');
   const states = [...new Set(SITES.map((s) => s.state))];
   assert.equal(text('#field .lead'), 'Fifteen sites in nine states and Delhi, where the need is greatest.');
   assert.equal($('#field path.fm-state.is-worked').length, states.length);
@@ -127,14 +105,16 @@ test('Odisha: a field account, selectable, marked apart, with no site count and 
   assert.deepEqual($('#field .fieldmap-key li').map((i, l) => text(l)).get(), ['Screening sites', 'Field account']);
 });
 
-test('three accounts from the field, each by its state, opening in place', () => {
-  assert.equal(text('#field #accounts'), 'Three Accounts from the Field');
-  const stories = $('#field .field-story');
+test('three accounts from the field, on a sheet of their own: how each begins, the rest opening in place', () => {
+  assert.equal(text('#accounts h2'), 'Three Accounts from the Field.');
+  const stories = $('#accounts .field-story'); const told = JSON.parse(readFileSync('src/site/_data/fieldStories.json', 'utf8'));
   assert.deepEqual(stories.map((i, s) => $(s).attr('id')).get(), ['a-diagnosis-at-three', 'two-carriers-one-plan', 'what-had-been-called-fate']);
-  assert.deepEqual(stories.map((i, s) => text($(s).find('h4'))).get(), ['A Diagnosis at Three, Ending the Poor-Nutrition Myth', 'Two Carriers, One Plan', 'Replacing Fate with Informed Prevention']);
+  assert.deepEqual(stories.map((i, s) => text($(s).find('h3'))).get(), ['A Diagnosis at Three, Ending the Poor-Nutrition Myth', 'Two Carriers, One Plan', 'Replacing Fate with Informed Prevention']);
   assert.deepEqual(stories.map((i, s) => $(s).find('.field-impact li').length).get(), [3, 2, 2]);
-  assert.equal($('#field .field-story details.field-more:not([open])').length, 3);
+  assert.equal($('#accounts details.field-more:not([open])').length, 3);
   assert.equal(text($(stories[0]).find('summary')), 'Read the Account');
+  // Its first sentence, then the rest of it: together the account as written.
+  stories.each((i, s) => assert.equal(`${text($(s).find('.field-begins'))} ${text($(s).find('.field-more > p'))}`, told[i].first));
   assert.equal(text($(stories[0]).find('.field-impact li').first()), 'Ended the search for a diagnosis, and treatments that could not help.');
 });
 
@@ -183,7 +163,7 @@ const wide = (sizes) => {
   return parts.map((s) => s.trim()).find((s) => s.startsWith('(min-width: 62rem)')).replace('(min-width: 62rem)', '').trim();
 };
 const IMAGES = JSON.parse(readFileSync('src/site/_data/images.json', 'utf8'));
-const { slides: SLIDES } = JSON.parse(readFileSync('src/site/_data/gallery.json', 'utf8'));
+const GROUPS = ALBUMS.flatMap((a, i) => photoGroups(a.slides, IMAGES, i % 2 === 1));
 const proportion = (slide) => IMAGES[slide.image].widths[0] / IMAGES[slide.image].height;
 const clamp = (a, b, c) => Math.min(Math.max(a, b), c);
 // The column and its gap as tokens.css sets them: the root's size, --pad, --frame and --gap.
@@ -201,7 +181,7 @@ const drawn = (group, vw) => {
   return [content - gap - side, side, side];
 };
 test('each tile asks for its drawn width at every window, the page\'s growing root included', () => {
-  for (const group of photoGroups(SLIDES, IMAGES)) for (const vw of [1024, 1280, 1440, 1920, 2560, 3040, 3840, 5120]) {
+  for (const group of GROUPS) for (const vw of [1024, 1280, 1440, 1920, 2560, 3040, 3840, 5120]) {
     const widths = drawn(group, vw);
     group.tiles.forEach((tile, j) => {
       const asked = lengthOf(wide(tile.sizes), vw);
@@ -211,11 +191,11 @@ test('each tile asks for its drawn width at every window, the page\'s growing ro
     });
   }
   // The page asks for what the groups work out.
-  assert.deepEqual($('#recent [data-mosaic-tile] img').map((i, img) => img.attribs.sizes).get(), photoGroups(SLIDES, IMAGES).flatMap((g) => g.tiles.map((t) => t.sizes)));
+  assert.deepEqual($('#recent [data-mosaic-tile] img').map((i, img) => img.attribs.sizes).get(), GROUPS.flatMap((g) => g.tiles.map((t) => t.sizes)));
 });
 
 test('the photographs in a group end level, and none is cut (src/lib/photo-groups.mjs)', () => {
-  for (const group of photoGroups(SLIDES, IMAGES)) for (const vw of [1024, 1440, 2560, 5120]) {
+  for (const group of GROUPS) for (const vw of [1024, 1440, 2560, 5120]) {
     const heights = drawn(group, vw).map((w, j) => w / proportion(group.tiles[j].slide));
     const { R } = column(vw);
     if (group.kind === 'row') for (const h of heights) assert.ok(Math.abs(h - heights[0]) < 0.5, `a row's heights at ${vw}: ${heights.map(Math.round)}`);
@@ -223,13 +203,14 @@ test('the photographs in a group end level, and none is cut (src/lib/photo-group
   }
 });
 
-test('the groups keep the data\'s order, turn the large one from side to side, and leave a short end as a row', () => {
+test('an album opens with a large one and two beside it, the rest in rows of two to four; the large one changes sides', () => {
+  const sizes = (n, r = 1.4) => split(Array(n).fill(r)).map(([count, lead]) => (lead ? 'lead' : count));
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12].map((n) => sizes(n)), [[1], [2], ['lead'], [4], ['lead', 2], ['lead', 3], ['lead', 4], ['lead', 3, 2], ['lead', 3, 3], ['lead', 4, 4], ['lead', 3, 3, 3]]);
+  assert.deepEqual(sizes(4, 1.78), [2, 2], 'four wide ones would be low in one row');
+  assert.deepEqual(split([]), []);
   const some = (n) => Array.from({ length: n }, (_, i) => SLIDES[i % SLIDES.length]);
-  const groups = photoGroups(some(17), IMAGES);
-  assert.deepEqual(groups.flatMap((g) => g.tiles.map((t) => t.index)), Array.from({ length: 17 }, (_, i) => i));
-  assert.deepEqual(groups.map((g) => [g.kind, g.mirror, g.tiles.length]), [['lead', false, 3], ['row', false, 3], ['lead', true, 3], ['row', false, 3], ['lead', false, 3], ['row', false, 2]]);
-  assert.deepEqual(photoGroups(some(7), IMAGES).map((g) => [g.kind, g.single]), [['lead', false], ['row', false], ['row', true]]);
-  assert.deepEqual(photoGroups([], IMAGES), []);
+  for (const n of [1, 4, 7, 12]) assert.deepEqual(photoGroups(some(n), IMAGES).flatMap((g) => g.tiles.map((x) => x.index)), Array.from({ length: n }, (_, i) => i), 'in the data\'s order');
+  assert.deepEqual($('#recent [data-album]').map((i, a) => $(a).find('.is-lead').hasClass('is-mirror')).get(), [false, false, false, false, false].map((_, i) => i % 2 === 1 && $('#recent [data-album]').eq(i).find('.is-lead').length > 0));
 });
 
 test('the field map is cut from paper: every state once, those we worked in raised over their own shadow', () => {

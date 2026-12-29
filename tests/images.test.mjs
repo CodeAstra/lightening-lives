@@ -131,8 +131,11 @@ test('the mosaic\'s masters of the client\'s photographs are crops, never enlarg
   const mosaic = JOBS.filter((j) => !j.to.startsWith('work-hero-'));
   assert.equal(mosaic.length, 15);
   for (const job of mosaic) assert.match(job.to, /^work-(estic|gansid|atc|twas|camp|sma)-\d+$/);
-  const shown = JSON.parse(readFileSync('src/site/_data/gallery.json', 'utf8')).slides.map((s) => s.image).filter((n) => /^work-(?!hero-)[a-z]+-\d+$/.test(n));
-  assert.deepEqual(mosaic.map((j) => j.to).sort(), [...shown].sort());
+  // Two more, of the company's laboratory, are cut from the pictures its method was once told in (29 December 2026): masters without a job.
+  const shown = JSON.parse(readFileSync('src/site/_data/gallery.json', 'utf8')).albums.flatMap((a) => a.slides).map((s) => s.image).filter((n) => /^work-(?!hero-)[a-z]+-\d+$/.test(n));
+  const lab = shown.filter((n) => n.startsWith('work-lab-'));
+  assert.deepEqual(lab, ['work-lab-1', 'work-lab-2']);
+  assert.deepEqual([...mosaic.map((j) => j.to), ...lab].sort(), [...shown].sort());
   const masters = readdirSync('src/images-src').filter((f) => /^work-(?!hero-)[a-z]+-\d+\.jpg$/.test(f)).map((f) => f.replace(/\.jpg$/, ''));
   assert.deepEqual(masters.sort(), [...shown].sort(), 'no master left behind for a photograph taken out');
   for (const job of mosaic) {
@@ -221,10 +224,12 @@ test('every placed photograph comes through the picture include: every width, si
   }
 });
 
-test('the home page\'s latest work: a newborn\'s sample being taken, our stand', () => {
+test('the home page\'s latest work: a camp in the field, our stand', () => {
   const $ = load('/');
   const pics = $('#map .work-card img').map((i, img) => baseOf(img.attribs.src)).get();
-  assert.deepEqual(pics, ['method-paper', 'work-estic-4']); // the finger prick is on the opening's slides since 29 December 2026
+  assert.deepEqual(pics, ['work-camp-1', 'work-estic-4']); // both the company's own since 29 December 2026, and level: the columns are in the photographs' own proportions
+  assert.match(readFileSync('src/css/parts/blocks.css', 'utf8'), /\.work-cards \{ grid-template-columns: 1\.089fr 1fr; \}/);
+  assert.ok(Math.abs(images()['work-estic-4'].height / images()['work-camp-1'].height - 1.089) < 0.002);
   $('#map .work-card img').each((i, img) => assert.ok(img.attribs.alt.length > 20, baseOf(img.attribs.src)));
 });
 

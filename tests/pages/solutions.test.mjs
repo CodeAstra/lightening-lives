@@ -62,7 +62,7 @@ test('eight kits on three white sheets: the box, the name, the condition, every 
     const points = [...kit.features, ...kit.more].filter((p) => p !== 'ICMR approved');
     assert.deepEqual(card.find('.kit-points > li').map((i, li) => text(li)).get(), points, `${kit.id}: every point on the card`);
     // The name links to where the test is described; DMD has no page of its own yet, so it asks us instead.
-    assert.equal(card.find('.kit-name a').attr('href'), kit.href, kit.id);
+    assert.equal(card.find('.kit-name a').length, 0, 'the name is plain text; a button leads to the test');
     if (kit.href) assert.equal(load(kit.href.split('#')[0])(kit.href.includes('#') ? `#${kit.href.split('#')[1]}` : 'main').length, 1, kit.href);
     const links = card.find('.kit-acts a');
     assert.deepEqual(links.map((i, a) => text(a)).get(), [...(alone ? [kit.href ? `See the ${kit.short} Test` : 'Talk to Us'] : []), 'Request Product Sheet'], kit.id);

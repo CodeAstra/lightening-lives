@@ -27,6 +27,7 @@
       <nav class="foot-group" aria-label="Company">
         <p class="foot-h">Company</p>
         <ul>
+          <li><a class="foot-link" href="/">Home</a></li>
           {%- for link in site.footer.whatWeDo %}{% if link.href != "/solutions/" %}
           <li><a class="foot-link" href="{{ link.href }}">{{ link.text }}</a></li>
           {%- endif %}{% endfor %}

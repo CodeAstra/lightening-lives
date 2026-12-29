@@ -39,7 +39,7 @@
 
 /* A band of the page: a sheet of paper, with its grain (scripts/paper/textures.mjs: one grey tile, laid over any colour). */
 [data-paper] { color: var(--ink); background-color: var(--ground); }
-[data-paper]:not(.site-header), .site-header.is-stuck, main > :last-child::after, [data-paper]:has(+ .sheet)::after, .platform::before, .test-about::before, .tabbar-band, .tab[aria-selected="true"], .menu-panel { background-image: url("/assets/paper/grain.webp"); background-size: 16rem; background-blend-mode: hard-light; }
+[data-paper]:not(.site-header), .site-header.is-stuck, main > :last-child::after, [data-paper]:has(+ .sheet)::after, .test-about::before, .tabbar-band, .tab[aria-selected="true"], .menu-panel { background-image: url("/assets/paper/grain.webp"); background-size: 16rem; background-blend-mode: hard-light; }
 .band { position: relative; padding-block: var(--band); }
 .nowrap { white-space: nowrap; }
 .wrap { width: min(100% - 2 * var(--pad), var(--frame)); margin-inline: auto; }
@@ -47,7 +47,7 @@
 /* Where a new sheet begins, the one above it ends in a torn edge (its own colour, whatever it is), which lies over the
    new one and drops its shadow there. Both strips are drawn from one line, so they meet (textures.mjs). */
 :is(main > :last-child, [data-paper]:has(+ .sheet)) { position: relative; }
-:is(main > :last-child, [data-paper]:has(+ .sheet))::after, .platform::before {
+:is(main > :last-child, [data-paper]:has(+ .sheet))::after {
   content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: calc(100% - 0.5px); height: 2rem; pointer-events: none;
   background-color: var(--ground); mask: url("/assets/paper/edge-shape.webp") var(--along, 0) 0 / 75rem 2rem repeat-x;
 }
@@ -55,8 +55,7 @@
 /* No two tears down a page look the same: each pair of strips starts at another point along the line. */
 main > :nth-child(3n)::after, main > :nth-child(3n + 1)::before { --along: -27rem; }
 main > :nth-child(3n + 1)::after, main > :nth-child(3n + 2)::before { --along: -51rem; }
-.platform::before, .platform::after, .family-next::after { --along: -14rem; }
-:is(.sheet, .family-next)::before, .platform::after { content: ""; position: absolute; z-index: 2; inset: -0.5px 0 auto; height: 2rem; pointer-events: none; background: url("/assets/paper/edge-light.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
+.sheet::before { content: ""; position: absolute; z-index: 2; inset: -0.5px 0 auto; height: 2rem; pointer-events: none; background: url("/assets/paper/edge-light.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
 
 /* A piece cut from blue paper, folded up off the page (fold.js): a square, the piece above and left of its middle, for its
    shadow falls down and to the right. The picture is the finished piece; where one may move, .folds hides it until it does. */
@@ -99,7 +98,7 @@ main > :nth-child(3n + 1)::after, main > :nth-child(3n + 2)::before { --along: -
 }
 .link svg { display: inline-block; margin-left: 0.35em; vertical-align: 0.02em; width: 1em; height: 0.68em; }
 /* On a touch screen a link that stands alone is tall enough for a finger. */
-@media (max-width: 61.99rem) { .link:not(p .link, dd .link, address .link), .hero-key .link, .link-name.link-name { display: inline-block; padding-block: 0.7rem; margin-block: -0.35rem; } }
+@media (max-width: 61.99rem) { .link:not(p .link, dd .link, address .link), .link-name.link-name { display: inline-block; padding-block: 0.7rem; margin-block: -0.35rem; } }
 .link:hover { text-decoration-color: currentColor; }
 svg.icon { width: 1.25em; height: 1.25em; flex: none; }
 
@@ -133,9 +132,7 @@ svg.icon { width: 1.25em; height: 1.25em; flex: none; }
 
 /* The credentials: plain statements in a row, each led by its own mark. */
 .creds { display: flex; flex-wrap: wrap; gap: 0.6rem 1.75rem; font-weight: 600; font-size: 1rem; line-height: 1.25; }
-.cred > a, .cred > span:only-child, .cred { display: inline-flex; align-items: center; gap: 0.55rem; }
-.cred a { min-height: 2.75rem; text-decoration: none; color: inherit; }
-.cred a:hover .cred-text { text-decoration: underline 0.07em; text-underline-offset: 0.28em; }
+.cred { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; }
 .cred-mark { display: inline-flex; color: var(--point); }
 .cred-mark svg.icon { width: 1.5rem; height: 1.5rem; }
 .flags { display: inline-flex; gap: 0.3rem; }

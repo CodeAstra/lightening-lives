@@ -230,13 +230,13 @@ What follows from the table:
 
 | Page | Sheets, top to bottom |
 | --- | --- |
-| Home | apricot, cream (reasons), white (events), butter (REASSURED), white (platform, with apricot and teal side by side on it), cream (map and latest work), white (doors) |
-| Technology | cream (film), white (method), cream (laboratory), apricot (approvals), white (documents), butter |
+| Home | the seven slides, cream (credentials), white (events), sky (platform, both families on one white sheet), butter (REASSURED), cream (map and latest work), butter (doors, on a white sheet) |
+| Technology | cream (film), sky (method), cream (laboratory), apricot (approvals), white (documents), butter |
 | Solutions | apricot (opening), cream (blood kits), mint (muscle kits), sky (in development), apricot (develop a test), cream (questions), butter |
 | Sickle cell | apricot, cream (kits), sky (gel), white, cream (compared), apricot (laboratory), white, cream, butter |
 | Thalassaemia | cream, apricot (kits), cream, apricot (laboratory), white, cream, butter |
 | Spinal muscular atrophy | teal, mint (kit), white, teal (laboratory), mint, butter |
-| Our work | white (photographs), cream (field map), butter |
+| Our work | white (photographs), cream (field map), sky (accounts), butter |
 | Partners | apricot, white (logos), butter |
 | Partner with us | butter (opening and tab bar), white (panels), apricot (how it starts) |
 | Contact | apricot, white (form) beside cream (direct), cream (notice) |
@@ -311,7 +311,7 @@ The root size grows with the window: `clamp(100%, 0.5vw + 0.55rem, 150%)`. That 
 | `--gap` | `clamp(1rem, 1.8vw, 2rem)` | between columns |
 | `--head-h` | 4.75rem; 4.5rem below 62rem | the header |
 
-`.wrap` centres content at the frame. Bands always fill the window. A band's head (`.head-split`) uses twelve columns from 62rem: title in the first seven, lead in the last five, their first lines level. Columns are deliberately uneven where items differ in weight (the reasons, the family panels, the work cards), and equal only for true equals such as the team.
+`.wrap` centres content at the frame. Bands always fill the window. A band's head (`.head-split`) uses twelve columns from 62rem: title in the first seven, lead in the last five, their first lines level. Columns are deliberately uneven where items differ in weight (the work cards, set so that both photographs are one height), and equal only for true equals such as the team.
 
 ### Breakpoints
 
@@ -356,7 +356,6 @@ Shadows are warm brown (`rgb(120 62 24)`), never grey or black. Nothing glows, n
 - **Cut things** (photographs, panels, the dialog, the map's card) are square, or have a 0.2rem corner.
 - **Pill (2rem):** buttons, map layers, state chips, tags.
 - **Circle:** close and open controls, social links, pressed places, pins.
-- **Method pictures** have rounded corners because the printed panels they came from do.
 
 ### Paper
 
@@ -365,13 +364,13 @@ Shadows are warm brown (`rgb(120 62 24)`), never grey or black. Nothing glows, n
 | **Grain** | `src/assets/paper/grain.webp`, one grey tile blended (hard light) with any sheet's colour (`base.css`) | this is a sheet |
 | **Torn edge** | `.sheet` on the lower band. The sheet above ends in its own colour, cut to `edge-shape.webp`; the lower one carries `edge-light.webp`, the torn fibre and the shadow. Both are drawn from one line and start at the same point (`--along`), which changes down the page so no two tears look alike | a new sheet begins |
 | **Scored line** | `--score`, `--score-down` | a row's edge; from one numeral to the next, "then" |
-| **Pressed place** | `.door-mark`, `.crit-icon`, `.approval-mark`, the step numbers | here is one of a set |
-| **Drawing** | `drawing-*.webp`, in `.kit-shot` | a test that has no box yet: a muscle, a drop of blood with DNA, a capsule with DNA |
+| **Pressed place** | `.door-mark`, `.crit-icon` | here is one of a set |
+| **Drawing** | `drawing-*.webp`, in `.kit-shot`, `.method-steps` and `.family-shot` | a test that has no box yet (a muscle, a drop of blood with DNA, a capsule with DNA), a step of the method, or a family of tests (round cells and a sickled one, a muscle) |
 | **Dash** | `.points`, `.kit-points`, `.develop-when` | a list item |
 | **Plus** | two bars; open, it loses its upright | this opens (`.faq`, `.opens`, a team card) |
 | **Cut piece** | `.cut` with `data-fold`, see Motion | the page's subject |
 
-`npm run paper` draws the grain, the edges and the cut pieces' finished pictures; `npm run paper -- drawings` draws only Solutions' drawings, and `npm run paper -- kits` only its boxes; `npm run paper -- sheets` also draws the home page's opening sheet, with the round cells pressed into it (`scripts/paper`, a small path tracer; about four minutes).
+`npm run paper` draws the grain, the edges and the cut pieces' finished pictures; `npm run paper -- drawings` draws only the drawings that stand on white sheets (three on Solutions, one of them also on Home, five on Technology, and the blood cells on Home), and `npm run paper -- kits` only its boxes; `npm run paper -- sheets` also draws the home page's opening sheet, with the round cells pressed into it (`scripts/paper`, a small path tracer; about four minutes).
 
 A grained thing must have a `background-color`, set with that property and not with the `background` shorthand: the grain is blended with it, and over nothing it shows as grey.
 
@@ -395,13 +394,13 @@ Templates are in `src/site` and `src/site/_includes`; styles in `src/css/parts` 
 
 ### Header and menu
 
-`.site-header` (`header.njk`) is sticky and takes the paper of the band passing beneath it (script in `layout.njk`); once the page has moved 8px it is a sheet of its own, with grain and a shadow (`.is-stuck`). Emblem, name and tagline on the left, five links and one solid button on the right. The current page's name is underlined in `--accent`. Below 62rem the links go into `.menu`, a `<details>` whose butter sheet slides down over the window.
+`.site-header` (`header.njk`) is sticky and takes the paper of the band passing beneath it (script in `layout.njk`); once the page has moved 8px it is a sheet of its own, with grain and a shadow (`.is-stuck`). Emblem, name and tagline on the left, five links and one solid button on the right. Home is first in the Menu panel and in the footer's Company list, not in the bar, where the emblem leads there. The current page's name is underlined in `--accent`. Below 62rem the links go into `.menu`, a `<details>` whose butter sheet slides down over the window.
 
 ### Openings and closings
 
 - **Opening** (`.open`, `opening.njk`): title, label, lead, tags, actions, credentials, in that order, with the page's cut piece beside them, or above them on a phone. Front matter sets `paper` and `cut`.
 - **Closing** (`.closing`, `closing.njk`): a butter sheet with a giant title, a lead, one solid and one line button. The default words are in `site.json`; a page's `closing` front matter replaces them.
-- **Credentials** (`.creds`, `credentials.njk`): ICMR approval, patents with the two flags (`flags.njk`), and sites. Each links to its proof: `/technology/#approvals`, `/technology/#patents`, `/our-work/#sites`. The site count comes from `src/site/_data/work.js`, never typed.
+- **Credentials** (`.creds`, `credentials.njk`): ICMR approval, patents with the two flags (`flags.njk`), and sites. They are statements and never links. The site count comes from `src/site/_data/work.js`, never typed.
 - **Notice** (`.notice`, `notice.njk`): the message to individuals, on Contact.
 - **Footer** (`.site-footer`, `footer.njk`): the one sky sheet on most pages. The emblem and name set large, a sentence on the company, social links, three link groups, small print.
 
@@ -411,9 +410,10 @@ Templates are in `src/site` and `src/site/_includes`; styles in `src/css/parts` 
 - **Credentials** (`.proof-band`): a strip of the cream sheet, torn along its head (`.proof-edge`), lying over the slides' foot by `--lap`, so on a wide window it closes the first screen.
 - **Events** (`.events`): three photographs, 16:9 and whole, one large and two stacked, with date and event under each (`.record-label`).
 - **REASSURED** (`reassured.njk`, words in `src/site/_data/reassuredCopy.json`): title and lead, the word in nine even columns as buttons (`.word`), and under it the nine criteria (`.criteria`), three by three, then two by two and one by one as the window narrows. Each has its letter in blue, its icon in a pressed circle and a scored line above. Pointing at a letter or a criterion, or focusing a letter, fills the pair with `--mark`; a press brings the criterion into view if it is not. Nothing in it moves by itself or with the scroll, at the client's request.
-- **Platform** (`.platform`): an apricot and a teal sheet (`.family`), side by side under one torn edge, listing conditions with kit codes; then what is in development and an open tile with an empty pressed place, "Your condition next."
-- **Latest work** (`.work-card`): photograph, title, then its category.
-- **Doors** (`.door`, `doors.njk`, `src/site/_data/doors.json`): three kinds of partner, each with its icon in a pressed circle, leading to its tab on Partner with us. The founder signs below (`.signed`).
+- **Platform** (`.platform`), before REASSURED, so that what is tested for comes first: one white sheet on sky, as Solutions' kits stand on theirs. The blood disorders have two columns of three and the muscle disorders one, so every row is level; each family (`.family`) is led by its drawing and lists its conditions with their codes. Along the foot, under a scored line, what is in development and the open place, "Your condition next." On a tablet the two families stand side by side; on a phone one is under the other.
+- **Latest work** (`.work-card`): a photograph, whole, then its title and its category. Only the company's own photographs, never one by others over its own work. The words are plain; "All our work" beside the title is the one link.
+- **Doors** (`.door`, `doors.njk`, `src/site/_data/doors.json`): three kinds of partner on one white sheet, a scored line between them, each with its icon in a pressed circle, leading to its tab on Partner with us. The founder signs below (`.signed`), beside the solid button that opens the enquiry form, the email and the phone. The band is butter, as a closing is.
+- **Titles below the opening** give the light half a line of its own, as a closing does, so that neither half is cut in the middle. The events' is left to run on.
 
 ### The slides
 
@@ -441,7 +441,7 @@ The client asked for them on 29 December 2026: "i want slide which says 'Low Cos
 
 ### The map
 
-`.map-band` (`map.njk`, `initMap` in `src/js/site/main.js`, data in `src/js/map/map-layers.js`), on the home page. India cut from paper on cream: the country lies on the page, and each state a layer marks is coloured and raised a little over its own shadow. One SVG draws it and takes the pointer and the keyboard. Three layers (`.seg`): Sickle cell, Thalassaemia, Our work. Four levels, from white to orange (`--map-0` to `--map-3` in `tokens.css`): nothing marked, found, marked, marked most; a picked state is outlined in slate. The emblem pins every state we have worked in, on all layers. A state picked shows `.map-tip` beside it, or under the map when the figure is under 448px or there is no hover. `/?state=MH#map` opens with a state picked. A key and a "read as indicative" note stand beside it, always.
+`.map-band` (`map.njk`, `initMap` in `src/js/site/main.js`, data in `src/js/map/map-layers.js`), on the home page. India cut from paper on cream: the country lies on the page, and each state a layer marks is coloured and raised a little over its own shadow. One SVG draws it and takes the pointer and the keyboard. Three layers (`.seg`): Sickle cell, Thalassaemia, Our work. Four levels, from white to orange (`--map-0` to `--map-3` in `tokens.css`): nothing marked, found, marked, marked most; a picked state is outlined in slate. The emblem pins every state we have worked in, on all layers. A state picked shows `.map-tip` beside it, or under the map when the figure is under 448px or there is no hover. `/?state=MH#map` opens with a state picked. A key and a "read as indicative" note stand beside it, always. Below 62rem the map comes straight after its layers, so what a layer changes is seen as it is chosen, and its sentence, key and notes follow.
 
 ### Kits and test pages
 
@@ -455,7 +455,12 @@ The client asked for them on 29 December 2026: "i want slide which says 'Low Cos
 
 ### Technology
 
-`.method-steps` is five joined steps with pictures, all one size, three and then two; each numeral is a blue paper disc that covers the ring printed in its picture's corner, so its size (17.5% of the picture) goes with the picture. `.lab-needs` is eight needs in two columns. `.approvals` holds the ICMR approval and the patents. `.doc-list` is three sheets laid one over another; each opens the enquiry form with that topic.
+Every group of facts lies on one white sheet, as the kits do on Solutions, or directly on the band between scored lines (29 December 2026; the user: "similarly can you see if you can improve our-work and technology page as well").
+
+- **The method** (`.method-steps`): five drawings in a row, their numbers joined by a scored line; on a small window the drawing beside the name and the sentence under both. The drawings are in the slides' own materials (`spot`, `punch`, `mix`, `amplify`, `separate` in `scripts/paper/drawings.mjs`; `npm run paper -- drawings`). They took the place of the poster's five panels, which were cartoon, cut-out and photograph by turns. Their card, tube and PCR machine repeat the home page's; a change to those in `hero-objects.js` has to be made there too.
+- **What a laboratory needs** (`.lab-needs`): eight cells, four across. A small question, its answer large enough to be read in passing, then the rest of it.
+- **Approvals** (`.approvals`): ICMR approval first and large, with a filled seal; the other three beside it.
+- **The dossier** (`.doc-list`): three sheets laid one over another, one button for all three. "On request" is said once, in the title.
 
 ### Partner with us
 
@@ -469,9 +474,10 @@ Fillout's script is fetched when the form is first opened. If the form has not c
 
 ### Our work
 
-- **Photographs** (`.mosaic`, `our-work.njk`): see Imagery.
+- **Photographs** (`.albums`, `our-work.njk`): in albums, one to an event; see Imagery.
 - **Viewer** (`.pswp-ll`): PhotoSwipe on cream, the caption below the photograph, controls in slate and blue.
-- **Field map** (`.fieldmap`, `src/site/_data/fieldmap.js`, sites in `sites.json`): fifteen sites in nine states and Delhi, cut from paper like the home page's map. States with field work are raised and pinned with the emblem; Odisha, where there is an account and no site, is paler with an open ring and is not counted. Chips and arrow keys change the panel. Without script every panel is shown.
+- **Field map** (`.fieldmap`, `src/site/_data/fieldmap.js`, sites in `sites.json`): fifteen sites in nine states and Delhi, cut from paper like the home page's map. States with field work are raised and pinned with the emblem; Odisha, where there is an account and no site, is paler with an open ring and is not counted. It opens on the state with the most sites (`start`), so that the panel, on a white sheet beside the map, has something to say. Chips and arrow keys change the panel. Without script every panel is shown.
+- **Accounts** (`.field-stories`, texts in `fieldStories.json`): three side by side on one white sheet on sky. How each begins is there to read; the rest, and what it led to, open in place. A state's link on the map opens its account.
 - **News** (`.news-list`) stays out of the page until it has articles.
 
 ### Partners, About, small pages
@@ -562,16 +568,16 @@ Technology opens with a film drawn in three.js (`src/js/site/scene.js`, styles i
 - **Whole, with nothing over them.** An event photograph is shown at its own proportions: no crop, tint, gradient, text or badge on top. Its caption goes below.
 - **No member of the public is named.** Public figures and our own people may be.
 - **Places are given by state, never by town,** for field work, in captions, alt text and the map. A public event names its city, and Hyderabad is the company's address.
-- Never let a picture of someone else's work read as ours. Stand-ins come last on Our work, are listed on Terms, and give way as real ones arrive.
+- Never let a picture of someone else's work read as ours. Our work shows only our own: its six stand-ins left on 29 December 2026, when two photographs of the laboratory came in (`work-lab-1`, `work-lab-2`). Their files (`gallery-*`) are kept, and credited on Terms, but no page shows them.
 - Faces are never redrawn or generated.
 
-**How they are set** (`src/lib/photo-groups.mjs`): in threes. One large with two stacked beside it, then three in a row, then the large one on the other side. Widths come from the photographs' own proportions, so a group ends level and nothing is cut. One or two left over make a row. Twelve show first and "Show more photographs" adds six at a time; without script all are shown.
+**How they are set** (`src/lib/photo-groups.mjs`): in albums, one to an event, whose title says where it was so that the captions need not. An album of three or of five and more opens with a large photograph and two stacked beside it, on the right in one album and on the left in the next; the others stand in rows of two to four. Widths come from the photographs' own proportions, so a row ends level and nothing is cut. All are shown, with no button for more. In the viewer the album's title stands under the caption.
 
 **To add a photograph to Our work:**
 
-1. Put the original, 2400px on the long side at most, in `src/images-src`. Name it `work-<name>` if it is ours. A stand-in is `gallery-<name>` and needs a row in `src/assets/img/CREDITS.md`.
+1. Put the original, 2400px on the long side at most, in `src/images-src`. Name it `work-<name>` if it is ours. Photographs by others are not shown here.
 2. Run `npm run images`. It writes WebP at 640, 1280 and 1920 wide, never enlarging one of ours, and holds each to its size budget.
-3. Add `{ "image", "alt", "caption" }` to `src/site/_data/gallery.json` where it should appear. Keep captions to about 30 characters and follow the rulings above.
+3. Add `{ "image", "alt", "caption" }` to its album's `slides` in `src/site/_data/gallery.json`, where it should appear, or add an album: `{ "id", "title", "mark", "slides" }`. Keep captions to about 30 characters and follow the rulings above.
 
 The home page's event photographs (`work-hero-*`) also have a 2560 width; those masters come from `npm run enhance`, which enlarges by no more than two and invents nothing.
 

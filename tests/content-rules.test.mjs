@@ -62,3 +62,12 @@ test('no comparison toolbar and no noindex', () => {
     assert.equal($('meta[name=robots][content*=noindex]').length, 0, url);
   }
 });
+
+// 29 December 2026 (the user, of the home page's credentials: "can we remove link", then "look into the whole website for a
+// similar thing"): what reads as a plain statement is not secretly a link. A link looks like one: a button, an underline, an arrow.
+test('a statement is never secretly a link', () => {
+  for (const url of pages()) {
+    const $ = load(url);
+    assert.equal($('.creds a, .kit-name a, .hero-key a, a.cell-tag').length, 0, url);
+  }
+});

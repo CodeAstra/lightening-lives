@@ -13,10 +13,11 @@ cut: sickle
          helix with one letter changed, and the sickled cell it makes; then the six reasons, each a name, a line, a link and one object in 3D
          (hero-objects.js), four of them in front of a photograph seen through a tear in the sheet; under them, on cream, the three credentials
       2  recent events, on white: three whole photographs
-      3  REASSURED, on butter: the word over its nine criteria, standing still
-      4  one platform: a sheet of apricot for the blood disorders beside a teal one for the muscle disorders
-      5  the map, on cream, cut from paper; our latest work under it
-      6  three ways to partner, signed by the founder
+      3  one platform, on sky: the blood and the muscle disorders side by side on one white sheet, as Solutions' kits stand on theirs, and
+         along its foot what is in development and the open place
+      4  REASSURED, on butter: the word over its nine criteria, standing still
+      5  the map, on cream, cut from paper; under it our latest work, two whole photographs
+      6  three ways to partner, side by side on a white sheet, on butter; signed by the founder, with the button that opens the form
     Every word is the approved copy (content/website-content.md); nothing here may change one. -#}
 {%- set arrow = '<svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h15M11 1l5 5-5 5"/></svg>' -%}
 {%- from "picture.njk" import picture with context %}
@@ -49,7 +50,7 @@ cut: sickle
           <source media="(orientation: portrait)" srcset="/assets/paper/slide-opening-tall-800.webp 800w, /assets/paper/slide-opening-tall-1600.webp 1600w" sizes="100vw" width="1600" height="1600">
           <img src="/assets/paper/slide-opening-wide-1600.webp" srcset="/assets/paper/slide-opening-wide-800.webp 800w, /assets/paper/slide-opening-wide-1600.webp 1600w" sizes="52vw" width="1600" height="1600" fetchpriority="high" alt="A model of DNA in blue and cream with one of its letters red, and beside it a sickled red blood cell of the same red, curved to a point at each end, among round ones.">
         </picture></div>
-        <a class="cell-tag" href="/solutions/sickle-cell-anaemia/">One changed letter of DNA does this{% icon "arrow-right" %}</a>
+        <p class="cell-tag">One changed letter of DNA does this</p>
         <div class="hero-words">
         {%- set news = announcements.items | upcoming %}
         {%- if news.length %}
@@ -99,7 +100,7 @@ cut: sickle
       {{ credentials([
         { icon: "badge-check", text: "ICMR approved" },
         { icon: "award", text: "Patents granted in India and Japan" },
-        { icon: "map-pin", text: work.reach, href: "#map" }
+        { icon: "map-pin", text: work.reach }
       ]) }}
     </div>
   </div>
@@ -129,45 +130,45 @@ cut: sickle
     </div>
   </section>
 
-  <!-- 3. REASSURED -->
-  {% include "reassured.njk" %}
-
-  <!-- 4. One platform -->
-  <section id="tests" class="band sheet" data-paper="white" style="padding-bottom: 0" aria-labelledby="tests-h">
-    <div class="wrap head head-split">
-      <h2 id="tests-h" class="h2">One platform. <span class="h-mark">Built for any inherited condition.</span></h2>
-      <p class="lead">The LitLife™ method adapts to new mutations. So far it reads inherited blood and muscle disorders, with coagulation and pharmacogenomics next.</p>
-    </div>
-    <div class="platform">
-      {%- set families = [
-          { paper: "apricot", name: "Blood disorders", sub: "Haemoglobinopathies", href: "/solutions/#haemoglobinopathies", tests: [
-            { name: "Sickle cell anaemia", code: "LitLife™-SCA", href: "/solutions/sickle-cell-anaemia/" },
-            { name: "Sickle-beta thalassaemia", code: "LitLife™-SiβThal217", href: "/solutions/sickle-cell-anaemia/" },
-            { name: "Beta thalassaemia", code: "LitLife™-βThal", href: "/solutions/thalassaemia/" },
-            { name: "Alpha thalassaemia", code: "LitLife™-αThal", href: "/solutions/thalassaemia/" },
-            { name: "Haemoglobin E", code: "LitLife™-HbE", href: "/solutions/#kit-hbe" },
-            { name: "Haemoglobin D", code: "LitLife™-HbD", href: "/solutions/#kit-hbd" }
-          ] },
-          { paper: "teal", name: "Muscle disorders", sub: "Musculopathies", href: "/solutions/#musculopathies", tests: [
-            { name: "Spinal muscular atrophy", code: "LitLife™-SMA", href: "/solutions/spinal-muscular-atrophy/" },
-            { name: "Duchenne muscular dystrophy", code: "LitLife™-DMD", href: "/solutions/#dmd" },
-            { name: "Limb-girdle muscular dystrophy", code: "Talk to us", href: "/solutions/#lgmd" }
-          ] }
-        ] %}
-      {%- for family in families %}
-      <div class="family{{ ' sheet' if not loop.first }}" data-paper="{{ family.paper }}" data-paper-band>
-        <h3>{{ family.name }}</h3>
-        <p class="family-sub">{{ family.sub }}</p>
-        <ul class="family-list">
-          {%- for test in family.tests %}
-          <li><a href="{{ test.href }}"><span>{{ test.name }}</span><span class="family-code">{{ test.code }}</span>{% icon "arrow-right" %}</a></li>
-          {%- endfor %}
-        </ul>
+  <!-- 3. One platform: what is tested for, on one white sheet -->
+  <section id="tests" class="band sheet" data-paper="sky" aria-labelledby="tests-h">
+    <div class="wrap">
+      <div class="head head-split">
+        <h2 id="tests-h" class="h2">One platform. <span class="h-mark">Built for any inherited condition.</span></h2>
+        <p class="lead">The LitLife™ method adapts to new mutations. So far it reads inherited blood and muscle disorders.</p>
       </div>
-      {%- endfor %}
-      <div class="family-next">
-        <p class="family-dev" data-paper="white"><span><strong>In development:</strong> a blood coagulation panel and pharmacogenomics.</span></p>
-        <a class="next-tile" data-paper="white" href="/solutions/#develop">
+      {%- set families = [
+        { name: "Blood disorders", sub: "Haemoglobinopathies", drawing: "cells", tests: [
+          { name: "Sickle cell anaemia", code: "LitLife™-SCA", href: "/solutions/sickle-cell-anaemia/" },
+          { name: "Sickle-beta thalassaemia", code: "LitLife™-SiβThal217", href: "/solutions/sickle-cell-anaemia/" },
+          { name: "Beta thalassaemia", code: "LitLife™-βThal", href: "/solutions/thalassaemia/" },
+          { name: "Alpha thalassaemia", code: "LitLife™-αThal", href: "/solutions/thalassaemia/" },
+          { name: "Haemoglobin E", code: "LitLife™-HbE", href: "/solutions/#kit-hbe" },
+          { name: "Haemoglobin D", code: "LitLife™-HbD", href: "/solutions/#kit-hbd" }
+        ] },
+        { name: "Muscle disorders", sub: "Musculopathies", drawing: "muscle", tests: [
+          { name: "Spinal muscular atrophy", code: "LitLife™-SMA", href: "/solutions/spinal-muscular-atrophy/" },
+          { name: "Duchenne muscular dystrophy", code: "LitLife™-DMD", href: "/solutions/#dmd" },
+          { name: "Limb-girdle muscular dystrophy", code: "Talk to us", href: "/solutions/#lgmd" }
+        ] }
+      ] %}
+      <div class="platform" data-paper="white">
+        {%- for family in families %}
+        <div class="family">
+          <div class="family-head">
+            <h3>{{ family.name }}</h3>
+            <p class="family-sub">{{ family.sub }}</p>
+            <img class="family-shot" src="/assets/paper/drawing-{{ family.drawing }}-640.webp" srcset="/assets/paper/drawing-{{ family.drawing }}-640.webp 640w, /assets/paper/drawing-{{ family.drawing }}-1200.webp 1200w" sizes="13rem" width="1200" height="800" alt="" loading="lazy" decoding="async">
+          </div>
+          <ul class="family-list">
+            {%- for test in family.tests %}
+            <li><a href="{{ test.href }}"><span>{{ test.name }}</span><span class="family-code">{{ test.code }}</span>{% icon "arrow-right" %}</a></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endfor %}
+        <p class="family-dev"><strong>In development:</strong> a blood coagulation panel and pharmacogenomics.</p>
+        <a class="next-tile" href="/solutions/#develop">
           <span><strong>Your condition next.</strong> We develop and validate a test when a programme needs one.</span>
           {% icon "arrow-right" %}
         </a>
@@ -175,24 +176,23 @@ cut: sickle
     </div>
   </section>
 
-  <!-- 5. The map, and our latest work -->
+  <!-- 4. REASSURED -->
+  {% include "reassured.njk" %}
+
+  <!-- 5. The map, and our latest work: the pictures and their words are plain, and the link beside the title leads on -->
   {%- call mapSection({ h2: 'Where the need is, <span class="h-mark">and where we work</span>' }) %}
       <div class="work-row">
         <h3 class="work-row-h">Our latest work</h3>
         <ul class="work-cards">
           <li class="work-card">
-            <a href="/our-work/#sites">
-              <span class="work-pic">{{ picture("method-paper", "Gloved hands hold a newborn's foot to a filter-paper card, two of its circles filled with dried blood.", workSizes) }}</span>
-              <span class="work-title">Population and newborn screening in nine states and Delhi</span>
-              <span class="work-kind">Field programmes</span>
-            </a>
+            <div class="work-pic">{{ picture("work-camp-1", "The company's founder and a member of the team speak at a World Sickle Cell Day camp, three people seated at the table beside them.", workSizes) }}</div>
+            <p class="work-title">Population and newborn screening in nine states and Delhi</p>
+            <p class="work-kind">Field programmes</p>
           </li>
           <li class="work-card">
-            <a href="/our-work/">
-              <span class="work-pic">{{ picture("work-estic-4", "A member of the team explains the tests to four visitors leaning over the table of kits at ESTIC 2026.", workSizes) }}</span>
-              <span class="work-title">Our tests, explained at ESTIC 2026 and the GANSID Congress 2026</span>
-              <span class="work-kind">Conferences</span>
-            </a>
+            <div class="work-pic">{{ picture("work-estic-4", "A member of the team explains the tests to four visitors leaning over the table of kits at ESTIC 2026.", workSizes) }}</div>
+            <p class="work-title">Our tests, explained at ESTIC 2026 and the GANSID Congress 2026</p>
+            <p class="work-kind">Conferences</p>
           </li>
         </ul>
         <a class="link" href="/our-work/">All our work
@@ -201,8 +201,8 @@ cut: sickle
       </div>
   {%- endcall %}
 
-  <!-- 6. Three ways to partner -->
-  <section id="contact" class="band sheet" data-paper="white" aria-labelledby="contact-h">
+  <!-- 6. Three ways to partner: the page's close, on butter as every page's is -->
+  <section id="contact" class="band sheet" data-paper="butter" aria-labelledby="contact-h">
     <div class="wrap">
       <div class="head head-split">
         <h2 id="contact-h" class="h2">Partner with us. <span class="h-mark">Tell us what you need to test for.</span></h2>
@@ -211,8 +211,11 @@ cut: sickle
       {{ doorList() }}
       <div class="signed">
         {{ picture("person-founders", "Dr. Giriraj Ratan Chandak and Nidhi Chandak", "10rem", { class: "signed-pic" }) }}
-        <p><strong>Dr. Giriraj Ratan Chandak</strong>, MD, PhD, DNB. Founder and CEO; formerly Chief Scientist at CSIR-CCMB and Director of BRIC-CDFD. <a class="link" href="/about/">About us {{ arrow | safe }}</a></p>
-        <p class="signed-reach"><a href="mailto:{{ site.email }}">{% icon "mail" %}{{ site.email }}</a><a href="tel:{{ site.tel }}">{% icon "phone" %}{{ site.phone | replace(" ", "&nbsp;") | safe }}</a></p>
+        <p><strong>Dr. Giriraj Ratan Chandak</strong>, MD, PhD, DNB. Founder and CEO; formerly Chief Scientist at CSIR-CCMB and Director of <span class="nowrap">BRIC-CDFD.</span> <a class="link nowrap" href="/about/">About us {{ arrow | safe }}</a></p>
+        <div class="signed-act">
+          <a class="btn btn-solid" {{ {} | enquire | safe }}>Talk to our scientific team</a>
+          <p class="signed-reach"><a href="mailto:{{ site.email }}">{% icon "mail" %}{{ site.email }}</a><a href="tel:{{ site.tel }}">{% icon "phone" %}{{ site.phone | replace(" ", "&nbsp;") | safe }}</a></p>
+        </div>
       </div>
     </div>
   </section>

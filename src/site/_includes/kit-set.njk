@@ -4,8 +4,8 @@
     points, and at most two ways on.
       set   { id, h, act: { text, href }, level }     h and act are optional; level is the kits' heading, 3 or 4. Two kits
                                                       stand with their boxes beside their words, three with them above
-      kits  [{ id, image, alt, name, href, condition, proof, points, acts: [{ text, href, enquire, arrow }], drawing, line }]
-            href makes the name a link to where the test is described; drawing stands where a box would be, for a test that has none yet (scripts/paper/drawings.mjs);
+      kits  [{ id, image, alt, name, condition, proof, points, acts: [{ text, href, enquire, arrow }], drawing, line }]
+            the name is plain text, since a button leads to where the test is described; drawing stands where a box would be, for a test that has none yet (scripts/paper/drawings.mjs);
             line is a sentence in place of points; an act's enquire is what the enquiry form should already know
     Import it with context: {% from "kit-set.njk" import kitSet with context %}. -#}
 {%- from "picture.njk" import picture with context %}
@@ -28,7 +28,7 @@
         {%- else %}{{ picture(kit.image, kit.alt, "(min-width: 48rem) 27vw, 38vw", { class: "kit-img" }) }}{% endif %}
       </div>
       <div class="kit-head">
-        <{{ tag }} class="kit-name">{% if kit.href %}<a href="{{ kit.href }}">{{ kit.name }}</a>{% else %}{{ kit.name }}{% endif %}</{{ tag }}>
+        <{{ tag }} class="kit-name">{{ kit.name }}</{{ tag }}>
         {%- if kit.condition %}
         <p class="kit-condition">{{ kit.condition }}</p>
         {%- endif %}

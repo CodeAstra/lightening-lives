@@ -51,7 +51,7 @@ closing:
         {%- set acts = [] %}
         {%- if not group.name %}{% set acts = (acts.push({ text: "See the " + kit.short + " test", href: kit.href, arrow: true } if kit.href else { text: "Talk to us", enquire: { condition: kit.enquire }, arrow: true }), acts) %}{% endif %}
         {%- set acts = (acts.push({ text: "Request product sheet", enquire: { condition: kit.enquire, topic: "dossier" } }), acts) %}
-        {%- set cards = (cards.push({ id: kit.id, image: "box-lineup-" + kit.model.kit, alt: kit.alt, name: kit.name, href: kit.href, condition: kit.title, proof: "ICMR approved" if "ICMR approved" in kit.features else "", points: points, acts: acts }), cards) %}
+        {%- set cards = (cards.push({ id: kit.id, image: "box-lineup-" + kit.model.kit, alt: kit.alt, name: kit.name, condition: kit.title, proof: "ICMR approved" if "ICMR approved" in kit.features else "", points: points, acts: acts }), cards) %}
         {%- endfor %}
         {%- if loop.last %}{% for ask in family.ask or [] %}
         {%- set cards = (cards.push({ id: ask.id, drawing: { lgmd: "muscle" }[ask.id], name: ask.condition, condition: "Molecular diagnosis available", line: ask.line | unbracket, acts: [{ text: "Talk to our scientific team", enquire: { condition: { lgmd: "limb-girdle-muscular-dystrophy" }[ask.id] }, arrow: true }] }), cards) %}

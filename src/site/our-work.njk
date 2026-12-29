@@ -14,11 +14,11 @@ closing:
 ---
 {#- Our work (content file 5.7), a page of photographs since 28 December 2026 (the user: it "should
     highlight the images and visuals related to our work"; the pillars, the conferences and media
-    section and every mention of patents were taken out the same day). The heading on one line, then
-    the photographs at once (#recent, src/site/_data/gallery.json, a mosaic with a short caption
-    under each); the field programmes as a map (#field, by state, never by town), with three accounts
-    from the field that open in place; the news, when there is any. The map's facts come from
-    src/site/_data/sites.json, in work.states' order. -#}
+    section and every mention of patents were taken out the same day). The heading, then the photographs at
+    once, an album to an event since 29 December (#recent, src/site/_data/gallery.json); the field programmes
+    as a map (#field, by state, never by town); three accounts from the field, on a sheet of their own
+    (#accounts); the news, when there is any. The map's facts come from src/site/_data/sites.json, in
+    work.states' order. -#}
 {%- from "picture.njk" import picture with context %}
 {%- set arrow = '<svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h15M11 1l5 5-5 5"/></svg>' %}
 
@@ -26,46 +26,37 @@ closing:
   <section id="recent" class="work-open" data-paper="white" aria-labelledby="page-h">
     <div class="wrap">
       <h1 id="page-h" class="giant rise" style="--i:0">{{ h1 | safe }}</h1>
-      {#- The photographs, whole (28 December 2026; the user: nothing cropped, nothing laid over them). In threes: a
-          large one with two stacked beside it, then three in a row, and round again with the large one on the other
-          side. Every width comes from the photographs' own proportions, so a row's pictures end level and none is
-          cut. Words, a story's or a caption, sit under their photograph. Each opens large in the viewer (main.js,
-          PhotoSwipe); without script its link opens the largest file. Past the first twelve the rest wait behind
-          "Show more photographs" (all are in the page; without script all show). A last group short of three is a
-          row of what there is. -#}
-      {%- set n = gallery.slides | length %}
-      <div class="mosaic" data-mosaic>
-        {%- for group in gallery.slides | photoGroups(images) %}
-        <!-- [html-validate-disable-next no-redundant-role: preflight's list-style: none drops the list role in Safari/VoiceOver] -->
-        <ul role="list" class="mosaic-set is-{{ group.kind }}{{ ' is-mirror' if group.mirror }}{{ ' is-single' if group.single }}" style="{{ group.style }}">
-        {%- for tile in group.tiles %}
-        {%- set slide = tile.slide %}
-        {%- set entry = images[slide.image] %}
-        {%- set big = entry.widths | last %}
-        <li class="tile{% if slide.title %} tile-story{% else %} tile-photo{% endif %}" data-mosaic-tile>
-          <a class="tile-pic" href="/assets/img/{{ slide.image }}-{{ big }}.webp" data-pswp-width="{{ big }}" data-pswp-height="{{ (entry.height * big / entry.widths[0]) | round }}" data-pswp-srcset="{% for w in entry.widths %}/assets/img/{{ slide.image }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}">{{ picture(slide.image, slide.alt, tile.sizes, { class: "tile-img", eager: tile.index < 3 }) }}<span class="tile-open" aria-hidden="true">{% icon "maximize-2" %}</span></a>
-          {%- if not slide.title %}
-          <p class="tile-caption"><span>{{ slide.caption }}</span></p>
-          {%- else %}
-          <div class="tile-words">
-            <h3>{{ slide.title }}</h3>
-            <p class="tile-kind"><span>{{ slide.kind }}</span></p>
-            {%- if slide.body %}<p class="tile-body">{{ slide.body }}</p>{% endif %}
-            {%- if slide.link %}<a class="link" href="{{ slide.link.href }}">{{ slide.link.text }} {{ arrow | safe }}</a>{% endif %}
-          </div>
-          {%- endif %}
-        </li>
-        {%- endfor %}
-        </ul>
+      {#- The photographs, whole (28 December 2026; the user: nothing cropped, nothing laid over them), by event. Each
+          album is laid out from its photographs' own proportions (src/lib/photo-groups.mjs), so a row's pictures end
+          level and none is cut. A caption sits under its photograph and says what the album's title does not. Each opens
+          large in the viewer (main.js, PhotoSwipe), which goes through all the albums; without script its link opens
+          the largest file. -#}
+      <div class="albums" data-mosaic>
+        {%- for album in gallery.albums %}
+        {%- set first = loop.first %}
+        <div class="album" id="{{ album.id }}" data-album>
+          <h2 class="album-h">{{ album.title }}{% if album.mark %} <span class="h-mark">{{ album.mark }}</span>{% endif %}</h2>
+          {%- for group in album.slides | photoGroups(images, loop.index0 % 2 == 1) %}
+          <!-- [html-validate-disable-next no-redundant-role: preflight's list-style: none drops the list role in Safari/VoiceOver] -->
+          <ul role="list" class="mosaic-set is-{{ group.kind }} is-{{ group.count }}{{ ' is-mirror' if group.mirror }}" style="{{ group.style }}">
+          {%- for tile in group.tiles %}
+          {%- set slide = tile.slide %}
+          {%- set entry = images[slide.image] %}
+          {%- set big = entry.widths | last %}
+          <li class="tile{{ ' is-full' if tile.full }}" style="--a: {{ tile.ratio }}" data-mosaic-tile>
+            <a class="tile-pic" href="/assets/img/{{ slide.image }}-{{ big }}.webp" data-pswp-width="{{ big }}" data-pswp-height="{{ (entry.height * big / entry.widths[0]) | round }}" data-pswp-srcset="{% for w in entry.widths %}/assets/img/{{ slide.image }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}">{{ picture(slide.image, slide.alt, tile.sizes, { class: "tile-img", eager: first and tile.index < 3 }) }}<span class="tile-open" aria-hidden="true">{% icon "maximize-2" %}</span></a>
+            <p class="tile-caption"><span>{{ slide.caption }}</span></p>
+          </li>
+          {%- endfor %}
+          </ul>
+          {%- endfor %}
+        </div>
         {%- endfor %}
       </div>
-      {%- if n > 12 %}
-      <p class="mosaic-more" data-mosaic-more hidden><button type="button" class="btn btn-line"><span>Show more photographs</span> <small data-mosaic-left></small></button></p>
-      {%- endif %}
     </div>
   </section>
 
-  <!-- 2. Field programmes: the map, then the accounts, each a click away -->
+  <!-- 2. Field programmes: the map, and what was screened in the state chosen on it -->
   <section id="field" class="band sheet" data-paper="cream" aria-labelledby="field-h">
     <div class="wrap">
       <div class="head head-split">
@@ -105,9 +96,10 @@ closing:
           <p class="fieldmap-hint"><span>Choose a state, on the map or below.</span></p>
           <ul class="fieldmap-states">
             {%- for st in fieldmap.picks %}
-            <li><button type="button" class="fm-chip{% if st.account %} is-account{% endif %}" data-fm-pick="{{ st.id }}" aria-controls="fm-panel-{{ st.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{% if st.account %}{{ st.name }}{% else %}{{ st.name }} <small>{{ st.sites }}</small>{% endif %}</button></li>
+            <li><button type="button" class="fm-chip{% if st.account %} is-account{% endif %}" data-fm-pick="{{ st.id }}" aria-controls="fm-panel-{{ st.id }}" aria-pressed="{{ 'true' if st.id == fieldmap.start else 'false' }}">{% if st.account %}{{ st.name }}{% else %}{{ st.name }} <small>{{ st.sites }}</small>{% endif %}</button></li>
             {%- endfor %}
           </ul>
+          <div class="fm-sheet" data-paper="white">
           {%- for st in fieldmap.picks %}
           <article class="fm-panel{% if st.account %} is-account{% endif %}" id="fm-panel-{{ st.id }}" data-fm-panel="{{ st.id }}" aria-labelledby="fm-h-{{ st.id }}">
             <header class="fm-panel-head">
@@ -131,21 +123,27 @@ closing:
             {%- endif %}
           </article>
           {%- endfor %}
+          </div>
         </div>
       </div>
       <p class="sites-thanks">We thank the participating individuals, clinicians and frontline health workers at every site.</p>
+    </div>
+  </section>
 
-      <h3 class="h3 accounts-h" id="accounts">Three accounts from the field</h3>
-      <ul class="field-stories">
+  <!-- 3. Three accounts from the field, side by side on one sheet: how each begins, and the rest a click away -->
+  <section id="accounts" class="band sheet" data-paper="sky" aria-labelledby="accounts-h">
+    <div class="wrap">
+      <h2 id="accounts-h" class="h2">Three accounts <span class="h-mark">from the field.</span></h2>
+      <ul class="field-stories" data-paper="white">
         {%- for story in fieldStories %}
+        {%- set told = story.first.split(". ") %}
         <li class="field-story" id="{{ story.id }}">
-          <h4>{{ story.title }}</h4>
-          <div class="field-story-head">
-            <span class="field-story-tags"><span>{{ story.state }}</span><span>{{ story.condition }}</span></span>
-          </div>
+          <div class="field-story-tags"><span>{{ story.state }}</span><span>{{ story.condition }}</span></div>
+          <h3>{{ story.title }}</h3>
+          <p class="field-begins">{{ told[0] }}.</p>
           <details class="field-more opens">
           <summary><span>Read the account</span></summary>
-          <p>{{ story.first }}</p>
+          <p>{{ told.slice(1).join(". ") }}</p>
           <div class="field-led">
             <p class="field-led-h">What it led to</p>
             <ul class="field-impact points">
