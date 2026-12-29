@@ -7,17 +7,17 @@ We currently work with hospitals, diagnostic laboratories, public health program
 ## Pages
 
 - [Home](https://lighteninglives.in/): Genetic testing for inherited conditions, from a dried blood spot. Currently for hospitals, diagnostic labs, public health programmes and NGOs in India.
-- [About Us](https://lighteninglives.in/about/): Lightening Lives LLP develops REASSURED genetic tests. Founded by Dr. Giriraj Ratan Chandak, formerly Chief Scientist at CSIR-CCMB, and Nidhi Chandak.
+- [About us](https://lighteninglives.in/about/): Lightening Lives LLP develops REASSURED genetic tests. Founded by Dr. Giriraj Ratan Chandak, formerly Chief Scientist at CSIR-CCMB, and Nidhi Chandak.
 - [Contact](https://lighteninglives.in/contact/): Talk to our scientific team about genetic testing for your hospital, diagnostic lab, public health programme or NGO. Hyderabad, India.
-- [Our Work](https://lighteninglives.in/our-work/): Genetic screening in nine states and Delhi, accounts from the field, patents granted in India and Japan, and where we have presented our work.
-- [Partner With Us](https://lighteninglives.in/partner-with-us/): Three ways to partner with us for genetic screening in India: hospitals and diagnostic labs, public health programmes, and CSR foundations and NGOs.
+- [Our work](https://lighteninglives.in/our-work/): Our work in photographs: screening camps, sample collection, conferences and awards, with the nine states and Delhi where we have screened.
+- [Partner with us](https://lighteninglives.in/partner-with-us/): Three ways to partner with us for genetic screening in India: hospitals and diagnostic labs, public health programmes, and CSR foundations and NGOs.
 - [Partners](https://lighteninglives.in/partners/): CSIR-CCMB, Tata Trusts, Tata Steel Foundation and patient groups across India: the institutions, foundations and NGOs Lightening Lives works with.
 - [Privacy](https://lighteninglives.in/privacy/): What the Lightening Lives website collects, why, and how to reach us about it.
-- [Solutions](https://lighteninglives.in/solutions/): LitLife™ tests from a dried blood spot for sickle cell, beta and alpha thalassaemia and SMA, for hospitals, labs and public health. New tests on request.
+- [Solutions](https://lighteninglives.in/solutions/): LitLife™ tests from a dried blood spot for sickle cell, thalassaemia, HbE, HbD, SMA and DMD, for hospitals, labs and public health. New tests on request.
 - [Sickle cell anaemia](https://lighteninglives.in/solutions/sickle-cell-anaemia/): LitLife™-SCA screens and confirms sickle cell anaemia in one test from a dried blood spot, newborns included. For hospitals and screening programmes.
 - [Spinal muscular atrophy](https://lighteninglives.in/solutions/spinal-muscular-atrophy/): LitLife™-SMA detects the SMN1 deletion behind most spinal muscular atrophy, from a dried blood spot, no DNA extraction. For newborn screening programmes.
 - [Thalassaemia](https://lighteninglives.in/solutions/thalassaemia/): LitLife™-BThal and AlphaThal find thalassaemia carriers routine screening misses, from a dried blood spot. For hospitals, labs and screening programmes.
-- [Technology](https://lighteninglives.in/technology/): How LitLife™ tests screen and confirm from a dried blood spot with no DNA extraction: the patented method, what a laboratory needs, and the approvals.
+- [Technology](https://lighteninglives.in/technology/): How LitLife™ reads disease-causing mutations from a dried blood spot, with no DNA extraction: the method, what a laboratory needs, and the approvals.
 - [Terms](https://lighteninglives.in/terms/): The terms on which Lightening Lives LLP publishes this website.
 
 ## Ways to partner
