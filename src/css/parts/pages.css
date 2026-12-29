@@ -141,6 +141,7 @@
    its words: the picture's square is larger than what is drawn in it, so it reaches past their row, above and below. On a phone it
    is small, over the title, so that the title and the first words are seen at once. */
 .open.has-scene .open-cut { translate: none; }
+.open.has-scene .open-lead { text-wrap: balance; } /* no last line of two short words */
 @media (max-width: 61.99rem) { .open.has-scene .open-cut { width: min(60vw, 17rem); margin-block: -0.75rem -0.5rem; } }
 @media (min-width: 48rem) and (max-width: 61.99rem) { .open.has-scene .open-cut { width: 20rem; } }
 @media (min-width: 40rem) and (max-width: 61.99rem) and (max-height: 32rem) { .open.has-scene .open-cut { width: min(34vw, 80svh); margin: -1.5rem -0.5rem; } }
