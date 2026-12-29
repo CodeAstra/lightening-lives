@@ -1,31 +1,67 @@
-/* ---- The opening: a sheet of apricot paper, a round cell pressed into it here and there, and one sickled cell cut from
-   blue paper that folds up off it (29 December 2026). The sheet is a picture (scripts/paper), torn along its foot over the
-   cream one below; --u is one unit of its drawing, and everything on it is placed in those. The words stand in the
-   part of the sheet that is empty. ------------------------------------------------------------------------------ */
-.hero-home { position: relative; isolation: isolate; overflow: clip; container-type: size; height: max(100svh, 29rem, 100vw / 2.1); }
-.hero-home > *, .hero-home::before { --u: max(100cqw / 18.9, 100cqh / 9); position: absolute; }
-/* The cream sheet below, which the picture fades into past its torn edge. */
-.hero-home::before { content: ""; z-index: -2; inset: auto 0 0; height: calc(0.4 * var(--u)); background: var(--peach); }
-.hero-paper { z-index: -1; right: 0; bottom: 0; display: block; width: calc(18.9 * var(--u)); height: calc(9 * var(--u)); mask: linear-gradient(#000 0 0) top / 100% calc(100% - 0.3 * var(--u)) no-repeat, linear-gradient(#000, transparent) bottom / 100% calc(0.3 * var(--u) + 1px) no-repeat; }
-.hero-paper img { display: block; width: 100%; height: 100%; max-width: none; }
-/* The piece's square is 7 of its own units across; --x and --y are its middle, from the sheet's right and foot. */
-.hero-cut { --x: 3.08; --y: 4.8; --s: 1; width: calc(7 * var(--s) * var(--u)); right: calc(var(--x) * var(--u)); bottom: calc(var(--y) * var(--u)); translate: 50% 50%; }
-.cell-tag { right: calc(3.55 * var(--u)); bottom: calc(1.72 * var(--u)); translate: 50% 50%; display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; font-weight: 600; line-height: 1.2; white-space: nowrap; text-decoration: none; }
+/* ---- The opening: seven slides, each a sheet of paper slid in over the last (29 December 2026; hero.js). The first lies on a
+   picture of its sheet, round cells pressed into it (scripts/paper); the others are plain sheets in their own colours. --u is
+   one unit of that picture's drawing, and everything on a sheet is placed in those. The words stand on the left, a 3D object on
+   the right (hero-objects.js, over its finished picture), and the rail that names the slides along the foot. ------------- */
+#top { --hero-h: max(100svh, 29rem, 100vw / 2.1); --lap: max(0.8 * max(100vw / 18.9, var(--hero-h) / 9), 5.25rem); --foot: calc(var(--lap) + 5rem); }
+.hero-home { position: relative; isolation: isolate; overflow: clip; container-type: size; height: var(--hero-h); }
+.slides { --u: max(100cqw / 18.9, 100cqh / 9); position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+.slide { position: relative; isolation: isolate; flex: 0 0 100%; height: 100%; scroll-snap-align: start; }
+.slide > * { position: absolute; }
+/* With script the sheets lie one on another, and the next is moved in over the last. */
+.is-on .slides { display: block; overflow: visible; touch-action: pan-y; }
+.is-on .slide { position: absolute; inset: 0; }
+.slide-edge { display: none; }
+.is-on .slide-edge { display: block; left: 0; top: 0; width: 100cqh; height: 2rem; transform-origin: 0 0; rotate: 90deg; pointer-events: none; }
+.is-on .slide-edge-right { left: 100%; top: 100%; rotate: -90deg; }
+.slide-edge::before { content: ""; position: absolute; inset: 0; background: var(--ground) url("/assets/paper/grain.webp") 0 0 / 16rem; background-blend-mode: hard-light; mask: url("/assets/paper/edge-shape.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
+.slide-edge::after { content: ""; position: absolute; inset: 0; background: url("/assets/paper/edge-light.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
+.hero-paper { z-index: -1; right: 0; bottom: 0; display: block; width: calc(18.9 * var(--u)); height: calc(9 * var(--u)); }
+.hero-paper img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* An object's square is 7 of its own units across; --x and --y are its middle, from the sheet's right and foot. */
+.slide-piece { --x: 3.35; --y: 5.05; --s: 1.02; width: calc(7 * var(--s) * var(--u)); aspect-ratio: 1; right: calc(var(--x) * var(--u)); bottom: calc(var(--y) * var(--u)); translate: 50% 50%; pointer-events: none; }
+.slide-piece :is(img, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
+.slide-piece.is-live img { display: none; }
+.slide-piece:not(.is-live) canvas { display: none; }
+.slide-piece-open { --x: 3.7; --y: 4.95; --s: 1.2; }
+.cell-tag { right: max(calc(1.6 * var(--u) - 9.2rem), min(var(--edge), 5rem)); bottom: calc(var(--foot) + 0.02 * var(--u)); display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; font-weight: 600; line-height: 1.2; white-space: nowrap; text-decoration: none; }
 .cell-tag:hover { text-decoration: underline 0.07em; text-underline-offset: 0.28em; }
 .cell-tag svg.icon { flex: none; width: 1.1rem; height: 1.1rem; color: var(--point); }
-.hero-words { left: var(--edge); top: 0; bottom: calc(0.6 * var(--u)); display: grid; align-content: center; gap: clamp(1.5rem, 3.4vh, 2.5rem); }
+.hero-words { left: var(--edge); top: var(--head-h); bottom: var(--foot); display: grid; align-content: center; justify-items: start; gap: clamp(1.5rem, 3.4vh, 2.5rem); }
 .hero-h { font-size: min((100cqw - 2 * var(--edge)) * 0.55 / 12.15, 9cqh, 4.75rem); line-height: 1; letter-spacing: -0.035em; font-weight: 700; }
 .h-line { display: block; white-space: nowrap; text-wrap: balance; }
+h2.hero-h .h-mark { max-width: 11em; white-space: normal; }
+.slide .rise { animation-delay: calc(0.09s * var(--i, 0) + 0.32s); }
+
+/* On a squarer window the title reaches further towards the object. */
+@media (orientation: landscape) and (max-aspect-ratio: 31/20) { .slide-piece-open { --x: 3.15; --s: 1.08; } }
+
+/* A phone on its side has no room under the cell for its label. */
+@media (orientation: landscape) and (max-height: 34rem) { .cell-tag { display: none; } }
+
+/* The rail: every slide by name, and a line that fills while its slide stays. */
+.rail { position: absolute; z-index: 100; left: var(--edge); right: var(--edge); bottom: calc(var(--lap) + 1rem); display: flex; gap: clamp(0.9rem, 1.6vw, 2rem); }
+.rail button { flex: 1 1 auto; min-height: 3rem; display: grid; align-content: start; gap: 0.7rem; font-weight: 600; font-size: 1rem; line-height: 1.15; text-align: left; color: var(--soft); cursor: pointer; transition: color 0.25s; }
+.rail button:is(:hover, :focus-visible, [aria-current]) { color: var(--ink); }
+.rail-line { display: block; height: 0.16rem; border-radius: 1rem; background: var(--hair); overflow: clip; }
+.rail-fill { display: block; height: 100%; background: var(--act); scale: 0 1; transform-origin: 0 50%; }
+.rail [aria-current] .rail-fill { scale: 1 1; }
+@media (min-width: 62rem) and (max-width: 78rem) { #top { --foot: calc(var(--lap) + 5.75rem); } .rail { bottom: calc(var(--lap) + 1.15rem); } .rail button { gap: 0.55rem; min-height: 3.6rem; } }
+@media (max-width: 61.99rem) {
+  .rail { gap: 0.5rem; } .rail button { flex: 1 1 0; min-height: 2.75rem; align-content: center; }
+  .rail-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #top { --foot: calc(var(--lap) + 3.75rem); } .rail { bottom: calc(var(--lap) + 0.5rem); }
+}
 @media (orientation: portrait) {
-  .hero-home { height: calc(100vw * 13.4 / 6.5); } .hero-home > *, .hero-home::before { --u: calc(100cqw / 6.5); } .hero-paper { width: 100%; height: 100%; }
-  .hero-cut { --x: 2.96; --y: 9.62; --s: 0.807; } .cell-tag { right: 50%; bottom: calc(7.1 * var(--u)); }
-  .hero-words { top: calc(6.75 * var(--u)); right: var(--edge); bottom: calc(1.05 * var(--u)); gap: 1.4rem; }
+  #top { --hero-h: calc(100vw * 13.4 / 6.5 + 3rem); --lap: calc(0.95 * 100vw / 6.5 + 0.5rem); } .slides { --u: calc(100cqw / 6.5); } .hero-paper { inset: 0; width: 100%; height: 100%; }
+  .slide-piece { --s: 0.92; right: 50%; top: calc(var(--head-h) - 0.5 * var(--u)); bottom: auto; translate: 54% 0; } .slide-piece-open { --s: 0.9286; translate: 50% 0; top: calc(0.45 * var(--u)); }
+  .cell-tag { right: 50%; top: calc(6 * var(--u)); bottom: auto; translate: 50% 0; }
+  .hero-words { top: calc(6.95 * var(--u)); right: var(--edge); gap: 1.4rem; align-content: start; }
   .hero-h { font-size: clamp(1.9rem, 9.2vw, 3.4rem); } .h-line { white-space: normal; }
 }
 @media (orientation: portrait) and (min-width: 40rem) {
-  .hero-home { height: calc(100vw * 12 / 9.6); } .hero-home > *, .hero-home::before { --u: calc(100cqw / 9.6); }
-  .hero-cut { --x: 3.96; --y: 7.74; --s: 1.03; } .cell-tag { bottom: calc(4.35 * var(--u)); }
-  .hero-words { top: calc(8.05 * var(--u)); bottom: calc(0.8 * var(--u)); }
+  #top { --hero-h: calc(100vw * 13.35 / 9.6); --lap: calc(0.95 * 100vw / 9.6); } .slides { --u: calc(100cqw / 9.6); }
+  .slide-piece { --s: 1.12; } .slide-piece-open { --s: 1.3714; top: 0; } .cell-tag { top: calc(7.75 * var(--u)); }
+  .hero-words { top: calc(8.4 * var(--u)); }
   .hero-h { font-size: min((100cqw - 2 * var(--edge)) / 12.3, 4rem); } .h-line { white-space: nowrap; }
 }
 
@@ -37,18 +73,12 @@
 .news-body { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; }
 .news-cta { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; }
 
-/* ---- Six reasons, said large, in columns as uneven as the reasons --------------------------------------------- */
-.spots-band { position: relative; padding-block: clamp(2.5rem, 4vw, 4.5rem) clamp(3.5rem, 6vw, 6.5rem); }
-.spots-band .creds { gap: 0.6rem 2.5rem; margin-bottom: clamp(2.25rem, 4vw, 4rem); }
-.spots { display: grid; gap: 0 var(--gap); }
-.spots li { padding: 1.3rem 0 1.9rem; background: var(--score); }
-.spots strong { display: block; font-size: clamp(1.3rem, 1.1rem + 0.5vw, 1.7rem); line-height: 0.98; letter-spacing: -0.032em; text-wrap: balance; }
-.spots p > span { display: block; margin-top: 0.7rem; font-size: var(--fs-body); line-height: 1.4; color: var(--soft); }
-@media (min-width: 40rem) { .spots { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 62rem) {
-  .spots { grid-template-columns: repeat(12, 1fr); row-gap: clamp(1.5rem, 3vw, 3.5rem); }
-  .spots li { grid-column: span 4; } .spots li:is(:nth-child(1), :nth-child(6)) { grid-column: span 5; } .spots li:is(:nth-child(2), :nth-child(5)) { grid-column: span 3; }
-}
+/* ---- The credentials: a strip of the cream sheet, torn along its head and lying over the opening's foot ---------------- */
+.proof-band { position: relative; z-index: 1; display: grid; align-content: center; min-height: var(--lap); margin-top: calc(-1 * var(--lap)); padding-block: 1.1rem 0.9rem; }
+.proof-edge { position: absolute; inset: auto 0 calc(100% - 0.03rem); height: 2rem; pointer-events: none; filter: drop-shadow(0 -0.18rem 0.4rem rgb(120 62 24 / 0.3)); }
+.proof-edge::before { content: ""; position: absolute; inset: 0; scale: 1 -1; background: var(--ground) url("/assets/paper/grain.webp") 0 0 / 16rem; background-blend-mode: hard-light; mask: url("/assets/paper/edge-shape.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
+.proof-band .creds { gap: 0.6rem 2.5rem; }
+@media (min-width: 62rem) { .proof-band .creds { justify-content: space-between; } }
 
 /* ---- Recent events: whole photographs, the first run off the page's edge ---------------------------------------- */
 .events-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; }

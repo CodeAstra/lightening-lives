@@ -2,7 +2,8 @@
 // moves by itself is the piece cut from blue paper, which folds up once as its page opens (fold.js). What is here:
 //   the gel       its bands run once, the first time it is seen
 //   a landing     what a link within the page points at is ringed once it is reached
-// Nothing is pinned, and nothing follows the scroll (the user, 29 December 2026: "too dizzy and moving").
+// Nothing is pinned, and nothing follows the scroll (the user, 29 December 2026: "too dizzy and moving"). The home page's
+// slides are hero.js.
 // Nothing a page says is ever hidden waiting for a script, and a reader who has asked for less motion gets the
 // finished page.
 

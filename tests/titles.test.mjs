@@ -47,14 +47,14 @@ test('every heading, menu item and button on every page is in title case', () =>
 
 test('the names of conditions and the titles of cards are in title case too', () => {
   const home = load('/');
-  assert.equal(text(home('.spots strong').first()), 'Low Cost per Test');
+  assert.equal(text(home('.rail-name').eq(1)), 'Low Cost per Test');
   assert.equal(text(home('a:has(> .family-code) > span').first()), 'Sickle Cell Anaemia');
   assert.equal(text(load('/solutions/')('.kit-condition').first()), 'Sickle Cell Anaemia');
   assert.equal(text(load('/about/')('#founders-h')), 'The Founders');
 });
 
 test('sentences stay sentences: paragraphs and questions are left as written', () => {
-  assert.equal(text(load('/')('.spots p > span').first()), 'One test does the work of two.');
+  assert.equal(text(load('/')('.next-tile > span').last()), 'Your condition next. We develop and validate a test when a programme needs one.');
   const $ = load('/solutions/');
   const questions = $('summary').toArray().map((el) => text($(el))).filter((q) => q.endsWith('?'));
   assert.ok(questions.includes('Are the kits approved?'), questions.join(' | '));

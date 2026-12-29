@@ -1,6 +1,6 @@
 // The home page (content/website-content.md 5.1, cut to nine sections by the marketing review of 25
-// October 2026, built with the fi.co patterns the user liked), six since 28 December 2026: the opening, a
-// sickled cell cut from blue paper (29 December), with the six reasons to choose LitLife™ under it; REASSURED; Transform lives; one
+// October 2026, built with the fi.co patterns the user liked), six since 28 December 2026: the opening, seven
+// slides (29 December): the title, then the six reasons to choose LitLife™; REASSURED; Transform lives; one
 // platform; the need and our work; three ways to partner. (The partners' logos went to Partners, the gel
 // and the comparison to Sickle cell anaemia, whose own tests read them.)
 import { test } from 'node:test';
@@ -26,7 +26,7 @@ test('six sections, in order, each labelled by its own heading', () => {
   assert.deepEqual($('main > *').map((i, s) => $(s).attr('id')).get(),
     ['top', 'events', 'reassured', 'tests', 'map', 'contact']);
   assert.equal($('#top > section.hero-home[aria-labelledby=hero-h]').length, 1, 'the opening is a section named by the title');
-  assert.deepEqual(texts('main h2'), [
+  assert.deepEqual(texts('main > section h2, main > div:not(#top) h2'), [
     'On the National Stage. Recent Events.',
     'The Standard We Design To, Letter by Letter',
     'One Platform. Built for Any Inherited Condition.', 'Where the Need Is, and Where We Work',
@@ -36,47 +36,75 @@ test('six sections, in order, each labelled by its own heading', () => {
 
 test('headings in two weights: the key phrase light beside the bold, in the same colour, and no eyebrow labels', () => {
   assert.equal(text('h1 .h-mark'), 'Built in India for the World.'); // title case, a sentence to a line (the user, 28 December 2026)
-  assert.deepEqual(texts('main h2 .h-mark'), ['On the National Stage.', 'Letter by Letter', 'Built for Any Inherited Condition.', 'and Where We Work', 'Tell Us What You Need to Test For.']);
+  assert.deepEqual(texts('main > section h2 .h-mark'), ['On the National Stage.', 'Letter by Letter', 'Built for Any Inherited Condition.', 'and Where We Work', 'Tell Us What You Need to Test For.']);
   const mark = [...styles().matchAll(/(?:^|[\s}])\.h-mark \{([^}]*)\}/g)].map((m) => m[1]).join(';');
   assert.match(mark, /font-weight: 300/);
   assert.doesNotMatch(mark, /color/);
 });
 
-// The opening since 29 December 2026: one sheet of paper with one sickled cell cut from blue, few words beside it, and the
-// photographs whole in their own band below.
-test('the opening: the title and two buttons beside one cell in focus; no photograph, no film', () => {
-  assert.equal($('[data-film], .film-screen, [data-places], .hero-key, #top [data-slides], #top figure').length, 0);
+// The opening since later on 29 December 2026. The user: "For home hero..i want slide which says 'Low Cost per Test' etc
+// with some 3d elements or images like mylabglobal". Seven slides: the title, then the six reasons.
+const NAMES = ['Low Cost per Test', 'Same-Day Results', 'Easy to Scale and Adapt', 'Simple Blood Collection', 'No DNA Extraction', 'No Big Infrastructure'];
+test('the opening: the title and two buttons on the first of seven slides; no photograph, no film', () => {
+  assert.equal($('[data-film], .film-screen, [data-places], .hero-key, #top figure').length, 0);
   assert.equal($('#top img, #top picture, #top video').filter((i, el) => !/^\/assets\/paper\//.test($(el).attr('src') ?? $(el).find('img').attr('src') ?? '')).length, 0);
+  assert.equal($('#top .slides > .slide').length, 7);
   assert.equal(text('#top h1'), 'Precision Genetic Diagnostics. Built in India for the World.');
   assert.deepEqual(texts('#top h1 .h-line'), ['Precision Genetic Diagnostics.', 'Built in India for the World.']); // a sentence to a line
   assert.equal($('#top .hero-lead').length, 0, 'no description under the heading (the user, 28 December 2026)');
-  assert.deepEqual(texts('#top .hero-proof .cred-text'), ['ICMR Approved', 'Patents Granted in India and Japan', '15 Sites Across 9 States and Delhi']);
-});
-
-// The user, 29 December 2026, of mylabglobal.com's opening: "It does not look cluttered. Can we achieve a similar effect".
-// One field, one cell in focus, the title and two buttons; the credentials come under it, with the reasons.
-test('the opening is one picture, the title and two buttons, and nothing waits for a script', () => {
-  const hero = $('#top > section.hero-home');
-  const described = hero.find('img').filter((i, el) => $(el).attr('alt') !== '');
-  assert.equal(described.length, 1, 'one picture is described; the sheet it lies on is its background');
-  assert.match(described.attr('alt'), /sickled red blood cell/);
-  assert.equal(hero.find('picture.hero-paper source[media]').length, 2, 'the sheet is drawn for a wide window, a tall one and a phone');
-  hero.find('img').each((i, el) => { assert.ok($(el).attr('width') && $(el).attr('height'), 'room is kept for it'); assert.ok(existsSync(`dist${$(el).attr('src')}`), $(el).attr('src')); });
-  assert.equal(hero.find('canvas').length, 0, 'the moving piece is added by the script, over a finished picture');
+  const first = $('#top .slide').first();
+  assert.equal(first.find('h1').length, 1);
+  assert.equal(first.find('picture.hero-paper source[media]').length, 2, 'its sheet is drawn for a wide window, a tall one and a phone');
   // The label says what is true of the disease, not that the test looks at cells (it reads DNA).
-  assert.deepEqual(links('#top .hero-home a'), [['One changed letter of DNA does this', '/solutions/sickle-cell-anaemia/'], ['Partner with Us', '/partner-with-us/'], ['How the Test Works', '/technology/']]);
-  assert.equal(hero.find('.hero-proof').length, 0);
-  assert.equal($('#top .spots-band .hero-proof').length, 1, 'the credentials stand straight under the opening');
-  assert.doesNotMatch(readFileSync('dist/index.html', 'utf8'), /cloth|data-dye/);
+  assert.deepEqual(first.find('a').map((i, a) => [[text(a), $(a).attr('href')]]).get(), [['One changed letter of DNA does this', '/solutions/sickle-cell-anaemia/'], ['Partner with Us', '/partner-with-us/'], ['How the Test Works', '/technology/']]);
+  assert.deepEqual(texts('#top .proof-band .hero-proof .cred-text'), ['ICMR Approved', 'Patents Granted in India and Japan', '15 Sites Across 9 States and Delhi'], 'the credentials stand straight under the slides');
 });
 
 // The user, 28 December 2026: "We should highlight our USP in the hero section". Six reasons, each a name
 // and one short line, in the order the user gave them. No figure is claimed for the cost or the time.
-test('the six reasons to choose LitLife, straight under the opening: a name and a line each, said large and without icons', () => {
-  assert.equal($('#top .spots-band ul.spots > li').length, 6);
-  assert.deepEqual(texts('#top .spots strong'), ['Low Cost per Test', 'Same-Day Results', 'Easy to Scale and Adapt', 'Simple Blood Collection', 'No DNA Extraction', 'No Big Infrastructure']);
-  assert.deepEqual(texts('#top .spots p > span'), ['One test does the work of two.', 'Read and reported the day it is run.', 'One platform, many conditions.', 'A finger or heel prick on a card.', 'The spot goes straight into PCR.', 'Runs on standard PCR equipment.']);
-  assert.equal($('#top .spots svg').length, 0);
+test('then the six reasons to choose LitLife, a slide each: the name, its line, one link and one object', () => {
+  const rest = $('#top .slide').slice(1);
+  assert.deepEqual(rest.find('h2 .h-line:first-child').map((i, el) => text(el)).get(), NAMES.map((n) => `${n}.`));
+  assert.deepEqual(rest.find('h2 .h-mark').map((i, el) => text(el)).get(), ['One Test Does the Work of Two.', 'Read and Reported the Day It Is Run.', 'One Platform, Many Conditions.', 'A Finger or Heel Prick on a Card.', 'The Spot Goes Straight into PCR.', 'Runs on Standard PCR Equipment.']);
+  rest.each((i, slide) => {
+    assert.equal($(slide).find('a').length, 1); assert.equal($(slide).find('[data-object]').length, 1);
+    const [path, id] = $(slide).find('a').attr('href').split('#');
+    const page = load(path); assert.ok(!id || page(`#${id}`).length === 1, `${path}#${id}`);
+  });
+  assert.equal($('.spots').length, 0, 'said once: the list they were has gone');
+});
+
+test('each slide lies on its own paper, no two alike side by side, and its object throws that paper\'s shadow', () => {
+  const source = readFileSync('src/js/site/hero-objects.js', 'utf8');
+  const sheets = Function(`return ${source.match(/export const SHEETS = (\{[^}]*\})/)[1]}`)();
+  const slides = $('#top .slide').map((i, s) => [[$(s).find('[data-object]').attr('data-object'), $(s).attr('data-paper')]]).get();
+  assert.deepEqual(Object.fromEntries(slides), sheets);
+  slides.forEach(([name, paper], i) => { if (i) assert.notEqual(paper, slides[i - 1][1], name); });
+  for (const name of Object.keys(sheets)) assert.match(source, new RegExp(`\\n  ${name}\\(\\{`), `${name} is drawn`);
+});
+
+test('the slides are whole without script, and each object has its finished picture', () => {
+  assert.equal($('#top .slide[hidden]').length, 0, 'none is hidden by the page itself: without script they are a row to scroll');
+  assert.ok($('#top .rail').is('[hidden]'), 'the rail is only there when it works');
+  assert.match(styles(), /\.slides \{[^}]*overflow-x: auto; scroll-snap-type: x mandatory/);
+  assert.equal($('#top canvas').length, 0);
+  $('#top img').each((i, el) => { assert.ok($(el).attr('width') && $(el).attr('height'), 'room is kept for it'); for (const src of [$(el).attr('src'), ...($(el).attr('srcset') ?? '').split(', ').filter(Boolean).map((s) => s.split(' ')[0])]) assert.ok(existsSync(`dist${src}`), src); });
+  const described = $('#top img').filter((i, el) => $(el).attr('alt') !== '');
+  assert.equal(described.length, 1, 'the reasons\' objects say nothing their titles do not');
+  assert.match(described.attr('alt'), /DNA .* sickled red blood cell/);
+  assert.equal($('#top .slide').slice(1).find('img:not([loading=lazy])').length, 0, 'only the first slide\'s picture is fetched at once');
+});
+
+test('the rail names every slide; choosing one stops the slides, and there is no pause button (the user, 29 December 2026)', () => {
+  assert.deepEqual(texts('#top .rail button .rail-name'), ['Built in India', ...NAMES]);
+  assert.equal($('#top .rail button[aria-current=true]').length, 1);
+  const code = readFileSync('src/js/site/hero.js', 'utf8');
+  assert.match(code, /const choose = [^\n]*auto = false;/);
+  assert.match(code, /let auto = moving;/, 'they change by themselves only where motion is welcome');
+  assert.match(code, /prefers-reduced-motion: reduce/);
+  assert.match(code, /visibilitychange/); assert.match(code, /'focus'/); assert.match(code, /'pointer'/);
+  assert.doesNotMatch(code, /setInterval|addEventListener\('scroll'|scrollY/);
+  for (const page of ['dist/index.html', 'src/js/site/fold.js', 'src/js/site/hero.js', 'dist/assets/css/site.css']) assert.doesNotMatch(readFileSync(page, 'utf8'), /motion-toggle|Pause the motion/, page);
 });
 
 test('no data source is cited on the page (the user, 28 December 2026)', () => {
@@ -102,17 +130,16 @@ test('recent events: three photographs, each whole, labelled underneath; only th
     assert.doesNotMatch($(el).attr('style') ?? '', /object-position/, 'never cropped, so nothing to place');
   });
   assert.deepEqual(links('#events a.link'), [['All Our Work', '/our-work/']]);
-  // The slider and its script went with the opening they were made for.
-  assert.equal($('[data-slides]').length, 0);
+  // The photographs' own slider and its script went with the opening they were made for.
   assert.doesNotMatch(readFileSync('dist/index.html', 'utf8'), /slides-js/);
   assert.ok(!existsSync('src/js/site/slides.js'));
 });
 
 test('the opening keeps its buttons and its proof, the sites counted from the data', async () => {
   // To the page for partners, as the header's (the user, 5 November 2026).
-  assert.deepEqual(links('#top .hero-actions a'), [['Partner with Us', '/partner-with-us/'], ['How the Test Works', '/technology/']]);
+  assert.deepEqual(links('#top .slide:first-child .hero-actions a'), [['Partner with Us', '/partner-with-us/'], ['How the Test Works', '/technology/']]);
   assert.equal($('#top .hero-actions a').first().attr('data-enquire'), undefined, 'a plain link, not the form');
-  assert.ok($('#top .hero-actions a').first().is('.btn-solid') && $('#top .hero-actions a').last().is('.btn-line'));
+  assert.ok($('#top .hero-actions a').first().is('.btn-solid') && $('#top .hero-actions a').slice(1).toArray().every((a) => $(a).is('.btn-line')));
   // The proof as credentials (25 October 2026, evening): each a badge led by a mark of its kind, and a
   // link to where it can be checked.
   assert.equal($('#top .hero-proof .cred-icmr .cred-seal svg.icon').length, 1, 'ICMR: a seal');

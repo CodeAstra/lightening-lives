@@ -23,6 +23,10 @@ test('bundle budgets', () => {
   assert.ok(gz('dist/assets/js/site-scene.js') <= 260 * 1024, `site-scene.js ${Math.round(gz('dist/assets/js/site-scene.js') / 1024)} KB`);
   // The kits in 3D on Solutions: three.js again, without the film.
   assert.ok(gz('dist/assets/js/site-kits.js') <= 160 * 1024, `site-kits.js ${Math.round(gz('dist/assets/js/site-kits.js') / 1024)} KB`);
+  // The objects on the home page's slides: three.js once more, fetched after the page has loaded.
+  const hero = readFileSync('dist/assets/js/site-hero.js', 'utf8');
+  const heroSum = gz('dist/assets/js/site-hero.js') + [...hero.matchAll(/from\s*"\.\/(chunk-[\w-]+\.js)"/g)].reduce((sum, m) => sum + gz(`dist/assets/js/${m[1]}`), 0);
+  assert.ok(heroSum <= 175 * 1024, `site-hero.js with its chunks ${Math.round(heroSum / 1024)} KB`);
   // The gel is flat (26 October 2026): no bundle of its own.
   assert.ok(!existsSync('dist/assets/js/site-gel.js'), 'no site-gel.js');
   // GSAP is the page's, not the film's: in site.js or in a chunk site.js imports.

@@ -12,6 +12,7 @@ import { initEnquire } from './enquire.js';
 import { initNotFound, initLostGel } from './not-found.js';
 import { initTabs } from './tabs.js';
 import { initFold } from './fold.js';
+import { initHero } from './hero.js';
 
 // This file is loaded as a module, where document.currentScript is null: the film's bundle is found
 // beside this one through import.meta.url.
@@ -760,6 +761,7 @@ ready(() => {
   initMenu();
   initNews();
   initFold();
+  initHero();
   initPins();
   initFieldMap();
   initTabs(document.querySelector('[data-tabs]'));

@@ -133,7 +133,7 @@ Recorded on 29 December 2026 from the finished source and build. The client aske
 
 Every test this company makes begins with a piece of paper: blood dried on a card. So the site is made of paper. Each page is a stack of soft, warm sheets lit by one low sun from the upper left. Each sheet is torn along its foot and lies over the next, and drops a soft shadow on it. What is quiet is pressed or scored into the sheet. What matters is cut from it.
 
-On a main page one thing is cut from blue paper and folded up off the sheet: a sickled cell, a nerve, a sample card, an envelope. It is the only strong colour in the opening, and it always names the page's subject. It folds up once, as the page opens, and then rests.
+On a main page one thing is cut from blue paper and folded up off the sheet: a sickled cell, a nerve, a sample card, an envelope. It is the only strong colour in the opening, and it always names the page's subject. It folds up once, as the page opens, and then floats a little over its own shadow.
 
 It is warm, calm and tactile. It is not a craft-shop collage: no tape, pins, curled corners, handwriting or tilted cards. Nor is it a medical-blue site, a card grid or a page of glass panels.
 
@@ -145,7 +145,7 @@ It is warm, calm and tactile. It is not a craft-shop collage: no tape, pins, cur
 - One typeface, Anek Latin, 700 against 300 inside a single title.
 - Rows are scored lines; places are pressed circles; sheets end in a torn edge.
 - Labels sit under their headings.
-- One thing moves by itself, once.
+- One piece floats in each main page's opening. The home page's opening is seven slides, each with a solid 3D object. Nothing else moves by itself.
 
 ## Colors
 
@@ -407,13 +407,35 @@ Templates are in `src/site` and `src/site/_includes`; styles in `src/css/parts` 
 
 ### Home
 
-- **Opening** (`.hero-home`, `index.njk`): one screen: an apricot sheet with round cells pressed into it, one sickled cell cut from blue paper, the promise and two buttons. The sheet is one picture in three shapes (`home-wide`, `home-tab`, `home-phone`), and `--u` in `home.css` is one unit of its drawing: the piece, the label and the words are placed in it, so they keep their places on the sheet at every size. `.cell-tag`, words and an arrow without a box, names the cell and links to its page. The credentials come first on the cream sheet under it. Nothing more goes in this screen. `.news` shows a running event from `src/site/_data/announcements.json` between its dates, in Indian time; the list is empty now.
-- **Reasons** (`.spots`): six, a name and one line each, under scored lines in uneven columns.
+- **Opening** (`.hero-home`, `index.njk`): seven slides, then the credentials; see The slides, below. `.news` shows a running event from `src/site/_data/announcements.json` between its dates, in Indian time, over the first slide's title; the list is empty now.
+- **Credentials** (`.proof-band`): a strip of the cream sheet, torn along its head (`.proof-edge`), lying over the slides' foot by `--lap`, so on a wide window it closes the first screen.
 - **Events** (`.events`): three photographs, 16:9 and whole, one large and two stacked, with date and event under each (`.record-label`).
 - **REASSURED** (`reassured.njk`, words in `src/site/_data/reassuredCopy.json`): title and lead, the word in nine even columns as buttons (`.word`), and under it the nine criteria (`.criteria`), three by three, then two by two and one by one as the window narrows. Each has its letter in blue, its icon in a pressed circle and a scored line above. Pointing at a letter or a criterion, or focusing a letter, fills the pair with `--mark`; a press brings the criterion into view if it is not. Nothing in it moves by itself or with the scroll, at the client's request.
 - **Platform** (`.platform`): an apricot and a teal sheet (`.family`), side by side under one torn edge, listing conditions with kit codes; then what is in development and an open tile with an empty pressed place, "Your condition next."
 - **Latest work** (`.work-card`): photograph, title, then its category.
 - **Doors** (`.door`, `doors.njk`, `src/site/_data/doors.json`): three kinds of partner, each with its icon in a pressed circle, leading to its tab on Partner with us. The founder signs below (`.signed`).
+
+### The slides
+
+The client asked for them on 29 December 2026: "i want slide which says 'Low Cost per Test' etc with some 3d elements or images like mylabglobal". `hero.js` changes them, `home.css` places them, `hero-objects.js` draws the objects with three.js.
+
+| Slide | Object | Paper |
+| --- | --- | --- |
+| Precision genetic diagnostics. | A helix with one letter red, and a sickled cell in the same red among round ones: "One changed letter of DNA does this" | apricot, with cells pressed into it |
+| Low cost per test. | Rupee coins; the large one turns over | sky |
+| Same-day results. | A clock whose hands run through a working day | butter |
+| Easy to scale and adapt. | A tile with a dried spot, and other tiles joining it | apricot |
+| Simple blood collection. | A sample card whose four places are filled, a drop at a time | sky |
+| No DNA extraction. | A disc from a dried spot falling into a PCR tube | apricot |
+| No big infrastructure. | A PCR machine; its lid closes and its curves rise | butter |
+
+- **A slide is a sheet of paper.** The next one slides in over the last, torn edge first (`.slide-edge`). No two neighbours share a paper; the order is in `reasons` in `index.njk`, and `SHEETS` in `hero-objects.js` must match it, for a shadow is the colour of its sheet.
+- **Words:** the reason's name at 700 and its line at 300, as the first slide's title, and one line button to the page that shows it. The solid button is on the first slide only.
+- **The rail** (`.rail`) along the foot names every slide, and a line fills while a slide stays. Below 62rem only the lines are seen.
+- **They change by themselves** every 6.5 seconds, and stop for good once the reader chooses one: the rail, an arrow key on it, or a swipe. They wait while a link or the rail is pointed at or focused, and out of sight.
+- **There is no pause button in any opening**, at the client's request of the same day. Do not add one.
+- **Objects** are solid and matte, in the site's blue, the papers and one red, lit from the upper left, each over its own soft shadow. They keep clear of the menu, the words and the rail.
+- **Without the script, or with reduced motion or data saving,** each slide has a finished picture (`slide-<object>-1200.webp`, made by `node scripts/paper-stills.mjs slides`; run it after changing an object). Without any script the slides are a row to scroll sideways.
 
 ### The map
 
@@ -461,11 +483,14 @@ Fillout's script is fetched when the form is first opened. If the form has not c
 
 ## Motion
 
-One piece of paper folds up as its page opens. Everything else answers the reader. Nothing loops except the form's loading ring, which stops after 20 turns. The curve for most of it is `--ease`, `cubic-bezier(0.16, 1, 0.3, 1)`.
+One piece of paper folds up as its page opens and then floats, at the client's request of 29 December 2026 ("add some 3d animations to it to make it more lively"), and the home page's slides change and their objects move. Everything else answers the reader. Nothing else loops except the form's loading ring, which stops after 20 turns. The curve for most of it is `--ease`, `cubic-bezier(0.16, 1, 0.3, 1)`.
 
 | What | When | How long | With reduced motion |
 | --- | --- | --- | --- |
 | The cut piece folds up off the sheet | once, when first seen | about 1.2s, on a spring | the finished picture |
+| It floats: rises and settles over its shadow, sways, turns a few degrees | after folding, while in view | slow, periods of 10 to 27s | none |
+| A home slide slides in over the last | every 6.5s until the reader chooses one, or when chosen | 1s | changes at once, only when chosen |
+| A slide's object arrives, then floats and does its one thing | its slide is shown | about 1.5s, then while shown | the finished picture |
 | It tilts a few degrees with the mouse | mouse only | follows it | none |
 | `.rise`: an opening's words | page opens | 0.7s, 0.08s apart | in place |
 | One page gives way to the next | following a link, where the browser can | 0.28s | plain change |
@@ -481,26 +506,26 @@ One piece of paper folds up as its page opens. Everything else answers the reade
 | 404 gel and stamp | page opens, or "Run it again" | 1.1s, stamp at 1.35s | finished |
 | Ring round a section an address jumped to | on landing | fades over 1.2s | not shown |
 
-**The Still Scroll Rule.** Nothing is pinned, scrubbed or revealed by scrolling. A version of REASSURED whose letters fell to their lines was dropped on 29 December 2026 as "too dizzy and moving"; do not bring it back.
+**The Still Scroll Rule.** Nothing is scrubbed or revealed by scrolling, nothing is pinned, and no script follows the scroll. A version of REASSURED whose letters fell to their lines was dropped on 29 December 2026 as "too dizzy and moving"; do not bring it back.
 
 **The Still Page Rule.** Every page is complete before anything moves. Content is never hidden waiting for script.
 
 ### The cut piece
 
-`src/js/site/fold.js` draws it in WebGL 2 with no library: a flat shape whose surface lifts along its fold, lit by the page's sun, with a soft shadow of its own and nothing behind it, so it lies on any sheet. The site chooses it in a page's front matter.
+`src/js/site/fold.js` draws it in WebGL 2 with no library: a flat shape whose surface lifts along its fold, lit by the page's sun, with a soft shadow of its own and nothing behind it, so it lies on any sheet. Floating is three numbers given to the same drawing (how far it has risen, its lean, its turn), so the shadow parts from the piece and softens as it rises. The site chooses it in a page's front matter.
 
 | Page | `cut` | Sheet |
 | --- | --- | --- |
-| Home, Sickle cell | `sickle`: one sickled cell | apricot |
+| Sickle cell (and Home's share card) | `sickle`: one sickled cell | apricot |
 | Thalassaemia | `cell`: a round, pale cell | cream |
 | Spinal muscular atrophy | `nerve`: a nerve cell | teal |
 | Solutions | `card`: a sample card with its four places | apricot |
 | Partner with us | `petals`: three partners, joined | butter |
 | Contact | `envelope` | apricot |
 
-The other pages have none. Share cards use the finished pictures, and pages without a piece borrow the nearest.
+The other pages have none; Home has The slides. Share cards use the finished pictures, and pages without a piece borrow the nearest.
 
-**It may never cost a reader the page.** The finished picture (`cut-<kind>-1200.webp`) is always in the markup. A few lines before first paint (`layout.njk`) decide whether it may move: WebGL 2, no reduced motion, no data saving. The picture comes back if the script has not arrived in four seconds, if the browser would draw in software, if the first frames are slow, or if the drawing is lost. Its room is kept, so nothing shifts. It draws only while something is changing and it is on screen. It is left out of print. `tests/fold.test.mjs` holds it to this.
+**It may never cost a reader the page.** The finished picture (`cut-<kind>-1200.webp`) is always in the markup. A few lines before first paint (`layout.njk`) decide whether it may move: WebGL 2, no reduced motion, no data saving. The picture comes back if the script has not arrived in four seconds, if the browser would draw in software, if the first frames are slow, or if the drawing is lost. Its room is kept, so nothing shifts. It draws only while it is on screen, and either floating or still settling; if floating is too much for a device, it rests. It is left out of print. `tests/fold.test.mjs` holds it to this.
 
 A new piece is one entry in `fold.js`, and then `npm run paper`; it must name the page's subject.
 

@@ -1,24 +1,27 @@
-// A piece cut from blue paper that folds up off the page once, as the page opens, and then leans a little to the
-// pointer, its shadow with it (29 December 2026; DESIGN.md, "The cut piece").
+// A piece cut from blue paper that folds up off the page once, as the page opens, and then floats: it rises and settles
+// over its own shadow, sways and turns a little as paper does in moving air, and leans to the pointer (29 December 2026;
+// DESIGN.md, "The cut piece"). The home page has slides of solid
+// objects instead (hero.js).
 //
 //   <div class="cut" data-fold="sickle"><img src="/assets/paper/cut-sickle-900.webp" …></div>
 //
 // The picture inside is the finished piece, drawn by this same file (scripts/paper-stills.mjs), and it is what stays for a
 // reader who has asked for less motion or to save data, and wherever WebGL2 is missing, slow or lost. Nothing
-// repeats, nothing follows the scroll, and nothing is drawn while nothing moves or while the piece is out of view.
+// follows the scroll, and nothing is drawn while the piece is out of view.
 //
 // How it is drawn: one grid of points covers the piece's square. Each shape below gives, for a point, how far it is
 // from the cut (negative inside) and how high the paper stands there. The shadow is the same grid laid on the page
 // once for each of a few points on the sun, so it is sharp where the paper touches and soft where it is high.
 
 const SHAPES = `
-uniform int uShape; uniform float uLift; uniform vec2 uLean;
+uniform int uShape; uniform float uLift, uFloat, uTurn; uniform vec2 uLean;
 float seg(vec2 p, vec2 a, vec2 b, float ra, float rb){ vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0., 1.); return length(pa - ba * h) - mix(ra, rb, h); }
 float join(float a, float b, float k){ float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }
 vec2 turn(vec2 p, float a){ float c = cos(a), s = sin(a); return vec2(c * p.x + s * p.y, c * p.y - s * p.x); }
 float flap(vec2 q){ return (q.y - .25 + .8 * abs(q.x)) * .78; } // the envelope's: negative on it
 // x: distance from the cut; y: height, at full lift.
 vec2 piece(vec2 p){
+  p = turn(p, uTurn);
   if (uShape == 0) { // a sickled cell: a crescent folded along its spine, both points up
     vec2 q = turn(p + vec2(1.62, -.3), -.2); float a = 1.08, th = atan(q.y, q.x), t = clamp(th, -a, a), s = t / a;
     float w = .56 * pow(max(1. - s * s, 0.), .72) + .02, d = length(q - 2.38 * vec2(cos(t), sin(t))) - w;
@@ -52,7 +55,7 @@ vec2 piece(vec2 p){
 }
 const vec2 OFF = vec2(.6, .5); // how far the piece stands from the middle of its square
 const float VIEW = .14;               // the page is seen from a little below, as a sheet on a table is
-float high(vec2 p){ float k = uLift; return max(piece(p).y * k + dot(p, uLean) * k, .004); }
+float high(vec2 p){ return max((piece(p).y + dot(p, uLean) + uFloat) * uLift, .004); } // uFloat: how far the whole piece has risen off the sheet
 `;
 const GRID = `#version 300 es
 precision highp float; precision highp int;
@@ -78,7 +81,7 @@ void main(){
   vec3 n = normalize(vec3(-g, 1.)); const vec3 amb = vec3(.65, .535, .455);
   float sun = max(dot(n, uSun), 0.) / uSun.z; vec3 light = (1. - amb) * min(sun, 1.55) + amb * (.8 + .2 * n.z + .16 * dot(n.xy, normalize(uSun.xy)));
   vec3 base = mix(uColour, vec3(.47, .66, .89), .55 * smoothstep(-.045, -.008, d)); base = pow(base, vec3(2.2)) * (1. + .13 * (c - .57));
-  if (uShape == 5) { float v = flap(turn(vP, -.1)); light *= 1. - .42 * uLift * exp(-max(v, 0.) / .16) * step(0., v); base = mix(base, base * 1.35 + .05, .5 * smoothstep(-.05, -.02, v) * step(v, 0.)); } // the flap's shade on what is under it, and its cut edge
+  if (uShape == 5) { float v = flap(turn(vP, uTurn - .1)); light *= 1. - .42 * uLift * exp(-max(v, 0.) / .16) * step(0., v); base = mix(base, base * 1.35 + .05, .5 * smoothstep(-.05, -.02, v) * step(v, 0.)); } // the flap's shade on what is under it, and its cut edge
   o = vec4(pow(min(base * light * 1.04, vec3(1.)), vec3(1. / 2.2)) * a, a);
 }`;
 const LAY = `#version 300 es
@@ -95,7 +98,7 @@ const SUNS = 28; // points on the sun
 const SUN = (() => { const el = 33 * Math.PI / 180; const az = -136 * Math.PI / 180; return [Math.cos(el) * Math.cos(az), Math.cos(el) * Math.sin(az), Math.sin(el)]; })();
 const BLUE = [0x3c / 255, 0x78 / 255, 0xbe / 255];
 
-// Draws one shape on a canvas: draw(lift, leanX, leanY). Null where WebGL2 is missing or a shader does not build.
+// Draws one shape on a canvas: draw(lift, leanX, leanY, float, turn). Null where WebGL2 is missing or a shader does not build.
 export function paper(canvas, kind, options = {}) {
   const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, depth: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true, ...options });
   if (!gl) return null;
@@ -132,8 +135,8 @@ export function paper(canvas, kind, options = {}) {
       for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
       gl.bindFramebuffer(gl.FRAMEBUFFER, frame); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, map, 0);
     },
-    draw(lift, leanX = 0, leanY = 0) {
-      const set = (prog) => { gl.useProgram(prog.p); gl.uniform1i(prog.at('uShape'), KINDS.indexOf(kind)); gl.uniform1f(prog.at('uLift'), lift); gl.uniform2f(prog.at('uLean'), leanX, leanY); gl.uniform1f(prog.at('uSpan'), SPAN); };
+    draw(lift, leanX = 0, leanY = 0, float = 0, turn = 0) {
+      const set = (prog) => { gl.useProgram(prog.p); gl.uniform1i(prog.at('uShape'), KINDS.indexOf(kind)); gl.uniform1f(prog.at('uLift'), lift); gl.uniform1f(prog.at('uFloat'), float); gl.uniform1f(prog.at('uTurn'), turn); gl.uniform2f(prog.at('uLean'), leanX, leanY); gl.uniform1f(prog.at('uSpan'), SPAN); };
       gl.clearColor(0, 0, 0, 0); gl.enable(gl.BLEND);
       gl.bindFramebuffer(gl.FRAMEBUFFER, frame); gl.viewport(0, 0, side, side); gl.disable(gl.DEPTH_TEST); gl.clear(gl.COLOR_BUFFER_BIT); gl.blendFunc(gl.ONE, gl.ONE);
       gl.bindVertexArray(grid); set(shadow); gl.uniform1i(shadow.at('uFlat'), 1); gl.uniform1f(shadow.at('uPart'), 1 / SUNS);
@@ -145,6 +148,9 @@ export function paper(canvas, kind, options = {}) {
     },
   };
 }
+
+// How a piece floats: how high it rises (in the shapes' units), and how far it sways and turns.
+const FLOAT = { rise: 0.3, sway: 0.05, turn: 0.045 };
 
 // The pieces on the page. layout.njk's head script has already set .folds where a piece may move, which hides its picture.
 export function initFold() {
@@ -161,22 +167,31 @@ export function initFold() {
 
 function live(host, canvas, piece) {
   const lift = { at: 0, by: 0, to: 0 }; const x = { at: 0, by: 0, to: 0 }; const y = { at: 0, by: 0, to: 0 };
+  const up = { at: 0, by: 0, to: 0 }; const turn = { at: 0, by: 0, to: 0 }; const point = { x: 0, y: 0 };
   const spring = (s, stiff, damp, dt) => { s.by += ((s.to - s.at) * stiff - s.by * damp) * dt; s.at += s.by * dt; return Math.abs(s.to - s.at) + Math.abs(s.by) > 0.0015; };
-  let raf = 0; let last = 0; let seen = false; let slow = 0; let done = false;
+  let raf = 0; let last = 0; let seen = false; let slow = 0; let heavy = 0; let weak = false; let done = false; let clock = 0;
   // The finished picture, and nothing more to draw.
-  const still = () => { done = true; cancelAnimationFrame(raf); host.classList.add('is-still'); canvas.remove(); };
+  const still = () => { done = true; cancelAnimationFrame(raf); canvas.remove(); host.classList.add('is-still'); };
+  const drifting = () => !weak && lift.to === 1;
   function frame(now) {
     raf = 0;
     if (done || !seen) { last = 0; return; }
     const gap = last ? now - last : 16; last = now;
     if (gap > 50 && gap < 400 && lift.at < 1 && (slow += 1) > 8) { still(); return; } // too much for this device
+    if (lift.at >= 1) { heavy = gap > 42 && gap < 400 ? heavy + 1 : Math.max(heavy - 1, 0); if (heavy > 45) weak = true; } // it folds, but floating is too much: it rests
+    const float = drifting();
+    if (float) clock += Math.min(gap, 50);
+    const t = clock / 1000;
+    up.to = float ? FLOAT.rise * (0.55 + 0.45 * Math.sin(t * 0.62)) : 0;
+    turn.to = float ? FLOAT.turn * Math.sin(t * 0.29 + 0.7) : 0;
+    x.to = point.x + (float ? FLOAT.sway * Math.sin(t * 0.41 + 1.3) : 0); y.to = point.y + (float ? FLOAT.sway * 0.8 * Math.sin(t * 0.53) : 0);
     let busy = false;
-    for (let left = Math.min(gap, 50) / 1000; left > 0; left -= 0.008) { const dt = Math.min(left, 0.008); busy = [spring(lift, 34, 7.4, dt), spring(x, 30, 9, dt), spring(y, 30, 9, dt)].some(Boolean); }
-    piece.draw(Math.max(lift.at, 0), x.at, y.at);
-    if (busy) wake(); else last = 0;
+    for (let left = Math.min(gap, 50) / 1000; left > 0; left -= 0.008) { const dt = Math.min(left, 0.008); busy = [spring(lift, 34, 7.4, dt), spring(x, 30, 9, dt), spring(y, 30, 9, dt), spring(up, 9, 5.5, dt), spring(turn, 9, 5.5, dt)].some(Boolean); }
+    piece.draw(Math.max(lift.at, 0), x.at, y.at, Math.max(up.at, 0), turn.at);
+    if (busy || float) wake(); else last = 0;
   }
-  const wake = () => { if (!raf && !done) raf = requestAnimationFrame(frame); };
-  const measure = () => { const px = Math.round(Math.min(host.clientWidth * Math.min(window.devicePixelRatio || 1, 2), 1500)); if (!px || done) return; if (px !== canvas.width) piece.size(px); piece.draw(Math.max(lift.at, 0), x.at, y.at); };
+  function wake() { if (!raf && !done) raf = requestAnimationFrame(frame); }
+  const measure = () => { const px = Math.round(Math.min(host.clientWidth * Math.min(window.devicePixelRatio || 1, 2), 1500)); if (!px || done) return; if (px !== canvas.width) piece.size(px); piece.draw(Math.max(lift.at, 0), x.at, y.at, Math.max(up.at, 0), turn.at); };
   canvas.addEventListener('webglcontextlost', (event) => { event.preventDefault(); still(); });
   host.append(canvas); host.classList.add('is-live');
   measure();
@@ -187,7 +202,7 @@ function live(host, canvas, piece) {
     if (!lift.to) setTimeout(() => { lift.to = 1; wake(); }, 350); else wake();
   }, { threshold: 0.2 }).observe(host);
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    window.addEventListener('pointermove', (event) => { if (!seen || !lift.to) return; x.to = (event.clientX / window.innerWidth - 0.5) * 0.16; y.to = (event.clientY / window.innerHeight - 0.5) * 0.14; wake(); }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { x.to = 0; y.to = 0; wake(); });
+    window.addEventListener('pointermove', (event) => { if (!seen || !lift.to) return; point.x = (event.clientX / window.innerWidth - 0.5) * 0.16; point.y = (event.clientY / window.innerHeight - 0.5) * 0.14; wake(); }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { point.x = 0; point.y = 0; wake(); });
   }
 }

@@ -12,7 +12,7 @@ const source = readFileSync('src/js/site/fold.js', 'utf8');
 const withPiece = pages().filter((url) => load(url)('[data-fold]').length);
 
 test('one piece to a page, on the pages that have one, each with its finished picture and room kept for it', () => {
-  assert.deepEqual(withPiece, ['/', '/contact/', '/partner-with-us/', '/solutions/', '/solutions/sickle-cell-anaemia/', '/solutions/spinal-muscular-atrophy/', '/solutions/thalassaemia/']);
+  assert.deepEqual(withPiece, ['/contact/', '/partner-with-us/', '/solutions/', '/solutions/sickle-cell-anaemia/', '/solutions/spinal-muscular-atrophy/', '/solutions/thalassaemia/']);
   for (const url of withPiece) {
     const $ = load(url); const host = $('[data-fold]');
     assert.equal(host.length, 1, url);
@@ -27,7 +27,7 @@ test('one piece to a page, on the pages that have one, each with its finished pi
 
 // The few lines before first paint, run as the browser would, for each kind of reader.
 const opens = ({ webgl = true, less = false, saves = false, arrives = true }) => {
-  const script = load('/')('body script, head script').map((i, s) => load('/')(s).text()).get().find((s) => s.includes("'folds'"));
+  const script = load('/solutions/')('body script, head script').map((i, s) => load('/solutions/')(s).text()).get().find((s) => s.includes("'folds'"));
   assert.ok(script, 'the page decides before first paint');
   const on = new Set(); let later = null;
   const window = webgl ? { WebGL2RenderingContext: function () {} } : {};
@@ -44,14 +44,21 @@ test('the piece moves only where it can and where it is welcome; if the script n
   assert.deepEqual(opens({ webgl: false }), [false, false], 'no WebGL 2');
   assert.deepEqual(opens({ arrives: false }), [true, false], 'the script did not come');
   assert.match(styles(), /\.folds \.cut:not\(\.is-still\) img \{ opacity: 0; \}/);
-  for (const url of pages().filter((u) => !withPiece.includes(u))) assert.ok(!load(url).html().includes("'folds'"), url);
+  // Home has slides of solid objects in its place (hero.js), and asks the same question before it draws them.
+  assert.ok(load('/').html().includes("'folds'"));
+  for (const url of pages().filter((u) => u !== '/' && !withPiece.includes(u))) assert.ok(!load(url).html().includes("'folds'"), url);
 });
 
-test('it folds once and then rests: nothing loops, nothing follows the scroll, and a lost or slow drawing gives way to the picture', () => {
+// The user, 29 December 2026: "can we add some 3d animations to it to make it more liverly". After it has folded up the
+// piece floats: it rises over its shadow, sways and turns. "i do not want to show 'pause' button in hero sections": there
+// is none, and a reader who has asked their device for less motion gets the finished picture.
+test('it folds once and then floats: nothing follows the scroll, nothing is drawn unseen, and a lost or slow drawing gives way', () => {
   const code = source.replace(/\/\/.*$/gm, '');
   assert.doesNotMatch(code, /setInterval|addEventListener\('scroll'|scrollY|scrollTop/);
   assert.equal((code.match(/requestAnimationFrame\(/g) ?? []).length, 1, 'a frame is asked for in one place');
-  assert.match(code, /if \(busy\) wake\(\)/, 'and only while something still moves');
+  assert.match(code, /if \(busy \|\| float\) wake\(\)/, 'and only while something moves');
+  assert.match(code, /if \(done \|\| !seen\) \{ last = 0; return; \}/, 'out of view, nothing is drawn');
+  assert.match(code, /const drifting = \(\) => !weak && lift\.to === 1/, 'it floats only while the device keeps up');
   assert.match(code, /webglcontextlost/);
   assert.match(code, /failIfMajorPerformanceCaveat/);
   assert.match(code, /IntersectionObserver/);

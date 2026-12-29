@@ -1,5 +1,6 @@
 // Draws the site's paper (DESIGN.md, "Paper") into src/assets/paper:
 //   node scripts/paper-stills.mjs            the grain, the torn edge, and each cut piece finished (fold.js draws them)
+//   node scripts/paper-stills.mjs slides     only the objects of the home page's slides, at rest (hero-objects.js draws them)
 //   node scripts/paper-stills.mjs sheets     the home page's opening sheet too, wide, tall and for a phone; about four
 //                                            minutes on a laptop's graphics chip (scripts/paper/sheet.html, a path tracer)
 // Needs agent-browser: npm i -g agent-browser && agent-browser install
@@ -31,6 +32,15 @@ const SHEETS = {
 
 mkdirSync(out, { recursive: true });
 try {
+  // The home page's slides: slide-<object>, and the opening's wide and tall.
+  const objects = await esbuild.build({ stdin: { contents: `import { stage, OBJECTS, SHEETS } from './src/js/site/hero-objects.js'; const s = stage({ failIfMajorPerformanceCaveat: false }); window.OBJECTS = OBJECTS; window.object = (name, size, tall) => { const c = document.createElement('canvas'); c.width = c.height = size; s.draw(name, c, Infinity, 0, 0, SHEETS[name], tall); return c.toDataURL('image/png'); };`, resolveDir: root }, bundle: true, format: 'iife', write: false });
+  writeFileSync(path.join(tmp, 'objects.html'), `<!doctype html><meta charset="utf-8"><title>objects</title><script>${objects.outputFiles[0].text.replaceAll('</script', '<\\/script')}</script>`);
+  browser(['open', `file://${path.join(tmp, 'objects.html')}`]);
+  for (const name of JSON.parse(run('JSON.stringify(window.OBJECTS)'))) for (const tall of name === 'opening' ? [false, true] : [false]) {
+    const drawn = png(run(`window.object(${JSON.stringify(name)}, 2000, ${tall})`)); const as = name === 'opening' ? `opening-${tall ? 'tall' : 'wide'}` : name;
+    for (const width of name === 'opening' ? [1600, 800] : [1200, 640]) told(`slide-${as}-${width}.webp`, await sharp(drawn).resize(width).webp({ quality: 84, alphaQuality: 88, effort: 6 }).toFile(path.join(out, `slide-${as}-${width}.webp`)));
+  }
+  if (process.argv[2] !== 'slides') {
   await grain(out); await edge(out);
   const { outputFiles } = await esbuild.build({ stdin: { contents: `import { paper, KINDS } from './src/js/site/fold.js'; window.KINDS = KINDS; window.cut = (kind, size) => { const c = document.createElement('canvas'); const p = paper(c, kind, { preserveDrawingBuffer: true, failIfMajorPerformanceCaveat: false }); p.size(size); p.draw(1); return c.toDataURL('image/png'); };`, resolveDir: root }, bundle: true, format: 'iife', write: false });
   writeFileSync(path.join(tmp, 'cut.html'), `<!doctype html><meta charset="utf-8"><title>cut</title><script>${outputFiles[0].text.replaceAll('</script', '<\\/script')}</script>`);
@@ -38,6 +48,7 @@ try {
   for (const kind of JSON.parse(run('JSON.stringify(window.KINDS)'))) {
     const drawn = png(run(`window.cut(${JSON.stringify(kind)}, 2400)`));
     for (const width of [1200, 640]) told(`cut-${kind}-${width}.webp`, await sharp(drawn).resize(width).webp({ quality: 84, alphaQuality: 88, effort: 6 }).toFile(path.join(out, `cut-${kind}-${width}.webp`)));
+  }
   }
   if (process.argv[2] === 'sheets') {
     browser(['open', `file://${path.join(root, 'scripts/paper/sheet.html')}`]);

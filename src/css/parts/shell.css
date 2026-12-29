@@ -202,10 +202,11 @@
   html { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   /* Whatever a script had yet to show is shown. */
   [style*="opacity"] { opacity: 1 !important; transform: none !important; }
-  .skip, .site-nav, .menu, .tabbar-band, .hero-key, .cut, .mosaic-more { display: none !important; }
+  .skip, .site-nav, .menu, .tabbar-band, .hero-key, .cut, .slide-piece, .rail, .mosaic-more { display: none !important; }
   .site-header { position: static; margin-bottom: 0; }
   .tab-panel[hidden] { display: block !important; }
   .band, .open, .hero-home { min-height: 0; padding-block: 2rem; }
+  .hero-home { height: auto; } .hero-home .slides, .hero-home .slide, .hero-home .slide[hidden], .hero-words { position: static !important; display: block !important; } .hero-paper { display: none; } .hero-words { padding: 1rem 0; }
   h2, h3, h4 { break-after: avoid; }
   figure, img, li, .tcard, .door { break-inside: avoid; }
 }

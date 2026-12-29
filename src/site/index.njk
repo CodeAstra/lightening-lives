@@ -9,8 +9,9 @@ paper: apricot
 cut: sickle
 ---
 {#- Home (29 December 2026; DESIGN.md "Pressed Paper"): sheets of soft, warm paper, each torn along its foot over the next.
-      1  the opening, on apricot: one sickled cell cut from blue paper, which folds up off the page once (fold.js); the title
-         and two buttons, and nothing else; then, on cream, the three credentials and the six reasons
+      1  the opening: seven slides, each its own sheet, slid over the last (hero.js). The first has the title, two buttons and a
+         helix with one letter changed; then the six reasons, each a name, a line, a link and one object in 3D
+         (hero-objects.js); under them, on cream, the three credentials
       2  recent events, on white: three whole photographs
       3  REASSURED, on butter: the word over its nine criteria, standing still
       4  one platform: a sheet of apricot for the blood disorders beside a teal one for the muscle disorders
@@ -26,56 +27,77 @@ cut: sickle
 {%- from "doors.njk" import doorList with context %}
 {%- from "credentials.njk" import credentials %}
 
-  <!-- 1. The opening: the cell, the title, two buttons -->
+  <!-- 1. The opening: seven slides, each a sheet of paper; then the credentials -->
+  {%- set reasons = [
+    { object: "coin", paper: "sky", name: "Low cost per test", line: "One test does the work of two.", go: "See the sickle cell test", href: "/solutions/sickle-cell-anaemia/#compared" },
+    { object: "clock", paper: "butter", name: "Same-day results", line: "Read and reported the day it is run.", go: "See the five-step method", href: "/technology/#method" },
+    { object: "platform", paper: "apricot", name: "Easy to scale and adapt", line: "One platform, many conditions.", go: "See our solutions", href: "/solutions/" },
+    { object: "sample", paper: "sky", name: "Simple blood collection", line: "A finger or heel prick on a card.", go: "See our work", href: "/our-work/" },
+    { object: "tube", paper: "apricot", name: "No DNA extraction", line: "The spot goes straight into PCR.", go: "How the test works", href: "/technology/" },
+    { object: "cycler", paper: "butter", name: "No big infrastructure", line: "Runs on standard PCR equipment.", go: "What your laboratory needs", href: "/technology/#laboratory" }
+  ] %}
   <div id="top">
-  <section class="hero-home" data-paper="apricot" data-paper-band aria-labelledby="hero-h">
-    <picture class="hero-paper">
-      <source media="(orientation: portrait) and (max-width: 39.99rem)" srcset="/assets/paper/home-phone.webp" width="1170" height="2412">
-      <source media="(orientation: portrait)" srcset="/assets/paper/home-tab.webp" width="1720" height="2150">
-      <img src="/assets/paper/home-wide.webp" width="3240" height="1543" fetchpriority="high" alt="">
-    </picture>
-    <div class="cut hero-cut" data-fold="sickle"><img src="/assets/paper/cut-sickle-1200.webp" srcset="/assets/paper/cut-sickle-640.webp 640w, /assets/paper/cut-sickle-1200.webp 1200w" sizes="(orientation: portrait) 87vw, 37vw" width="1200" height="1200" alt="A sickled red blood cell, curved to a point at each end, coloured blue and in focus among round ones."></div>
-    <a class="cell-tag" href="/solutions/sickle-cell-anaemia/">One changed letter of DNA does this{% icon "arrow-right" %}</a>
-    <div class="hero-words">
-      {%- set news = announcements.items | upcoming %}
-      {%- if news.length %}
-      <ul class="hero-news rise" style="--i:0" aria-label="Announcements" data-news>
-        {%- for item in news %}
-        <li data-start="{{ item.start }}" data-end="{{ item.end }}"{% if item.preview %} data-preview{% endif %}{% if not item.live or (loop.index0 > 0) %} hidden{% endif %}>
-          {%- set when = item.when.split(" ") %}
-          <a class="news" href="{{ item.link.href }}"><span class="news-stub" aria-hidden="true">{% if when.length == 2 and r/^\d/.test(when[0]) %}<span class="news-month news-label">{{ when[1].slice(0, 3) }}</span><span class="news-day">{{ when[0] }}</span>{% else %}{% icon "calendar-days" %}{% endif %}</span><span class="news-body"><span class="news-text"><span class="news-tag">{{ item.tag or "Event" }}</span> <strong>{{ item.text }}</strong><span class="sr-only">, {{ item.when }}</span></span><span class="news-cta">{{ item.link.text }}{% icon "arrow-right" %}</span></span></a>
-        </li>
-        {%- endfor %}
-      </ul>
-      {%- endif %}
-      <h1 id="hero-h" class="hero-h"><span class="h-line">Precision genetic diagnostics.</span> <span class="h-line h-mark">Built in India for the world.</span></h1>
-      <div class="btns hero-actions">
-        <a class="btn btn-solid" href="{{ site.cta.href }}">{{ site.cta.text }}</a>
-        <a class="btn btn-line" href="/technology/">How the test works</a>
+  <section class="hero-home" data-hero data-paper="apricot" data-paper-band aria-labelledby="hero-h">
+    <div class="slides">
+      <div class="slide" data-paper="apricot">
+        <picture class="hero-paper">
+          <source media="(orientation: portrait) and (max-width: 39.99rem)" srcset="/assets/paper/home-phone.webp" width="1170" height="2412">
+          <source media="(orientation: portrait)" srcset="/assets/paper/home-tab.webp" width="1720" height="2150">
+          <img src="/assets/paper/home-wide.webp" width="3240" height="1543" alt="">
+        </picture>
+        <div class="slide-piece slide-piece-open" data-object="opening"><picture>
+          <source media="(orientation: portrait)" srcset="/assets/paper/slide-opening-tall-800.webp 800w, /assets/paper/slide-opening-tall-1600.webp 1600w" sizes="100vw" width="1600" height="1600">
+          <img src="/assets/paper/slide-opening-wide-1600.webp" srcset="/assets/paper/slide-opening-wide-800.webp 800w, /assets/paper/slide-opening-wide-1600.webp 1600w" sizes="52vw" width="1600" height="1600" fetchpriority="high" alt="A model of DNA in blue and cream with one of its letters red, and beside it a sickled red blood cell of the same red, curved to a point at each end, among round pale ones.">
+        </picture></div>
+        <a class="cell-tag" href="/solutions/sickle-cell-anaemia/">One changed letter of DNA does this{% icon "arrow-right" %}</a>
+        <div class="hero-words">
+        {%- set news = announcements.items | upcoming %}
+        {%- if news.length %}
+        <ul class="hero-news rise" style="--i:0" aria-label="Announcements" data-news>
+          {%- for item in news %}
+          <li data-start="{{ item.start }}" data-end="{{ item.end }}"{% if item.preview %} data-preview{% endif %}{% if not item.live or (loop.index0 > 0) %} hidden{% endif %}>
+            {%- set when = item.when.split(" ") %}
+            <a class="news" href="{{ item.link.href }}"><span class="news-stub" aria-hidden="true">{% if when.length == 2 and r/^\d/.test(when[0]) %}<span class="news-month news-label">{{ when[1].slice(0, 3) }}</span><span class="news-day">{{ when[0] }}</span>{% else %}{% icon "calendar-days" %}{% endif %}</span><span class="news-body"><span class="news-text"><span class="news-tag">{{ item.tag or "Event" }}</span> <strong>{{ item.text }}</strong><span class="sr-only">, {{ item.when }}</span></span><span class="news-cta">{{ item.link.text }}{% icon "arrow-right" %}</span></span></a>
+          </li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+          <h1 id="hero-h" class="hero-h"><span class="h-line">Precision genetic diagnostics.</span> <span class="h-line h-mark">Built in India for the world.</span></h1>
+          <div class="btns hero-actions">
+            <a class="btn btn-solid" href="{{ site.cta.href }}">{{ site.cta.text }}</a>
+            <a class="btn btn-line" href="/technology/">How the test works</a>
+          </div>
+        </div>
+        <span class="slide-edge" aria-hidden="true"></span><span class="slide-edge slide-edge-right" aria-hidden="true"></span>
       </div>
+      {%- for r in reasons %}
+      <div class="slide" data-paper="{{ r.paper }}">
+        <div class="slide-piece" data-object="{{ r.object }}"><img src="/assets/paper/slide-{{ r.object }}-1200.webp" srcset="/assets/paper/slide-{{ r.object }}-640.webp 640w, /assets/paper/slide-{{ r.object }}-1200.webp 1200w" sizes="(orientation: portrait) 92vw, 40vw" width="1200" height="1200" loading="lazy" alt=""></div>
+        <div class="hero-words">
+          <h2 class="hero-h rise" style="--i:0"><span class="h-line">{{ r.name }}.</span> <span class="h-line h-mark">{{ r.line }}</span></h2>
+          <div class="btns hero-actions rise" style="--i:1"><a class="btn btn-line" href="{{ r.href }}">{{ r.go }}</a></div>
+        </div>
+        <span class="slide-edge" aria-hidden="true"></span><span class="slide-edge slide-edge-right" aria-hidden="true"></span>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="rail" role="group" aria-label="Slides" hidden>
+      <button type="button" aria-current="true"><span class="rail-line" aria-hidden="true"><i class="rail-fill"></i></span><span class="rail-name">Built in India</span></button>
+      {%- for r in reasons %}
+      <button type="button"><span class="rail-line" aria-hidden="true"><i class="rail-fill"></i></span><span class="rail-name">{{ r.name }}</span></button>
+      {%- endfor %}
     </div>
   </section>
 
-  <!-- The credentials, then six reasons -->
-  <div class="spots-band" data-paper="cream" data-paper-band>
+  <!-- The credentials: a strip of the cream sheet below, torn along its head -->
+  <div class="proof-band" data-paper="cream" data-paper-band>
+    <span class="proof-edge" aria-hidden="true"></span>
     <div class="wrap">
       {{ credentials([
         { icon: "badge-check", text: "ICMR approved" },
         { icon: "award", text: "Patents granted in India and Japan" },
         { icon: "map-pin", text: work.reach, href: "#map" }
       ]) }}
-      <ul class="spots">
-      {%- for s in [
-        { name: "Low cost per test", line: "One test does the work of two." },
-        { name: "Same-day results", line: "Read and reported the day it is run." },
-        { name: "Easy to scale and adapt", line: "One platform, many conditions." },
-        { name: "Simple blood collection", line: "A finger or heel prick on a card." },
-        { name: "No DNA extraction", line: "The spot goes straight into PCR." },
-        { name: "No big infrastructure", line: "Runs on standard PCR equipment." }
-      ] %}
-      <li><p><strong>{{ s.name }}</strong> <span>{{ s.line }}</span></p></li>
-      {%- endfor %}
-      </ul>
     </div>
   </div>
   </div>
