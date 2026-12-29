@@ -19,14 +19,16 @@ condition:
 detects:
   h2: 'LitLife™-SCA. <span class="h-mark">What it detects.</span>'
   lead: One test screens and confirms, so a positive result needs no second test.
+  kit: kit-sca
   rows:
     - { icon: "dna", title: "The sickle mutation", body: "Detects the sickle mutation in the HBB gene. [CONFIRM: mutation(s) detected, e.g. HBB c.20A>T]" }
     - { icon: "list-checks", title: "Three results", body: "Unaffected, carrier (sickle cell trait) or patient (sickle cell disease)." }
     - { icon: "baby", title: "From birth", body: "A newborn can be tested at birth. A DNA test does not depend on the type of haemoglobin a newborn makes." }
     - { icon: "users", title: "For programmes and families", body: "Population screening, newborn screening, antenatal and family testing." }
-  subs:
-    - { id: "sickle-beta", title: "Sickle-beta thalassaemia", body: "LitLife™-SiβThal217 also identifies the compound state, in which one parent passes on HbS and the other a beta thalassaemia mutation. On routine tests it is often read as sickle cell disease or as trait. [CONFIRM: which beta mutation(s) \"217\" refers to]" }
-    - { id: "hbd", title: "HbD", body: "HbD Punjab can look like HbS on some routine methods, and HbS/HbD causes disease. LitLife™-HbD tests for it, from the same kind of card." }
+  kitsTitle: Related tests
+  kits:
+    - { id: "sickle-beta", kit: kit-sibthal217, points: ["Identifies the compound state, in which one parent passes on HbS and the other a beta thalassaemia mutation. [CONFIRM: which beta mutation(s) \"217\" refers to]", "On routine tests it is often read as sickle cell disease or as trait."] }
+    - { id: "hbd", kit: kit-hbd, points: ["HbD Punjab can look like HbS on some routine methods, and HbS/HbD causes disease.", "Tested from the same kind of card."] }
   who:
     - State and district health programmes screening for sickle cell disease
     - Hospitals and laboratories that confirm a diagnosis
@@ -36,9 +38,9 @@ readout:
   h2: 'Read and report. <span class="h-mark">Patient, carrier or unaffected, in one run.</span>'
   lead: Bands on an agarose gel read as patient, carrier or unaffected, and the result is reported the same day.
   controls:
-    - { title: "Marker:", body: "a DNA ladder, to size each band." }
-    - { title: "Normal and carrier:", body: "known samples beside the patient's, so each result is read against both." }
-    - { title: "No-template control (NTC):", body: "the lane marked Control. It has no DNA, so any band would show contamination." }
+    - { title: "Marker", body: "A DNA ladder, to size each band." }
+    - { title: "Normal and carrier", body: "Known samples beside the patient's, so each result is read against both." }
+    - { title: "No-template control (NTC)", body: "The lane marked Control. It has no DNA, so any band would show contamination." }
   caption: "How the gel reads: every sample shows the top band; under it, a patient, an unaffected person and a carrier each show their own pattern, read against a size marker, in one run. The control, with no DNA, stays empty."
   link: { text: How the test works, href: /technology/ }
 compare:
@@ -70,9 +72,6 @@ lab:
     body: What a health worker needs to take one sample.
     lists:
       - { items: [A dried blood spot card, A single-use lancet, An alcohol swab, A cotton ball] }
-  boxes:
-    - { name: box-render-sca, alt: "The LitLife™-SCA box, printed with the Lightening Lives and CSIR-CCMB logos, sickled red blood cells and a strand of DNA.", caption: LitLife™-SCA }
-    - { name: box-render-hbd, alt: "The LitLife™-HbD box, printed with the Lightening Lives logo, red blood cells and a strand of DNA.", caption: LitLife™-HbD }
 evidence:
   h2: 'The evidence <span class="h-mark">behind it.</span>'
   rows:

@@ -171,7 +171,7 @@ Made from these for every sheet: `--score` and `--score-down` (a scored line acr
 - **Apricot** (`#FBD0AE`): the home, sickle cell, Solutions, Partners and Contact openings, approvals, the laboratory on a blood test's page, "how it starts".
 - **Cream** (`#FDF1E4`): the pale companion for the blood family; the maps, the film, the founders.
 - **Butter** (`#FFEBC0`): REASSURED, the menu, the head of the enquiry form, Partner with us and every closing band.
-- **Sky** (`#E2EAF8`): every footer, and the gel. A rest from the warm sheets, never the opening.
+- **Sky** (`#E2EAF8`): every footer, the gel, and Solutions' kits under development. A rest from the warm sheets, never the opening.
 - **Teal** (`#BFE0DB`) and **Mint** (`#E5F4F1`): the muscle family, and only that.
 - **White** (`#FFFDFA`): warm white. It rests the eye between colours and carries photographs, tables and long text.
 
@@ -232,10 +232,10 @@ What follows from the table:
 | --- | --- |
 | Home | apricot, cream (reasons), white (events), butter (REASSURED), white (platform, with apricot and teal side by side on it), cream (map and latest work), white (doors) |
 | Technology | cream (film), white (method), cream (laboratory), apricot (approvals), white (documents), butter |
-| Solutions | apricot (opening and line-up), cream (blood kits), mint (muscle kits), white (in development), apricot (develop a test), cream (questions), butter |
-| Sickle cell | apricot, white, sky (gel), white, cream (compared), apricot (laboratory), white, cream, butter |
-| Thalassaemia | cream, white, cream, apricot (laboratory), white, cream, butter |
-| Spinal muscular atrophy | teal, white, mint, teal (laboratory), mint, butter |
+| Solutions | apricot (opening), cream (blood kits), mint (muscle kits), sky (in development), apricot (develop a test), cream (questions), butter |
+| Sickle cell | apricot, cream (kits), sky (gel), white, cream (compared), apricot (laboratory), white, cream, butter |
+| Thalassaemia | cream, apricot (kits), cream, apricot (laboratory), white, cream, butter |
+| Spinal muscular atrophy | teal, mint (kit), white, teal (laboratory), mint, butter |
 | Our work | white (photographs), cream (field map), butter |
 | Partners | apricot, white (logos), butter |
 | Partner with us | butter (opening and tab bar), white (panels), apricot (how it starts) |
@@ -343,7 +343,7 @@ Depth is real here, small, and always lit from the upper left. There are four he
 
 | Height | What | How |
 | --- | --- | --- |
-| **Pressed in** | the places of icons and step numbers, the empty places for tests to come | `--pressed` (or `.press-ring`, larger): shade on the upper left, light on the lower right, `--quiet` inside |
+| **Pressed in** | the places of icons and step numbers | `--pressed`: shade on the upper left, light on the lower right, `--quiet` inside |
 | **On the sheet** | text, scored lines | `--score`: a two-tone line, 0.125rem, shade over light |
 | **Lying on it** | photographs, panels, the solid button, a chosen chip, a marked state on a map | `--lift`: a tight contact shadow and a soft one, down and to the right |
 | **Held above it** | the menu, dialogs, the maps' cards, and the cut piece with its own drawn shadow | `--lift-more` |
@@ -366,12 +366,12 @@ Shadows are warm brown (`rgb(120 62 24)`), never grey or black. Nothing glows, n
 | **Torn edge** | `.sheet` on the lower band. The sheet above ends in its own colour, cut to `edge-shape.webp`; the lower one carries `edge-light.webp`, the torn fibre and the shadow. Both are drawn from one line and start at the same point (`--along`), which changes down the page so no two tears look alike | a new sheet begins |
 | **Scored line** | `--score`, `--score-down` | a row's edge; from one numeral to the next, "then" |
 | **Pressed place** | `.door-mark`, `.crit-icon`, `.approval-mark`, the step numbers | here is one of a set |
-| **Empty place** | `.press-ring` | a test not yet made |
+| **Drawing** | `drawing-*.webp`, in `.kit-shot` | a test that has no box yet: a muscle, a drop of blood with DNA, a capsule with DNA |
 | **Dash** | `.points`, `.kit-points`, `.develop-when` | a list item |
 | **Plus** | two bars; open, it loses its upright | this opens (`.faq`, `.opens`, a team card) |
 | **Cut piece** | `.cut` with `data-fold`, see Motion | the page's subject |
 
-`npm run paper` draws the grain, the edges and the cut pieces' finished pictures; `npm run paper -- sheets` also draws the home page's opening sheet, with the round cells pressed into it (`scripts/paper`, a small path tracer; about four minutes).
+`npm run paper` draws the grain, the edges and the cut pieces' finished pictures; `npm run paper -- drawings` draws only Solutions' drawings; `npm run paper -- sheets` also draws the home page's opening sheet, with the round cells pressed into it (`scripts/paper`, a small path tracer; about four minutes).
 
 A grained thing must have a `background-color`, set with that property and not with the `background` shorthand: the grain is blended with it, and over nothing it shows as grey.
 
@@ -445,10 +445,10 @@ The client asked for them on 29 December 2026: "i want slide which says 'Low Cos
 
 ### Kits and test pages
 
-- **Line-up** (`.kit-lineup`): all eight boxes standing in their two families, each linking to its card.
-- **Kit cards** (`.kit-sheet`, data in `src/site/_data/kits.json`): box, name, condition, points, a link to its page and a request for its product sheet. The boxes are pictures; the 3D viewer (`src/js/kits/viewer.js`) is used only by `npm run kit-stills` to make them. HbE, HbD and DMD boxes are drawn in the family's style until the print files arrive, and carry no approval mark.
-- **In development and develop a test:** `.next-kits`, each written in a large pressed circle, and `.develop-path`, five joined steps.
-- **Test page** (`test-page.njk`): condition, what the test detects, why and comparison, laboratory, evidence, questions. Its deep paper is teal for the muscle family and apricot for the blood family; its pale paper is mint or cream.
+- **Kit sheet** (`.kitset`, `kit-set.njk`, data in `src/site/_data/kits.json`): up to three kits side by side on one white sheet laid on the band's own paper, a line scored down between them, boxes, names and links level. A sheet to each condition that has a page, with its name and one button (`groups` in `kits.json`). Two kits stand with their boxes beside their words; on a phone every kit does. Each kit is shown once on a page: until 29 December 2026 Solutions had them twice, in a line-up and as cards, and a condition's page named them up to three times.
+- **A kit** (`.kit-card`): box, name, condition, the ICMR seal if it has earned it, its points under scored lines, and a request for its product sheet. LGMD, and the two kits under development, have a drawing of what they are about where a box will stand: solid, matte, in the slides' own materials and light (`scripts/paper/drawings.mjs`, `npm run paper -- drawings`). Never an empty circle: the user found it odd (29 December 2026). The boxes are pictures; the 3D viewer (`src/js/kits/viewer.js`) is used only by `npm run kit-stills` to make them. HbE, HbD and DMD boxes are drawn in the family's style until the print files arrive, and carry no approval mark.
+- **Develop a test:** `.develop-path`, five joined steps.
+- **Test page** (`test-page.njk`): condition (the one thing behind a click), what the test detects on kit sheets (one kit alone stands large beside its facts, `.kit-main`), who it is for (`.who`), why and comparison, the laboratory with what is in the kit on a white sheet beside it (`.kit-contents`), evidence, questions. Its deep paper is teal for the muscle family and apricot for the blood family; its pale paper is mint or cream. The kit sheets are white, so the band under them never is.
 - **Comparison** (`.compare-table`): our column in apricot. On a phone each row stacks and names its columns.
 - **Gel** (`.gel`, `gel.njk`): a pale print lying on the sheet, with apricot bands (`--slab` and its companions in `tokens.css`), as a gel is printed in a paper; a key of Patient, Unaffected and Carrier turns the matching lane blue.
 - **Specification** (`.spec`): facts as term and value under scored lines.

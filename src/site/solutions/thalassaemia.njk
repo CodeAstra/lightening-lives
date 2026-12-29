@@ -16,14 +16,10 @@ condition:
 detects:
   h2: 'The tests. <span class="h-mark">What they detect.</span>'
   lead: Patients and carriers, from the same dried blood spot.
-  rows:
-    - { icon: "dna", title: "LitLife™-βThal", body: "A dried blood spot molecular test for diagnosis of beta thalassaemia. [CONFIRM: mutations covered, e.g. the common Indian mutations]" }
-    - { icon: "dna", title: "LitLife™-αThal", body: "A dried blood spot molecular test for alpha thalassaemia, detecting the common gene deletions routine screening misses. [CONFIRM: deletions covered]" }
-    - { icon: "users", title: "Patients and carriers", body: "Including the carriers mistaken for iron deficiency." }
-  subs:
-    - { id: "beta", title: "Beta thalassaemia", body: "The body makes too little of the beta chain of haemoglobin. The severe form, thalassaemia major, needs blood transfusions for life. Carriers are usually healthy." }
-    - { id: "alpha", title: "Alpha thalassaemia", body: "Changes in the alpha-globin genes, most often deletions. The effect runs from no symptoms to a lifelong anaemia, depending on how many of the four genes are affected." }
-    - { id: "hbe", title: "HbE", body: "Common in eastern and north-eastern India; HbE with a beta thalassaemia gene can cause severe disease. LitLife™-HbE tests for it, from the same kind of card." }
+  kits:
+    - { id: "beta", kit: kit-bthal, points: ["A dried blood spot molecular test for diagnosis of beta thalassaemia. [CONFIRM: mutations covered, e.g. the common Indian mutations]", "The body makes too little of the beta chain of haemoglobin. The severe form, thalassaemia major, needs blood transfusions for life. Carriers are usually healthy."] }
+    - { id: "alpha", kit: kit-alphathal, points: ["A dried blood spot molecular test for alpha thalassaemia, detecting the common gene deletions routine screening misses. [CONFIRM: deletions covered]", "Changes in the alpha-globin genes, most often deletions. The effect runs from no symptoms to a lifelong anaemia, depending on how many of the four genes are affected."] }
+    - { id: "hbe", kit: kit-hbe, points: ["A dried blood spot test for haemoglobin E, from the same kind of card.", "Common in eastern and north-eastern India; HbE with a beta thalassaemia gene can cause severe disease."] }
   who:
     - Hospitals and laboratories that diagnose thalassaemia
     - Programmes screening couples, families and newborns for carrier status
@@ -35,10 +31,7 @@ gap:
     - Beta thalassaemia carriers have small red cells and are often treated for iron deficiency instead.
     - Alpha thalassaemia carriers usually have normal HbA2 on HPLC, so routine screening misses them.
 lab:
-  boxes:
-    - { name: box-render-bthal, alt: "The LitLife™-BThal box, printed with the Lightening Lives logo, red blood cells and a strand of DNA.", caption: LitLife™-βThal }
-    - { name: box-render-alphathal, alt: "The LitLife™-AlphaThal box, printed with the Lightening Lives logo, red blood cells and a strand of DNA.", caption: LitLife™-αThal }
-    - { name: box-render-hbe, alt: "The LitLife™-HbE box, printed with the Lightening Lives logo, red blood cells and a strand of DNA.", caption: LitLife™-HbE }
+  h2: 'In the laboratory, <span class="h-mark">with the kits.</span>'
 evidence:
   h2: 'Where it is <span class="h-mark">used.</span>'
   rows:

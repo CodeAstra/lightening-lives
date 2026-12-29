@@ -81,73 +81,52 @@
 @media (max-width: 39.99rem) { .doc-list li { grid-template-columns: 1fr; } }
 @media (min-width: 62rem) { .documents { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; } }
 
-/* ---- Solutions: the kits we have, standing on the opening's own sheet ------------------------------------------------------- */
-.kit-lineup { position: relative; padding-block: clamp(1rem, 2vw, 2rem) clamp(3rem, 5vw, 6rem); }
-.lineup { display: grid; gap: 3.5rem clamp(2rem, 4vw, 5rem); }
-.lineup-family-h { font-size: var(--fs-h3); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; padding-top: 1.1rem; background: var(--score); }
-.lineup-kits { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem var(--gap); margin-top: 1.25rem; }
-.lineup-kit { display: grid; justify-items: start; color: inherit; text-decoration: none; }
-.lineup-box { position: relative; width: 100%; aspect-ratio: 1.5; }
-.lineup-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transition: translate 0.6s var(--ease), scale 0.6s var(--ease); }
-.lineup-name { margin-top: 0.7rem; font-size: clamp(1.1rem, 1rem + 0.35vw, 1.35rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
-.lineup-condition { margin-top: 0.25rem; color: var(--soft); line-height: 1.25; }
-.lineup-kit:hover .lineup-img { translate: 0 -0.7rem; scale: 1.04; }
-.lineup-kit:hover .lineup-name { color: var(--point); }
-@media (min-width: 62rem) {
-  .lineup { --apart: clamp(2rem, 4vw, 5rem); column-gap: var(--apart); grid-template-columns: calc((100% - var(--apart) - 2 * var(--gap)) * 0.75 + 2 * var(--gap)) minmax(0, 1fr); }
-  .lineup-kits { grid-template-columns: repeat(3, 1fr); row-gap: 2.5rem; }
-  .lineup-family:last-child .lineup-kits { grid-template-columns: 1fr; }
-}
-.lineup-foot { margin-top: clamp(2.5rem, 4vw, 4rem); }
-.lineup-more { display: flex; flex-wrap: wrap; gap: 0.8rem 2.5rem; }
-.lineup-more a { display: inline-block; padding-block: 0.45rem; }
-
-/* A family's kits, in full. */
-.kit-grid { display: grid; gap: clamp(3rem, 5vw, 5.5rem) clamp(1.5rem, 3vw, 3.5rem); margin-top: clamp(2rem, 4vw, 4.5rem); }
-@media (min-width: 40rem) { .kit-grid { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 62rem) { .kit-grid { grid-template-columns: repeat(3, 1fr); } }
-.kit-sheet { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 0; }
-.kit-shot { margin-inline: -0.6rem; }
-@media (min-width: 62rem) { .kit-shot { margin-inline: calc(-0.46 * clamp(1.5rem, 3vw, 3.5rem)); } }
-.kit-img { display: block; width: 100%; height: auto; aspect-ratio: 1.32; object-fit: contain; }
-.kit-body { display: flex; flex-direction: column; align-items: flex-start; }
-.kit-head { display: grid; justify-items: start; }
-.kit-condition { margin-top: 0.4rem; font-weight: 600; font-size: var(--fs-body); line-height: 1.25; }
-.kit-name { margin-top: 0.5rem; font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.8rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; }
-.kit-proof { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.7rem; padding: 0.35rem 0.95rem 0.35rem 0.6rem; border-radius: 2rem; background: var(--mark); color: var(--mark-ink); font-weight: 600; line-height: 1.2; }
-.kit-points { display: grid; gap: 0.55rem; margin-block: 1.1rem 1.3rem; }
-.kit-points li { line-height: 1.4; }
-.kit-acts { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin-top: auto; }
+/* ---- Solutions: the kits, side by side on a white sheet, a sheet to each condition (kit-set.njk) ---------------------------- */
+.kitsets { display: grid; gap: clamp(1.75rem, 2.8vw, 3rem); margin-top: clamp(1.75rem, 2.8vw, 3.25rem); }
+.kitset { --in: clamp(1.15rem, 2.4vw, 2.25rem); padding: var(--in); box-shadow: var(--lift); }
+.kitset-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem 2rem; margin-bottom: clamp(1.1rem, 1.8vw, 1.75rem); }
+.kitset-h { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.2rem); font-weight: 700; line-height: 1; letter-spacing: -0.035em; }
+.kitset-kits { display: grid; }
+.kit-card { display: grid; grid-template-columns: minmax(7rem, 38%) minmax(0, 1fr); column-gap: 1.1rem; align-items: center; padding-block: 1.25rem; background: var(--score); scroll-margin-top: 6rem; }
+.kitset-kits > :first-child:last-child, .kitset:not(:has(.kitset-head)) .kit-card:first-child { background: none; padding-top: 0; }
+.kitset-kits > :last-child { padding-bottom: 0; }
+.kit-img { display: block; width: 100%; height: auto; aspect-ratio: 1.5; object-fit: contain; }
+.kit-name { font-size: clamp(1.3rem, 1.1rem + 0.55vw, 1.65rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; } .kit-name a { color: inherit; text-decoration: none; } .kit-name a:hover { text-decoration: underline 0.06em; text-underline-offset: 0.18em; }
+.kit-condition { margin-top: 0.35rem; font-weight: 700; line-height: 1.25; }
+.kit-proof { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.6rem; padding: 0.3rem 0.9rem 0.3rem 0.55rem; border-radius: 2rem; background: var(--mark); color: var(--mark-ink); font-weight: 600; line-height: 1.2; }
+.kit-body { grid-column: 1 / -1; display: grid; align-content: start; }
+.kit-points { margin-top: 0.9rem; line-height: 1.4; } .kit-points li { padding: 0.65rem 0; background: var(--score); text-wrap: pretty; } .kit-points li::before { content: none; }
+.kit-line { margin-top: 0.9rem; padding-top: 0.65rem; line-height: 1.4; background: var(--score); text-wrap: pretty; }
+.kit-acts { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.35rem; }
 .kit-act { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; color: inherit; font-weight: 600; text-decoration: underline 0.07em; text-underline-offset: 0.3em; }
-.kit-act:hover { text-decoration-style: solid; }
-.kit-act svg.icon { width: 1.1rem; height: 1.1rem; transition: translate 0.35s var(--ease); }
-.kit-act:hover svg.icon { translate: 0.25rem 0; }
-.kit-asks, .kit-asks :is(.kit-ask, .kit-link, .kit-body) { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-items: stretch; }
-.kit-link { color: inherit; text-decoration: none; }
-.ask-ring { width: min(66%, 17rem); margin: auto; }
-.ask-words { display: flex; flex-direction: column; align-items: flex-start; }
-.kit-line { margin-block: 0.9rem 1rem; line-height: 1.45; }
-.kit-more { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; font-weight: 600; text-decoration: underline 0.07em; text-underline-offset: 0.3em; }
-.kit-link:hover .kit-more { text-decoration-style: solid; }
-
-/* To come: round places pressed into the sheet, waiting for what goes in them. */
-.next-kits { display: grid; gap: 3rem var(--gap); margin-top: clamp(2rem, 3vw, 3.5rem); }
-.next-kit { position: relative; display: grid; place-items: center; }
-.next-kit > * { grid-area: 1 / 1; }
-.next-kit .press-ring { width: min(100%, 30rem); }
-.next-body { display: grid; justify-items: center; gap: 0.75rem; width: min(72%, 21.5rem); text-align: center; }
-.next-body h3 { font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.8rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
-.next-body p { line-height: 1.42; font-size: 1.05rem; }
-.next-tag { font-weight: 600; color: var(--soft); }
-.next-act { margin-top: clamp(2rem, 3vw, 3rem); }
-@media (max-width: 39.99rem) {
-  .next-kit { justify-items: start; gap: 1.1rem; grid-template-columns: 4.5rem 1fr; align-items: start; }
-  .next-kit > .press-ring { grid-area: 1 / 1; width: 4.5rem; }
-  .next-kit > .next-body { grid-area: 1 / 2; width: auto; text-align: left; justify-items: start; }
+.kit-act:hover { color: var(--point); }
+.kit-act svg.icon { width: 1.1rem; height: 1.1rem; transition: translate 0.35s var(--ease); } .kit-act:hover svg.icon { translate: 0.25rem 0; }
+/* On the narrowest phones the picture stands above the words. */
+@media (max-width: 23.99rem) { .kit-card { grid-template-columns: minmax(0, 1fr); row-gap: 0.7rem; } .kit-shot { width: 11rem; } .kit-name { font-size: 1.2rem; } }
+/* Side by side: box, name and points level across the sheet, and a line scored down between one kit and the next. */
+@media (min-width: 48rem) {
+  .kitset-head { padding-bottom: clamp(1.1rem, 1.8vw, 1.75rem); margin-bottom: 0; }
+  .kitset-kits { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: calc(2 * var(--in)); }
+  .kitset .kit-card { position: relative; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 3; align-items: start; padding: 0; background: none; }
+  .kitset .kit-card + .kit-card::before { content: ""; position: absolute; inset: 0 auto 0 calc(-1 * var(--in)); width: 0.125rem; background: var(--score-down); }
+  .kitset-head + .kitset-kits { padding-top: clamp(1.1rem, 1.8vw, 1.75rem); background: var(--score); }
+  .kit-shot { display: grid; place-items: center; align-self: stretch; margin-bottom: 1.1rem; }
+  .kit-body { grid-column: auto; align-self: stretch; grid-template-rows: auto 1fr; } .kit-acts { align-self: end; }
 }
-@media (min-width: 40rem) { .next-kits { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 40rem) and (max-width: 61.99rem) { .next-body { gap: 0.4rem; width: 74%; } .next-body p { font-size: 1rem; line-height: 1.32; } .next-body h3 { font-size: 1.25rem; } }
-@media (min-width: 62rem) { .next-kits { justify-items: center; } .next-act { text-align: center; } }
+/* Two kits have the room to stand with their words beside them. */
+@media (min-width: 62rem) {
+  .kitset .is-pair { grid-template-rows: auto 1fr; }
+  .kitset .is-pair .kit-card { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); grid-row: span 2; column-gap: clamp(1.25rem, 2vw, 2.25rem); }
+  .is-pair .kit-shot { grid-row: 1 / -1; align-self: start; margin: 0; } .is-pair :is(.kit-head, .kit-body) { grid-column: 2; }
+}
+/* One kit with a page of its own: its box large, and beside it what it detects. */
+.kit-main { display: grid; gap: 1.75rem clamp(2rem, 4.5vw, 5rem); align-items: center; }
+.kit-main-words { display: grid; gap: clamp(1.75rem, 2.6vw, 2.5rem); justify-items: start; }
+.kit-main .spec { width: 100%; row-gap: clamp(1.5rem, 2.2vw, 2.25rem); }
+@media (min-width: 62rem) { .kit-main { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+
+/* The kits to come: the ask for early access under the lead. */
+.early { display: grid; justify-items: start; gap: 1.4rem; }
 
 /* Develop a test with us: the ask, and the way it goes. */
 .develop { display: grid; gap: 3.5rem var(--gap); }
@@ -175,20 +154,16 @@
 .about-condition-body { display: grid; gap: 1rem; padding-block: 1.1rem 1rem; max-width: 62ch; font-size: 1.1rem; line-height: 1.5; }
 .about-condition-body .source { font-size: var(--fs-small); color: var(--soft); }
 @media (min-width: 62rem) { .about-condition-body { grid-template-columns: 1fr 1fr; gap: 1rem 3.5rem; max-width: 72rem; } .about-condition-body .source { grid-column: 1 / -1; } }
-.detects { display: grid; gap: 3rem clamp(2rem, 5vw, 6rem); margin-top: clamp(2.5rem, 4.5vw, 5rem); }
-.who { padding: 1.9rem 1.75rem 2.1rem; align-self: start; }
-.who ul { display: grid; gap: 0.8rem; margin-top: 1.1rem; line-height: 1.4; font-size: var(--fs-body); }
-@media (min-width: 62rem) { .detects { grid-template-columns: minmax(0, 7.6fr) minmax(0, 4.4fr); } .who { padding: 2.4rem 2.4rem 2.7rem; } }
-.subs { display: grid; gap: 2rem var(--gap); margin-top: clamp(2.5rem, 4.5vw, 5rem); }
-.subs li { padding-top: 1.3rem; background: var(--score); scroll-margin-top: 6rem; }
-.subs h3 { font-size: var(--fs-h3); font-weight: 700; line-height: 1.08; letter-spacing: -0.022em; }
-.subs p { margin-top: 0.5rem; line-height: 1.48; max-width: 52ch; font-size: var(--fs-body); }
-@media (min-width: 48rem) { .subs { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); column-gap: clamp(1.5rem, 3vw, 3.5rem); } }
+/* Who it is for: under the sheets, on the band's own paper. */
+.who { display: grid; gap: 1rem var(--gap); margin-top: clamp(2.25rem, 3.6vw, 4rem); }
+.who li { padding: 0.8rem 0 0.9rem; line-height: 1.4; background: var(--score); text-wrap: pretty; }
+@media (min-width: 48rem) { .who ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(1.5rem, 3vw, 3.5rem); } }
+@media (min-width: 62rem) { .who { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); } .who h3 { padding-top: 0.7rem; } }
 
 .split-gel { display: grid; gap: 2.5rem var(--gap); }
 .split-words { display: grid; gap: 1.5rem; align-content: start; justify-items: start; }
-.method-controls ul { display: grid; gap: 1rem; padding-block: 0.9rem 0.5rem; }
-.method-controls li { line-height: 1.45; max-width: 46ch; }
+.method-controls ul { margin-top: 0.7rem; }
+.method-controls li { padding: 0.75rem 0 0.85rem; line-height: 1.45; background: var(--score); text-wrap: pretty; }
 .method-controls li b { display: block; font-size: var(--fs-body); }
 @media (min-width: 62rem) { .split-gel { grid-template-columns: minmax(0, 4.6fr) minmax(0, 7.4fr); column-gap: clamp(2.5rem, 6vw, 7rem); } .split-words { position: sticky; top: calc(var(--head-h) + 2rem); align-self: start; } }
 
@@ -227,22 +202,17 @@
   .compare-table tbody .is-ours::before { color: #54505F; }
 }
 
-/* In the laboratory: the words, and the kit's own box, large. */
-.lab { display: grid; gap: 2.5rem var(--gap); margin-top: clamp(1.75rem, 3vw, 3rem); }
-.lab > div { display: grid; gap: 1.5rem; justify-items: start; align-content: start; }
-.kit-contents { width: 100%; }
-.kit-contents-body { padding-block: 0.8rem 0.4rem; }
-.kit { display: grid; gap: 1.75rem 3rem; margin-top: 1.25rem; }
-.kit ul { display: grid; gap: 0.5rem; margin-top: 0.7rem; }
+/* In the laboratory: the words, and what is in the kit, on a white sheet beside them. */
+.lab { display: grid; gap: 1.5rem clamp(2.5rem, 6vw, 7rem); }
+.lab-words { display: grid; gap: 1.1rem; justify-items: start; align-content: start; } .lab-words .spec { width: 100%; margin-top: 0.75rem; }
+.kit-contents { padding: clamp(1.25rem, 2.4vw, 2.25rem); box-shadow: var(--lift); align-self: start; }
+.kit-contents > p { margin-top: 0.7rem; }
+.kit { display: grid; gap: 1.75rem clamp(1.5rem, 3vw, 3.5rem); margin-top: 1.25rem; }
+.kit li { padding: 0.7rem 0; line-height: 1.35; background: var(--score); } .kit .h4 { margin-bottom: 0.7rem; }
 @media (min-width: 40rem) { .kit { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); } }
-.lab-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem var(--gap); }
-.lab-boxes img { display: block; width: 100%; height: auto; }
-.lab-boxes figcaption { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; text-align: center; }
 @media (min-width: 62rem) {
-  .lab.has-boxes { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2rem, 4vw, 5rem); align-items: start; }
-  .lab-boxes { margin-top: -1rem; margin-right: calc(-0.4 * var(--edge)); }
-  .lab.has-boxes:has(.lab-boxes > :nth-child(3)) { grid-template-columns: 1fr; }
-  .lab-boxes:has(> :nth-child(3)) { grid-template-columns: repeat(3, 1fr); margin: 0; }
+  .lab { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .lab.has-kit { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); grid-template-rows: auto 1fr; } .lab.has-kit .kit-contents { grid-area: 1 / 2 / -1 / 3; }
 }
 
 .spec-evidence { margin-top: clamp(1.75rem, 2.8vw, 3.25rem); }
@@ -412,7 +382,7 @@
 .gains { display: grid; gap: 1.35rem; margin-top: 1.3rem; }
 .gains p { line-height: 1.45; font-size: var(--fs-body); max-width: 52ch; }
 .gains strong { display: block; font-size: clamp(1.15rem, 1.05rem + 0.25vw, 1.35rem); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 0.2rem; }
-.audience-card, .who { box-shadow: var(--lift); }
+.audience-card { box-shadow: var(--lift); }
 .audience-card { display: grid; gap: 0.9rem; justify-items: start; align-content: start; padding: 2rem; font-size: var(--fs-body); line-height: 1.42; }
 @media (min-width: 62rem) { .audience { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
 .run-h { margin-top: clamp(3rem, 5vw, 5.5rem); }

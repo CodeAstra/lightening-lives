@@ -112,6 +112,12 @@ export default function (eleventyConfig) {
 
   // A test page's required front matter (condition, test, who, closing): a page missing one stops
   // the build, naming the page and the key, instead of printing an empty heading or list.
+  // A kit of kits.json by its id ("kit-sca" | kit(kits)): Solutions' sheets and the condition pages. An unknown id stops the build.
+  eleventyConfig.addFilter('kit', (id, kits) => {
+    const found = kits.families.flatMap((f) => f.kits).find((k) => k.id === id);
+    if (!found) throw new Error(`kits.json has no kit "${id}"`);
+    return found;
+  });
   eleventyConfig.addFilter('required', (value, key, inputPath) => {
     if (value === undefined || value === null || value === '' || (typeof value === 'object' && !Object.keys(value).length)) {
       throw new Error(`${inputPath}: front matter "${key}" is required by test-page.njk`);

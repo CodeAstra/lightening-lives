@@ -7,8 +7,8 @@ import { titleCase } from './title-case.mjs';
 // and tables. Paragraphs, captions, text links and questions stay as sentences.
 const TITLES = [
   'title', 'h1', 'h2', 'h3', 'h4', '.label', '.kicker', '.notice-h', '.nav-link', '.foot-h', '.foot-link', '.btn', '.tab', 'summary', 'th', 'dt',
-  '.cred-text', '.kit-proof', '.kit-act', '.kit-more', '.door-go', '.link:not(p .link, dd .link)', '.lineup-more a', '.tcard-role', '.bio-role', '.founder-role', '.rail-name', '.model-phase', '.family-sub', 'a:has(> .family-code) > span', '.work-kind', '.work-title', '.door-who',
-  '.kit-condition', '.kit-ask .kit-name', '.lineup-condition', '.lineup-family-h', '.next-tag', '.fm-condition', '.field-story-tags span',
+  '.cred-text', '.kit-proof', '.kit-act', '.kit-more', '.door-go', '.link:not(p .link, dd .link)', '.tcard-role', '.bio-role', '.founder-role', '.rail-name', '.model-phase', '.family-sub', 'a:has(> .family-code) > span', '.work-kind', '.work-title', '.door-who',
+  '.kit-condition', '.kit-ask .kit-name', '.fm-condition', '.field-story-tags span',
   '.field-led-h', '.develop-when-h', 'li > span > b', 'li > div > b',
 ].join(', ');
 

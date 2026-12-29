@@ -1,6 +1,7 @@
 // Draws the site's paper (DESIGN.md, "Paper") into src/assets/paper:
 //   node scripts/paper-stills.mjs            the grain, the torn edge, and each cut piece finished (fold.js draws them)
 //   node scripts/paper-stills.mjs slides     only the objects of the home page's slides, at rest (hero-objects.js draws them)
+//   node scripts/paper-stills.mjs drawings   only Solutions' drawings, for the tests that have no box yet (scripts/paper/drawings.mjs)
 //   node scripts/paper-stills.mjs sheets     the home page's opening sheet too, wide, tall and for a phone; about four
 //                                            minutes on a laptop's graphics chip (scripts/paper/sheet.html, a path tracer)
 // Needs agent-browser: npm i -g agent-browser && agent-browser install
@@ -32,6 +33,17 @@ const SHEETS = {
 
 mkdirSync(out, { recursive: true });
 try {
+  // Solutions' drawings: drawing-<name>, three wide by two high as a box's picture is.
+  if (process.argv[2] === undefined || process.argv[2] === 'drawings') {
+    const { outputFiles: [bundle] } = await esbuild.build({ stdin: { contents: "import { draw, NAMES } from './scripts/paper/drawings.mjs'; window.NAMES = NAMES; window.drawing = draw;", resolveDir: root }, bundle: true, format: 'iife', write: false });
+    writeFileSync(path.join(tmp, 'drawings.html'), `<!doctype html><meta charset="utf-8"><title>drawings</title><script>${bundle.text.replaceAll('</script', '<\\/script')}</script>`);
+    browser(['open', `file://${path.join(tmp, 'drawings.html')}`]);
+    for (const name of JSON.parse(run('JSON.stringify(window.NAMES)'))) {
+      const drawn = await sharp(await sharp(png(run(`window.drawing(${JSON.stringify(name)}, 2400)`))).trim({ threshold: 4 }).toBuffer()).resize(2352, 1568, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).extend({ top: 16, bottom: 16, left: 24, right: 24, background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer(); // as large as its place allows
+      for (const width of [1200, 640]) told(`drawing-${name}-${width}.webp`, await sharp(drawn).resize(width).webp({ quality: 84, alphaQuality: 88, effort: 6 }).toFile(path.join(out, `drawing-${name}-${width}.webp`)));
+    }
+  }
+  if (process.argv[2] !== 'drawings') {
   // The home page's slides: slide-<object>, and the opening's wide and tall.
   const objects = await esbuild.build({ stdin: { contents: `import { stage, OBJECTS, SHEETS } from './src/js/site/hero-objects.js'; const s = stage({ failIfMajorPerformanceCaveat: false }); window.OBJECTS = OBJECTS; window.object = (name, size, tall) => { const c = document.createElement('canvas'); c.width = c.height = size; s.draw(name, c, Infinity, 0, 0, SHEETS[name], tall); return c.toDataURL('image/png'); };`, resolveDir: root }, bundle: true, format: 'iife', write: false });
   writeFileSync(path.join(tmp, 'objects.html'), `<!doctype html><meta charset="utf-8"><title>objects</title><script>${objects.outputFiles[0].text.replaceAll('</script', '<\\/script')}</script>`);
@@ -58,6 +70,7 @@ try {
       while (!run('state.done')) browser(['wait', '1000']);
       told(`${name}.webp`, await sharp(png(run("cv.toDataURL('image/png')"))).webp({ quality: 80, effort: 6 }).toFile(path.join(out, `${name}.webp`)));
     }
+  }
   }
 } finally {
   try { browser(['close']); } catch { /* already closed */ }

@@ -60,7 +60,8 @@ test('Sickle cell carries what is true of it alone: read and report, the control
   const $ = load(PAGES[0]);
   assert.equal(text($, '#read-out h2'), 'Read and Report. Patient, Carrier or Unaffected, in One Run.');
   assert.equal(text($, '#read-out .lead'), 'Bands on an agarose gel read as patient, carrier or unaffected, and the result is reported the same day.');
-  assert.equal($('#read-out details.method-controls:not([open]) li').length, 3);
+  // In view since 29 December 2026: they filled half an empty column when they were behind a click.
+  assert.deepEqual(texts($, '#read-out .method-controls li b'), ['Marker', 'Normal and carrier', 'No-template control (NTC)']);
   assert.deepEqual(texts($, '.page-proof .cred-text'), ['ICMR Approved', '100% Sensitivity and Specificity', 'Built on CSIR-CCMB Know-How']);
   assert.match(text($, '#evidence'), /validated with 100% sensitivity and specificity/);
   assert.match(text($, '#evidence'), /Built on CSIR-CCMB Know-How/);
@@ -79,7 +80,7 @@ test('the opening: a heading in two weights, no label, the proof with icons', ()
   assert.equal(text(load(PAGES[0]), 'h1'), 'Sickle Cell Anaemia, Screened and Confirmed in One Test.');
 });
 
-test('hide the explanation, never the proof: the condition and the kit open on a click; the rest is in view', () => {
+test('hide the explanation, never the proof: the condition opens on a click; the rest, what is in the kit included, is in view', () => {
   for (const url of PAGES) {
     const $ = load(url);
     const about = $('#about details.about-condition');
@@ -87,10 +88,11 @@ test('hide the explanation, never the proof: the condition and the kit open on a
     assert.ok(!about.is('[open]'), url);
     assert.equal(text($, about.find('summary')), 'About the Condition', url);
     assert.ok(about.find('p').length >= 1, url);
-    assert.ok($('#detects .spec li').length >= 2, url);
+    assert.ok($('#detects :is(.spec > li, .kit-card)').length >= 2, url);
+    assert.equal($('#detects .who li').length, 4, url);
   }
-  assert.equal(load(PAGES[0])('#laboratory details.kit-contents li').length, 4);
-  assert.equal(load(PAGES[2])('#laboratory details.kit-contents .kit h3').length, 2);
+  assert.equal(load(PAGES[0])('#laboratory .kit-contents[data-paper=white] li').length, 4);
+  assert.equal(load(PAGES[2])('#laboratory .kit-contents[data-paper=white] .kit h4').length, 2);
   // What opens says so one way everywhere (blocks.css, .opens).
   for (const url of PAGES) assert.equal(load(url)('main details:not(.opens, .faq details)').length, 0, url);
 });
@@ -140,10 +142,22 @@ test('no test page repeats the patents, the equipment or the cold chain', () => 
 
 test('the conditions a test also reads have their anchors, as Solutions links to them', () => {
   const sca = load(PAGES[0]);
-  assert.equal(sca('#sickle-beta h3').text(), 'Sickle-Beta Thalassaemia');
-  assert.equal(sca('#hbd h3').text(), 'HbD');
+  assert.equal(sca('#sickle-beta .kit-condition').text(), 'Sickle-Beta Thalassaemia');
+  assert.equal(sca('#hbd .kit-name').text(), 'LitLife™-HbD');
   const thal = load(PAGES[1]);
   for (const id of ['beta', 'alpha', 'hbe']) assert.equal(thal(`#${id}`).length, 1, id);
+});
+
+test('each kit once, with its box, on white sheets as Solutions has them, and its product sheet to ask for (29 December 2026)', () => {
+  const kits = { [PAGES[0]]: ['sca', 'sibthal217', 'hbd'], [PAGES[1]]: ['bthal', 'alphathal', 'hbe'], [PAGES[2]]: ['sma'] };
+  for (const url of PAGES) {
+    const $ = load(url);
+    const boxes = $('main img[src*="/box-"]').map((i, im) => $(im).attr('src').match(/box-lineup-([a-z0-9]+)-/)[1]).get();
+    assert.deepEqual(boxes, kits[url], url);
+    assert.equal($('#detects .kitset[data-paper=white]').length, url === PAGES[0] ? 2 : 1, url);
+    assert.equal($('#detects a[data-topic=dossier]').length, kits[url].length, url);
+    assert.notEqual($('#detects').attr('data-paper'), 'white', `${url}: a white sheet shows on a coloured one`);
+  }
 });
 
 test('the family and Develop a test, beside the questions; the close asks for the test through the enquiry form', () => {
@@ -189,4 +203,9 @@ test('a page missing a required key stops the build, naming the page and the key
     assert.ok(message, `${key}: the build stops`);
     assert.match(message, new RegExp(`missing\\.njk.*${key}|${key}.*missing\\.njk`, 's'), key);
   }
+});
+
+test('the header never shows its grey grain without its colour as a page starts to move (every page, 29 December 2026)', () => {
+  const layout = readFileSync('src/site/_includes/layout.njk', 'utf8');
+  assert.match(layout, /head\.style\.transition = 'none'; head\.classList\.add\('is-stuck'\); void head\.offsetWidth; head\.style\.transition = '';/);
 });

@@ -158,7 +158,10 @@
     var y = head.offsetHeight * 0.6, paper = '';
     for (var i = 0; i < bands.length; i++) { var r = bands[i].getBoundingClientRect(); if (r.top <= y && r.bottom > y && r.width > innerWidth * 0.7) paper = bands[i].dataset.paper; }
     if (paper && head.dataset.paper !== paper) head.dataset.paper = paper;
-    head.classList.toggle('is-stuck', window.scrollY > 8);
+    // Its colour arrives at once with its grain: faded in from nothing, the grey grain showed first (29 December 2026).
+    var stuck = window.scrollY > 8;
+    if (stuck && !head.classList.contains('is-stuck')) { head.style.transition = 'none'; head.classList.add('is-stuck'); void head.offsetWidth; head.style.transition = ''; }
+    head.classList.toggle('is-stuck', stuck);
   }
   addEventListener('scroll', function () { if (!due) due = requestAnimationFrame(dip); }, { passive: true });
   addEventListener('resize', dip); dip();

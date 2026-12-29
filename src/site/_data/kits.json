@@ -1,5 +1,5 @@
 {
-  "_note": "The LitLife™ kits developed so far (Solutions, 25 October 2026: the user's catalogue grid, grouped by family). Box photographs from content/Design revision request.pdf (SCA, SMA) and the earlier box stills (SiBThal217, BThal, AlphaThal). The user cleared the SCA box, with its CSIR-CCMB logo and printed claims, on 25 October 2026. Features are confirmed facts only (content file 5.3 and 5.4). Since 25 October 2026 each kit is drawn in 3D (src/js/kits/viewer.js) from its print artwork in src/assets/kits/<kit>/: SCA and SMA from their flat panels; SiBThal217 from the photograph's faces, its name set as SiBThal217 (the user); BThal and AlphaThal built on the same box from their photographs' words and cells. model.box is width, height and depth. Since the client review (5 November 2026, plan 2026-11-05 Task 4) Solutions shows each kit as a card that opens, not in 3D (the viewer and model stay for the box stills, npm run kit-stills): name is the display name (β and α for the thalassaemia kits, P1; SiβThal217 too, the user, 5 November 2026), code the Latin name kept for titles, alt texts and search; title is the condition in the client's Title Case (P2); features stand on the card, more opens under Details; enquire is the condition the product-sheet request ticks (none where the form has no matching option). On 28 December 2026, at the user's request, LitLife™-HbE, -HbD (the BThal box with their own names) and -DMD (the SMA box's drawings, with muscle in place of the spinal cord, and none of the SMA box's CE, IVD, licence or maker's marks) joined them: their box art is ours until the print files arrive. DMD keeps the anchor #dmd the old addresses forward to, and has no page of its own (no href). Titles are in sentence case (the user, the same day).",
+  "_note": "The LitLife™ kits developed so far (Solutions, 25 October 2026: the user's catalogue grid, grouped by family). Box photographs from content/Design revision request.pdf (SCA, SMA) and the earlier box stills (SiBThal217, BThal, AlphaThal). The user cleared the SCA box, with its CSIR-CCMB logo and printed claims, on 25 October 2026. Features are confirmed facts only (content file 5.3 and 5.4). Since 25 October 2026 each kit is drawn in 3D (src/js/kits/viewer.js) from its print artwork in src/assets/kits/<kit>/: SCA and SMA from their flat panels; SiBThal217 from the photograph's faces, its name set as SiBThal217 (the user); BThal and AlphaThal built on the same box from their photographs' words and cells. model.box is width, height and depth. Since the client review (5 November 2026, plan 2026-11-05 Task 4) Solutions shows each kit as a card that opens, not in 3D (the viewer and model stay for the box stills, npm run kit-stills): name is the display name (β and α for the thalassaemia kits, P1; SiβThal217 too, the user, 5 November 2026), code the Latin name kept for titles, alt texts and search; title is the condition in the client's Title Case (P2); features stand on the card, more opens under Details; enquire is the condition the product-sheet request ticks (none where the form has no matching option). On 28 December 2026, at the user's request, LitLife™-HbE, -HbD (the BThal box with their own names) and -DMD (the SMA box's drawings, with muscle in place of the spinal cord, and none of the SMA box's CE, IVD, licence or maker's marks) joined them: their box art is ours until the print files arrive. DMD keeps the anchor #dmd the old addresses forward to, and has no page of its own (no href). Titles are in sentence case (the user, the same day). Since 29 December 2026 Solutions shows each kit once, on a white sheet with the others of its condition (groups: the sheet's name, its button to the condition's page, and its kits by id; kit-set.njk).",
   "families": [
     {
       "id": "haemoglobinopathies",
@@ -271,6 +271,32 @@
             "left": "right"
           }
         }
+      ],
+      "groups": [
+        {
+          "name": "Sickle cell anaemia",
+          "act": {
+            "text": "See the sickle cell test",
+            "href": "/solutions/sickle-cell-anaemia/"
+          },
+          "kits": [
+            "kit-sca",
+            "kit-sibthal217",
+            "kit-hbd"
+          ]
+        },
+        {
+          "name": "Thalassaemia",
+          "act": {
+            "text": "See the thalassaemia tests",
+            "href": "/solutions/thalassaemia/"
+          },
+          "kits": [
+            "kit-bthal",
+            "kit-alphathal",
+            "kit-hbe"
+          ]
+        }
       ]
     },
     {
@@ -377,6 +403,14 @@
           "id": "lgmd",
           "condition": "Limb-girdle muscular dystrophy",
           "line": "Definitive molecular confirmation that ends prolonged diagnostic uncertainty."
+        }
+      ],
+      "groups": [
+        {
+          "kits": [
+            "kit-sma",
+            "dmd"
+          ]
         }
       ]
     }

@@ -7,9 +7,8 @@ closing:
     cell, thalassaemia and SMA pages select it with layout: test-page.njk and differ only in their front
     matter, which is the content file's copy, brackets and all: a "[CONFIRM: …]", "[TBC: …]" or
     "[PLACEHOLDER: …]" never renders (the sentence before it is kept; a row, item, question or source
-    that is only a bracket is left out). Hide the explanation, never the proof: the condition and the
-    kit's contents open on a click; what the test detects, the laboratory, the evidence and the action
-    stay in view.
+    that is only a bracket is left out). Hide the explanation, never the proof: the condition
+    opens on a click; what the test detects, what is in the kit, the laboratory, the evidence and the action stay in view.
 
     layout.njk opens the page (h1, lead, proof, openingActions) and closes it with the closing band. What
     is true of every test (the patents, the method, the equipment, no cold chain) is on Technology, and
@@ -17,19 +16,21 @@ closing:
 
       condition  { paragraphs, source }            required. "About the condition", a disclosure
                                                    under the opening, on its ice white (#about)
-      detects    { h2, lead, rows, subs, who }     required. #detects: rows [{ icon, title, body }];
-                                                   subs [{ id, title, body }], the conditions the
-                                                   test also reads, each with its anchor (#sickle-beta);
+      detects    { h2, lead, kit, rows, kitsTitle, kits, who }   required. #detects, on white sheets as on
+                                                   Solutions (kit-set.njk): kit, the id of the page's one kit
+                                                   (kits.json), its box beside rows [{ icon, title, body }];
+                                                   kits [{ id, kit, points }], several kits or the related
+                                                   ones, each with its anchor (#sickle-beta) and its box;
                                                    who, the list "Who it is for"
       readout    { h2, lead, controls, caption, link }   optional. #read-out: the drawn gel (gel.njk);
-                                                   controls [{ title, body }] in a disclosure
+                                                   controls [{ title, body }]
       compare    { h2, lead, ours, rows }          optional. #compared: rows of [what, screening,
                                                    confirmation, ours]; ours, the test's own name
       gap        { h2, items, picture }            optional. #why-dna: the lines where today's
                                                    testing stops; a picture beside them
-      lab        { h2, rows, kit, boxes }          required. #laboratory: rows [{ icon, title, body }], optional;
-                                                   kit { title, body, lists [{ title, items }] } in a
-                                                   disclosure; boxes [{ name, alt, caption }]
+      lab        { h2, rows, kit }                 required. #laboratory: rows [{ icon, title, body }], optional;
+                                                   kit { title, body, lists [{ title, items }] }, what is in
+                                                   it, on a white sheet
       evidence   { h2, rows, where, link }         required. #evidence: approvals and the science as
                                                    rows; where, the states, in words. No band until
                                                    one of them is confirmed
@@ -43,8 +44,7 @@ closing:
 {%- from "links.njk" import pageLink %}
 {%- from "faq.njk" import faq %}
 {%- from "gel.njk" import gelDrawing %}
-{%- from "flags.njk" import flags %}
-{%- set boxSizes = "(min-width: 64rem) 18vw, (min-width: 40rem) 30vw, 46vw" %}
+{%- from "kit-set.njk" import kitSet with context %}
 {%- set asideSizes = "(min-width: 64rem) 34vw, 92vw" %}
 
 {#- The keys a test page cannot do without stop the build when they are missing. -#}
@@ -93,7 +93,7 @@ closing:
   </section>
 
   <!-- What it detects -->
-  <section id="detects" class="band sheet" data-paper="white" aria-labelledby="detects-h">
+  <section id="detects" class="band sheet" data-paper="{{ 'apricot' if paper == 'cream' else pale }}" aria-labelledby="detects-h">
     <div class="wrap">
       <div class="head head-split">
         <h2 id="detects-h" class="h2">{{ detects.h2 | unbracket | safe }}</h2>
@@ -101,30 +101,38 @@ closing:
         <p class="lead">{{ detects.lead | unbracket }}</p>
         {%- endif %}
       </div>
-      <div class="detects">
-        {{ iconRows(detects.rows, "spec-large") }}
-        {%- set who = (detects.who or []) | bracketless %}
-        {%- if who.length %}
-        <div class="who" data-paper="{{ pale }}" role="group" aria-labelledby="who-h">
-          <h3 id="who-h" class="h4">Who it is for</h3>
-          <ul class="points">
-            {%- for item in who %}
-            <li><p>{{ item }}</p></li>
-            {%- endfor %}
-          </ul>
+      <div class="kitsets">
+        {%- if detects.kit %}
+        {#- One kit: its box, and beside it what it detects. -#}
+        {%- set main = detects.kit | kit(kits) %}
+        <div class="kitset kit-main" data-paper="white">
+          {{ picture("box-lineup-" + main.model.kit, main.alt, "(min-width: 62rem) 34vw, 82vw", { class: "kit-img" }) }}
+          <div class="kit-main-words">
+            {{ iconRows(detects.rows, "spec-large") }}
+            <a class="btn btn-line" {{ { condition: main.enquire, topic: "dossier" } | enquire | safe }}>Request product sheet</a>
+          </div>
         </div>
         {%- endif %}
-      </div>
-      {%- set subs = (detects.subs or []) | bracketless("body") %}
-      {%- if subs.length %}
-      <ul class="subs">
-        {%- for sub in subs %}
-        <li id="{{ sub.id }}">
-          <h3>{{ sub.title | unbracket }}</h3>
-          <p>{{ sub.body }}</p>
-        </li>
+        {%- if detects.kits %}
+        {#- Several kits, or the kits related to the one: each with its box and its own anchor. -#}
+        {%- set cards = [] %}
+        {%- for item in detects.kits %}
+        {%- set k = item.kit | kit(kits) %}
+        {%- set cards = (cards.push({ id: item.id, image: "box-lineup-" + k.model.kit, alt: k.alt, name: k.name, condition: k.title, points: item.points | bracketless, acts: [{ text: "Request product sheet", enquire: { condition: k.enquire, topic: "dossier" } }] }), cards) %}
         {%- endfor %}
-      </ul>
+        {{ kitSet({ h: detects.kitsTitle, level: 4 if detects.kitsTitle else 3 }, cards) }}
+        {%- endif %}
+      </div>
+      {%- set who = (detects.who or []) | bracketless %}
+      {%- if who.length %}
+      <div class="who" role="group" aria-labelledby="who-h">
+        <h3 id="who-h" class="h3">Who it is for</h3>
+        <ul>
+          {%- for item in who %}
+          <li>{{ item }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
       {%- endif %}
     </div>
   </section>
@@ -137,14 +145,14 @@ closing:
         <h2 id="read-out-h" class="h2">{{ readout.h2 | unbracket | safe }}</h2>
         <p class="lead">{{ readout.lead | unbracket }}</p>
         {%- if readout.controls %}
-        <details class="method-controls opens">
-          <summary><span>The controls on every run</span></summary>
+        <div class="method-controls">
+          <h3 class="h4">The controls on every run</h3>
           <ul>
             {%- for control in readout.controls %}
             <li><b>{{ control.title }}</b> {{ control.body }}</li>
             {%- endfor %}
           </ul>
-        </details>
+        </div>
         {%- endif %}
         {%- if readout.link %}
         <p>{{ pageLink(readout.link.href, readout.link.text) }}</p>
@@ -160,16 +168,16 @@ closing:
 
   {%- if gap %}
   <!-- Why a DNA test here: where today's testing stops -->
-  <section id="why-dna" class="band sheet" data-paper="{{ "white" if compare else pale }}" aria-labelledby="why-dna-h">
+  <section id="why-dna" class="band sheet" data-paper="{{ "white" if compare or paper == "teal" else pale }}" aria-labelledby="why-dna-h">
     <div class="wrap">
       <div class="why{{ ' has-picture' if gap.picture }}">
         <div>
           <h2 id="why-dna-h" class="h2">{{ gap.h2 | unbracket | safe }}</h2>
-          <ol class="gaps">
+          <ul class="gaps">
             {%- for item in gap.items | bracketless %}
-            <li><span class="gap-n">{{ loop.index }}</span><p>{{ item }}</p></li>
+            <li><p>{{ item }}</p></li>
             {%- endfor %}
-          </ol>
+          </ul>
         </div>
         {%- if gap.picture %}
         <div class="aside-picture">{{ picture(gap.picture.name, gap.picture.alt, asideSizes) }}</div>
@@ -213,56 +221,40 @@ closing:
 
   <!-- In the laboratory, with the kit -->
   <section id="laboratory" class="band sheet" data-paper="{{ deep }}" aria-labelledby="laboratory-h">
-    <div class="wrap">
+    <div class="wrap lab{{ ' has-kit' if lab.kit }}">
       <h2 id="laboratory-h" class="h2">{{ (lab.h2 or 'In the laboratory, <span class="h-mark">with the kit.</span>') | unbracket | safe }}</h2>
-      <div class="lab{{ ' has-boxes' if lab.boxes and lab.boxes.length }}">
-        <div>
-          <p class="lead lab-lead">It runs on the PCR equipment most laboratories already have.</p>
-          <div class="lab-link">{{ pageLink("/technology/#laboratory", "What your laboratory needs") }}</div>
-          {%- if lab.rows %}
-          {{ iconRows(lab.rows, "") }}
-          {%- endif %}
-          {%- if lab.kit %}
-          <details class="kit-contents opens">
-            <summary><span>{{ (lab.kit.title or "What comes in the kit") | unbracket }}</span></summary>
-            <div class="kit-contents-body">
-              {%- if lab.kit.body | unbracket %}
-              <p>{{ lab.kit.body | unbracket }}</p>
-              {%- endif %}
-              <div class="kit">
-                {%- for list in lab.kit.lists %}
-                {%- set items = list.items | bracketless %}
-                {%- if items.length %}
-                <div>
-                  {%- if list.title %}
-                  <h3 class="h4">{{ list.title | unbracket }}</h3>
-                  {%- endif %}
-                  <ul class="points">
-                    {%- for item in items %}
-                    <li>{{ item }}</li>
-                    {%- endfor %}
-                  </ul>
-                </div>
-                {%- endif %}
-                {%- endfor %}
-              </div>
-            </div>
-          </details>
-          {%- endif %}
-        </div>
-        {%- if lab.boxes and lab.boxes.length %}
-        <ul class="boxes lab-boxes">
-          {%- for b in lab.boxes %}
-          <li>
-            <figure>
-              {{ picture(b.name, b.alt, boxSizes) }}
-              <figcaption>{{ b.caption | unbracket }}</figcaption>
-            </figure>
-          </li>
-          {%- endfor %}
-        </ul>
+      <div class="lab-words">
+        <p class="lead lab-lead">It runs on the PCR equipment most laboratories already have.</p>
+        <div class="lab-link">{{ pageLink("/technology/#laboratory", "What your laboratory needs") }}</div>
+        {%- if lab.rows %}
+        {{ iconRows(lab.rows, "") }}
         {%- endif %}
       </div>
+      {%- if lab.kit %}
+      <div class="kit-contents" data-paper="white">
+        <h3 class="kitset-h">{{ (lab.kit.title or "What comes in the kit") | unbracket }}</h3>
+        {%- if lab.kit.body | unbracket %}
+        <p>{{ lab.kit.body | unbracket }}</p>
+        {%- endif %}
+        <div class="kit">
+          {%- for list in lab.kit.lists %}
+          {%- set items = list.items | bracketless %}
+          {%- if items.length %}
+          <div>
+            {%- if list.title %}
+            <h4 class="h4">{{ list.title | unbracket }}</h4>
+            {%- endif %}
+            <ul>
+              {%- for item in items %}
+              <li>{{ item }}</li>
+              {%- endfor %}
+            </ul>
+          </div>
+          {%- endif %}
+          {%- endfor %}
+        </div>
+      </div>
+      {%- endif %}
     </div>
   </section>
 

@@ -1,0 +1,62 @@
+{#- Kits standing side by side on one white sheet (Solutions, and a condition's own page; 29 December 2026), as the founder's
+    fellowships and the patron stand on theirs: a heading and one button where the sheet is a condition's, then up to three
+    kits, a line scored between them. Each kit has its box, its name, what it is for, the ICMR seal if it has earned it, its
+    points, and at most two ways on.
+      set   { id, h, act: { text, href }, level }     h and act are optional; level is the kits' heading, 3 or 4. Two kits
+                                                      stand with their boxes beside their words, three with them above
+      kits  [{ id, image, alt, name, href, condition, proof, points, acts: [{ text, href, enquire, arrow }], drawing, line }]
+            href makes the name a link to where the test is described; drawing stands where a box would be, for a test that has none yet (scripts/paper/drawings.mjs);
+            line is a sentence in place of points; an act's enquire is what the enquiry form should already know
+    Import it with context: {% from "kit-set.njk" import kitSet with context %}. -#}
+{%- from "picture.njk" import picture with context %}
+{%- macro kitSet(set, kits) -%}
+{%- set tag = "h" + (set.level or 4) -%}
+<div class="kitset" data-paper="white"{% if set.id %} id="{{ set.id }}"{% endif %}>
+  {%- if set.h %}
+  <div class="kitset-head">
+    <h3 class="kitset-h">{{ set.h }}</h3>
+    {%- if set.act %}
+    <a class="btn btn-line" href="{{ set.act.href }}">{{ set.act.text }}</a>
+    {%- endif %}
+  </div>
+  {%- endif %}
+  <ul class="kitset-kits{{ ' is-pair' if kits.length == 2 }}" style="--n: {{ kits.length }}">
+    {%- for kit in kits %}
+    <li id="{{ kit.id }}" class="kit-card{{ ' kit-ask' if kit.drawing }}">
+      <div class="kit-shot">
+        {%- if kit.drawing %}<img class="kit-img" src="/assets/paper/drawing-{{ kit.drawing }}-640.webp" srcset="/assets/paper/drawing-{{ kit.drawing }}-640.webp 640w, /assets/paper/drawing-{{ kit.drawing }}-1200.webp 1200w" sizes="(min-width: 48rem) 27vw, 38vw" width="1200" height="800" alt="" loading="lazy" decoding="async">
+        {%- else %}{{ picture(kit.image, kit.alt, "(min-width: 48rem) 27vw, 38vw", { class: "kit-img" }) }}{% endif %}
+      </div>
+      <div class="kit-head">
+        <{{ tag }} class="kit-name">{% if kit.href %}<a href="{{ kit.href }}">{{ kit.name }}</a>{% else %}{{ kit.name }}{% endif %}</{{ tag }}>
+        {%- if kit.condition %}
+        <p class="kit-condition">{{ kit.condition }}</p>
+        {%- endif %}
+        {%- if kit.proof %}
+        <p class="kit-proof">{% icon "badge-check" %}{{ kit.proof }}</p>
+        {%- endif %}
+      </div>
+      <div class="kit-body">
+        {%- if kit.points and kit.points.length %}
+        <ul class="kit-points">
+          {%- for point in kit.points %}
+          <li>{{ point }}</li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+        {%- if kit.line %}
+        <p class="kit-line">{{ kit.line }}</p>
+        {%- endif %}
+        {%- if kit.acts and kit.acts.length %}
+        <p class="kit-acts">
+          {%- for act in kit.acts %}
+          <a class="kit-act" {% if act.enquire %}{{ act.enquire | enquire | safe }}{% else %}href="{{ act.href }}"{% endif %}>{{ act.text }}{% if act.arrow %} {% icon "arrow-right" %}{% endif %}</a>
+          {%- endfor %}
+        </p>
+        {%- endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>
+{%- endmacro %}

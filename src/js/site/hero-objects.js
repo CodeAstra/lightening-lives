@@ -24,7 +24,7 @@ const land = (t) => { const u = clamp(t); return u === 1 ? 1 : 1 - Math.exp(-6.2
 const INK = { blue: 0x3c78be, deep: 0x24568f, pale: 0xfff3e2, white: 0xfffdfa, orange: 0xe58a4e, butter: 0xffd98f, teal: 0x6fb9af, red: 0xc2452f, dried: 0x9a3a2c, slate: 0x2e3950, grey: 0xd9dfea };
 
 // ---- What the objects are made of ---------------------------------------------------------------------------------
-function kit() {
+export function kit() { // scripts/paper/drawings.mjs makes its own things of it too
   // A paper's grain, as a bump.
   const c = document.createElement('canvas'); c.width = c.height = 128;
   const g = c.getContext('2d'); const img = g.createImageData(128, 128); let seed = 7;
