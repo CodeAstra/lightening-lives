@@ -136,7 +136,9 @@ test('the mosaic\'s masters of the client\'s photographs are crops, never enlarg
   const masters = readdirSync('src/images-src').filter((f) => /^work-(?!hero-)[a-z]+-\d+\.jpg$/.test(f)).map((f) => f.replace(/\.jpg$/, ''));
   assert.deepEqual(masters.sort(), [...shown].sort(), 'no master left behind for a photograph taken out');
   for (const job of mosaic) {
-    assert.ok(job.width <= job.crop.width, `${job.to} is enlarged`);
+    // Four are kept from the user's own enlargements, every face as in the original (29 December 2026; enhance.mjs, "Kept masters").
+    if (job.kept) assert.ok(['work-camp-1', 'work-sma-1', 'work-sma-2', 'work-atc-1'].includes(job.to), job.to);
+    else assert.ok(job.width <= job.crop.width, `${job.to} is enlarged`);
     assert.ok(!job.denoise, `${job.to} is denoised`);
     const meta = await sharp(`src/images-src/${job.to}.jpg`).metadata();
     assert.deepEqual([meta.width, meta.height], [job.width, Math.round((job.crop.height * job.width) / job.crop.width)], job.to);

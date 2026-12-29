@@ -68,11 +68,6 @@ export function project(lat, lon) {
   };
 }
 
-// And back: the latitude and longitude of a point on the map.
-export function unproject(x, z) {
-  return { lat: (2 * Math.atan(Math.exp(mercator(PROJECTION.lat) - z / PROJECTION.scale)) - Math.PI / 2) * (180 / Math.PI), lon: PROJECTION.lon + ((x / PROJECTION.scale) * 180) / Math.PI };
-}
-
 // What the state panel says under "Our work" for each state with a site (content file 6.2): the
 // state and what was screened there, not its towns (R2). Which town saw which screening is WORK above.
 const WORK_STATES = {

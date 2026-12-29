@@ -23,6 +23,9 @@
 .slide-piece.is-live img { display: none; }
 .slide-piece:not(.is-live) canvas { display: none; }
 .slide-piece-open { --x: 3.7; --y: 4.95; --s: 1.2; mask: linear-gradient(#000 82%, transparent 95%); } /* its shadow is gone before it reaches the rail */
+.cell-tag { right: max(calc(1.6 * var(--u) - 9.2rem), min(var(--edge), 5rem)); bottom: calc(var(--foot) + 0.02 * var(--u)); display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; font-weight: 600; line-height: 1.2; white-space: nowrap; text-decoration: none; }
+.cell-tag:hover { text-decoration: underline 0.07em; text-underline-offset: 0.28em; }
+.cell-tag svg.icon { flex: none; width: 1.1rem; height: 1.1rem; color: var(--point); }
 /* A photograph: the sheet is torn open over it, along its head, its foot and the side towards the words, and it runs off
    the page on the other. As the slide arrives the last strip of paper (.slide-flap) is ripped away. Its object stands
    in front, across the torn edge. */
@@ -56,8 +59,8 @@ h2.hero-h .h-mark { max-width: 11em; white-space: normal; }
 /* On a squarer window the title reaches further towards the object. */
 @media (orientation: landscape) and (max-aspect-ratio: 31/20) { .slide-piece-open { --x: 3.15; --s: 1.08; } }
 
-/* A phone on its side: the globe keeps clear of the menu and the rail. */
-@media (orientation: landscape) and (max-height: 34rem) { .slide-piece-open { --x: 3.3; --s: 0.98; --y: 4.75; } }
+/* A phone on its side: the helix keeps clear of the menu and the rail, and there is no room for the label. */
+@media (orientation: landscape) and (max-height: 34rem) { .slide-piece-open { --x: 3.3; --s: 0.98; --y: 4.75; } .cell-tag { display: none; } }
 
 /* The rail: every slide by name, and a line that fills while its slide stays. */
 .rail { position: absolute; z-index: 100; left: var(--edge); right: var(--edge); bottom: calc(var(--lap) + 1rem); display: flex; gap: clamp(0.9rem, 1.6vw, 2rem); }
@@ -75,6 +78,7 @@ h2.hero-h .h-mark { max-width: 11em; white-space: normal; }
 @media (orientation: portrait) {
   #top { --hero-h: calc(100vw * 13.4 / 6.5 + 3rem); --lap: calc(0.95 * 100vw / 6.5 + 0.5rem); } .slides { --u: calc(100cqw / 6.5); } .hero-paper { inset: 0; width: 100%; height: 100%; }
   .slide-piece { --s: 0.92; right: 50%; top: calc(var(--head-h) - 0.5 * var(--u)); bottom: auto; translate: 54% 0; } .slide-piece-open { --s: 0.9286; translate: 50% 0; top: calc(0.45 * var(--u)); }
+  .cell-tag { right: 50%; top: calc(6 * var(--u)); bottom: auto; translate: 50% 0; }
   .slide-photo { left: 0; top: calc(var(--head-h) + 0.2rem); bottom: auto; height: calc(6.45 * var(--u) - var(--head-h)); } .tear-side, .slide-photo::before, .slide-photo::after { display: none; } .tear-head, .tear-foot { left: 0; }
   .slide-piece.is-front { --s: 0.5; right: 0.35rem; top: calc(3.88 * var(--u)); translate: 0 0; }
   .hero-words { top: calc(6.95 * var(--u)); right: var(--edge); gap: 1.4rem; align-content: start; }
@@ -82,7 +86,7 @@ h2.hero-h .h-mark { max-width: 11em; white-space: normal; }
 }
 @media (orientation: portrait) and (min-width: 40rem) {
   #top { --hero-h: calc(100vw * 13.35 / 9.6); --lap: calc(0.95 * 100vw / 9.6); } .slides { --u: calc(100cqw / 9.6); }
-  .slide-piece { --s: 1.12; } .slide-piece-open { --s: 1.3714; top: 0; }
+  .slide-piece { --s: 1.12; } .slide-piece-open { --s: 1.3714; top: 0; } .cell-tag { top: calc(7.75 * var(--u)); }
   .slide-photo { height: calc(7.95 * var(--u) - var(--head-h)); } .slide-piece.is-front { --s: 0.66; top: calc(4.35 * var(--u)); }
   .hero-words { top: calc(8.4 * var(--u)); }
   .hero-h { font-size: min((100cqw - 2 * var(--edge)) / 12.3, 4rem); } .h-line { white-space: nowrap; }

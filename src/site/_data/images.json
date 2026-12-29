@@ -404,16 +404,18 @@
   "work-atc-1": {
     "widths": [
       640,
-      1280
+      1280,
+      1920
     ],
-    "height": 427
+    "height": 426
   },
   "work-camp-1": {
     "widths": [
       640,
-      1280
+      1280,
+      1920
     ],
-    "height": 360
+    "height": 359
   },
   "work-estic-1": {
     "widths": [
@@ -570,14 +572,16 @@
   "work-sma-1": {
     "widths": [
       640,
-      1280
+      1280,
+      1920
     ],
     "height": 360
   },
   "work-sma-2": {
     "widths": [
       640,
-      1280
+      1280,
+      1920
     ],
     "height": 360
   },

@@ -55,7 +55,7 @@ test('the opening: the title and two buttons on the first of seven slides, no ph
   const first = $('#top .slide').first();
   assert.equal(first.find('h1').length, 1);
   assert.equal(first.find('picture.hero-paper source[media]').length, 2, 'its sheet is drawn for a wide window, a tall one and a phone');
-  assert.deepEqual(first.find('a').map((i, a) => [[text(a), $(a).attr('href')]]).get(), [['Partner with Us', '/partner-with-us/'], ['How the Test Works', '/technology/']]);
+  assert.deepEqual(first.find('a').map((i, a) => [[text(a), $(a).attr('href')]]).get(), [['One changed letter of DNA does this', '/solutions/sickle-cell-anaemia/'], ['Partner with Us', '/partner-with-us/'], ['How the Test Works', '/technology/']]); // true of the disease; the test reads DNA, not cells
   assert.deepEqual(texts('#top .proof-band .hero-proof .cred-text'), ['ICMR Approved', 'Patents Granted in India and Japan', '15 Sites Across 9 States and Delhi'], 'the credentials stand straight under the slides');
 });
 
@@ -82,17 +82,6 @@ test('each slide lies on its own paper, no two alike side by side, and its objec
   for (const name of Object.keys(sheets)) assert.match(source, new RegExp(`\\n  ${name}\\(\\{`), `${name} is drawn`);
 });
 
-// The globe (the user, the same day: "Can we improve the first built in india 3d"). India is the site's own approved map, and
-// the world is coastlines alone, so no border is drawn that nobody has approved.
-test('the globe draws India from the approved map, and no other country\'s borders', async () => {
-  const source = readFileSync('src/js/site/hero-objects.js', 'utf8');
-  assert.match(source, /import \{ BORDERS \} from '\.\.\/map\/india-borders\.js'/); assert.match(source, /import \{ LAND \} from '\.\.\/map\/world-land\.js'/);
-  const { project, unproject } = await import('../src/js/map/map-layers.js');
-  for (const [lat, lon] of [[34.5, 77], [8.1, 77.5], [27.5, 96], [23.2, 68.9], [17.39, 78.49]]) { const p = project(lat, lon); const back = unproject(p.x, p.z); assert.ok(Math.abs(back.lat - lat) < 0.02 && Math.abs(back.lon - lon) < 0.02, `${lat}, ${lon}`); }
-  const { LAND } = await import('../src/js/map/world-land.js');
-  assert.ok(LAND.length > 50 && LAND.every((ring) => ring.length >= 6 && ring.length % 2 === 0));
-});
-
 test('the slides are whole without script, and each object has its finished picture', () => {
   assert.equal($('#top .slide[hidden]').length, 0, 'none is hidden by the page itself: without script they are a row to scroll');
   assert.ok($('#top .rail').is('[hidden]'), 'the rail is only there when it works');
@@ -101,7 +90,7 @@ test('the slides are whole without script, and each object has its finished pict
   $('#top img').each((i, el) => { assert.ok($(el).attr('width') && $(el).attr('height'), 'room is kept for it'); for (const src of [$(el).attr('src'), ...($(el).attr('srcset') ?? '').split(', ').filter(Boolean).map((s) => s.split(' ')[0])]) assert.ok(existsSync(`dist${src}`), src); });
   const described = $('#top img').not('.slide-photo img').filter((i, el) => $(el).attr('alt') !== '');
   assert.equal(described.length, 1, 'the reasons\' objects say nothing their titles do not');
-  assert.match(described.attr('alt'), /globe with India raised .*DNA/, '"Built in India for the World", as the title says');
+  assert.match(described.attr('alt'), /DNA .* sickled red blood cell/);
   assert.equal($('#top .slide').slice(1).find('img:not([loading=lazy])').length, 0, 'only the first slide\'s picture is fetched at once');
 });
 

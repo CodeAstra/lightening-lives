@@ -296,7 +296,7 @@ Each section lists: *purpose*, **key message**, copy, *section notes*.
 - **The ring's label:** One changed letter of DNA does this → `/solutions/sickle-cell-anaemia/`
 - **Section 2, Recent events (`#events`):** "On the national stage. Recent events." The three photographs side by side, not slides, with the labels listed below; link: All our work → `/our-work/`
 
-**Since 29 December 2026 (the user: "i want slide which says 'Low Cost per Test' etc with some 3d elements"): the opening is seven slides.** The first keeps the headline and its two buttons, beside a globe with India raised on it and a helix of DNA. (Its label "One changed letter of DNA does this" went with the sickled cell it named, the same day.) Then one slide to each of the six reasons, its name as the title, its line after it, and one link:
+**Since 29 December 2026 (the user: "i want slide which says 'Low Cost per Test' etc with some 3d elements"): the opening is seven slides.** The first keeps the headline and its two buttons, beside a helix of DNA with one letter changed and the sickled cell it makes, with the label "One changed letter of DNA does this" → `/solutions/sickle-cell-anaemia/`. Then one slide to each of the six reasons, its name as the title, its line after it, and one link:
 
 - Low cost per test. One test does the work of two. → See the sickle cell test (`/solutions/sickle-cell-anaemia/#compared`)
 - Same-day results. Read and reported the day it is run. → See the five-step method (`/technology/#method`)

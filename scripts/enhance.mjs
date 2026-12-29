@@ -17,7 +17,7 @@
 //            { lower: 1, upper: 99 } unless a picture's darkest 1% is detail that would be lost;
 //            false leaves the tones as they are
 //
-// Only the home hero's three (work-hero-*) are enlarged. Every other master (Our work's mosaic) is
+// Only the home hero's three (work-hero-*) and the masters marked `kept` are enlarged. Every other master (Our work's mosaic) is
 // its crop at its own size or smaller: width no more than the crop's, 2400 at most on its long side.
 //
 // A file is written only when its bytes change, so running it twice changes nothing.
@@ -32,6 +32,14 @@
 // then the same levels as before and the master's width. The Startup Conclave picture stays this
 // script's: its faces are about 30 px in the original and the model made cartoons of the picture.
 // To go back, take `kept` off a job and run the script.
+//
+// Four of the mosaic's are kept too, since 29 December 2026 (the user: "I have upscaled phots ... can you use them"): work-camp-1,
+// work-sma-1, work-sma-2 and work-atc-1, 2400 px wide, from the user's own 4x Upscayl enlargements of the originals. As before,
+// every face, and small print the model had garbled, was put back from the plain enlargement of the original; and in
+// work-sma-2 the handwriting on the forms and in the notebook was softened, for at this size a name could be read. The user's
+// enlargements of the Startup Conclave, the thalassaemia conclave's award and TWAS were not used: the model had redrawn the
+// small faces in the first and the last, and drawn a grid over the screen in the other. To go back for these four, set
+// `width` to the crop's as well.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -167,8 +175,9 @@ export const JOBS = [
   {
     from: 'IMG-20260922-WA0032.jpg',
     to: 'work-camp-1',
+    kept: true, // see "Kept masters"
     crop: { left: 0, top: 0, width: 1599, height: 899 },
-    width: 1599,
+    width: 2400,
     denoise: false,
     sharpen: false,
     levels: false,
@@ -177,8 +186,9 @@ export const JOBS = [
   {
     from: 'IMG-20260724-WA0003.jpg',
     to: 'work-sma-1',
+    kept: true, // see "Kept masters"
     crop: { left: 0, top: 230, width: 1600, height: 900 },
-    width: 1600,
+    width: 2400,
     denoise: false,
     sharpen: false,
     levels: false,
@@ -187,8 +197,9 @@ export const JOBS = [
   {
     from: 'IMG-20260724-WA0029.jpg',
     to: 'work-sma-2',
+    kept: true, // see "Kept masters"
     crop: { left: 0, top: 0, width: 1600, height: 900 },
-    width: 1600,
+    width: 2400,
     denoise: false,
     sharpen: false,
     levels: false,
@@ -237,8 +248,9 @@ export const JOBS = [
   {
     from: 'WhatsApp Image 2026-01-19 at 9.57.07 AM.jpeg',
     to: 'work-atc-1',
+    kept: true, // see "Kept masters"
     crop: { left: 0, top: 0, width: 1280, height: 853 },
-    width: 1280,
+    width: 2400,
     denoise: false,
     sharpen: false,
     levels: false,
