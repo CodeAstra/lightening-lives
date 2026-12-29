@@ -39,7 +39,7 @@
 
 /* A band of the page: a sheet of paper, with its grain (scripts/paper/textures.mjs: one grey tile, laid over any colour). */
 [data-paper] { color: var(--ink); background-color: var(--ground); }
-[data-paper]:not(.site-header), .site-header.is-stuck, main > :last-child::after, [data-paper]:has(+ .sheet)::after, .test-about::before, .tabbar-band, .tab[aria-selected="true"], .menu-panel { background-image: url("/assets/paper/grain.webp"); background-size: 16rem; background-blend-mode: hard-light; }
+[data-paper]:not(.site-header), .site-header.is-stuck, main > :last-child::after, [data-paper]:has(+ .sheet)::after, .test-about::before, .tabbar-band, .tab[aria-selected="true"], .menu-panel { background-image: url("../paper/grain.webp"); background-size: 16rem; background-blend-mode: hard-light; }
 .band { position: relative; padding-block: var(--band); }
 .nowrap { white-space: nowrap; }
 .wrap { width: min(100% - 2 * var(--pad), var(--frame)); margin-inline: auto; }
@@ -49,13 +49,13 @@
 :is(main > :last-child, [data-paper]:has(+ .sheet)) { position: relative; }
 :is(main > :last-child, [data-paper]:has(+ .sheet))::after {
   content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: calc(100% - 0.5px); height: 2rem; pointer-events: none;
-  background-color: var(--ground); mask: url("/assets/paper/edge-shape.webp") var(--along, 0) 0 / 75rem 2rem repeat-x;
+  background-color: var(--ground); mask: url("../paper/edge-shape.webp") var(--along, 0) 0 / 75rem 2rem repeat-x;
 }
 .sheet { position: relative; }
 /* No two tears down a page look the same: each pair of strips starts at another point along the line. */
 main > :nth-child(3n)::after, main > :nth-child(3n + 1)::before { --along: -27rem; }
 main > :nth-child(3n + 1)::after, main > :nth-child(3n + 2)::before { --along: -51rem; }
-.sheet::before { content: ""; position: absolute; z-index: 2; inset: -0.5px 0 auto; height: 2rem; pointer-events: none; background: url("/assets/paper/edge-light.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
+.sheet::before { content: ""; position: absolute; z-index: 2; inset: -0.5px 0 auto; height: 2rem; pointer-events: none; background: url("../paper/edge-light.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
 
 /* What stands in a page's opening (boxes.js, conditions.js): a square, the piece above and left of its middle, for its
    shadow falls down and to the right. The picture is the finished piece; where one may move, .folds hides it until it does. */

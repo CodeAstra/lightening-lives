@@ -191,7 +191,7 @@ test('no title is set in capitals by the stylesheet', () => {
 test('the paper: every torn edge meets its own shadow, and the pictures it is made of are there', () => {
   const css = styles();
   for (const f of ['grain', 'edge-shape', 'edge-light', 'home-wide', 'home-tab', 'home-phone']) assert.ok(existsSync(`dist/assets/paper/${f}.webp`), f);
-  const strips = [...css.matchAll(/url\("\/assets\/paper\/edge-(?:shape|light)\.webp"\) ([^/]+) \/ ([^;]+);/g)].map((m) => `${m[1]} ${m[2]}`);
+  const strips = [...css.matchAll(/url\("\.\.\/paper\/edge-(?:shape|light)\.webp"\) ([^/]+) \/ ([^;]+);/g)].map((m) => `${m[1]} ${m[2]}`);
   assert.ok(strips.length >= 3); assert.equal(new Set(strips).size, 1, strips.join(' | '));
   assert.match(css, /main > :nth-child\(3n\)::after, main > :nth-child\(3n \+ 1\)::before \{ --along/, 'the sheet above and the one below move together');
   assert.doesNotMatch(css, /radial-gradient\(circle closest-side|\bdotted\b/, 'no dots (the user, 29 December 2026)');

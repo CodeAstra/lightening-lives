@@ -12,6 +12,7 @@
     "dev": "node scripts/build.mjs --watch --serve",
     "pages": "node scripts/build.mjs --pages",
     "deploy": "node scripts/deploy.mjs --domain lightening-lives.codeastra.com",
+    "preview": "node scripts/serve.mjs 8090 docs",
     "images": "node scripts/images.mjs",
     "enhance": "node scripts/enhance.mjs",
     "stills": "node scripts/stills.mjs",

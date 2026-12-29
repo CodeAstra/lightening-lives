@@ -15,6 +15,7 @@ import {
   PerspectiveCamera, PlaneGeometry, SRGBColorSpace, Scene, ShadowMaterial, TextureLoader, VSMShadowMap, WebGLRenderer, BoxGeometry, CylinderGeometry,
 } from 'three';
 import { kit } from './hero-objects.js';
+import { onSite } from './on-site.js';
 
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -85,7 +86,7 @@ export const FAMILY = [
 ];
 
 export function family(tbl, options = {}) {
-  const { parts, turning, touch, renderer } = tbl; const from = options.from ?? ((name, side) => `/assets/paper/kits/${name}-${side}.webp`); // small copies of the print (npm run paper -- kits)
+  const { parts, turning, touch, renderer } = tbl; const from = options.from ?? ((name, side) => onSite(`assets/paper/kits/${name}-${side}.webp`)); // small copies of the print (npm run paper -- kits)
   const loader = new TextureLoader(); const waits = [];
   const print = (url) => { const m = new MeshStandardMaterial({ color: 0xffffff, roughness: 0.82, metalness: 0 }); waits.push(new Promise((done, fail) => loader.load(url, (t) => { t.colorSpace = SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); m.map = t; m.needsUpdate = true; done(); }, undefined, () => fail(new Error('no print: ' + url))))); return m; };
   const items = (options.family ?? FAMILY).map(({ kit: name, at, turn, faces }) => {

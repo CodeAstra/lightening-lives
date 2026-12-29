@@ -1,7 +1,9 @@
 // Gets the site ready to publish (26 October 2026). GitHub Actions stays off (the client's choice), so
-// GitHub Pages publishes the branch's files as they are, from chores/website-revamp's docs/ folder.
+// GitHub Pages publishes the branch's files as they are, from its docs/ folder.
 // This runs the tests, builds for Pages and puts the built site in docs/; the user then commits and
-// pushes, and the push is the deploy.
+// pushes, and the push is the deploy. Since 29 December 2026 docs/ holds two versions for the client to
+// compare: chores/website-hero's at the root and this branch's under /nextgen/ (scripts/two-sites.mjs).
+//   npm run preview              see docs/ at http://127.0.0.1:8090 before it is published
 //   npm run deploy               test, build, then replace docs/ with the new site
 //   npm run deploy -- --dry-run  test and build, but leave docs/ as it is
 //   npm run deploy -- --skip-tests
@@ -10,11 +12,13 @@
 // site.json's domain (lighteninglives.in), so going live is dropping --domain once that domain's DNS
 // points at GitHub Pages.
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import net from 'node:net';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { publish } from './publish-docs.mjs';
+import { MAIN, PLACE, combine } from './two-sites.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const at = (p) => path.join(root, p);
@@ -54,12 +58,19 @@ for (const f of ['index.html', '404.html', 'CNAME', '.nojekyll']) {
 }
 const host = readFileSync(at('dist/CNAME'), 'utf8').trim();
 
-if (dryRun) {
-  console.log(`\n  Dry run: the build for https://${host}/ is in dist/; docs/ is unchanged.\n`);
-} else {
-  const files = publish({ root, from: 'dist', to: 'docs' });
-  const commit = git('rev-parse', '--short', 'HEAD');
-  console.log(`\n  docs/ now holds the site for https://${host}/ (${files} files), built from ${commit}.`);
-  console.log('  Review, then commit and push; GitHub Pages serves it a minute or two after the push:');
-  console.log(`    git add -A docs && git commit -m "Deploy ${commit}" && git push\n`);
+const tmp = mkdtempSync(path.join(tmpdir(), 'll-both-'));
+try {
+  const both = combine({ root, from: 'dist', out: path.join(tmp, 'site'), host });
+  const parts = `${MAIN} (${both.commit.slice(0, 7)}) at / and this branch at ${PLACE}`;
+  if (dryRun) {
+    console.log(`\n  Dry run: ${parts} go together for https://${host}/; docs/ is unchanged.\n`);
+  } else {
+    const files = publish({ root, from: both.out, to: 'docs' });
+    const commit = git('rev-parse', '--short', 'HEAD');
+    console.log(`\n  docs/ now holds the site for https://${host}/ (${files} files), built from ${commit}: ${parts}.`);
+    console.log('  See it first with npm run preview; then commit and push. GitHub Pages serves it a minute or two after the push:');
+    console.log(`    git add -A docs && git commit -m "Deploy ${commit}" && git push\n`);
+  }
+} finally {
+  rmSync(tmp, { recursive: true, force: true });
 }

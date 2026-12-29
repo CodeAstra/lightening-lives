@@ -13,6 +13,7 @@ import {
 } from 'three';
 const UP = new Vector3(0, 1, 0);
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { onSite } from '../site/on-site.js';
 
 // The resting turn: the front, which carries the kit's name, nearly face-on, with the top and right side
 // in view (26 October 2026: turned 0.2 rad towards the reader, and lower, so the print is legible).
@@ -73,7 +74,7 @@ async function mount(stage) {
   const [w, h, d] = model.box;
   const s = 2 / Math.max(w, h, d);
   const geometry = new RoundedBoxGeometry(w * s, h * s, d * s, 3, 0.03);
-  const base = `/assets/kits/${model.kit}/`;
+  const base = onSite(`assets/kits/${model.kit}/`);
   const names = { right: 'right', left: model.left || 'left', back: model.back || 'back' };
   const urls = { px: names.right, nx: names.left, py: 'top', pz: 'front', nz: names.back };
   const maps = {};

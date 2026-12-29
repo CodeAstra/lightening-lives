@@ -13,8 +13,8 @@
 .slide-edge { display: none; }
 .is-on .slide-edge { display: block; left: 0; top: 0; width: 100cqh; height: 2rem; transform-origin: 0 0; rotate: 90deg; pointer-events: none; }
 .is-on .slide-edge-right { left: 100%; top: 100%; rotate: -90deg; }
-:is(.slide-edge, .tear)::before { content: ""; position: absolute; inset: 0; background: var(--ground) url("/assets/paper/grain.webp") 0 0 / 16rem; background-blend-mode: hard-light; mask: url("/assets/paper/edge-shape.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
-:is(.slide-edge, .tear)::after { content: ""; position: absolute; inset: 0; background: url("/assets/paper/edge-light.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
+:is(.slide-edge, .tear)::before { content: ""; position: absolute; inset: 0; background: var(--ground) url("../paper/grain.webp") 0 0 / 16rem; background-blend-mode: hard-light; mask: url("../paper/edge-shape.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
+:is(.slide-edge, .tear)::after { content: ""; position: absolute; inset: 0; background: url("../paper/edge-light.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
 .hero-paper { z-index: -1; right: 0; bottom: 0; display: block; width: calc(18.9 * var(--u)); height: calc(9 * var(--u)); }
 .hero-paper img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 /* An object's square is 7 of its own units across; --x and --y are its middle, from the sheet's right and foot. */
@@ -45,7 +45,7 @@ h2.hero-h .h-mark { max-width: 11em; white-space: normal; }
 .slide .rise { animation-delay: calc(0.09s * var(--i, 0) + 0.28s); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .is-on .slide-flap { display: block; position: absolute; inset: -2% -2% -2% 0; background: var(--ground) url("/assets/paper/grain.webp") 0 0 / 16rem; background-blend-mode: hard-light; transform-origin: 100% 0; animation: rip 0.9s 0.38s cubic-bezier(0.62, 0, 0.18, 1) both; }
+  .is-on .slide-flap { display: block; position: absolute; inset: -2% -2% -2% 0; background: var(--ground) url("../paper/grain.webp") 0 0 / 16rem; background-blend-mode: hard-light; transform-origin: 100% 0; animation: rip 0.9s 0.38s cubic-bezier(0.62, 0, 0.18, 1) both; }
   .slide-flap .tear { left: 0.12rem; width: 60cqh; transform-origin: 0 0; rotate: 90deg; scale: 1.85; }
   .is-on .slide-photo img { animation: draw-back 5s 0.3s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
   .hero-word { display: inline-block; animation: hero-word 0.65s calc(0.26s + 0.045s * var(--w)) var(--ease) both; }
@@ -101,7 +101,7 @@ h2.hero-h .h-mark { max-width: 11em; white-space: normal; }
 /* ---- The credentials: a strip of the cream sheet, torn along its head and lying over the opening's foot ---------------- */
 .proof-band { position: relative; z-index: 1; display: grid; align-content: center; min-height: var(--lap); margin-top: calc(-1 * var(--lap)); padding-block: 1.1rem 0.9rem; }
 .proof-edge { position: absolute; inset: auto 0 calc(100% - 0.03rem); height: 2rem; pointer-events: none; filter: drop-shadow(0 -0.18rem 0.4rem rgb(120 62 24 / 0.3)); }
-.proof-edge::before { content: ""; position: absolute; inset: 0; scale: 1 -1; background: var(--ground) url("/assets/paper/grain.webp") 0 0 / 16rem; background-blend-mode: hard-light; mask: url("/assets/paper/edge-shape.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
+.proof-edge::before { content: ""; position: absolute; inset: 0; scale: 1 -1; background: var(--ground) url("../paper/grain.webp") 0 0 / 16rem; background-blend-mode: hard-light; mask: url("../paper/edge-shape.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
 .proof-band .creds { gap: 0.6rem 2.5rem; }
 @media (min-width: 62rem) { .proof-band .creds { justify-content: space-between; } }
 
