@@ -63,6 +63,7 @@ main > :nth-child(3n + 1)::after, main > :nth-child(3n + 2)::before { --along: -
 .cut :is(img, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; pointer-events: none; }
 .cut img { transition: opacity 0.3s; }
 .folds .cut:not(.is-still) img { opacity: 0; }
+.folds .cut[data-scene]:not(.is-live) img { opacity: 1; } /* a condition's picture stays until the drawing of the same moment lies over it (conditions.js) */
 
 /* A photograph is a print laid on the page. */
 .events img, .work-pic, .tile-pic, .founder-photo, .tcard-pic, .aside-picture img, .signed-pic { box-shadow: var(--lift); }

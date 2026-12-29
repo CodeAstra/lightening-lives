@@ -3,6 +3,7 @@
 //   node scripts/paper-stills.mjs slides     only the objects of the home page's slides, at rest (hero-objects.js draws them)
 //   node scripts/paper-stills.mjs drawings   only Solutions' drawings, for the tests that have no box yet (scripts/paper/drawings.mjs)
 //   node scripts/paper-stills.mjs kits       only Solutions' boxes standing together, and the small copies of their print (src/js/site/boxes.js)
+//   node scripts/paper-stills.mjs conditions  only the condition pages' openings: cells-thal, cells-sickle, nerve-muscle (src/js/site/conditions.js)
 //   node scripts/paper-stills.mjs sheets     the home page's opening sheet too, wide, tall and for a phone; about four
 //                                            minutes on a laptop's graphics chip (scripts/paper/sheet.html, a path tracer)
 // Needs agent-browser: npm i -g agent-browser && agent-browser install
@@ -18,7 +19,7 @@ import { edge, grain } from './paper/textures.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'src/assets/paper');
 const tmp = mkdtempSync(path.join(tmpdir(), 'll-paper-'));
-const browser = (args, input) => execFileSync('agent-browser', ['--session', 'll-paper-stills', ...args], { input, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+const browser = (args, input) => execFileSync('agent-browser', ['--session', process.env.PAPER_SESSION ?? 'll-paper-stills', ...args], { input, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
 const run = (js) => JSON.parse(browser(['eval', '--stdin'], js).trim());
 const png = (url) => Buffer.from(url.split(',')[1], 'base64');
 const told = (name, info) => console.log(`  ${name}  ${info.width} by ${info.height}, ${Math.round(info.size / 1024)} KB`);
@@ -57,7 +58,17 @@ try {
     const drawn = png(run(`window.kits(${JSON.stringify(faces)}, 2400)`));
     for (const width of [1200, 640]) told(`cut-kits-${width}.webp`, await sharp(drawn).resize(width).webp({ quality: 84, alphaQuality: 88, effort: 6 }).toFile(path.join(out, `cut-kits-${width}.webp`)));
   }
-  if (!['drawings', 'kits'].includes(process.argv[2])) {
+  // A condition's opening: cut-<name>, drawn at twice the largest size and made smaller, so an edge is smooth at every width.
+  if (process.argv[2] === undefined || process.argv[2] === 'conditions') {
+    const { outputFiles: [bundle] } = await esbuild.build({ stdin: { contents: "import { scene, NAMES } from './src/js/site/conditions.js'; window.NAMES = NAMES; window.condition = (name, size) => { const c = document.createElement('canvas'); const p = scene(c, name, { preserveDrawingBuffer: true, failIfMajorPerformanceCaveat: false }); p.size(size); p.draw(Infinity); const url = c.toDataURL('image/png'); p.dispose(); return url; };", resolveDir: root }, bundle: true, format: 'iife', write: false });
+    writeFileSync(path.join(tmp, 'conditions.html'), `<!doctype html><meta charset="utf-8"><title>conditions</title><script>${bundle.text.replaceAll('</script', '<\\/script')}</script>`);
+    browser(['open', `file://${path.join(tmp, 'conditions.html')}`]);
+    for (const name of JSON.parse(run('JSON.stringify(window.NAMES)'))) {
+      const drawn = png(run(`window.condition(${JSON.stringify(name)}, 3600)`));
+      for (const width of [1800, 1200, 640]) told(`cut-${name}-${width}.webp`, await sharp(drawn).resize(width).webp({ quality: 86, alphaQuality: 90, effort: 6 }).toFile(path.join(out, `cut-${name}-${width}.webp`)));
+    }
+  }
+  if (!['drawings', 'kits', 'conditions'].includes(process.argv[2])) {
   // The home page's slides: slide-<object>, and the opening's wide and tall.
   const objects = await esbuild.build({ stdin: { contents: `import { stage, OBJECTS, SHEETS } from './src/js/site/hero-objects.js'; const s = stage({ failIfMajorPerformanceCaveat: false }); window.OBJECTS = OBJECTS; window.object = (name, size, tall) => { const c = document.createElement('canvas'); c.width = c.height = size; s.draw(name, c, Infinity, 0, 0, SHEETS[name], tall); return c.toDataURL('image/png'); };`, resolveDir: root }, bundle: true, format: 'iife', write: false });
   writeFileSync(path.join(tmp, 'objects.html'), `<!doctype html><meta charset="utf-8"><title>objects</title><script>${objects.outputFiles[0].text.replaceAll('</script', '<\\/script')}</script>`);

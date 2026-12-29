@@ -1,0 +1,193 @@
+// The three condition pages' openings (/solutions/thalassaemia/, /solutions/sickle-cell-anaemia/, /solutions/spinal-muscular-atrophy/):
+// what the condition is, seen at a glance, in the home page's slides' own materials and light (hero-objects.js: solid, matte, the
+// page's sun at the upper left, each thing over its own soft shadow on the sheet). They took the place of the single pieces cut
+// from blue paper (fold.js: a ring, a crescent, a nerve), which the user found blurred and which said little
+// (29 December 2026: "the 3d image seems to be blurred"). DESIGN.md, "The conditions".
+//
+//   cells-thal     red cells as thalassaemia makes them: a few full and red, the others small and pale, one with a target's middle
+//   cells-sickle   round red cells, and two that have sickled, in a stronger red
+//   nerve-muscle   a motor nerve cell, its long fibre in its sheath, reaching the fibres of a muscle; teal and mint, the muscle warm
+//
+//   const piece = scene(canvas, 'cells-thal');      null where WebGL is missing or slow
+//   piece.size(px); piece.draw(t, leanX, leanY);    t: seconds since it was first seen; Infinity: at rest (the still)
+//
+// mount(host) does that for the .cut on the page. It is a script of its own (site-conditions.js), fetched by main.js on a wide
+// window only, where the piece may move (layout.njk, .folds). The finished picture (cut-<name>-*.webp, drawn by this file:
+// npm run paper -- conditions) is in the page from the start and is what a phone keeps. Drawing begins from that very picture,
+// so nothing jumps when it takes over; then each thing drifts a little, slowly. Nothing follows the scroll.
+import {
+  BufferGeometry, CatmullRomCurve3, Color, DirectionalLight, DoubleSide, Float32BufferAttribute, Group, HemisphereLight, LatheGeometry, Mesh, NoToneMapping,
+  PerspectiveCamera, PlaneGeometry, SRGBColorSpace, Scene, ShadowMaterial, SphereGeometry, Vector2, Vector3, VSMShadowMap, WebGLRenderer,
+} from 'three';
+import { kit } from './hero-objects.js';
+
+const TAU = Math.PI * 2;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+// A slow drift that is nothing at the start, so that the first drawing is the finished picture.
+const drift = (w, pace, phase) => Math.sin(w * pace + phase) - Math.sin(phase);
+
+// ---- Shapes --------------------------------------------------------------------------------------------------------------------
+// A red cell: a disc dimpled on both sides, about y. dip: how thick its middle is; bump: a target cell's raised middle.
+function disc({ dip = 0.1, bump = 0, thick = 0.86 } = {}) {
+  const line = [];
+  for (let i = 0; i <= 72; i += 1) { const e = -Math.PI / 2 + (i / 72) * Math.PI; const x = Math.cos(e); const z = Math.sqrt(Math.max(1 - x * x, 0)) * (dip + 1.0 * x * x - 0.56 * x ** 4 + bump * Math.exp(-((x / 0.3) ** 2))) * thick; line.push(new Vector2(Math.max(x, 0), Math.sign(Math.sin(e)) * z)); }
+  return new LatheGeometry(line, 112);
+}
+// A sickled cell: a crescent, thick along its spine and drawn out to a point at each end (as on the home page's first slide).
+function crescent(A = 1.14, wide = 0.335) {
+  const U = 128; const V = 40; const C = 1.1; const at = []; const faces = [];
+  for (let u = 0; u <= U; u += 1) { const s = (u / U) * 2 - 1; const a = s * A; const w = wide * Math.max(1 - s * s, 0) ** 0.88 + 0.012;
+    for (let v = 0; v <= V; v += 1) { const b = (v / V) * TAU; const r = C + Math.cos(b) * w * (Math.cos(b) < 0 ? 0.82 : 1); const dent = 1 - 0.6 * Math.exp(-((Math.cos(b) / 0.45) ** 2)) * (1 - s * s); at.push(Math.cos(a) * r - C, Math.sin(a) * r, Math.sin(b) * w * 0.72 * dent); } }
+  for (let u = 0; u < U; u += 1) for (let v = 0; v < V; v += 1) { const i = u * (V + 1) + v; faces.push(i, i + V + 1, i + 1, i + 1, i + V + 1, i + V + 2); }
+  const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(at, 3)); g.setIndex(faces); g.computeVertexNormals(); return g;
+}
+// A round body along a line, as wide at each place as radius(s) says (s from 0 to 1; nothing at an end closes it round), a little
+// flattened if asked; colour(s, around, into) tints it along its length.
+function limb(points, radius, { steps = 160, around = 28, flat = 1, colour } = {}) {
+  const curve = new CatmullRomCurve3(points.map((p) => new Vector3(...p)), false, 'centripetal'); const frames = curve.computeFrenetFrames(steps, false); const long = curve.getLength();
+  const at = []; const nm = []; const tint = []; const f = []; const p = new Vector3(); const n = new Vector3(); const c = new Color();
+  for (let i = 0; i <= steps; i += 1) {
+    const s = i / steps; const mid = curve.getPointAt(s); const r = Math.max(radius(s), 0.0005); const slope = (radius(Math.min(s + 0.004, 1)) - radius(Math.max(s - 0.004, 0))) / (long * (Math.min(s + 0.004, 1) - Math.max(s - 0.004, 0)));
+    for (let j = 0; j <= around; j += 1) {
+      const a = (j / around) * TAU; const x = Math.cos(a); const y = Math.sin(a);
+      p.copy(mid).addScaledVector(frames.normals[i], x * r).addScaledVector(frames.binormals[i], y * r * flat); at.push(p.x, p.y, p.z);
+      n.set(0, 0, 0).addScaledVector(frames.normals[i], x).addScaledVector(frames.binormals[i], y / flat).addScaledVector(frames.tangents[i], -clamp(slope, -6, 6)).normalize(); nm.push(n.x, n.y, n.z);
+      if (colour) { colour(s, a, c); tint.push(c.r, c.g, c.b); }
+    }
+  }
+  for (let i = 0; i < steps; i += 1) for (let j = 0; j < around; j += 1) { const q = i * (around + 1) + j; f.push(q, q + 1, q + around + 1, q + 1, q + around + 2, q + around + 1); }
+  const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(at, 3)); g.setAttribute('normal', new Float32BufferAttribute(nm, 3)); if (colour) g.setAttribute('color', new Float32BufferAttribute(tint, 3)); g.setIndex(f); return g;
+}
+// Round at both ends: 1 along the middle, falling to nothing over 'cap' of the length at each end.
+const round = (s, cap = 0.12) => Math.sqrt(Math.max(1 - (1 - clamp(Math.min(s, 1 - s) / cap)) ** 2, 0));
+
+// ---- The three -----------------------------------------------------------------------------------------------------------------
+// Each gives { node, tick(w) }: w is seconds since it began to move, 0 at rest.
+const RED = { full: 0xd2553f, soft: 0xe07f68, softer: 0xe58f78, pale: 0xf3b9a6, paler: 0xf7c9b8, sickled: 0xc2452f };
+// Cells that hang in the page's air: [shape, colour, radius, x, y, z, tilt, turn].
+function cells(list, { mesh, group, mat }) {
+  const shapes = {}; const shape = (name) => (shapes[name] ??= { full: () => disc({ dip: 0.13, thick: 0.96 }), round: () => disc({ dip: 0.1 }), pale: () => disc({ dip: 0.045, thick: 0.72 }), target: () => disc({ dip: 0.045, bump: 0.5, thick: 0.72 }), sickle: () => crescent() }[name]());
+  const all = list.map(([name, colour, r, x, y, z, tilt, turn], i) => {
+    const m = mesh(shape(name), mat('red', { color: new Color(colour), roughness: name === 'sickle' ? 0.5 : 0.6, bumpScale: 0, ...(name === 'sickle' ? { side: DoubleSide } : {}) })); m.scale.setScalar(r); m.receiveShadow = false; // one cell's shade across another reads as a fault, not as depth
+    const seat = group(m); return { seat, x, y, z, tilt, turn, i, sickle: name === 'sickle' };
+  });
+  const node = group(...all.map((c) => c.seat)); node.scale.setScalar(0.9); node.position.set(-0.24, 0.3, 0); // room for the shadows, down and to the right
+  return { node, tick(w) {
+    for (const { seat, x, y, z, tilt, turn, i, sickle } of all) {
+      seat.position.set(x + 0.07 * drift(w, 0.23, i * 2), y + 0.11 * drift(w, 0.31, i * 1.7), z + 0.08 * drift(w, 0.4, i));
+      if (sickle) seat.rotation.set(tilt + 0.1 * drift(w, 0.37, i), -0.4 + 0.2 * drift(w, 0.28, i * 2), turn + 0.07 * drift(w, 0.24, i * 3));
+      else seat.rotation.set(tilt + 0.16 * drift(w, 0.27, i * 1.3), 0, turn + 0.2 * drift(w, 0.21, i * 3));
+    }
+  } };
+}
+const MAKE = {
+  'cells-thal': (parts) => cells([
+    ['full', RED.full, 1.0, -1.62, 1.3, 0.5, 1.08, 0.5],
+    ['full', RED.full, 0.92, 0.62, -0.62, 0.62, 1.2, -0.5],
+    ['full', 0xd75f49, 0.84, -1.82, -1.72, 0.2, 1.0, 0.2],
+    ['pale', RED.pale, 0.6, 0.42, 1.72, 0.15, 1.16, -0.3],
+    ['target', RED.paler, 0.56, -0.72, -0.2, 0.1, 1.3, 0.3],
+    ['pale', RED.paler, 0.5, 1.95, 0.72, 0.3, 1.0, 0.8],
+    ['pale', RED.pale, 0.52, -0.2, -2.2, 0.45, 1.22, -0.7],
+  ], parts),
+  'cells-sickle': (parts) => cells([
+    ['round', RED.soft, 0.86, -1.75, 1.42, 0.2, 1.12, 0.42],
+    ['round', RED.softer, 0.66, 0.05, 1.96, 0.0, 1.25, -0.3],
+    ['round', RED.soft, 0.74, 1.72, -0.1, 0.1, 1.0, 0.7],
+    ['round', RED.softer, 0.6, -2.05, -1.3, 0.3, 1.2, -0.5],
+    ['round', RED.soft, 0.5, -0.1, -2.25, 0.1, 1.05, 0.2],
+    ['sickle', RED.sickled, 1.42, 0.25, -0.2, 0.9, 0.3, -0.5],
+    ['sickle', RED.sickled, 0.8, 1.95, 1.5, 0.3, 0.42, 0.75],
+  ], parts),
+  'nerve-muscle': ({ mesh, group, mat }) => {
+    const body = mat('teal', { color: new Color(0x2f7f7b), roughness: 0.6, bumpScale: 0 }); const sheath = mat('white', { color: new Color(0xf3f9f5), roughness: 0.62, bumpScale: 0 });
+    // The cell body, and the branches that listen: each widest where it leaves the body, so the two read as one.
+    const HOME = [-1.5, 1.62, 0.3]; const soma = mesh(new SphereGeometry(0.56, 64, 48), body, HOME); soma.scale.set(1.12, 0.94, 0.8); soma.rotation.z = -0.75;
+    const from = (dx, dy, dz = 0) => [HOME[0] + dx, HOME[1] + dy, HOME[2] + dz];
+    const branch = (pts, wide = 0.3, thin = 0.05) => mesh(limb(pts, (s) => (thin + (wide - thin) * Math.exp(-s * 4.6)) * round(s, 0.05), { steps: 90, around: 20, flat: 0.85 }), body);
+    const twig = (pts, wide = 0.07) => mesh(limb(pts, (s) => (0.03 + (wide - 0.03) * (1 - s)) * round(s, 0.06), { steps: 50, around: 14 }), body);
+    const listening = [
+      branch([from(-0.12, 0.2), from(-0.5, 0.62, 0.02), from(-0.78, 0.9, -0.05), from(-0.92, 1.16, -0.1)]), twig([from(-0.7, 0.8, -0.03), from(-1.04, 0.86, -0.05), from(-1.36, 0.78, -0.1)]),
+      branch([from(0.12, 0.22), from(0.42, 0.7, 0), from(0.62, 0.98, -0.05), from(1.0, 1.14, -0.1)]), twig([from(0.56, 0.9, -0.04), from(0.5, 1.12, -0.06), from(0.58, 1.3, -0.1)]),
+      branch([from(-0.25, -0.02), from(-0.82, -0.14, 0), from(-1.22, -0.06, -0.05), from(-1.6, -0.24, -0.1)], 0.28), twig([from(-1.1, -0.08, -0.04), from(-1.32, 0.2, -0.06), from(-1.58, 0.3, -0.1)]),
+      branch([from(0.3, 0.1), from(0.9, 0.34, 0), from(1.36, 0.32, -0.05), from(1.76, 0.54, -0.1)], 0.26), twig([from(1.26, 0.33, -0.04), from(1.5, 0.1, -0.06), from(1.82, 0.04, -0.1)]),
+      branch([from(-0.1, -0.26), from(-0.4, -0.82, 0), from(-0.38, -1.2, -0.05), from(-0.6, -1.56, -0.1)], 0.24),
+    ];
+    // Its one long fibre, wrapped in lengths of sheath with a little of the fibre bare between them, down to the muscle.
+    const END = [0.42, -0.36, 0.3]; const WAY = [from(0.2, -0.16), from(0.62, -0.6, 0.02), [-0.42, 0.52, 0.34], [0.06, 0.02, 0.34], END]; const way = new CatmullRomCurve3(WAY.map((p) => new Vector3(...p)), false, 'centripetal');
+    const fibre = mesh(limb(WAY, (s) => (0.08 + 0.24 * Math.exp(-s * 8)) * round(s, 0.03), { steps: 140, around: 18 }), body);
+    const LENGTHS = 3; const wraps = Array.from({ length: LENGTHS }, (_, k) => { const a = 0.2 + (k * 0.75) / LENGTHS; const b = a + 0.75 / LENGTHS - 0.04; const pts = Array.from({ length: 9 }, (_, i) => way.getPointAt(a + ((b - a) * i) / 8).toArray()); return mesh(limb(pts, (s) => 0.155 * round(s, 0.2) ** 0.7, { steps: 60, around: 28 }), sheath); });
+    // The muscle: its fibres side by side, finely banded as muscle is, and the nerve's ends lying on them.
+    const FLESH = new Color(0xe58c75); const BAND = new Color(0xee9f8a); const flesh = mat('white', { color: new Color(0xffffff), vertexColors: true, roughness: 0.62, bumpScale: 0 });
+    const ALONG = [Math.cos(0.33), Math.sin(0.33)]; const ACROSS = [-ALONG[1], ALONG[0]]; const MID = [0.98, -1.52]; const on = (along, across, z = 0) => [MID[0] + ALONG[0] * along + ACROSS[0] * across, MID[1] + ALONG[1] * along + ACROSS[1] * across, z];
+    const strand = (across, a, b, wide, bow) => mesh(limb([on(a, across), on(a + (b - a) / 3, across + bow), on(a + ((b - a) * 2) / 3, across + bow), on(b, across)], (s) => wide * round(s, 0.34) ** 0.62, { steps: 240, around: 36, flat: 0.86, colour: (s, _, c) => c.copy(FLESH).lerp(BAND, smooth(-0.5, 0.5, Math.sin(s * 52 * Math.PI))) }), flesh);
+    const muscle = [strand(0.5, -1.86, 1.82, 0.27, 0.05), strand(0, -2.02, 1.98, 0.29, 0), strand(-0.5, -1.8, 1.9, 0.27, -0.05)];
+    const plates = [on(-0.62, 0.5, 0.25), on(0.18, 0.02, 0.27), on(0.9, 0.52, 0.25)];
+    const ends = plates.flatMap((p, i) => { const pad = mesh(new SphereGeometry(1, 32, 24), body, p); pad.scale.set(0.17, 0.11, 0.06); pad.rotation.z = 0.33; const bend = [(END[0] * 0.45 + p[0] * 0.55) + [-0.12, 0.1, 0.16][i], (END[1] * 0.45 + p[1] * 0.55) + [0.04, 0.02, 0.12][i], 0.33]; return [pad, mesh(limb([[END[0], END[1] + 0.03, END[2]], bend, [p[0], p[1], p[2] + 0.03]], (s) => (0.075 - 0.03 * s) * round(s, 0.04), { steps: 60, around: 14 }), body)]; });
+    const node = group(soma, ...listening, fibre, ...wraps, ...muscle, ...ends); node.scale.setScalar(0.92); node.position.set(-0.22, 0.0, 0);
+    return { node, tick() {} };
+  },
+};
+export const NAMES = Object.keys(MAKE);
+// The sheet each lies on (the pages' front matter), and that sheet's colour with the sun taken out of it, for the shadow.
+export const PAPER = { 'cells-thal': 'cream', 'cells-sickle': 'apricot', 'nerve-muscle': 'teal' };
+const SHADE = { cream: 0x8a5a36, apricot: 0x7d4521, teal: 0x2e5f5b };
+
+// ---- The sheet they hang over: the home page's slides' own (hero-objects.js, stage) ------------------------------------------------
+const SPAN = 7; // the square's side, in the scenes' own units
+export function scene(canvas, name, options = {}) {
+  if (!MAKE[name]) return null;
+  let renderer;
+  try { renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true, ...options }); } catch { return null; }
+  renderer.outputColorSpace = SRGBColorSpace; renderer.toneMapping = NoToneMapping; renderer.setClearColor(0, 0); renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = VSMShadowMap;
+  const world = new Scene(); const camera = new PerspectiveCamera(26, 1, 1, 40);
+  camera.position.set(0, -0.9, SPAN / 2 / Math.tan((13 * Math.PI) / 180)); camera.lookAt(0, 0, 0);
+  world.add(new HemisphereLight(0xffffff, 0xffe6d0, 2.35));
+  const sun = new DirectionalLight(0xfff6ea, 1.9); sun.position.set(-5.2, 6.2, 9.4); sun.castShadow = true;
+  Object.assign(sun.shadow.camera, { left: -5.4, right: 5.4, top: 5.4, bottom: -5.4, near: 1, far: 26 }); sun.shadow.mapSize.set(options.shadow ?? 1024, options.shadow ?? 1024); sun.shadow.radius = 14; sun.shadow.blurSamples = 25; sun.shadow.bias = -0.0012; sun.shadow.normalBias = 0.05;
+  world.add(sun);
+  const page = new Mesh(new PlaneGeometry(SPAN * 1.6, SPAN * 1.6), new ShadowMaterial({ color: SHADE[PAPER[name]], opacity: 0.28 })); page.receiveShadow = true; page.position.z = -0.75; world.add(page);
+  const made = MAKE[name](kit()); const seat = new Group(); seat.add(made.node); world.add(seat); let side = 0;
+  return {
+    renderer,
+    size(px) { if (px === side) return; side = px; renderer.setSize(px, px, false); },
+    draw(t = Infinity, leanX = 0, leanY = 0) { const w = Number.isFinite(t) ? Math.max(t, 0) : 0; made.tick(w); seat.rotation.set(leanY, leanX, 0); seat.position.set(0, 0.06 * drift(w, 0.5, 0.4), 0.12 * drift(w, 0.38, 1.1)); renderer.render(world, camera); },
+    dispose() { renderer.dispose(); },
+  };
+}
+
+// ---- On the page: <div class="cut open-cut" data-scene="cells-thal"><img …still…></div> ------------------------------------------
+// The picture is the finished piece and stays in sight until the drawing of the same moment lies over it; it comes back if drawing
+// is slow or lost.
+export function mount(host, options = {}) {
+  const root = document.documentElement;
+  if (!root.classList.contains('folds')) { host.classList.add('is-still'); return null; } // layout.njk: no WebGL 2, less motion asked for, or data being saved
+  const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true');
+  let piece = null; try { piece = scene(canvas, host.dataset.scene, options); } catch { /* the picture stays */ }
+  if (!piece) { host.classList.add('is-still'); return null; }
+  const point = { x: 0, y: 0 }; const lean = { x: 0, y: 0 };
+  let raf = 0; let last = 0; let seen = false; let slow = 0; let done = false; let clock = 0;
+  const still = () => { done = true; cancelAnimationFrame(raf); canvas.remove(); host.classList.remove('is-live'); host.classList.add('is-still'); piece.dispose(); };
+  // At the screen's own sharpness, two device pixels to one of the page's at most.
+  const measure = () => { const px = Math.round(Math.min(host.clientWidth * Math.min(window.devicePixelRatio || 1, 2), 1800)); if (!px || done) return; piece.size(px); piece.draw(clock / 1000, lean.x, lean.y); };
+  function frame(now) {
+    raf = 0; if (done || !seen) { last = 0; return; }
+    const gap = last ? now - last : 16; last = now;
+    if (gap > 50 && gap < 400 && (slow += 1) > 12) { still(); return; } // too much for this device
+    if (gap <= 50) slow = Math.max(slow - 0.25, 0);
+    clock += Math.min(gap, 50); const k = 1 - Math.exp(-Math.min(gap, 50) / 180); lean.x += (point.x - lean.x) * k; lean.y += (point.y - lean.y) * k;
+    piece.draw(clock / 1000, lean.x, lean.y); raf = requestAnimationFrame(frame);
+  }
+  const wake = () => { if (!raf && !done) raf = requestAnimationFrame(frame); };
+  canvas.addEventListener('webglcontextlost', (event) => { event.preventDefault(); still(); });
+  host.append(canvas); measure(); host.classList.add('is-live');
+  new ResizeObserver(measure).observe(host);
+  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; if (seen) wake(); }, { threshold: 0.15 }).observe(host);
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    window.addEventListener('pointermove', (event) => { if (!seen) return; point.x = (event.clientX / window.innerWidth - 0.5) * 0.14; point.y = (event.clientY / window.innerHeight - 0.5) * 0.08; }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { point.x = 0; point.y = 0; });
+  }
+  return piece;
+}

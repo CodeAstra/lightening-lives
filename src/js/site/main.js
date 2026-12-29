@@ -36,6 +36,17 @@ function initBoxes() {
   import(boxesUrl).then(({ mount }) => mount(host)).catch(still);
 }
 
+// A condition's page: its cells, or its nerve and muscle, in 3D (conditions.js, a script of its own), on a wide window where the
+// piece may move. The finished picture is in the page and stays until the drawing lies over it; a phone keeps it.
+const conditionsUrl = '/assets/js/site-conditions.js';
+function initConditions() {
+  const host = document.querySelector('[data-scene]');
+  if (!host) return;
+  const still = () => host.classList.add('is-still');
+  if (!root.classList.contains('folds') || !window.matchMedia('(min-width: 62rem)').matches) { still(); return; }
+  import(conditionsUrl).then(({ mount }) => mount(host)).catch(still);
+}
+
 // Mobile menu: a <details> element, closed again after choosing a link or pressing Escape.
 function initMenu() {
   const menu = document.querySelector('[data-menu]');
@@ -750,6 +761,7 @@ ready(() => {
   initNews();
   initFold();
   initBoxes();
+  initConditions();
   initHero();
   initPins();
   initFieldMap();

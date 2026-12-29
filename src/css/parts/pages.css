@@ -129,10 +129,22 @@
 
 /* ---- A test's page --------------------------------------------------------------------------------------------------------- */
 /* The condition, a click away, on the foot of the opening's own sheet. */
-.open:has(+ .test-about) { padding-bottom: calc(clamp(3rem, 5vw, 6rem) + 5rem); }
-.test-about { position: relative; z-index: 1; margin-top: -5.5rem; padding-bottom: 2.6rem; }
+.open:has(+ .test-about) { --cut: min(38vw, 36rem, 64svh); padding-bottom: 5.25rem; }
+.test-about { position: relative; z-index: 1; margin-top: -4.9rem; padding-bottom: 2.6rem; }
 .test-about[data-paper] { background: none; } /* its own paper starts where the opening's ends, so the piece's shadow is never cut */
-.test-about::before { content: ""; position: absolute; z-index: -1; inset: 5.5rem 0 0; background-color: var(--ground); }
+.test-about::before { content: ""; position: absolute; z-index: -1; inset: 4.9rem 0 0; background-color: var(--ground); }
+/* What the condition is, in the round (conditions.js), beside the words and about their middle line. The opening is only as tall as
+   its words: the picture's square is larger than what is drawn in it, so it reaches past their row, above and below. On a phone it
+   is small, over the title, so that the title and the first words are seen at once. */
+.open:has(+ .test-about) .open-cut { translate: none; }
+@media (max-width: 61.99rem) { .open:has(+ .test-about) .open-cut { width: min(60vw, 17rem); margin-block: -0.75rem -0.5rem; } }
+@media (min-width: 48rem) and (max-width: 61.99rem) { .open:has(+ .test-about) .open-cut { width: 20rem; } }
+@media (min-width: 40rem) and (max-width: 61.99rem) and (max-height: 32rem) { .open:has(+ .test-about) .open-cut { width: min(34vw, 80svh); margin: -1.5rem -0.5rem; } }
+@media (min-width: 62rem) {
+  .open:has(+ .test-about) .open-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; min-height: calc(var(--cut) * 0.7); }
+  .open:has(+ .test-about) .open-words { align-content: center; }
+  .open:has(+ .test-about) .open-cut { width: var(--cut); margin: calc(var(--cut) * -0.5) -1.5rem; }
+}
 .about-condition-body { display: grid; gap: 1rem; padding-block: 1.1rem 1rem; max-width: 62ch; font-size: 1.1rem; line-height: 1.5; }
 .about-condition-body .source { font-size: var(--fs-small); color: var(--soft); }
 @media (min-width: 62rem) { .about-condition-body { grid-template-columns: 1fr 1fr; gap: 1rem 3.5rem; max-width: 72rem; } .about-condition-body .source { grid-column: 1 / -1; } }

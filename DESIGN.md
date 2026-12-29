@@ -133,7 +133,7 @@ Recorded on 29 December 2026 from the finished source and build. The client aske
 
 Every test this company makes begins with a piece of paper: blood dried on a card. So the site is made of paper. Each page is a stack of soft, warm sheets lit by one low sun from the upper left. Each sheet is torn along its foot and lies over the next, and drops a soft shadow on it. What is quiet is pressed or scored into the sheet. What matters is cut from it.
 
-On a main page one thing is cut from blue paper and folded up off the sheet: a sickled cell, a nerve, a sample card, an envelope. It is the only strong colour in the opening, and it always names the page's subject. It folds up once, as the page opens, and then floats a little over its own shadow.
+On a main page one thing names the page's subject and is the only strong colour in its opening. On Contact and Partner with us it is cut from blue paper and folded up off the sheet: an envelope, three petals. It folds up once, as the page opens, and then floats a little over its own shadow. Where the subject is a thing that can be shown, it is shown solid and matte instead, in the same light: the home page's slides, Solutions' boxes, and on each condition's page the condition itself (see The conditions).
 
 It is warm, calm and tactile. It is not a craft-shop collage: no tape, pins, curled corners, handwriting or tilted cards. Nor is it a medical-blue site, a card grid or a page of glass panels.
 
@@ -141,11 +141,11 @@ It is warm, calm and tactile. It is not a craft-shop collage: no tape, pins, cur
 
 - Seven named papers, all pastel. Apricot, cream and butter lead, sky is a rest between them, and teal and mint belong to the muscle disorders.
 - One light, from the upper left. Every shadow on the site falls down and to the right.
-- One piece cut from blue paper on a main page, and no other ornament.
+- One piece on a main page, cut from blue paper or solid, and no other ornament.
 - One typeface, Anek Latin, 700 against 300 inside a single title.
 - Rows are scored lines; places are pressed circles; sheets end in a torn edge.
 - Labels sit under their headings.
-- One piece floats in each main page's opening. The home page's opening is seven slides, each with a solid 3D object. Nothing else moves by itself.
+- One piece floats in each main page's opening; on a condition's page its cells, or its nerve, drift a little. The home page's opening is seven slides, each with a solid 3D object. Nothing else moves by itself.
 
 ## Colors
 
@@ -374,7 +374,7 @@ Shadows are warm brown (`rgb(120 62 24)`), never grey or black. Nothing glows, n
 
 A grained thing must have a `background-color`, set with that property and not with the `background` shorthand: the grain is blended with it, and over nothing it shows as grey.
 
-**The One Cut Rule.** A page has at most one piece in its opening, cut from blue paper (on Solutions, the boxes themselves), and it names the page's subject. Never use one as decoration, never put words over it, and never recolour it.
+**The One Cut Rule.** A page has at most one piece in its opening, cut from blue paper (on Solutions, the boxes themselves; on a condition's page, its cells or its nerve), and it names the page's subject. Never use one as decoration, never put words over it, and never recolour it.
 
 **The Honest Number Rule.** Numerals joined by a scored line mean a sequence. Use them only where the order is real: the method, developing a test, each partner's steps, the testing model. Plain small numerals (`.gap-n` on a test page) only count.
 
@@ -399,6 +399,7 @@ Templates are in `src/site` and `src/site/_includes`; styles in `src/css/parts` 
 ### Openings and closings
 
 - **Opening** (`.open`, `opening.njk`): title, label, lead, tags, actions, credentials, in that order, with the page's cut piece beside them, or above them on a phone. Front matter sets `paper` and `cut`.
+- **A condition's opening** (`.open:has(+ .test-about)`, `pages.css`): the words and the picture stand about one middle line, and the opening is only as tall as its words, so the next sheet shows on a laptop (the user, 29 December 2026: "the hero section has a lot of empty space"; the words had been set at the foot of a full-height opening). The picture is `--cut` wide, `min(38vw, 36rem, 64svh)`, and adds no height of its own: what is drawn fills the middle of its square, and the rest is room for shadows, which reaches past the words' row above and below. "About the Condition" follows the words a line under them. Below 62rem the picture is small (`min(60vw, 17rem)`; 20rem on a tablet) and stands over the title, so the title and the first words are seen at once.
 - **Closing** (`.closing`, `closing.njk`): a butter sheet with a giant title, a lead, one solid and one line button. The default words are in `site.json`; a page's `closing` front matter replaces them.
 - **Credentials** (`.creds`, `credentials.njk`): ICMR approval, patents with the two flags (`flags.njk`), and sites. They are statements and never links. The site count comes from `src/site/_data/work.js`, never typed.
 - **Notice** (`.notice`, `notice.njk`): the message to individuals, on Contact.
@@ -448,7 +449,7 @@ The client asked for them on 29 December 2026: "i want slide which says 'Low Cos
 - **Kit sheet** (`.kitset`, `kit-set.njk`, data in `src/site/_data/kits.json`): up to three kits side by side on one white sheet laid on the band's own paper, a line scored down between them, boxes, names and links level. A sheet to each condition that has a page, with its name and one button (`groups` in `kits.json`). Two kits stand with their boxes beside their words; on a phone every kit does. Each kit is shown once on a page: until 29 December 2026 Solutions had them twice, in a line-up and as cards, and a condition's page named them up to three times.
 - **A kit** (`.kit-card`): box, name, condition, the ICMR seal if it has earned it, its points under scored lines, and a request for its product sheet. LGMD, and the two kits under development, have a drawing of what they are about where a box will stand: solid, matte, in the slides' own materials and light (`scripts/paper/drawings.mjs`, `npm run paper -- drawings`). Never an empty circle: the user found it odd (29 December 2026). The boxes are pictures; the 3D viewer (`src/js/kits/viewer.js`) is used only by `npm run kit-stills` to make them. HbE, HbD and DMD boxes are drawn in the family's style until the print files arrive, and carry no approval mark.
 - **Develop a test:** `.develop-path`, five joined steps.
-- **Test page** (`test-page.njk`): condition (the one thing behind a click), what the test detects on kit sheets (one kit alone stands large beside its facts, `.kit-main`), who it is for (`.who`), why and comparison, the laboratory with what is in the kit on a white sheet beside it (`.kit-contents`), evidence, questions. Its deep paper is teal for the muscle family and apricot for the blood family; its pale paper is mint or cream. The kit sheets are white, so the band under them never is.
+- **Test page** (`test-page.njk`): its opening (see A condition's opening, and The conditions), condition (the one thing behind a click), what the test detects on kit sheets (one kit alone stands large beside its facts, `.kit-main`), who it is for (`.who`), why and comparison, the laboratory with what is in the kit on a white sheet beside it (`.kit-contents`), evidence, questions. Its deep paper is teal for the muscle family and apricot for the blood family; its pale paper is mint or cream. The kit sheets are white, so the band under them never is.
 - **Comparison** (`.compare-table`): our column in apricot. On a phone each row stacks and names its columns.
 - **Gel** (`.gel`, `gel.njk`): a pale print lying on the sheet, with apricot bands (`--slab` and its companions in `tokens.css`), as a gel is printed in a paper; a key of Patient, Unaffected and Carrier turns the matching lane blue.
 - **Specification** (`.spec`): facts as term and value under scored lines.
@@ -499,6 +500,7 @@ One piece of paper folds up as its page opens and then floats, at the client's r
 | --- | --- | --- | --- |
 | Solutions' boxes are set down one after another, then the card | once, when first seen, on a wide window | about 1.9s | the finished picture |
 | They turn about 3 degrees each way, and lean with the mouse | after that, while in view | a period of 17s | none |
+| A condition's cells, or its nerve and muscle, drift: a few hundredths of their size, and a few degrees | from the finished picture, while in view, on a wide window | slow, periods of 13 to 30s | the finished picture |
 | The cut piece folds up off the sheet | once, when first seen | about 1.2s, on a spring | the finished picture |
 | It floats: rises and settles over its shadow, sways, turns a few degrees | after folding, while in view | slow, periods of 10 to 27s | none |
 | A home slide slides in over the last | every 4.5s until the reader chooses one, or when chosen | 0.85s | changes at once, only when chosen |
@@ -530,18 +532,33 @@ One piece of paper folds up as its page opens and then floats, at the client's r
 
 | Page | `cut` | Sheet |
 | --- | --- | --- |
-| Sickle cell (and Home's share card) | `sickle`: one sickled cell | apricot |
-| Thalassaemia | `cell`: a round, pale cell | cream |
-| Spinal muscular atrophy | `nerve`: a nerve cell | teal |
 | Solutions | `kits`: the eight boxes, see below | apricot |
+| Sickle cell, Thalassaemia, Spinal muscular atrophy | `cells-sickle`, `cells-thal`, `nerve-muscle`: see The conditions | apricot, cream, teal |
 | Partner with us | `petals`: three partners, joined | butter |
 | Contact | `envelope` | apricot |
 
-The other pages have none; Home has The slides. Share cards use the finished pictures, and pages without a piece borrow the nearest.
+The other pages have none; Home has The slides. Share cards use the finished pictures, and pages without a piece borrow the nearest: `sickle`, one sickled cell, for Our work, and `cell`, a round pale cell, for About. `fold.js` still draws `nerve`, which no page uses now.
 
 **It may never cost a reader the page.** The finished picture (`cut-<kind>-1200.webp`) is always in the markup. A few lines before first paint (`layout.njk`) decide whether it may move: WebGL 2, no reduced motion, no data saving. The picture comes back if the script has not arrived in four seconds, if the browser would draw in software, if the first frames are slow, or if the drawing is lost. Its room is kept, so nothing shifts. It draws only while it is on screen, and either floating or still settling; if floating is too much for a device, it rests. It is left out of print. `tests/fold.test.mjs` holds it to this.
 
 A new piece is one entry in `fold.js`, and then `npm run paper`; it must name the page's subject. `card`, a sample card with its four places, is now on Technology's share card only.
+
+### The conditions
+
+Each condition's page opens on what the condition is, seen at a glance (29 December 2026, the user: "the 3d image seems to be blurred"). Until then each had one piece cut from blue paper: a ring, a crescent, a nerve. They were soft because they were one smooth shape drawn on a coarse grid of 72 cells, under a paper grain, over a shadow gathered at a third of the size and smoothed; their finished pictures were 1200px wide and were shown enlarged on a double-density screen; a shadow ran to the square's edge and was cut there; and a blue ring said little about thalassaemia, being close to the empty circle the user had found odd.
+
+| Page | `cut` | What is shown |
+| --- | --- | --- |
+| Thalassaemia | `cells-thal` | Red cells as the condition makes them: three full and red, four small and pale, one of those with a target's raised middle |
+| Sickle cell | `cells-sickle` | Round red cells in the softer red, and two that have sickled, in the stronger one. No helix: that is the home page's first slide |
+| Spinal muscular atrophy | `nerve-muscle` | A motor nerve cell in teal, its long fibre in lengths of pale sheath, its ends lying on three fibres of muscle, which are the one warm colour |
+
+`src/js/site/conditions.js` draws them with three.js in the slides' own materials and light (`kit()` of `hero-objects.js`, the same sun, the same soft shadow in the sheet's own shade: teal's is `#2E5F5B`). Solid, matte, natural shapes; no gloss, no people, no needles. A cell takes no shadow from another cell, which read as a fault.
+
+- **Sharp at every width.** The finished pictures (`cut-<name>-640`, `-1200`, `-1800.webp`; `npm run paper -- conditions`) are drawn at 3600px and made smaller. The largest the picture is ever shown is 36rem, 864px, so 1800px serves a double-density screen there. `sizes` is written in vw and px, because rem in that attribute is 16px whatever the root's size. The largest file is held to about 200 KB (`tests/conditions.test.mjs`).
+- **Live from the picture.** On a wide window where pieces may move (`.folds`), `main.js` fetches `site-conditions.js`, which draws at the screen's own pixel ratio, two at most. The picture stays in sight until the first drawing, which is that same picture, lies over it: nothing is hidden first and nothing jumps. Then each thing drifts a little, slowly, and leans a little to the mouse. A phone or tablet keeps the picture, and so does a reader who has asked for less motion or to save data. It gives way to the picture if drawing is slow or lost. No pause button.
+- **No shadow is cut.** Nothing is drawn within about 8% of the square's right and lower edges (the test looks along all four), and the opening keeps room under the picture, so the next sheet does not lie over a shadow.
+- To change one, edit its list or its builder in `conditions.js`, then run `npm run paper -- conditions` and `npm run build && npm run social` (the share cards use these pictures). Teal and mint stay with the muscle disorders.
 
 ### The boxes together
 
@@ -694,7 +711,7 @@ The standard is WCAG 2.2 AA.
 | Home; shared blocks, map and gel; film; inner pages | `home.css`, `blocks.css`, `film.css`, `pages.css` in `src/css/parts` |
 | Pages and shared templates | `src/site`, `src/site/_includes` |
 | Words and data | `src/site/_data`, and each page's front matter |
-| Cut pieces, Solutions' boxes, film, movement, page behaviour | `fold.js`, `boxes.js`, `scene.js`, `motion.js`, `main.js` in `src/js/site` |
+| Cut pieces, Solutions' boxes, the conditions, film, movement, page behaviour | `fold.js`, `boxes.js`, `conditions.js`, `scene.js`, `motion.js`, `main.js` in `src/js/site` |
 | Map data and geometry | `src/js/map` |
 | Icons, photo groups, title case | `src/lib` |
 | Picture originals and published pictures | `src/images-src`, `src/assets/img` |

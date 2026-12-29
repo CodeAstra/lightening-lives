@@ -1,6 +1,7 @@
 // The piece cut from blue paper on a page's opening (src/js/site/fold.js; DESIGN.md, "Motion"): it folds up off the sheet
 // once, where the browser can draw it and the reader welcomes motion. Everywhere else, and whenever anything goes wrong, a
-// finished picture of the same piece stands in the same place.
+// finished picture of the same piece stands in the same place. The three condition pages have what the condition is, in the round,
+// in its place (conditions.test.mjs), as Solutions has its boxes.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -12,7 +13,7 @@ const source = readFileSync('src/js/site/fold.js', 'utf8');
 const withPiece = pages().filter((url) => load(url)('[data-fold]').length);
 
 test('one piece to a page, on the pages that have one, each with its finished picture and room kept for it', () => {
-  assert.deepEqual(withPiece, ['/contact/', '/partner-with-us/', '/solutions/sickle-cell-anaemia/', '/solutions/spinal-muscular-atrophy/', '/solutions/thalassaemia/']);
+  assert.deepEqual(withPiece, ['/contact/', '/partner-with-us/']);
   for (const url of withPiece) {
     const $ = load(url); const host = $('[data-fold]');
     assert.equal(host.length, 1, url);
@@ -44,8 +45,9 @@ test('the piece moves only where it can and where it is welcome; if the script n
   assert.deepEqual(opens({ webgl: false }), [false, false], 'no WebGL 2');
   assert.deepEqual(opens({ arrives: false }), [true, false], 'the script did not come');
   assert.match(styles(), /\.folds \.cut:not\(\.is-still\) img \{ opacity: 0; \}/);
-  // Home has slides of solid objects in its place (hero.js), and Solutions its boxes (boxes.js): they ask the same question first.
-  const solid = ['/', '/solutions/'];
+  // Home has slides of solid objects in its place (hero.js), Solutions its boxes (boxes.js) and a condition's page its cells or its
+  // nerve (conditions.js): they ask the same question first.
+  const solid = ['/', '/solutions/', '/solutions/sickle-cell-anaemia/', '/solutions/spinal-muscular-atrophy/', '/solutions/thalassaemia/'];
   for (const url of solid) assert.ok(load(url).html().includes("'folds'"), url);
   for (const url of pages().filter((u) => !solid.includes(u) && !withPiece.includes(u))) assert.ok(!load(url).html().includes("'folds'"), url);
 });
