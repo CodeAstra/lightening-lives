@@ -12,7 +12,7 @@ const source = readFileSync('src/js/site/fold.js', 'utf8');
 const withPiece = pages().filter((url) => load(url)('[data-fold]').length);
 
 test('one piece to a page, on the pages that have one, each with its finished picture and room kept for it', () => {
-  assert.deepEqual(withPiece, ['/contact/', '/partner-with-us/', '/solutions/', '/solutions/sickle-cell-anaemia/', '/solutions/spinal-muscular-atrophy/', '/solutions/thalassaemia/']);
+  assert.deepEqual(withPiece, ['/contact/', '/partner-with-us/', '/solutions/sickle-cell-anaemia/', '/solutions/spinal-muscular-atrophy/', '/solutions/thalassaemia/']);
   for (const url of withPiece) {
     const $ = load(url); const host = $('[data-fold]');
     assert.equal(host.length, 1, url);
@@ -44,9 +44,10 @@ test('the piece moves only where it can and where it is welcome; if the script n
   assert.deepEqual(opens({ webgl: false }), [false, false], 'no WebGL 2');
   assert.deepEqual(opens({ arrives: false }), [true, false], 'the script did not come');
   assert.match(styles(), /\.folds \.cut:not\(\.is-still\) img \{ opacity: 0; \}/);
-  // Home has slides of solid objects in its place (hero.js), and asks the same question before it draws them.
-  assert.ok(load('/').html().includes("'folds'"));
-  for (const url of pages().filter((u) => u !== '/' && !withPiece.includes(u))) assert.ok(!load(url).html().includes("'folds'"), url);
+  // Home has slides of solid objects in its place (hero.js), and Solutions its boxes (boxes.js): they ask the same question first.
+  const solid = ['/', '/solutions/'];
+  for (const url of solid) assert.ok(load(url).html().includes("'folds'"), url);
+  for (const url of pages().filter((u) => !solid.includes(u) && !withPiece.includes(u))) assert.ok(!load(url).html().includes("'folds'"), url);
 });
 
 // The user, 29 December 2026: "can we add some 3d animations to it to make it more liverly". After it has folded up the

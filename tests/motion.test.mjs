@@ -24,9 +24,9 @@ test('bundle budgets', () => {
   // The kits in 3D on Solutions: three.js again, without the film.
   assert.ok(gz('dist/assets/js/site-kits.js') <= 160 * 1024, `site-kits.js ${Math.round(gz('dist/assets/js/site-kits.js') / 1024)} KB`);
   // The objects on the home page's slides: three.js once more, fetched after the page has loaded.
-  const hero = readFileSync('dist/assets/js/site-hero.js', 'utf8');
-  const heroSum = gz('dist/assets/js/site-hero.js') + [...hero.matchAll(/from\s*"\.\/(chunk-[\w-]+\.js)"/g)].reduce((sum, m) => sum + gz(`dist/assets/js/${m[1]}`), 0);
-  assert.ok(heroSum <= 175 * 1024, `site-hero.js with its chunks ${Math.round(heroSum / 1024)} KB`);
+  // The boxes in Solutions' opening share them and add little.
+  const withChunks = (f, seen = new Set()) => { if (!seen.has(f)) { seen.add(f); for (const [, c] of readFileSync(`dist/assets/js/${f}`, 'utf8').matchAll(/(?:from|import)\s*"\.\/(chunk-[\w-]+\.js)"/g)) withChunks(c, seen); } return seen; };
+  for (const f of ['site-hero.js', 'site-boxes.js']) { const sum = [...withChunks(f)].reduce((s, c) => s + gz(`dist/assets/js/${c}`), 0); assert.ok(sum > 100 * 1024 && sum <= 175 * 1024, `${f} with its chunks ${Math.round(sum / 1024)} KB`); }
   // The gel is flat (26 October 2026): no bundle of its own.
   assert.ok(!existsSync('dist/assets/js/site-gel.js'), 'no site-gel.js');
   // GSAP is the page's, not the film's: in site.js or in a chunk site.js imports.

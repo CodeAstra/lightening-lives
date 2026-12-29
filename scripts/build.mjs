@@ -19,9 +19,9 @@ const pages = process.argv.includes('--pages');
 const css = { input: 'src/css/site.css', output: 'src/assets/css/site.css' };
 // The page's behaviour, and the opening film (three.js), which the page fetches only when it will play.
 // The kits in 3D on Solutions (three.js) are a script of their own, fetched only by that page, and so are the
-// objects on the home page's slides. The three share one copy of three.js: esbuild splits what the bundles have in common into
+// objects on the home page's slides and the boxes in Solutions' opening. They share one copy of three.js: esbuild splits what the bundles have in common into
 // chunk-<hash>.js files beside them, fetched once and cached across pages.
-const scripts = { site: 'src/js/site/main.js', 'site-scene': 'src/js/site/scene.js', 'site-kits': 'src/js/kits/viewer.js', 'site-hero': 'src/js/site/hero-objects.js' };
+const scripts = { site: 'src/js/site/main.js', 'site-scene': 'src/js/site/scene.js', 'site-kits': 'src/js/kits/viewer.js', 'site-hero': 'src/js/site/hero-objects.js', 'site-boxes': 'src/js/site/boxes.js' };
 
 function tailwind(watching) {
   const args = ['-i', at(css.input), '-o', at(css.output), '--minify'];

@@ -371,11 +371,11 @@ Shadows are warm brown (`rgb(120 62 24)`), never grey or black. Nothing glows, n
 | **Plus** | two bars; open, it loses its upright | this opens (`.faq`, `.opens`, a team card) |
 | **Cut piece** | `.cut` with `data-fold`, see Motion | the page's subject |
 
-`npm run paper` draws the grain, the edges and the cut pieces' finished pictures; `npm run paper -- drawings` draws only Solutions' drawings; `npm run paper -- sheets` also draws the home page's opening sheet, with the round cells pressed into it (`scripts/paper`, a small path tracer; about four minutes).
+`npm run paper` draws the grain, the edges and the cut pieces' finished pictures; `npm run paper -- drawings` draws only Solutions' drawings, and `npm run paper -- kits` only its boxes; `npm run paper -- sheets` also draws the home page's opening sheet, with the round cells pressed into it (`scripts/paper`, a small path tracer; about four minutes).
 
 A grained thing must have a `background-color`, set with that property and not with the `background` shorthand: the grain is blended with it, and over nothing it shows as grey.
 
-**The One Cut Rule.** A page has at most one piece cut from blue paper, in its opening, and it names the page's subject. Never use one as decoration, never put words over it, and never recolour it.
+**The One Cut Rule.** A page has at most one piece in its opening, cut from blue paper (on Solutions, the boxes themselves), and it names the page's subject. Never use one as decoration, never put words over it, and never recolour it.
 
 **The Honest Number Rule.** Numerals joined by a scored line mean a sequence. Use them only where the order is real: the method, developing a test, each partner's steps, the testing model. Plain small numerals (`.gap-n` on a test page) only count.
 
@@ -491,6 +491,8 @@ One piece of paper folds up as its page opens and then floats, at the client's r
 
 | What | When | How long | With reduced motion |
 | --- | --- | --- | --- |
+| Solutions' boxes are set down one after another, then the card | once, when first seen, on a wide window | about 1.9s | the finished picture |
+| They turn about 3 degrees each way, and lean with the mouse | after that, while in view | a period of 17s | none |
 | The cut piece folds up off the sheet | once, when first seen | about 1.2s, on a spring | the finished picture |
 | It floats: rises and settles over its shadow, sways, turns a few degrees | after folding, while in view | slow, periods of 10 to 27s | none |
 | A home slide slides in over the last | every 4.5s until the reader chooses one, or when chosen | 0.85s | changes at once, only when chosen |
@@ -525,7 +527,7 @@ One piece of paper folds up as its page opens and then floats, at the client's r
 | Sickle cell (and Home's share card) | `sickle`: one sickled cell | apricot |
 | Thalassaemia | `cell`: a round, pale cell | cream |
 | Spinal muscular atrophy | `nerve`: a nerve cell | teal |
-| Solutions | `card`: a sample card with its four places | apricot |
+| Solutions | `kits`: the eight boxes, see below | apricot |
 | Partner with us | `petals`: three partners, joined | butter |
 | Contact | `envelope` | apricot |
 
@@ -533,7 +535,13 @@ The other pages have none; Home has The slides. Share cards use the finished pic
 
 **It may never cost a reader the page.** The finished picture (`cut-<kind>-1200.webp`) is always in the markup. A few lines before first paint (`layout.njk`) decide whether it may move: WebGL 2, no reduced motion, no data saving. The picture comes back if the script has not arrived in four seconds, if the browser would draw in software, if the first frames are slow, or if the drawing is lost. Its room is kept, so nothing shifts. It draws only while it is on screen, and either floating or still settling; if floating is too much for a device, it rests. It is left out of print. `tests/fold.test.mjs` holds it to this.
 
-A new piece is one entry in `fold.js`, and then `npm run paper`; it must name the page's subject.
+A new piece is one entry in `fold.js`, and then `npm run paper`; it must name the page's subject. `card`, a sample card with its four places, is now on Technology's share card only.
+
+### The boxes together
+
+Solutions opens on its eight LitLife™ boxes with a dried blood spot card in front of them (29 December 2026, the user: "rebuild the 3d in hero or come up with a better 3d image idea"), in place of the blue card, which did not say "kits". `src/js/site/boxes.js` draws them with three.js from their own print (`src/assets/kits`), and nothing is added to it: matte, at the print's own colours, the sun at the upper left, soft shadows in the apricot's shade. The other two ideas, a rack of eight tubes and a strand of DNA rising from the card, were not used.
+
+It keeps the cut piece's promises: the finished picture (`cut-kits-1200.webp`) is in the markup and comes back whenever the drawing cannot run. A phone or tablet always has the picture, since the print is too small to read there and weighs ten times as much. There is no pause button (the user). When a box or a kit changes, change `BOX` and `FAMILY` in `boxes.js`, then `npm run paper -- kits`; `tests/boxes.test.mjs` holds it to `kits.json`.
 
 ### Opening film
 
@@ -680,7 +688,7 @@ The standard is WCAG 2.2 AA.
 | Home; shared blocks, map and gel; film; inner pages | `home.css`, `blocks.css`, `film.css`, `pages.css` in `src/css/parts` |
 | Pages and shared templates | `src/site`, `src/site/_includes` |
 | Words and data | `src/site/_data`, and each page's front matter |
-| Cut pieces, film, movement, page behaviour | `fold.js`, `scene.js`, `motion.js`, `main.js` in `src/js/site` |
+| Cut pieces, Solutions' boxes, film, movement, page behaviour | `fold.js`, `boxes.js`, `scene.js`, `motion.js`, `main.js` in `src/js/site` |
 | Map data and geometry | `src/js/map` |
 | Icons, photo groups, title case | `src/lib` |
 | Picture originals and published pictures | `src/images-src`, `src/assets/img` |

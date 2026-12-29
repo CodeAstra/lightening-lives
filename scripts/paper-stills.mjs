@@ -2,6 +2,7 @@
 //   node scripts/paper-stills.mjs            the grain, the torn edge, and each cut piece finished (fold.js draws them)
 //   node scripts/paper-stills.mjs slides     only the objects of the home page's slides, at rest (hero-objects.js draws them)
 //   node scripts/paper-stills.mjs drawings   only Solutions' drawings, for the tests that have no box yet (scripts/paper/drawings.mjs)
+//   node scripts/paper-stills.mjs kits       only Solutions' boxes standing together, and the small copies of their print (src/js/site/boxes.js)
 //   node scripts/paper-stills.mjs sheets     the home page's opening sheet too, wide, tall and for a phone; about four
 //                                            minutes on a laptop's graphics chip (scripts/paper/sheet.html, a path tracer)
 // Needs agent-browser: npm i -g agent-browser && agent-browser install
@@ -43,7 +44,20 @@ try {
       for (const width of [1200, 640]) told(`drawing-${name}-${width}.webp`, await sharp(drawn).resize(width).webp({ quality: 84, alphaQuality: 88, effort: 6 }).toFile(path.join(out, `drawing-${name}-${width}.webp`)));
     }
   }
-  if (process.argv[2] !== 'drawings') {
+  // Solutions' opening: the boxes together, cut-kits, and each printed face it shows, at the size it is shown.
+  if (process.argv[2] === undefined || process.argv[2] === 'kits') {
+    const { outputFiles: [bundle] } = await esbuild.build({ stdin: { contents: "import { boxes, FAMILY } from './src/js/site/boxes.js'; window.FAMILY = FAMILY; window.kits = async (faces, size) => { const c = document.createElement('canvas'); const p = boxes(c, { preserveDrawingBuffer: true, failIfMajorPerformanceCaveat: false, from: (kit, side) => faces[kit + '-' + side] }); await p.ready; p.size(size); p.draw(Infinity); return c.toDataURL('image/png'); };", resolveDir: root }, bundle: true, format: 'iife', write: false });
+    writeFileSync(path.join(tmp, 'kits.html'), `<!doctype html><meta charset="utf-8"><title>kits</title><script>${bundle.text.replaceAll('</script', '<\\/script')}</script>`);
+    browser(['open', `file://${path.join(tmp, 'kits.html')}`]);
+    mkdirSync(path.join(out, 'kits'), { recursive: true }); const faces = {};
+    for (const { kit, faces: sides } of JSON.parse(run('JSON.stringify(window.FAMILY)'))) for (const side of sides) {
+      const print = sharp(path.join(root, 'src/assets/kits', kit, `${side}.webp`)); faces[`${kit}-${side}`] = `data:image/png;base64,${(await print.clone().png().toBuffer()).toString('base64')}`;
+      told(`kits/${kit}-${side}.webp`, await print.resize({ width: side === 'right' ? 420 : 720, withoutEnlargement: true }).webp({ quality: 80, effort: 6 }).toFile(path.join(out, 'kits', `${kit}-${side}.webp`)));
+    }
+    const drawn = png(run(`window.kits(${JSON.stringify(faces)}, 2400)`));
+    for (const width of [1200, 640]) told(`cut-kits-${width}.webp`, await sharp(drawn).resize(width).webp({ quality: 84, alphaQuality: 88, effort: 6 }).toFile(path.join(out, `cut-kits-${width}.webp`)));
+  }
+  if (!['drawings', 'kits'].includes(process.argv[2])) {
   // The home page's slides: slide-<object>, and the opening's wide and tall.
   const objects = await esbuild.build({ stdin: { contents: `import { stage, OBJECTS, SHEETS } from './src/js/site/hero-objects.js'; const s = stage({ failIfMajorPerformanceCaveat: false }); window.OBJECTS = OBJECTS; window.object = (name, size, tall) => { const c = document.createElement('canvas'); c.width = c.height = size; s.draw(name, c, Infinity, 0, 0, SHEETS[name], tall); return c.toDataURL('image/png'); };`, resolveDir: root }, bundle: true, format: 'iife', write: false });
   writeFileSync(path.join(tmp, 'objects.html'), `<!doctype html><meta charset="utf-8"><title>objects</title><script>${objects.outputFiles[0].text.replaceAll('</script', '<\\/script')}</script>`);

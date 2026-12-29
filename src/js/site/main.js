@@ -25,6 +25,17 @@ function ready(fn) {
   else fn();
 }
 
+// Solutions' opening: its eight boxes in 3D (boxes.js, a script of its own), on a wide window where the piece may move
+// (layout.njk, .folds). A phone keeps the finished picture, which shows the same thing for a tenth of the download.
+const boxesUrl = '/assets/js/site-boxes.js';
+function initBoxes() {
+  const host = document.querySelector('[data-boxes]');
+  if (!host) return;
+  const still = () => host.classList.add('is-still');
+  if (!root.classList.contains('folds') || !window.matchMedia('(min-width: 62rem)').matches) { still(); return; }
+  import(boxesUrl).then(({ mount }) => mount(host)).catch(still);
+}
+
 // Mobile menu: a <details> element, closed again after choosing a link or pressing Escape.
 function initMenu() {
   const menu = document.querySelector('[data-menu]');
@@ -761,6 +772,7 @@ ready(() => {
   initMenu();
   initNews();
   initFold();
+  initBoxes();
   initHero();
   initPins();
   initFieldMap();

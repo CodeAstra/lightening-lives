@@ -1,5 +1,5 @@
 {#- An inner page's opening: the title, what it adds under it, and beside them the page's own piece, cut from blue paper
-    (fold.js; it and the page's paper are named in the page's front matter). The words come first in the page. Each block is
+    (fold.js; it and the page's paper are named in the page's front matter). Solutions has its boxes there instead, "kits" (boxes.js). The words come first in the page. Each block is
     left out when it has nothing to say. o: { h1, lead, line, chips, proof, actions, kicker, paper, cut }. -#}
 {%- from "credentials.njk" import credentials %}
 {%- macro opening(o) %}
@@ -39,7 +39,7 @@
       {%- endif %}
     </div>
     {%- if o.cut %}
-    <div class="cut open-cut" data-fold="{{ o.cut }}" aria-hidden="true"><img src="/assets/paper/cut-{{ o.cut }}-1200.webp" srcset="/assets/paper/cut-{{ o.cut }}-640.webp 640w, /assets/paper/cut-{{ o.cut }}-1200.webp 1200w" sizes="(min-width: 62rem) 46vw, 26rem" width="1200" height="1200" alt=""></div>
+    <div class="cut open-cut" {% if o.cut == "kits" %}data-boxes{% else %}data-fold="{{ o.cut }}"{% endif %} aria-hidden="true"><img src="/assets/paper/cut-{{ o.cut }}-1200.webp" srcset="/assets/paper/cut-{{ o.cut }}-640.webp 640w, /assets/paper/cut-{{ o.cut }}-1200.webp 1200w" sizes="(min-width: 62rem) 46vw, 26rem" width="1200" height="1200" alt=""></div>
     {%- endif %}
   </div>
 </section>
