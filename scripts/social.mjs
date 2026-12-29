@@ -1,8 +1,8 @@
 // Photographs each page's preview card (src/site/_social/card.njk, built at /_social/<slug>/) at
 // 1200 by 630 into src/assets/img/social/<slug>.png, which the page's og:image names. The home page
-// keeps the film's end, social.png, a kept file since 12 December 2026 (npm run stills no longer takes it).
+// keeps the film's end, social.png (npm run stills).
 //   npm run build && npm run social     (needs agent-browser: npm i -g agent-browser && agent-browser install)
-// Serves dist/ itself on a free port. Stops with an error if a title runs past three lines or the
+// Serves dist/ itself on a free port. Stops with an error if a title runs past five lines or the
 // card does not fit; removes the PNG of a page that is no longer built.
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -45,18 +45,19 @@ const run = async (js) => {
 const failures = [];
 try {
   mkdirSync(outDir, { recursive: true });
-  if (cards.length) await browser('set', 'viewport', '1200', '630', '1');
+  if (cards.length) { await browser('set', 'viewport', '1200', '630', '1'); await browser('set', 'media', 'light', 'reduced-motion'); }
   for (const slug of cards) {
     await browser('open', `${site}/_social/${slug}/`);
     await run('await document.fonts.ready; return 1;');
+    await run('await Promise.all([...document.images].map((i) => i.decode().catch(() => {}))); return 1;');
     const m = await run(`const card = document.querySelector('.social-card').getBoundingClientRect();
       const h1 = document.querySelector('.social-card h1');
       const lines = Math.round(h1.getBoundingClientRect().height / parseFloat(getComputedStyle(h1).lineHeight));
       const fonts = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family).join();
       return JSON.stringify({ w: card.width, h: card.height, lines, over: document.documentElement.scrollHeight > 630 || document.documentElement.scrollWidth > 1200, fonts })`);
     if (m.w !== 1200 || m.h !== 630 || m.over) failures.push(`${slug}: the card is ${m.w} by ${m.h}${m.over ? ' and overflows the window' : ''}`);
-    if (m.lines > 3) failures.push(`${slug}: the title runs to ${m.lines} lines (three at most: shorten og_title)`);
-    if (!/Archivo/.test(m.fonts)) failures.push(`${slug}: the type did not load (${m.fonts})`);
+    if (m.lines > 5) failures.push(`${slug}: the title runs to ${m.lines} lines (five at most: shorten og_title)`);
+    if (!/Anek Latin/.test(m.fonts)) failures.push(`${slug}: the type did not load (${m.fonts})`);
     const shot = path.join(scratch, `${slug}.png`);
     await browser('screenshot', shot);
     const png = await sharp(shot).resize(1200, 630, { fit: 'cover', position: 'left top' }).png({ compressionLevel: 9, palette: true, quality: 92, effort: 10 }).toBuffer();

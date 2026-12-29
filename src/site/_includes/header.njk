@@ -1,8 +1,9 @@
-{#- The header lies over the top of the page and stays at the top as it scrolls. Below 64rem the links
+{#- The header lies over the top of the page and stays at the top as it scrolls, in the paper of the band
+    under it (the script at the foot of layout.njk). Below 62rem the links
     move into the Menu panel, a <details> that works without script. A link is marked current when the
     page is in its section. Every item is a plain link (since 25 October 2026: Solutions is one
     catalogue page whose own jump links lead to each kit). -#}
-<header class="site-header">
+<header class="site-header" data-paper="{{ paper or "white" }}">
   <a href="/" class="brand" aria-label="{{ site.name }} home">
     <img class="brand-mark" src="/assets/logo/lightening-lives-emblem.svg" alt="" width="60" height="60">
     <span class="brand-text"><span class="brand-name">{{ site.name }}</span><span class="brand-line">{{ site.tagline }}</span></span>
@@ -11,16 +12,16 @@
     {%- for link in site.nav %}
     <a class="nav-link" href="{{ link.href }}"{% if page.url.startsWith(link.href) %} aria-current="page"{% endif %}>{{ link.text }}</a>
     {%- endfor %}
-    <a class="btn btn-solid ml-3" href="{{ site.cta.href }}">{{ site.cta.text }}</a>
+    <a class="btn btn-solid" href="{{ site.cta.href }}">{{ site.cta.text }}</a>
   </nav>
   <details class="menu" data-menu>
-    <summary class="btn btn-line bg-mist" aria-label="Menu"><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
+    <summary class="btn btn-line" aria-label="Menu"><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
     <nav class="menu-panel" aria-label="Main (mobile)">
-      <ul class="grid gap-0.5">
+      <ul class="menu-list">
         {%- for link in site.nav %}
         <li><a class="nav-link" href="{{ link.href }}"{% if page.url.startsWith(link.href) %} aria-current="page"{% endif %}>{{ link.text }}</a></li>
         {%- endfor %}
-        <li class="pt-2"><a class="btn btn-solid w-full" href="{{ site.cta.href }}">{{ site.cta.text }}</a></li>
+        <li class="menu-cta"><a class="btn btn-solid" href="{{ site.cta.href }}">{{ site.cta.text }}</a></li>
       </ul>
     </nav>
   </details>

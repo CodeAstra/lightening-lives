@@ -1,5 +1,5 @@
 // The site's behaviour, ported from the approved design (designs/src/js/lumen/main.js): the menu,
-// REASSURED, the map, and loading the opening film; the home opening's scene of cells (cells.js); and the enquiry form (enquire.js)
+// REASSURED, the map, and loading the opening film; the pieces of paper that fold up in the pages' openings (fold.js); and the enquiry form (enquire.js)
 // and the Not found page's old addresses (not-found.js), each a few hundred bytes, so it rides in this bundle rather than costing a request of its own). Each
 // part does nothing on a page without its markup. The film is a separate bundle (it carries three.js) and is only fetched when it will play.
 
@@ -11,7 +11,7 @@ import { initMotion } from './motion.js';
 import { initEnquire } from './enquire.js';
 import { initNotFound, initLostGel } from './not-found.js';
 import { initTabs } from './tabs.js';
-import { initCells } from './cells.js';
+import { initFold } from './fold.js';
 
 // This file is loaded as a module, where document.currentScript is null: the film's bundle is found
 // beside this one through import.meta.url.
@@ -39,7 +39,8 @@ function initMenu() {
   });
 }
 
-// REASSURED: each big letter and its criterion light up together, whichever one is pointed at or focused.
+// REASSURED: each big letter and its criterion are filled together, whichever one is pointed at or focused. Nothing
+// in it plays by itself.
 function initReassured() {
   const letters = [...document.querySelectorAll('[data-word] button')];
   const rows = [...document.querySelectorAll('[data-criteria] > li')];
@@ -54,33 +55,12 @@ function initReassured() {
     letter.addEventListener('focus', () => select(index));
     letter.addEventListener('click', () => {
       select(index);
-      // On a phone the list is below the fold of the word; bring the chosen criterion into view.
-      if (window.matchMedia('(max-width: 43.99rem)').matches) rows[index].scrollIntoView({ block: 'center', behavior: 'smooth' });
+      // Where the list stands under the word, bring the chosen criterion into view if it is not.
+      const at = rows[index].getBoundingClientRect();
+      if (at.top < 0 || at.bottom > window.innerHeight) rows[index].scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
     });
   });
   rows.forEach((row, index) => row.addEventListener('pointerenter', () => select(index)));
-
-  // The first time the word comes into view, it is read letter by letter: each letter lights with its
-  // criterion, in turn (0.18 s apart), and then none, so the reader sees the letters answer before
-  // pointing at one. It stops the moment the reader points or focuses, or the word leaves the screen.
-  // Never for a reader who asked for less motion, nor when the word is in view as the page opens.
-  const word = document.querySelector('[data-word]');
-  if (!word || reducedMotion.matches || !('IntersectionObserver' in window)) return;
-  const box = word.getBoundingClientRect();
-  if (box.top < window.innerHeight && box.bottom > 0) return;
-  const timers = [];
-  const stop = () => { timers.splice(0).forEach(clearTimeout); };
-  const section = word.closest('section') || word;
-  ['pointerover', 'focusin'].forEach((type) => section.addEventListener(type, stop, { once: true }));
-  const watch = new IntersectionObserver((entries) => {
-    const entry = entries[entries.length - 1];
-    if (entry.isIntersecting && !watch.started) {
-      watch.started = true;
-      letters.forEach((letter, index) => timers.push(setTimeout(() => select(index), 200 + index * 180)));
-      timers.push(setTimeout(() => select(-1), 200 + letters.length * 180 + 220));
-    } else if (!entry.isIntersecting && watch.started) { stop(); select(-1); watch.disconnect(); }
-  }, { rootMargin: '0px 0px -30% 0px' });
-  watch.observe(word);
 }
 
 // The film. The head script has already decided whether it can play by itself (WebGL, and no
@@ -133,30 +113,10 @@ function initNews() {
   list.hidden = !shown;
 }
 
-// ---- The proof under an opening ------------------------------------------------------------------
-// A hairline stands between the credentials on a line; one that starts a line of its own, where the
-// row wraps, has none.
-function initCredentials() {
-  const rows = [...document.querySelectorAll('.creds')];
-  if (!rows.length) return;
-  const mark = () => rows.forEach((row) => {
-    let top = null;
-    [...row.children].forEach((item) => {
-      item.classList.remove('is-line-start');
-      const at = item.offsetTop;
-      if (top !== null && at > top + 2) item.classList.add('is-line-start');
-      top = at;
-    });
-  });
-  mark();
-  if ('ResizeObserver' in window) rows.forEach((row) => new ResizeObserver(mark).observe(row));
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(mark);
-}
-
 // ---- Innovate's gel ------------------------------------------------------------------------------
 // The key under the gel lights one lane at a time: pointing at a read-out or focusing it lights its
 // lane while it is held there; choosing it keeps it lit until it is chosen again. The lit lane is
-// framed in life green, its name filled, and the other lanes dim. Once the bands have run (motion.js
+// framed in butter, its name filled, and the other lanes dim. Once the bands have run (motion.js
 // says so with ll:gel-ran), the three read-outs light in turn, once, the way a reader checks them;
 // the reader's own pointing or choosing stops that.
 function initGel() {
@@ -237,8 +197,8 @@ function initFieldMap() {
 }
 
 // ---- Our work's photographs -----------------------------------------------------------------------
-// A mosaic in sets of six (our-work.njk). Past the first twelve the rest wait behind "Show more
-// photographs", a set at a time, so the sets keep their shape (all are in the page; without script all
+// A mosaic in groups of three (our-work.njk, photo-groups.mjs). Past the first twelve the rest wait behind "Show more
+// photographs", two groups at a time, so the groups keep their shape (all are in the page; without script all
 // show); focus moves to the first new photograph. Each opens large in PhotoSwipe, fetched on this page
 // only and its core only when one is opened: it grows out of its tile, is swiped, dragged or stepped
 // with the arrow keys through all of them, carries its words under it, and goes back to its tile with
@@ -266,7 +226,6 @@ function initMosaic() {
       next.forEach((tile) => { tile.hidden = false; });
       shown += next.length;
       count();
-      document.dispatchEvent(new CustomEvent('ll:mosaic-more', { detail: { tiles: next } }));
       const first = next[0] && next[0].querySelector('a.tile-pic');
       if (first) first.focus({ preventScroll: true });
     });
@@ -316,8 +275,8 @@ function initMosaic() {
             pswp.on('change', () => {
               const { kind, title, body } = words(pswp.currSlide && pswp.currSlide.data.element);
               const parts = [];
-              if (kind) { const k = document.createElement('span'); k.className = 'pswp-ll-kind'; k.textContent = kind; parts.push(k); }
               if (title) { const t = document.createElement('span'); t.className = 'pswp-ll-title'; t.textContent = title; parts.push(t); }
+              if (kind) { const k = document.createElement('span'); k.className = 'pswp-ll-kind'; k.textContent = kind; parts.push(k); }
               if (body) { const b = document.createElement('span'); b.className = 'pswp-ll-body'; b.textContent = body; parts.push(b); }
               el.replaceChildren(...parts);
             });
@@ -449,10 +408,7 @@ function initPins() {
 const SVG = 'http://www.w3.org/2000/svg';
 const PAD = 1.5; // map units of clear space round the country
 const VIEW = { x: -44.1 - PAD, y: -50 - PAD, w: 88.2 + PAD * 2, h: 100 + PAD * 2 }; // the borders' own extent
-const CARD = { w: 1.12, h: 2.36, x0: -44.52, z0: -50.74 }; // the film's cards, two by two, for the grid drawn over the map
-const MARK = 0.9; // how far a fully marked state goes to life green (--sun)
-const PALE = 0.45; // the half-way colour: this far from paper towards life green, a pale mint
-const TONE = { strong: 1, pale: 0.42, faint: 0.1 }; // the key's swatches, as the levels in map-layers.js
+const STEPS = [[0.9, 'is-strong'], [0.3, 'is-pale'], [0.05, 'is-faint']]; // how a state is cut, by how strongly the layer marks it (blocks.css)
 // A name sits at the middle of its state. Where neighbours' names would run into each other, or a
 // name would cover a place too small to be seen under it, these move it, in map units east and south.
 const NAME_NUDGE = { MP: [-4.2, -0.6], JH: [2, 0.5], CG: [0.3, 2.4], OD: [4.2, 2.6], DL: [5.4, 0.3] };
@@ -465,14 +421,6 @@ const EMBLEM = '/assets/logo/lightening-lives-emblem.svg';
 const SMALL_MAP = 430; // pixels across, below which the names use the second set
 const NAMES_FROM = 235; // and below which the map is too small to carry more than one name
 
-function hexToRgb(css) {
-  const probe = hexToRgb.ctx || (hexToRgb.ctx = document.createElement('canvas').getContext('2d'));
-  probe.fillStyle = '#000';
-  probe.fillStyle = css.trim();
-  const hex = probe.fillStyle;
-  return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-}
-
 function initMap() {
   const layout = document.querySelector('[data-map-layout]');
   const figure = document.querySelector('[data-map]');
@@ -482,8 +430,6 @@ function initMap() {
   const still = document.querySelector('[data-map-still]');
   const country = document.querySelector('[data-map-country]');
   const card = document.querySelector('[data-map-state]');
-  const title = document.querySelector('[data-state-title]');
-  const facts = document.querySelector('[data-state-facts]');
   if (!figure || !inputs.length || !readout || !card) return;
 
   const layer = () => (inputs.find((input) => input.checked) || inputs[0]).value;
@@ -493,30 +439,14 @@ function initMap() {
   const svg = document.createElementNS(SVG, 'svg');
   svg.setAttribute('viewBox', `${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`);
   svg.setAttribute('aria-hidden', 'true');
+  // The country on the page, then each marked state's shadow, then the states themselves (which answer the pointer).
+  const draw = (group, d, name) => { const path = document.createElementNS(SVG, 'path'); path.setAttribute('d', d); path.setAttribute('class', name); group.appendChild(path); return path; };
+  const ground = document.createElementNS(SVG, 'g');
   const states = document.createElementNS(SVG, 'g');
-  const paths = BORDERS.map((d, index) => {
-    const path = document.createElementNS(SVG, 'path');
-    path.setAttribute('d', d);
-    path.setAttribute('class', 'state');
-    path.dataset.state = String(index);
-    states.appendChild(path);
-    return path;
-  });
-  // The grid of cards: fine lines over the whole country, cut to its outline.
-  const clip = document.createElementNS(SVG, 'clipPath');
-  clip.id = 'lumen-map-outline';
-  const outline = document.createElementNS(SVG, 'path');
-  outline.setAttribute('d', BORDERS.join(''));
-  clip.appendChild(outline);
-  const weave = document.createElementNS(SVG, 'path');
-  let lines = '';
-  for (let x = CARD.x0; x < VIEW.x + VIEW.w; x += CARD.w) lines += `M${x.toFixed(2)} ${VIEW.y}V${VIEW.y + VIEW.h}`;
-  for (let z = CARD.z0; z < VIEW.y + VIEW.h; z += CARD.h) lines += `M${VIEW.x} ${z.toFixed(2)}H${VIEW.x + VIEW.w}`;
-  weave.setAttribute('d', lines);
-  weave.setAttribute('class', 'weave');
-  weave.setAttribute('clip-path', `url(#${clip.id})`);
-  weave.setAttribute('vector-effect', 'non-scaling-stroke');
-  svg.append(clip, states, weave);
+  draw(ground, BORDERS.join(''), 'country');
+  const shades = BORDERS.map((d) => draw(ground, d, 'shade'));
+  const paths = BORDERS.map((d, index) => { const path = draw(states, d, 'state'); path.dataset.state = String(index); return path; });
+  svg.append(ground, states);
 
   const names = document.createElement('ol');
   names.className = 'map-names';
@@ -531,6 +461,7 @@ function initMap() {
   // emblem, on every layer, with its name under it (25 October 2026, after the poster's map).
   const nameItems = STATES.map((state) => {
     const item = document.createElement('li');
+    item.dataset.state = state.n;
     const name = document.createElement('b');
     const line = document.createElement('small');
     name.append(state.n, line);
@@ -558,31 +489,9 @@ function initMap() {
   let pinned = -1; // the state chosen by a click, a tap or the arrow keys
   let small = false;
   let tiny = false;
+  let waiting = false; // not yet seen: the country is drawn, and no state is marked
   const picked = () => (hovered !== -1 ? hovered : pinned);
   const level = (index) => LAYERS[layer()].level(STATES[index].id);
-
-  // A state's colour: meadow blue, lightened towards paper and then moved to life green by as much
-  // as the layer marks it (through paper, so half-way is a pale mint, not a third blue-green), and
-  // lightened further while it is picked out. The key's swatches are painted the same way.
-  let colours = null;
-  const markedColour = (mark, light = 0) => {
-    if (!colours) {
-      const style = getComputedStyle(root);
-      colours = ['--meadow', '--sun', '--paper'].map((name) => hexToRgb(style.getPropertyValue(name)));
-    }
-    const [meadow, sun, paper] = colours;
-    const half = MARK / 2;
-    const mixed = meadow.map((channel, k) => {
-      const pale = paper[k] + (sun[k] - paper[k]) * PALE;
-      const marked = mark < half ? channel + (pale - channel) * (mark / half) : pale + (sun[k] - pale) * ((mark - half) / half);
-      return Math.round(marked + (paper[k] - marked) * light);
-    });
-    return `rgb(${mixed.join(' ')})`;
-  };
-  const fillOf = (index) => markedColour(level(index) * MARK, index === picked() ? 0.5 : 0);
-  const paintKey = () => {
-    if (key) key.querySelectorAll('.key').forEach((swatch) => { swatch.style.background = markedColour(TONE[swatch.dataset.tone] * MARK); });
-  };
 
   function placeNames() {
     const nudges = small ? NAME_NUDGE_SMALL : NAME_NUDGE;
@@ -596,7 +505,6 @@ function initMap() {
   // picked state; under Our work a picked state's name carries its chip line.
   function showMarks() {
     const chosen = picked();
-    const chipOf = LAYERS[layer()].chip;
     paths.forEach((path, index) => path.classList.toggle('is-on', index === chosen));
     // Drawn last, so its heavier outline is not overlapped; but a state that has the focus (a
     // television's spatial navigation) stays where it is, since moving it would drop the focus.
@@ -612,7 +520,7 @@ function initMap() {
     });
   }
 
-  // A change of layer spreads across the map from the middle of what the new layer marks.
+  // A change of layer spreads across the map from the middle of what the new layer marks, state by state.
   function paint(spread) {
     let from = null;
     if (spread && !reducedMotion.matches) {
@@ -622,10 +530,12 @@ function initMap() {
         : null;
     }
     paths.forEach((path, index) => {
-      const wait = from ? Math.round(Math.hypot(STATES[index].x - from.x, STATES[index].z - from.z) * 11) : 0;
-      const fill = reducedMotion.matches ? 'fill 0s' : from ? `fill 0.5s ease ${wait}ms` : 'fill 0.15s ease';
-      path.style.transition = `${fill}, stroke-opacity 0.15s ease, stroke-width 0.15s ease`;
-      path.style.fill = fillOf(index);
+      const mark = waiting ? 0 : level(index);
+      const step = STEPS.find(([least]) => mark >= least)?.[1];
+      const wait = from ? `${Math.round(Math.hypot(STATES[index].x - from.x, STATES[index].z - from.z) * 11)}ms` : '0ms';
+      path.style.setProperty('--d', wait); shades[index].style.setProperty('--d', wait);
+      for (const [, name] of STEPS) path.classList.toggle(name, name === step);
+      shades[index].classList.toggle('is-up', mark >= 0.3);
     });
   }
 
@@ -642,7 +552,7 @@ function initMap() {
   const tipName = document.createElement('p'); tipName.className = 'map-tip-name';
   const tipNote = document.createElement('p'); tipNote.className = 'map-tip-note';
   const tipRest = document.createElement('dl'); tipRest.className = 'map-tip-rest';
-  tip.append(tipLayer, tipName, tipNote, tipRest);
+  tip.append(tipName, tipLayer, tipNote, tipRest);
   figure.appendChild(tip);
   const said = document.createElement('p');
   said.className = 'sr-only';
@@ -704,12 +614,10 @@ function initMap() {
         const item = document.createElement('li');
         const swatch = document.createElement('i');
         swatch.className = `key key-${entry.tone}`;
-        swatch.dataset.tone = entry.tone;
         item.append(swatch, entry.text);
         return item;
       }));
     }
-    paintKey();
     paint(spread);
     showMarks();
     showState();
@@ -819,11 +727,14 @@ function initMap() {
     item.style.setProperty('--d', `${Math.round(away * 9)}ms`);
   });
   figure.classList.add('is-waiting');
-  paths.forEach((path) => { path.style.transition = 'none'; path.style.fill = markedColour(0); });
+  waiting = true;
+  paint(false);
+  const show = () => { waiting = false; figure.classList.remove('is-waiting'); };
   const reveal = () => {
-    if (!figure.classList.contains('is-waiting')) return;
+    if (!waiting) return;
+    waiting = false;
     paint(true);
-    setTimeout(() => figure.classList.remove('is-waiting'), 650);
+    setTimeout(show, 650);
   };
   const seen = new IntersectionObserver((entries) => {
     if (!entries.some((entry) => entry.isIntersecting)) return;
@@ -832,8 +743,8 @@ function initMap() {
   }, { rootMargin: '0px 0px -30% 0px' });
   seen.observe(figure);
   // A choice made before it was seen takes over.
-  inputs.forEach((input) => input.addEventListener('change', () => { seen.disconnect(); figure.classList.remove('is-waiting'); }));
-  document.addEventListener('ll:map-show', () => { seen.disconnect(); figure.classList.remove('is-waiting'); });
+  for (const input of inputs) input.addEventListener('change', () => { seen.disconnect(); if (waiting) { show(); paint(true); } });
+  document.addEventListener('ll:map-show', () => { seen.disconnect(); show(); paint(true); });
 }
 
 // Sent to the map from the film's card on another page (/?state=MH#map, Technology since 12 December
@@ -848,7 +759,7 @@ function openMapFromAddress() {
 ready(() => {
   initMenu();
   initNews();
-  initCells();
+  initFold();
   initPins();
   initFieldMap();
   initTabs(document.querySelector('[data-tabs]'));
@@ -856,7 +767,6 @@ ready(() => {
   initMap();
   openMapFromAddress();
   initGel();
-  initCredentials();
   initMosaic();
   initFilm();
   initMotion();

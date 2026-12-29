@@ -1,0 +1,152 @@
+/* ---- The page ------------------------------------------------------------------------------------ */
+@layer base {
+  html {
+    /* 16 px to a 1440 px window, then with it, to 24 px on a wall-sized screen. */
+    font-size: clamp(100%, 0.5vw + 0.55rem, 150%);
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--head-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+    background: var(--ground);
+    color-scheme: only light;
+    scrollbar-color: var(--accent) var(--peach);
+  }
+  body {
+    font-family: var(--ff-body);
+    font-size: var(--fs-body);
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--ground);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  ::selection { background: #FFD3A3; color: #2E3950; }
+  :focus-visible { outline: 0.2rem solid var(--focus); outline-offset: 0.22rem; }
+  img { max-width: 100%; height: auto; }
+  strong, b { font-weight: 700; }
+  address { font-style: normal; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
+
+/* A new page is laid over the last one. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; }
+
+/* A band of the page: a sheet of paper, with its grain (scripts/paper/textures.mjs: one grey tile, laid over any colour). */
+[data-paper] { color: var(--ink); background-color: var(--ground); }
+[data-paper]:not(.site-header), .site-header.is-stuck, main > :last-child::after, [data-paper]:has(+ .sheet)::after, .platform::before, .test-about::before, .tabbar-band, .tab[aria-selected="true"], .menu-panel { background-image: url("/assets/paper/grain.webp"); background-size: 16rem; background-blend-mode: hard-light; }
+.band { position: relative; padding-block: var(--band); }
+.nowrap { white-space: nowrap; }
+.wrap { width: min(100% - 2 * var(--pad), var(--frame)); margin-inline: auto; }
+
+/* Where a new sheet begins, the one above it ends in a torn edge (its own colour, whatever it is), which lies over the
+   new one and drops its shadow there. Both strips are drawn from one line, so they meet (textures.mjs). */
+:is(main > :last-child, [data-paper]:has(+ .sheet)) { position: relative; }
+:is(main > :last-child, [data-paper]:has(+ .sheet))::after, .platform::before {
+  content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: calc(100% - 0.5px); height: 2rem; pointer-events: none;
+  background-color: var(--ground); mask: url("/assets/paper/edge-shape.webp") var(--along, 0) 0 / 75rem 2rem repeat-x;
+}
+.sheet { position: relative; }
+/* No two tears down a page look the same: each pair of strips starts at another point along the line. */
+main > :nth-child(3n)::after, main > :nth-child(3n + 1)::before { --along: -27rem; }
+main > :nth-child(3n + 1)::after, main > :nth-child(3n + 2)::before { --along: -51rem; }
+.platform::before, .platform::after, .family-next::after { --along: -14rem; }
+:is(.sheet, .family-next)::before, .platform::after { content: ""; position: absolute; z-index: 2; inset: -0.5px 0 auto; height: 2rem; pointer-events: none; background: url("/assets/paper/edge-light.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
+
+/* A piece cut from blue paper, folded up off the page (fold.js): a square, the piece above and left of its middle, for its
+   shadow falls down and to the right. The picture is the finished piece; where one may move, .folds hides it until it does. */
+.cut { position: relative; display: block; aspect-ratio: 1; }
+.cut :is(img, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.cut img { transition: opacity 0.3s; }
+.folds .cut:not(.is-still) img { opacity: 0; }
+
+/* A photograph is a print laid on the page. */
+.events img, .work-pic, .tile-pic, .founder-photo, .tcard-pic, .aside-picture img, .signed-pic { box-shadow: var(--lift); }
+
+/* ---- Titles: the first part said, the second added ------------------------------------------------- */
+.giant, .h2, .h3 { font-family: var(--ff-display); font-weight: 700; }
+.giant { font-size: var(--fs-giant); line-height: 1; letter-spacing: -0.03em; }
+.h2 { font-size: var(--fs-h2); line-height: 1.05; letter-spacing: -0.025em; }
+.h3 { font-size: var(--fs-h3); line-height: 1.15; letter-spacing: -0.015em; font-weight: 700; }
+.h4 { font-size: var(--fs-h4); line-height: 1.2; letter-spacing: -0.01em; font-weight: 700; }
+.h-mark { font-weight: 300; letter-spacing: -0.035em; }
+.lead { font-size: var(--fs-lead); line-height: 1.4; max-width: 38ch; font-weight: 400; }
+.soft { color: var(--soft); }
+.small { font-size: var(--fs-small); }
+
+/* A band's title and what it adds: side by side where there is room, their first lines level. */
+.head { display: grid; gap: 1.25rem var(--gap); }
+@media (min-width: 62rem) {
+  .head-split { grid-template-columns: repeat(12, 1fr); align-items: start; }
+  .head-split > :first-child { grid-column: 1 / span 7; padding-right: 1.5rem; }
+  .head-split > :nth-child(2) { grid-column: 8 / -1; padding-top: 0.35em; }
+}
+
+/* ---- Links and buttons ------------------------------------------------------------------------------ */
+.link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.28em;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  transition: text-decoration-color 0.2s;
+}
+.link svg { display: inline-block; margin-left: 0.35em; vertical-align: 0.02em; width: 1em; height: 0.68em; }
+/* On a touch screen a link that stands alone is tall enough for a finger. */
+@media (max-width: 61.99rem) { .link:not(p .link, dd .link, address .link), .hero-key .link, .link-name.link-name { display: inline-block; padding-block: 0.7rem; margin-block: -0.35rem; } }
+.link:hover { text-decoration-color: currentColor; }
+svg.icon { width: 1.25em; height: 1.25em; flex: none; }
+
+/* A button: the solid one is cut from blue paper and lies on the page; under the pointer it lifts a little. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.9rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.35s var(--ease), translate 0.35s var(--ease);
+}
+.btn-solid { background-color: var(--act); color: var(--act-ink); box-shadow: 0 0.05rem 0.1rem rgb(120 62 24 / 0.3), 0.15rem 0.4rem 0.9rem -0.35rem rgb(120 62 24 / 0.55); }
+.btn-line { border: 0.1rem solid currentColor; }
+@media (hover: hover) {
+  .btn-solid:hover { background-color: var(--act-on); translate: 0 -0.12rem; box-shadow: 0 0.06rem 0.12rem rgb(120 62 24 / 0.3), 0.25rem 0.75rem 1.3rem -0.4rem rgb(120 62 24 / 0.6); }
+  .btn-line:hover { background-color: var(--ink); border-color: var(--ink); color: var(--ground); }
+}
+.btn-solid:focus-visible { background-color: var(--act-on); }
+.btn-line:focus-visible { background-color: var(--ink); border-color: var(--ink); color: var(--ground); }
+.btn:active { scale: 0.985; }
+.btns { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+
+/* The credentials: plain statements in a row, each led by its own mark. */
+.creds { display: flex; flex-wrap: wrap; gap: 0.6rem 1.75rem; font-weight: 600; font-size: 1rem; line-height: 1.25; }
+.cred > a, .cred > span:only-child, .cred { display: inline-flex; align-items: center; gap: 0.55rem; }
+.cred a { min-height: 2.75rem; text-decoration: none; color: inherit; }
+.cred a:hover .cred-text { text-decoration: underline 0.07em; text-underline-offset: 0.28em; }
+.cred-mark { display: inline-flex; color: var(--point); }
+.cred-mark svg.icon { width: 1.5rem; height: 1.5rem; }
+.flags { display: inline-flex; gap: 0.3rem; }
+.flags svg { width: 1.65rem; height: 1.1rem; box-shadow: 0 0 0 1px rgb(46 57 80 / 0.25); }
+
+/* Words that rise as a page opens; they are never hidden from a reader without script. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.7s calc(0.08s * var(--i, 0) + 0.05s) var(--ease) both; }
+}
+@keyframes rise { from { opacity: 0; translate: 0 1.1rem; } }
+
+/* A target the address jumped to: ringed once (motion.js). */
+.is-landing { outline: 0.2rem solid var(--focus); outline-offset: 0.4rem; }
+[hidden] { display: none !important; }

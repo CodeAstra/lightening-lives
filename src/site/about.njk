@@ -3,6 +3,7 @@ name: "About us"
 title: "Genetic diagnostics company in Hyderabad | Lightening Lives"
 description: "Lightening Lives LLP develops REASSURED genetic tests. Founded by Dr. Giriraj Ratan Chandak, formerly Chief Scientist at CSIR-CCMB, and Nidhi Chandak."
 label: About us
+paper: cream
 ownOpening: true
 h1: 'The people <span class="h-mark">behind Lightening Lives.</span>'
 closing:
@@ -48,7 +49,7 @@ closing:
       <span class="tcard-role">{{ p.role }}</span>
       {%- if p.line %}<span class="tcard-line">{{ p.line }}</span>{% endif %}
     </span>
-    {%- if p.bio %}<span class="tcard-open" aria-hidden="true">{% icon "plus" %}</span>{% endif %}
+    {%- if p.bio %}<span class="tcard-open" aria-hidden="true"></span>{% endif %}
   {%- endset %}
   {%- if p.bio %}
   <button type="button" class="tcard-face" popovertarget="bio-{{ p.slug }}">{{ inner | safe }}</button>
@@ -62,15 +63,15 @@ closing:
 {%- set ff = team.founders[0] %}
 
   <!-- 1. The founders: one after the other, each a row with its own portrait -->
-  <section id="founders" class="section on-mist founders-band" aria-labelledby="founders-h">
+  <section id="founders" class="founders-band" data-paper="cream" aria-labelledby="founders-h">
     <div class="wrap">
       <h1 class="sr-only">{{ h1 | striptags }}</h1>
-      <h2 id="founders-h" class="h2">The founders</h2>
+      <h2 id="founders-h" class="giant">The founders</h2>
       <div class="founders">
         {%- for p in team.founders %}
         {%- set story = "His story" if loop.first else "Her story" %}
         <article class="founder" id="{{ p.slug }}" aria-labelledby="{{ p.slug }}-h">
-          {{ picture("person-" + p.slug, p.name, "(min-width: 64rem) 11rem, (min-width: 40rem) 9rem, 7rem", { class: "founder-photo" }) }}
+          {{ picture("person-" + p.slug, p.name, "(min-width: 62rem) 19rem, (min-width: 40rem) 15rem, 60vw", { class: "founder-photo" }) }}
           <div class="founder-main">
             <h3 id="{{ p.slug }}-h" class="founder-name">{{ p.name }}{% if p.credentials %} <span class="founder-cred">{{ p.credentials }}</span>{% endif %}</h3>
             <p class="founder-role">{{ p.role }}</p>
@@ -82,9 +83,9 @@ closing:
           {%- if loop.first %}
           <ul class="founder-record">
             <li><img src="/assets/logo/partners/logo-ccmb.webp" alt="" width="282" height="345" loading="lazy" decoding="async"><span><b>Former Chief Scientist and Mission Director</b>CSIR-Sickle Cell Anaemia Mission, CSIR-CCMB, Hyderabad</span></li>
-            <li>{% icon "graduation-cap" %}<span><b>Former Director</b>Founding Faculty, BRICK-CDFD, Hyderabad</span></li>
-            <li>{% icon "award" %}<span><b>Sir J.C. Bose National Fellow</b>ANRF, Government of India</span></li>
-            <li>{% icon "users" %}<span><b>Fellow of the four Indian national science academies</b>Indian National Science Academy, Indian Academy of Sciences, National Academy of Sciences, India, and National Academy of Medical Sciences; and The World Academy of Sciences</span></li>
+            <li><span><b>Former Director</b>Founding Faculty, BRICK-CDFD, Hyderabad</span></li>
+            <li><span><b>Sir J.C. Bose National Fellow</b>ANRF, Government of India</span></li>
+            <li><span><b>Fellow of the four Indian national science academies</b>Indian National Science Academy, Indian Academy of Sciences, National Academy of Sciences, India, and National Academy of Medical Sciences; and The World Academy of Sciences</span></li>
           </ul>
           {%- endif %}
           {{- bioPanel(p) }}
@@ -95,21 +96,21 @@ closing:
   </section>
 
   <!-- 2. The team -->
-  <section id="team" class="section bg-paper" aria-labelledby="team-h">
+  <section id="team" class="band sheet" data-paper="white" aria-labelledby="team-h">
     <div class="wrap">
       <h2 id="team-h" class="h2">Our team. <span class="h-mark">The people behind Lightening Lives.</span></h2>
       {#- One grid, no categories (the user, 5 November 2026), in the data's order. #}
-      <ul class="tgrid is-team mt-10" style="--n: {{ team.team | length }}">
+      <ul class="tgrid is-team">
         {%- for p in team.team %}{{ card(p, "(min-width: 72rem) 14rem, (min-width: 48rem) 30vw, 5.5rem") }}{% endfor %}
       </ul>
     </div>
   </section>
 
   <!-- 3. The patron and the advisory board -->
-  <section id="advisers" class="section" aria-labelledby="advisers-h">
+  <section id="advisers" class="band sheet" data-paper="cream" aria-labelledby="advisers-h">
     <div class="wrap">
-      <h2 id="advisers-h" class="h2 max-w-[60rem]">Patron and scientific advisory board. <span class="h-mark">Guided by leaders in medicine, genetics and public health.</span></h2>
-      <ul class="tgrid is-advisers mt-10">
+      <h2 id="advisers-h" class="h2">Patron and scientific advisory board. <span class="h-mark">Guided by leaders in medicine, genetics and public health.</span></h2>
+      <ul class="tgrid is-advisers">
         {%- for p in team.patron %}{{ card(p) }}{% endfor %}
         {%- for p in team.advisers %}{{ card(p) }}{% endfor %}
       </ul>
@@ -117,27 +118,27 @@ closing:
   </section>
 
   <!-- 4. The mission -->
-  <section id="mission" class="section bg-paper" aria-labelledby="mission-h">
+  <section id="mission" class="band sheet mission" data-paper="apricot" aria-labelledby="mission-h">
     <div class="wrap">
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <h2 id="mission-h" class="h2 lg:col-span-7">Genetics, early nutrition <span class="h-mark">and epigenetics.</span></h2>
-        <p class="lead lg:col-span-5">Genes and early nutrition together shape the risk of anaemia, obesity and insulin resistance. Our programmes pair nutritional assessment with genetic screening for preventive care.</p>
+      <div class="head head-split">
+        <h2 id="mission-h" class="h2">Genetics, early nutrition <span class="h-mark">and epigenetics.</span></h2>
+        <p class="lead">Genes and early nutrition together shape the risk of anaemia, obesity and insulin resistance. Our programmes pair nutritional assessment with genetic screening for preventive care.</p>
       </div>
     </div>
   </section>
 
   <!-- 5. The company at a glance -->
-  <section id="facts" class="section" aria-labelledby="facts-h">
+  <section id="facts" class="band sheet" data-paper="white" aria-labelledby="facts-h">
     <div class="wrap">
-      <h2 id="facts-h" class="h2 max-w-[44rem]">At a <span class="h-mark">glance.</span></h2>
-      <dl class="facts-grid is-three mt-10">
+      <h2 id="facts-h" class="h2">At a <span class="h-mark">glance.</span></h2>
+      <dl class="facts-grid">
         {%- for row in [
-          { icon: "building-2", term: "Legal name", def: site.legalName },
-          { icon: "calendar-days", term: "Established", def: "September 2023" },
-          { icon: "map-pin", term: "Headquarters", def: "Hyderabad, Telangana, India" }
+          { term: "Legal name", def: site.legalName },
+          { term: "Established", def: "September 2023" },
+          { term: "Headquarters", def: "Hyderabad, Telangana, India" }
         ] %}
         <div>
-          <dt>{% icon row.icon %}<span>{{ row.term }}</span></dt>
+          <dt><span>{{ row.term }}</span></dt>
           <dd>{{ row.def }}</dd>
         </div>
         {%- endfor %}

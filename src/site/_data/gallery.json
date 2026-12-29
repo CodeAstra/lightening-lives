@@ -1,5 +1,5 @@
 {
-  "_note": "Our work's photographs (since 26 October 2026 a mosaic; our-work.njk). The order here is the order read and seen, in sets of six: the first of a set is its feature (best a wide photograph, and best a story), the next two stand beside it, the next three make a row under them; every other set is mirrored, and a last set short of six is one even row. The first twelve show at once; the rest come a set at a time with 'Show more photographs'. Every photograph opens large in the viewer. To add one: put the original (jpg or png, at most 2400 px on its long side) in src/images-src, named work-<name> if it is the company's own (it needs no credit) or gallery-<name> for a stand-in (give it a row in src/assets/img/CREDITS.md); run npm run images; then add a slide here. A slide is { image, alt, caption, icon } or, to tell a story, { image, alt, kind, icon, title, body, link: { text, href } }; title, body and link are each optional. A slide may add position (CSS object-position, e.g. \"50% 0%\") where its slot would crop a face; check every screen. Since 28 December 2026 (the user: the page 'should highlight the images and visuals related to our work') the company's own photographs come first, in three sets of six, and the six stand-ins last; every slide is a photograph with a short caption, no story under it. The company's own (from scripts/enhance.mjs) are captioned with an event or a kind of work, a place (a state for field work) and a year, as read from the photographs, and name no one; none shows a patient or a child who can be recognised. The three in a row under a feature share one height only when their captions take one line each (about 25 characters in the narrow middle tile, 35 either side). Captions name a kind of work, never claim a stand-in photograph is the company's.",
+  "_note": "Our work's photographs (since 26 October 2026 a mosaic; our-work.njk). The order here is the order read and seen, in threes: a large one (best a wide photograph) with the next two stacked beside it, then three in a row, and round again with the large one on the other side; a last group short of three is a row of what there is. Every photograph is shown whole: the widths come from their proportions (src/lib/photo-groups.mjs). The first twelve show at once; the rest come a set at a time with 'Show more photographs'. Every photograph opens large in the viewer. To add one: put the original (jpg or png, at most 2400 px on its long side) in src/images-src, named work-<name> if it is the company's own (it needs no credit) or gallery-<name> for a stand-in (give it a row in src/assets/img/CREDITS.md); run npm run images; then add a slide here. A slide is { image, alt, caption, icon } or, to tell a story, { image, alt, kind, icon, title, body, link: { text, href } }; title, body and link are each optional. Since 28 December 2026 (the user: the page 'should highlight the images and visuals related to our work') the company's own photographs come first and the six stand-ins last; every slide is a photograph with a short caption, no story under it. The company's own (from scripts/enhance.mjs) are captioned with an event or a kind of work, a place (a state for field work) and a year, as read from the photographs, and name no one; none shows a patient or a child who can be recognised. Keep a caption to about 30 characters, so it stays on one line under a narrow photograph. Captions name a kind of work, never claim a stand-in photograph is the company's.",
   "slides": [
     {
       "image": "work-hero-estic",
@@ -95,15 +95,13 @@
       "image": "work-estic-3",
       "alt": "A member of the team shows two visitors a printed sheet at the stand, the test kits laid out on the table in front of them.",
       "caption": "Reading the test sheet, ESTIC 2026",
-      "icon": "users",
-      "position": "65% 0%"
+      "icon": "users"
     },
     {
       "image": "work-estic-1",
       "alt": "The Prime Minister at the Lightening Lives stand at ESTIC 2026, looking down at the test kits on the table as the company's founder points to them.",
       "caption": "ESTIC 2026, New Delhi",
-      "icon": "presentation",
-      "position": "50% 20%"
+      "icon": "presentation"
     },
     {
       "image": "work-estic-2",

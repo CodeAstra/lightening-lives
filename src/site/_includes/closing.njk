@@ -1,5 +1,5 @@
-{#- The last section of an inner page (content file 4.5): a section's opening, heading in seven columns
-    and the words and two buttons in five, on a lit paper band. A page's closing front matter replaces
+{#- The last section of an inner page (content file 4.5), on butter: the heading set large, then
+    the words and two buttons. A page's closing front matter replaces
     any of the four parts; closing.actions: true sets the four contact actions in the buttons' place
     (Partnerships, content 5.14), under the words in the same five columns, the heading then standing
     level with the words' first line. The notice for individuals follows when the page asks for it.
@@ -11,26 +11,22 @@
 {%- set solid = ask.solid or site.closing.solid -%}
 {%- set solidAttrs = ({ who: solid.who, condition: solid.condition, topic: solid.topic } | enquire) if (solid.enquire or solid.who or solid.condition or solid.topic) else ('href="' + solid.href + '"') -%}
 {%- set line = ask.line or site.closing.line -%}
-<section class="section bg-paper closing" aria-labelledby="closing-h">
-  <div class="wrap">
-    <div class="section-head grid gap-6 lg:grid-cols-12 lg:items-start">
-      <h2 id="closing-h" class="h2 lg:col-span-6">{{ (ask.h2 or site.closing.h2) | unbracket | safe }}</h2>
-      <div class="lg:col-span-6">
-        <p class="lead">{{ (ask.body or site.closing.body) | unbracket }}</p>
-        {%- if ask.actions %}
-        {{ actionList("mt-6") }}
-        {%- else %}
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a class="btn btn-solid" {{ solidAttrs | safe }}>{{ solid.text | unbracket }}</a>
-          <a class="btn btn-line" href="{{ line.href }}">{{ line.text }}</a>
-        </div>
-        {%- endif %}
+<section class="band closing sheet" data-paper="{{ ask.paper or 'butter' }}" aria-labelledby="closing-h">
+  <div class="wrap closing-grid">
+    <h2 id="closing-h" class="giant closing-h">{{ (ask.h2 or site.closing.h2) | unbracket | safe }}</h2>
+    <div class="closing-rest">
+      <p class="lead">{{ (ask.body or site.closing.body) | unbracket }}</p>
+      {%- if ask.actions %}
+      {{ actionList("mt-6") }}
+      {%- else %}
+      <div class="btns">
+        <a class="btn btn-solid" {{ solidAttrs | safe }}>{{ solid.text | unbracket }}</a>
+        <a class="btn btn-line" href="{{ line.href }}">{{ line.text }}</a>
       </div>
-    </div>
-    {%- if notice %}
-    <div class="mt-12">
+      {%- endif %}
+      {%- if notice %}
       {% include "notice.njk" %}
+      {%- endif %}
     </div>
-    {%- endif %}
   </div>
 </section>

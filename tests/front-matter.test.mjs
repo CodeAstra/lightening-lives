@@ -99,33 +99,30 @@ before(async () => {
 
 after(() => rmSync(dir, { recursive: true, force: true }));
 
-test('an inner page opens with its label, h1, lead and chips in the seven-and-five split', () => {
+test('an inner page opens with its h1, lead and chips, the words before the figure', () => {
   const $ = built['/inner/'];
-  const head = $('main > section').first().find('.section-head');
-  assert.equal(head.length, 1);
-  assert.equal(head.find('.label').length, 0, 'the label stays in the front matter, for the breadcrumbs; no line over the heading (25 October 2026)');
-  assert.equal(head.find('h1').text().trim(), 'Diagnostic Solutions for Inherited Conditions');
-  assert.equal(head.find('.lead').text().trim(), 'We develop molecular tests for inherited blood and muscle conditions.');
-  assert.ok(head.find('h1').parent().is('.lg\\:col-span-7'), 'the heading takes seven columns');
-  assert.ok(head.find('.lead').parent().is('.lg\\:col-span-5'), 'the lead takes five');
-  assert.deepEqual(head.find('.tags .tag').map((i, t) => [[$(t).text().trim(), $(t).hasClass('tag-proof')]]).get(),
+  const open = $('main > section').first();
+  assert.ok(open.is('.open'));
+  assert.equal(open.find('.label, .kicker').length, 0, 'the label stays in the front matter, for the breadcrumbs; no line over the heading (25 October 2026)');
+  assert.equal(open.find('h1').text().trim(), 'Diagnostic Solutions for Inherited Conditions');
+  assert.equal(open.find('.lead').text().trim(), 'We develop molecular tests for inherited blood and muscle conditions.');
+  assert.ok(open.find('h1').closest('.open-words').length && open.find('.lead').closest('.open-words').length, 'the words stand together');
+  assert.deepEqual(open.find('.tags .tag').map((i, t) => [[$(t).text().trim(), $(t).hasClass('tag-proof')]]).get(),
     [['Approved by ICMR', true], ['Dried blood spot', false]]);
   // The page's own sections follow the opening.
   assert.equal($('main > section').eq(1).attr('id'), 'body-copy');
 });
 
-// The client review (27 October 2026, the user's ruling U2): a page may set one small capitals label
-// above its heading, kicker in its front matter; openingStacked puts the lead under the heading.
-test('a kicker renders once, as a label just above the h1, and openingStacked stacks the lead', () => {
-  const head = built['/kicker/']('main > section').first().find('.section-head');
-  const kicker = head.find('.page-kicker');
+// The client review (27 October 2026, the user's ruling U2): a page may set one label on its heading, kicker
+// in its front matter. Since the redesign of 28 December 2026 it stands under the heading, not over it.
+test('a kicker renders once, straight after the h1 it labels, and the lead follows it', () => {
+  const open = built['/kicker/']('main > section').first();
+  const kicker = open.find('.kicker');
   assert.equal(kicker.length, 1);
-  assert.ok(kicker.is('p.label'), 'in the label voice');
+  assert.ok(kicker.is('p'), 'a line, not a heading');
   assert.equal(kicker.text().trim(), 'About Lightening Lives LLP');
-  assert.ok(kicker.next().is('h1'), 'directly above the heading');
-  assert.ok(head.closest('.page-open').is('.page-open-stacked'));
-  assert.equal(head.find('.lg\\:col-span-7, .lg\\:col-span-5').length, 0, 'no seven-and-five split');
-  assert.equal(head.find('h1').parent().next('.page-open-rest').find('.lead').text().trim(), 'A lead under the heading.', 'the lead follows the heading');
+  assert.ok(kicker.prev().is('h1'), 'directly under the heading');
+  assert.equal(kicker.next('.lead').text().trim(), 'A lead under the heading.', 'then the lead');
 });
 
 test('an opening without a label or chips leaves them out', () => {
@@ -167,7 +164,7 @@ test('the notice appears only on pages that ask for it, with or without a closin
 // standard opening, closing: false leaves out the closing band.
 test('the film page loads the WebGL gate and keeps its closing band; other pages do not load it', () => {
   const film = built['/film/'];
-  assert.equal(film('.page-open').length, 0);
+  assert.equal(film('.open').length, 0);
   assert.equal(film('h1').length, 1);
   assert.equal(film('.closing').length, 1);
   assert.match(film('head').html(), /WebGL2RenderingContext/);

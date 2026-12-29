@@ -3,13 +3,14 @@ name: "Solutions"
 title: "Sickle cell, thalassaemia and SMA tests | Lightening Lives"
 description: "LitLife™ tests from a dried blood spot for sickle cell, thalassaemia, HbE, HbD, SMA and DMD, for hospitals, labs and public health. New tests on request."
 label: Solutions
+paper: apricot
+cut: card
 kicker: "Institutional diagnostic solutions"
-h1: 'Eight ready-to-run LitLife™ kits. <span class="h-mark">Custom tests built on request.</span>'
+h1: 'Eight <span class="nowrap">ready-to-run</span> LitLife™ kits. <span class="h-mark">Custom tests built on request.</span>'
 lead: "Molecular tests for inherited blood and muscle disorders that work directly from a dried blood spot, for hospitals, lab chains, CSR initiatives and public health programmes."
 proof:
   - { icon: "badge-check", text: "ICMR approved" }
   - { icon: "map-pin", text: "15 sites, 9 states and Delhi" }
-openingWide: true
 closing:
   h2: 'Start with the condition <span class="h-mark">your programme needs.</span>'
   body: "Tell us who will be tested, roughly how many, and where. Our scientific and operations team replies with a technical and commercial approach."
@@ -30,7 +31,7 @@ closing:
 {%- from "faq.njk" import faq %}
 
   <!-- The kits we have, standing together: the page's navigation, each box to its card -->
-  <section id="kits" class="section kit-lineup" aria-labelledby="kits-h">
+  <section id="kits" class="kit-lineup" data-paper="apricot" aria-labelledby="kits-h">
     <div class="wrap">
       <h2 id="kits-h" class="sr-only">The kits, by family</h2>
       <div class="lineup">
@@ -41,7 +42,7 @@ closing:
             {%- for kit in family.kits %}
             <li>
               <a class="lineup-kit" href="#{{ kit.id }}">
-                <span class="lineup-box">{{ picture("box-lineup-" + kit.model.kit, "", "(min-width: 64rem) 17vw, 40vw", { class: "lineup-img" }) }}</span>
+                <span class="lineup-box">{{ picture("box-lineup-" + kit.model.kit, "", "(min-width: 62rem) 24vw, 46vw", { class: "lineup-img" }) }}</span>
                 <span class="lineup-name">{{ kit.name | replace("LitLife™-", "") }}</span>
                 <span class="lineup-condition">{{ kit.title }}</span>
               </a>
@@ -63,35 +64,33 @@ closing:
 
   {%- for family in kits.families %}
   <!-- {{ family.name }} -->
-  <section id="{{ family.id }}" class="section{{ ' bg-paper' if loop.first }}" aria-labelledby="{{ family.id }}-h">
+  <section id="{{ family.id }}" class="band sheet kit-family" data-paper="{{ 'cream' if loop.first else 'mint' }}" aria-labelledby="{{ family.id }}-h">
     <div class="wrap">
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <h2 id="{{ family.id }}-h" class="h2 lg:col-span-7"><span class="family-icon icon-tile">{% icon family.icon %}</span>{{ family.name }}. <span class="h-mark">{{ family.sub }}.</span></h2>
-        <p class="lead lg:col-span-5">{{ family.lead }}</p>
+      <div class="head head-split">
+        <h2 id="{{ family.id }}-h" class="h2">{{ family.name }}. <span class="h-mark">{{ family.sub }}.</span></h2>
+        <p class="lead">{{ family.lead }}</p>
       </div>
-      <ul class="kit-grid mt-12">
+      <ul class="kit-grid">
         {%- for kit in family.kits %}
-        {#- A datasheet card (the user, 5 November 2026: "the details etc can be included in the card
-            without clicking"): the box; the condition, the name and the proof as a seal; every
-            point; then the two ways on, along the foot. -#}
+        {#- The box, the condition, the name, the proof, every point, then the two ways on. -#}
         {%- set points = [] %}
         {%- for f in kit.features.concat(kit.more) %}{% if f != "ICMR approved" %}{% set points = (points.push(f), points) %}{% endif %}{% endfor %}
         {%- set proof = "ICMR approved" in kit.features %}
         <li id="{{ kit.id }}" class="kit-card kit-sheet">
           <div class="kit-shot">
-            {{ picture(kit.image, kit.alt, "(min-width: 72rem) 18vw, (min-width: 40rem) 45vw, 92vw", { class: "kit-img" }) }}
+            {{ picture(kit.image, kit.alt, "(min-width: 62rem) 30vw, (min-width: 40rem) 45vw, 92vw", { class: "kit-img" }) }}
           </div>
           <div class="kit-body">
             <div class="kit-head">
-              <span class="kit-condition">{{ kit.title }}</span>
               <h3 class="kit-name" id="{{ kit.id }}-name">{{ kit.name }}</h3>
+              <span class="kit-condition">{{ kit.title }}</span>
               {%- if proof %}
-              <p class="kit-proof"><span class="cred-mark cred-seal">{% icon "badge-check" %}</span>ICMR approved</p>
+              <p class="kit-proof">{% icon "badge-check" %}ICMR approved</p>
               {%- endif %}
             </div>
             <ul class="kit-points">
               {%- for f in points %}
-              <li>{% icon "circle-check-big" %}<span>{{ f }}</span></li>
+              <li><span>{{ f }}</span></li>
               {%- endfor %}
             </ul>
             <p class="kit-acts">
@@ -100,7 +99,7 @@ closing:
               {%- else %}
               <a class="kit-act kit-act-main" {{ { condition: kit.enquire } | enquire | safe }}>Talk to us {% icon "arrow-right" %}</a>
               {%- endif %}
-              <a class="kit-act" {{ { condition: kit.enquire, topic: "dossier" } | enquire | safe }}>{% icon "file-text" %}Request product sheet</a>
+              <a class="kit-act" {{ { condition: kit.enquire, topic: "dossier" } | enquire | safe }}>Request product sheet</a>
             </p>
           </div>
         </li>
@@ -112,11 +111,13 @@ closing:
           <div id="{{ ask.id }}" class="kit-card kit-ask">
             <a class="kit-link" {{ { condition: askSlug } | enquire | safe }}>
               <span class="kit-body">
-                <span class="icon-tile">{% icon "message-circle" %}</span>
-                <span class="kit-condition">Molecular diagnosis available</span>
+                <span class="press-ring ask-ring" aria-hidden="true"></span>
+                <span class="ask-words">
                 <span class="kit-name">{{ ask.condition }}</span>
+                <span class="kit-condition">Molecular diagnosis available</span>
                 <span class="kit-line">{{ ask.line | unbracket }}</span>
                 <span class="kit-more">Talk to our scientific team {% icon "arrow-right" %}</span>
+                </span>
               </span>
             </a>
           </div>
@@ -128,27 +129,23 @@ closing:
   </section>
   {%- endfor %}
 
-  <!-- Under development: the kits to come, drawn as outlines beside the kits we have -->
-  <section id="in-development" class="section bg-paper" aria-labelledby="in-development-h">
+  <!-- Under development: the kits to come, as places pressed into the sheet, beside the kits we have -->
+  <section id="in-development" class="band sheet" data-paper="white" aria-labelledby="in-development-h">
     <div class="wrap">
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <h2 id="in-development-h" class="h2 lg:col-span-7">Under development. <span class="h-mark">Expanding accessible precision medicine.</span></h2>
-        <p class="lead lg:col-span-5">Want early access for your hospital or laboratory, or to join multi-centre clinical validation? Tell us.</p>
+      <div class="head head-split">
+        <h2 id="in-development-h" class="h2">Under development. <span class="h-mark">Expanding accessible precision medicine.</span></h2>
+        <p class="lead">Want early access for your hospital or laboratory, or to join multi-centre clinical validation? Tell us.</p>
       </div>
-      {%- set ghost %}<svg class="ghost-box" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><path class="ghost-floor" d="M24 138 L120 162 L216 138 L120 118 Z"/><path class="ghost-edge" d="M40 52 L120 72 L200 52 L120 34 Z M40 52 L40 126 L120 148 L120 72 M200 52 L200 126 L120 148"/></svg>{% endset %}
-      <ul class="next-kits mt-12">
+      <ul class="next-kits">
         {%- for item in [
-          { icon: "droplets", name: "Blood coagulation panel", body: "Genetic testing for inherited bleeding disorders, including haemophilia A and B, to confirm a clinical diagnosis, identify carriers and support family counselling." },
-          { icon: "pill", name: "Pharmacogenomics panel", body: "Testing for the genetic variations that decide how a patient responds to key medicines, so clinicians can choose the right drug and dose and avoid adverse reactions." }
+          { name: "Blood coagulation panel", body: "Genetic testing for inherited bleeding disorders, including haemophilia A and B, to confirm a clinical diagnosis, identify carriers and support family counselling." },
+          { name: "Pharmacogenomics panel", body: "Testing for the genetic variations that decide how a patient responds to key medicines, so clinicians can choose the right drug and dose and avoid adverse reactions." }
         ] %}
         <li class="next-kit">
-          <div class="next-stage">
-            {{ ghost | safe }}
-            <span class="next-mark">{% icon item.icon %}</span>
-          </div>
+          <span class="press-ring" aria-hidden="true"></span>
           <div class="next-body">
-            <span class="next-tag">{% icon "hourglass" %}Under development</span>
             <h3>{{ item.name }}</h3>
+            <span class="next-tag">Under development</span>
             <p>{{ item.body }}</p>
           </div>
         </li>
@@ -161,17 +158,17 @@ closing:
   </section>
 
   <!-- Develop a test with us: the page's main ask -->
-  <section id="develop" class="section" aria-labelledby="develop-h">
+  <section id="develop" class="band sheet" data-paper="apricot" aria-labelledby="develop-h">
     <div class="wrap">
       <div class="develop">
         <div class="develop-ask">
           <h2 id="develop-h" class="h2">Develop a test with us. <span class="h-mark">Propose a condition.</span></h2>
-          <p class="lead mt-5">Every LitLife™ kit began with a programme's need. If your hospital, lab chain or state health mission needs a test that doesn't exist, our scientists can develop and validate it.</p>
+          <p class="lead">Every LitLife™ kit began with a programme's need. If your hospital, lab chain or state health mission needs a test that doesn't exist, our scientists can develop and validate it.</p>
           <p class="develop-when-h">It makes sense when you have</p>
           <ul class="develop-when">
-            <li>{% icon "users" %}<span>A condition common in one community or region</span></li>
-            <li>{% icon "map-pin" %}<span>A regional mutation no test covers</span></li>
-            <li>{% icon "package" %}<span>A dried blood spot format no manufacturer offers</span></li>
+            <li><span>A condition common in one community or region</span></li>
+            <li><span>A regional mutation no test covers</span></li>
+            <li><span>A dried blood spot format no manufacturer offers</span></li>
           </ul>
           <div class="develop-act">
             <a class="btn btn-solid" {{ { topic: "develop" } | enquire | safe }}>Propose a condition</a>
@@ -180,15 +177,14 @@ closing:
         </div>
         <ol class="develop-path">
           {%- set steps = [
-            { icon: "message-circle", title: "Brief", body: "You tell us the condition, the population and the setting." },
-            { icon: "search", title: "Feasibility", body: "Our scientists assess the genetics and the method." },
-            { icon: "dna", title: "Development", body: "We design and optimise the test." },
-            { icon: "clipboard-check", title: "Validation", body: "We validate it against reference methods on real samples." },
-            { icon: "graduation-cap", title: "Rollout", body: "Training, supply and support for your programme." }
+            { title: "Brief", body: "You tell us the condition, the population and the setting." },
+            { title: "Feasibility", body: "Our scientists assess the genetics and the method." },
+            { title: "Development", body: "We design and optimise the test." },
+            { title: "Validation", body: "We validate it against reference methods on real samples." },
+            { title: "Rollout", body: "Training, supply and support for your programme." }
           ] %}
           {%- for step in steps %}
           <li>
-            <span class="develop-node">{% icon step.icon %}</span>
             <div>
               <h3><span class="develop-n">{{ loop.index }}</span>{{ step.title }}</h3>
               <p>{{ step.body }}</p>
@@ -201,10 +197,10 @@ closing:
   </section>
 
   <!-- Questions we are asked -->
-  <section id="faq" class="section bg-paper" aria-labelledby="faq-h">
-    <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
-      <h2 id="faq-h" class="h2 lg:col-span-5">Questions <span class="h-mark">we are asked.</span></h2>
-      <div class="lg:col-span-7">
+  <section id="faq" class="band sheet" data-paper="cream" aria-labelledby="faq-h">
+    <div class="wrap asked">
+      <h2 id="faq-h" class="h2">Questions <span class="h-mark">we are asked.</span></h2>
+      <div>
         {{ faq([
           { q: "Do you test individuals?", a: "No. We work with hospitals, laboratories, clinicians, NGOs, CSR funders and government health programmes. If you are looking for a test for yourself or your family, please speak to your doctor or visit your nearest government health facility." },
           { q: "Are the kits approved?", a: "LitLife™-SCA, our sickle cell kit, is approved by ICMR, which validated it with 100% sensitivity and specificity. CDSCO approvals are in progress for all the kits." },

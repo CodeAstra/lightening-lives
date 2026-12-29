@@ -1,14 +1,14 @@
 {#- The footer (25 October 2026, "big and ugly" redone): one compact band. The brand, a line on the
     company and the social marks; three short link groups (solutions, the company's pages, how to
     reach it, with icons); then one bar of small print. The addresses live on Contact. -#}
-<footer class="site-footer">
+<footer class="site-footer sheet" data-paper="sky">
   <div class="wrap foot-wrap">
     <div class="foot-top">
-      <div class="foot-brand">
-        <a href="/" class="brand" aria-label="{{ site.name }} home">
-          <img class="brand-mark" src="/assets/logo/lightening-lives-emblem.svg" alt="" width="60" height="60" loading="lazy">
+      <a href="/" class="brand foot-name" aria-label="{{ site.name }} home">
+        <img class="brand-mark" src="/assets/logo/lightening-lives-emblem.svg" alt="" width="60" height="60" loading="lazy">
           <span class="brand-text"><span class="brand-name">{{ site.name }}</span><span class="brand-line">{{ site.tagline }}</span></span>
-        </a>
+      </a>
+      <div class="foot-brand">
         <p class="foot-about">{{ site.about }}</p>
         <ul class="foot-social">
           {%- for account in site.social %}

@@ -19,11 +19,12 @@
     "sweep": "node scripts/sweep.mjs",
     "pretest": "npm run build",
     "test": "node --test --test-concurrency=1 \"tests/*.test.mjs\" \"tests/pages/*.test.mjs\"",
-    "kit-stills": "node scripts/kit-stills.mjs"
+    "kit-stills": "node scripts/kit-stills.mjs",
+    "paper": "node scripts/paper-stills.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1",
-    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource-variable/anek-latin": "^6.0.1",
     "@tailwindcss/cli": "^4.3",
     "cheerio": "^1.1",
     "esbuild": "^0.28",

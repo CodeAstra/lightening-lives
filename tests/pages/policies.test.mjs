@@ -18,7 +18,7 @@ test('privacy: title, description, h1 and lead (5.16)', () => {
   assert.equal($('meta[name=description]').attr('content'), 'What the Lightening Lives website collects, why, and how to reach us about it.');
   assert.equal($('h1').length, 1);
   assert.equal(text($, 'h1'), 'Privacy');
-  assert.equal(text($, '.page-open .lead'), 'What this website collects, why, and how to reach us about it.');
+  assert.equal(text($, '.open .lead'), 'What this website collects, why, and how to reach us about it.');
 });
 
 test('privacy: the headings in 5.16\'s order, without the one whose words are only a bracket', () => {
@@ -66,7 +66,7 @@ test('terms: title, description, h1 and its lead', () => {
   assert.equal($('title').text(), 'Terms of Use | Lightening Lives');
   assert.equal($('meta[name=description]').attr('content'), 'The terms on which Lightening Lives LLP publishes this website.');
   assert.equal(text($, 'h1'), 'Terms of Use');
-  assert.equal(text($, '.page-open .lead'), 'The terms on which Lightening Lives LLP publishes this website.');
+  assert.equal(text($, '.open .lead'), 'The terms on which Lightening Lives LLP publishes this website.');
 });
 
 test('terms: the headings in 5.17\'s order, each naming its section', () => {

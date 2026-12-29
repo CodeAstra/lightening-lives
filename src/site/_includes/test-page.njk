@@ -37,7 +37,8 @@ closing:
       family     [{ text, href, note }]            the rest of the family; Develop a test follows
       closing    { h2, body, solid: { text, condition } }   the solid button is the email asking
                                                    for the test; the line button is Partner with us
-    The bands after the opening alternate paper and stone, the first paper; the close is sprout. -#}
+    A page names its paper in its front matter: apricot or cream for the blood disorders, teal for the muscle
+    disorders; the bands after the opening take theirs from it (deep and pale, below). -#}
 {%- from "picture.njk" import picture with context %}
 {%- from "links.njk" import pageLink %}
 {%- from "faq.njk" import faq %}
@@ -54,45 +55,37 @@ closing:
 {%- set closingH2 = closing.h2 | required("closing.h2", page.inputPath) %}
 {%- set closingSolid = closing.solid | required("closing.solid", page.inputPath) %}
 
-{#- Which bands this page has, so each knows its surface: paper first, then stone, in turn. -#}
-{%- set order = ["detects"] %}
-{%- if readout %}{% set order = order.concat(["read-out"]) %}{% endif %}
-{%- if gap %}{% set order = order.concat(["why-dna"]) %}{% endif %}
-{%- if compare %}{% set order = order.concat(["compared"]) %}{% endif %}
-{%- set order = order.concat(["laboratory"]) %}
+{#- The page's own paper, deep and pale: the blood disorders' apricot and cream, or the muscle disorders' teal and mint. -#}
+{%- set deep = "teal" if paper == "teal" else "apricot" %}
+{%- set pale = "mint" if paper == "teal" else "cream" %}
 {%- set proven = (evidence.rows or []) | bracketless("body") %}
 {%- set evidenced = proven.length or (evidence.where | unbracket) %}
-{%- if evidenced %}{% set order = order.concat(["evidence"]) %}{% endif %}
 {%- set asked = (questions or []) | bracketless("a") %}
-{%- if asked.length or (family and family.length) %}{% set order = order.concat(["questions"]) %}{% endif %}
-{%- macro surface(id) %}{{ " bg-paper" if order.indexOf(id) % 2 == 0 else "" }}{% endmacro %}
+{%- set hasQuestions = asked.length or (family and family.length) %}
 
-{#- An icon-led row: the icon tile, the title, the words. -#}
+{#- A row under its scored line: the title, the words. -#}
 {%- macro iconRows(rows, cls) -%}
 <ul class="spec {{ cls }}">
   {%- for row in rows | bracketless("body") %}
   <li>
-    <span class="icon-tile">{% if row.icon == "flags" %}{{ flags() }}{% else %}{% icon row.icon or "circle-check-big" %}{% endif %}</span>
-    <div>
-      <h3>{{ row.title | unbracket }}</h3>
-      <p>{{ row.body }}</p>
-    </div>
+    <h3>{{ row.title | unbracket }}</h3>
+    <p>{{ row.body }}</p>
   </li>
   {%- endfor %}
 </ul>
 {%- endmacro %}
 
   <!-- About the condition: for the family who searched for it, a click away -->
-  <section id="about" class="section on-mist test-about" aria-label="About the condition">
+  <section id="about" class="test-about" data-paper="{{ paper }}" aria-label="About the condition">
     <div class="wrap">
-      <details class="about-condition">
-        <summary>{% icon "book-open" %}<span>About the condition</span>{% icon "chevron-down" %}</summary>
+      <details class="about-condition opens">
+        <summary><span>About the condition</span></summary>
         <div class="about-condition-body">
           {%- for p in condition.paragraphs | bracketless | paragraphs %}
           <p>{{ p }}</p>
           {%- endfor %}
           {%- if condition.source | unbracket %}
-          <p class="footnote source">{{ condition.source | unbracket }}</p>
+          <p class="source">{{ condition.source | unbracket }}</p>
           {%- endif %}
         </div>
       </details>
@@ -100,23 +93,23 @@ closing:
   </section>
 
   <!-- What it detects -->
-  <section id="detects" class="section{{ surface('detects') }}" aria-labelledby="detects-h">
+  <section id="detects" class="band sheet" data-paper="white" aria-labelledby="detects-h">
     <div class="wrap">
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <h2 id="detects-h" class="h2 lg:col-span-7">{{ detects.h2 | unbracket | safe }}</h2>
+      <div class="head head-split">
+        <h2 id="detects-h" class="h2">{{ detects.h2 | unbracket | safe }}</h2>
         {%- if detects.lead | unbracket %}
-        <p class="lead lg:col-span-5">{{ detects.lead | unbracket }}</p>
+        <p class="lead">{{ detects.lead | unbracket }}</p>
         {%- endif %}
       </div>
-      <div class="detects mt-12">
-        {{ iconRows(detects.rows, "spec-cards") }}
+      <div class="detects">
+        {{ iconRows(detects.rows, "spec-large") }}
         {%- set who = (detects.who or []) | bracketless %}
         {%- if who.length %}
-        <div class="who" role="group" aria-labelledby="who-h">
-          <h3 id="who-h" class="audience-h">Who it is for</h3>
-          <ul class="ticks mt-4">
+        <div class="who" data-paper="{{ pale }}" role="group" aria-labelledby="who-h">
+          <h3 id="who-h" class="h4">Who it is for</h3>
+          <ul class="points">
             {%- for item in who %}
-            <li>{% icon "circle-check-big" %}<p>{{ item }}</p></li>
+            <li><p>{{ item }}</p></li>
             {%- endfor %}
           </ul>
         </div>
@@ -124,7 +117,7 @@ closing:
       </div>
       {%- set subs = (detects.subs or []) | bracketless("body") %}
       {%- if subs.length %}
-      <ul class="subs mt-12">
+      <ul class="subs">
         {%- for sub in subs %}
         <li id="{{ sub.id }}">
           <h3>{{ sub.title | unbracket }}</h3>
@@ -138,14 +131,14 @@ closing:
 
   {%- if readout %}
   <!-- The read-out: the three results in one picture, the gel (from the home page, 28 December 2026) -->
-  <section id="read-out" class="section{{ surface('read-out') }}" aria-labelledby="read-out-h">
+  <section id="read-out" class="band sheet" data-paper="sky" aria-labelledby="read-out-h">
     <div class="wrap split-gel">
       <div class="split-words">
         <h2 id="read-out-h" class="h2">{{ readout.h2 | unbracket | safe }}</h2>
-        <p class="lead mt-5">{{ readout.lead | unbracket }}</p>
+        <p class="lead">{{ readout.lead | unbracket }}</p>
         {%- if readout.controls %}
-        <details class="method-controls">
-          <summary>{% icon "list-checks" %}<span>The controls on every run</span>{% icon "chevron-down" %}</summary>
+        <details class="method-controls opens">
+          <summary><span>The controls on every run</span></summary>
           <ul>
             {%- for control in readout.controls %}
             <li><b>{{ control.title }}</b> {{ control.body }}</li>
@@ -154,7 +147,7 @@ closing:
         </details>
         {%- endif %}
         {%- if readout.link %}
-        <p class="mt-7">{{ pageLink(readout.link.href, readout.link.text) }}</p>
+        <p>{{ pageLink(readout.link.href, readout.link.text) }}</p>
         {%- endif %}
       </div>
       <figure class="gel" data-gel>
@@ -167,19 +160,19 @@ closing:
 
   {%- if gap %}
   <!-- Why a DNA test here: where today's testing stops -->
-  <section id="why-dna" class="section{{ surface('why-dna') }}" aria-labelledby="why-dna-h">
+  <section id="why-dna" class="band sheet" data-paper="{{ "white" if compare else pale }}" aria-labelledby="why-dna-h">
     <div class="wrap">
-      <div class="grid gap-8 lg:grid-cols-12 lg:gap-x-16 lg:items-start">
-        <div class="{{ 'lg:col-span-7' if gap.picture else 'lg:col-span-12' }}">
+      <div class="why{{ ' has-picture' if gap.picture }}">
+        <div>
           <h2 id="why-dna-h" class="h2">{{ gap.h2 | unbracket | safe }}</h2>
-          <ol class="gaps mt-10{{ ' gaps-stack' if gap.picture }}">
+          <ol class="gaps">
             {%- for item in gap.items | bracketless %}
-            <li><span class="flow-n">{{ loop.index }}</span><p>{{ item }}</p></li>
+            <li><span class="gap-n">{{ loop.index }}</span><p>{{ item }}</p></li>
             {%- endfor %}
           </ol>
         </div>
         {%- if gap.picture %}
-        <div class="aside-picture lg:col-span-5">{{ picture(gap.picture.name, gap.picture.alt, asideSizes) }}</div>
+        <div class="aside-picture">{{ picture(gap.picture.name, gap.picture.alt, asideSizes) }}</div>
         {%- endif %}
       </div>
     </div>
@@ -188,13 +181,13 @@ closing:
 
   {%- if compare %}
   <!-- What changes: the comparison with today's two tests (from the home page, 28 December 2026) -->
-  <section id="compared" class="section{{ surface('compared') }}" aria-labelledby="compared-h">
+  <section id="compared" class="band sheet" data-paper="{{ pale }}" aria-labelledby="compared-h">
     <div class="wrap">
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <h2 id="compared-h" class="h2 lg:col-span-7">{{ compare.h2 | unbracket | safe }}</h2>
-        <p class="lead lg:col-span-5">{{ compare.lead | unbracket }}</p>
+      <div class="head head-split">
+        <h2 id="compared-h" class="h2">{{ compare.h2 | unbracket | safe }}</h2>
+        <p class="lead">{{ compare.lead | unbracket }}</p>
       </div>
-      <table class="compare-table compare-compact mt-12" aria-labelledby="compared-h">
+      <table class="compare-table" aria-labelledby="compared-h">
         <thead>
           <tr>
             <td></td>
@@ -219,19 +212,19 @@ closing:
   {%- endif %}
 
   <!-- In the laboratory, with the kit -->
-  <section id="laboratory" class="section{{ surface('laboratory') }}" aria-labelledby="laboratory-h">
+  <section id="laboratory" class="band sheet" data-paper="{{ deep }}" aria-labelledby="laboratory-h">
     <div class="wrap">
-      <h2 id="laboratory-h" class="h2 max-w-[44rem]">{{ (lab.h2 or 'In the laboratory, <span class="h-mark">with the kit.</span>') | unbracket | safe }}</h2>
-      <div class="lab mt-12{{ ' has-boxes' if lab.boxes and lab.boxes.length }}">
+      <h2 id="laboratory-h" class="h2">{{ (lab.h2 or 'In the laboratory, <span class="h-mark">with the kit.</span>') | unbracket | safe }}</h2>
+      <div class="lab{{ ' has-boxes' if lab.boxes and lab.boxes.length }}">
         <div>
           <p class="lead lab-lead">It runs on the PCR equipment most laboratories already have.</p>
           <div class="lab-link">{{ pageLink("/technology/#laboratory", "What your laboratory needs") }}</div>
           {%- if lab.rows %}
-          {{ iconRows(lab.rows, "spec-list") }}
+          {{ iconRows(lab.rows, "") }}
           {%- endif %}
           {%- if lab.kit %}
-          <details class="kit-contents">
-            <summary>{% icon "package" %}<span>{{ (lab.kit.title or "What comes in the kit") | unbracket }}</span>{% icon "chevron-down" %}</summary>
+          <details class="kit-contents opens">
+            <summary><span>{{ (lab.kit.title or "What comes in the kit") | unbracket }}</span></summary>
             <div class="kit-contents-body">
               {%- if lab.kit.body | unbracket %}
               <p>{{ lab.kit.body | unbracket }}</p>
@@ -242,9 +235,9 @@ closing:
                 {%- if items.length %}
                 <div>
                   {%- if list.title %}
-                  <h3 class="kit-h">{{ list.title | unbracket }}</h3>
+                  <h3 class="h4">{{ list.title | unbracket }}</h3>
                   {%- endif %}
-                  <ul class="lines">
+                  <ul class="points">
                     {%- for item in items %}
                     <li>{{ item }}</li>
                     {%- endfor %}
@@ -275,35 +268,35 @@ closing:
 
   {%- if evidenced %}
   <!-- Evidence, and where it is used -->
-  <section id="evidence" class="section{{ surface('evidence') }}" aria-labelledby="evidence-h">
+  <section id="evidence" class="band sheet" data-paper="white" aria-labelledby="evidence-h">
     <div class="wrap">
-      <h2 id="evidence-h" class="h2 max-w-[44rem]">{{ (evidence.h2 or 'Evidence, <span class="h-mark">and where it is used.</span>') | unbracket | safe }}</h2>
+      <h2 id="evidence-h" class="h2">{{ (evidence.h2 or 'Evidence, <span class="h-mark">and where it is used.</span>') | unbracket | safe }}</h2>
       {%- if proven.length %}
-      {{ iconRows(evidence.rows, "spec-cards mt-12" + (" spec-three" if proven.length > 2 else "")) }}
+      {{ iconRows(evidence.rows, "spec-large spec-evidence") }}
       {%- endif %}
       {%- if evidence.where | unbracket %}
-      <div class="audience-foot mt-10">
-        <p class="audience-where">{% icon "map-pin" %}<span>{{ evidence.where | unbracket }}</span></p>
+      <div class="where-used">
+        <p class="where-used-line"><span>{{ evidence.where | unbracket }}</span></p>
         {%- if evidence.link %}
-        <div class="audience-act">{{ pageLink(evidence.link.href, evidence.link.text | unbracket) }}</div>
+        <div>{{ pageLink(evidence.link.href, evidence.link.text | unbracket) }}</div>
         {%- endif %}
       </div>
       {%- elif evidence.link %}
-      <div class="mt-7">{{ pageLink(evidence.link.href, evidence.link.text | unbracket) }}</div>
+      <div class="after-spec">{{ pageLink(evidence.link.href, evidence.link.text | unbracket) }}</div>
       {%- endif %}
     </div>
   </section>
   {%- endif %}
 
-  {%- if order.indexOf("questions") != -1 %}
+  {%- if hasQuestions %}
   <!-- Questions, beside the rest of the family -->
-  <section id="questions" class="section{{ surface('questions') }}" aria-labelledby="questions-h">
-    <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
-      <div class="lg:col-span-5">
+  <section id="questions" class="band sheet" data-paper="{{ pale }}" aria-labelledby="questions-h">
+    <div class="wrap asked">
+      <div class="asked-side">
         <h2 id="questions-h" class="h2">{% if asked.length == 1 %}A question{% else %}Questions{% endif %} <span class="h-mark">we are asked.</span></h2>
-        <div class="family-box mt-8">
-          <h3 class="audience-h">Also in this family</h3>
-          <ul class="family-links family-of-test mt-4">
+        <div class="family-box">
+          <h3 class="h4">Also in this family</h3>
+          <ul class="family-links">
             {%- for member in family %}
             <li>
               {{ pageLink(member.href, member.text | unbracket) }}
@@ -316,7 +309,7 @@ closing:
           </ul>
         </div>
       </div>
-      <div class="lg:col-span-7">
+      <div>
         {%- if asked.length %}
         {{ faq(asked, asked.length == 1) }}
         {%- endif %}

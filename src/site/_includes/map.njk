@@ -11,14 +11,13 @@
 {%- macro mapSection(options = {}) %}
 {%- set opened = options.layer or "sickle" %}
 {%- set band = options.id or "map" %}
-{%- set surface = options.surface if options.surface is defined else "bg-paper" %}
 {%- set readouts = {
   sickle: "Sickle cell disease is most common in a belt across central India, from Gujarat to Odisha.",
   thal: "Thalassaemia is found across India: on average, 3 to 4 people in 100 are carriers. Higher frequencies are reported in Punjab, Delhi, Gujarat, Maharashtra and West Bengal.",
   work: work.sentence
 } %}
 {%- set layers = [["sickle", "Sickle cell"], ["thal", "Thalassaemia"], ["work", "Our work"]] -%}
-  <section id="{{ band }}" class="section map-band{{ ' ' + surface if surface }}" aria-labelledby="{{ band }}-h">
+  <section id="{{ band }}" class="band sheet map-band" data-paper="{{ options.paper or 'cream' }}" aria-labelledby="{{ band }}-h">
     <div class="wrap map-layout" data-map-layout>
       <div class="map-words">
         <h2 id="{{ band }}-h" class="h2">{{ (options.h2 or "Where the need is, and where we work") | safe }}</h2>
@@ -28,7 +27,7 @@
         {%- if options.link %}
         <p class="map-link">{{ pageLink(options.link.href, options.link.text) }}</p>
         {%- endif %}
-        <fieldset class="mt-6">
+        <fieldset class="map-layers">
           <legend class="sr-only">Show on the map</legend>
           <div class="seg">
             {%- for value, name in layers %}
@@ -62,7 +61,7 @@
         <p class="sr-only">{{ work.summary }}</p>
       </div>
       <div class="map-figure" data-map>
-        <img class="map-still" data-map-still src="/assets/img/site-map-{{ opened }}.webp" width="1000" height="1000" alt="A map of India with state borders drawn on it. The states the chosen layer marks are shown in green and named." loading="lazy" decoding="async">
+        <img class="map-still" data-map-still src="/assets/img/site-map-{{ opened }}.webp" width="1000" height="1000" alt="A map of India with state borders drawn on it. The states the chosen layer marks are shown in orange and named." loading="lazy" decoding="async">
       </div>
     </div>
     {%- if caller %}

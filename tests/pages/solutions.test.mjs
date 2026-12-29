@@ -12,13 +12,13 @@ const text = (el) => $(el).text().replace(/\s+/g, ' ').trim();
 const KITS = JSON.parse(readFileSync('src/site/_data/kits.json', 'utf8'));
 const all = KITS.families.flatMap((f) => f.kits);
 
-test('the page: the client\'s heading under its label, the lead, the proof', () => {
+test('the page: the client\'s heading with its label, the lead', () => {
   assert.equal($('title').text(), 'Sickle Cell, Thalassaemia and SMA Tests | Lightening Lives');
   // The client review's opening label (U2, 5 November 2026) and P2's heading.
-  assert.deepEqual($('.page-open .label').map((i, e) => $(e).text().trim()).get(), ['Institutional Diagnostic Solutions']);
+  assert.deepEqual($('.open .kicker').map((i, e) => $(e).text().trim()).get(), ['Institutional Diagnostic Solutions']);
   assert.equal(text('h1'), 'Eight Ready-to-Run LitLife™ Kits. Custom Tests Built on Request.');
   assert.equal(text('h1 .h-mark'), 'Custom Tests Built on Request.');
-  assert.equal(text('.page-open .lead'), 'Molecular tests for inherited blood and muscle disorders that work directly from a dried blood spot, for hospitals, lab chains, CSR initiatives and public health programmes.');
+  assert.equal(text('.open .lead'), 'Molecular tests for inherited blood and muscle disorders that work directly from a dried blood spot, for hospitals, lab chains, CSR initiatives and public health programmes.');
 });
 
 test('the sections, in the client\'s order: the pipeline before co-development', () => {
@@ -26,7 +26,6 @@ test('the sections, in the client\'s order: the pipeline before co-development',
 });
 
 test('the opening: every kit standing in its family, each to its card, named with β and α', () => {
-  assert.equal($('.page-open.page-open-wide').length, 1);
   assert.deepEqual($('#kits .lineup-family-h').map((i, p) => text(p)).get(), KITS.families.map((f) => titleCase(f.name)));
   assert.deepEqual($('#kits .lineup-kit').map((i, a) => $(a).attr('href')).get(), all.map((k) => `#${k.id}`));
   $('#kits .lineup-kit img').each((i, img) => assert.equal(img.attribs.alt, '', 'the name beside it says which kit'));
@@ -45,7 +44,7 @@ test('eight kits as datasheet cards: the box, the condition, the name, every poi
   assert.equal($('main [data-kit3d], main .kit-hint').length, 0, 'no 3D stage, no "Drag to turn"');
   assert.equal($('script[src="/assets/js/site-kits.js"]').length, 0, 'Solutions no longer loads the 3D viewer');
   assert.doesNotMatch(text('main'), /Drag to turn/i);
-  assert.equal($('.kit-card details, .kit-card summary').length, 0, 'nothing on a kit card is behind a click');
+  assert.equal($('.kit-card :is(details, summary)').length, 0, 'nothing on a kit card is behind a click');
   for (const kit of all) {
     const card = $(`#${kit.id}`);
     assert.ok(card.find('.kit-name').is('h3'), kit.id);
@@ -61,9 +60,9 @@ test('eight kits as datasheet cards: the box, the condition, the name, every poi
     if (kit.href) assert.equal(load(kit.href.split('#')[0])(kit.href.includes('#') ? `#${kit.href.split('#')[1]}` : 'main').length, 1, kit.href);
     assert.equal(links.eq(1).attr('data-topic'), 'dossier', kit.id);
   }
-  // The proof as a seal on the SCA card, where the eye lands, and on no other.
+  // The proof with its seal on the SCA card, and on no other.
   assert.equal(text('#kit-sca .kit-proof'), 'ICMR Approved');
-  assert.equal($('#kit-sca .kit-proof .cred-seal svg.icon').length, 1);
+  assert.equal($('#kit-sca .kit-proof svg.icon').length, 1);
   assert.equal($('.kit-proof').length, 1);
   assert.equal($('#kit-sma .kit-acts a').eq(1).attr('data-condition'), 'spinal-muscular-atrophy');
   // LGMD stands alone under the two, and nothing is "also available" in small print.
@@ -97,7 +96,7 @@ test('every kit has a box: its print artwork, its still and its line-up picture'
 test('the pipeline, then co-development: the client\'s words, an early-access ask, the five steps', () => {
   assert.equal(text('#in-development h2'), 'Under Development. Expanding Accessible Precision Medicine.');
   assert.deepEqual($('#in-development .next-kit h3').map((i, h) => text(h)).get(), ['Blood Coagulation Panel', 'Pharmacogenomics Panel']);
-  assert.equal($('#in-development svg.ghost-box[aria-hidden=true]').length, 2);
+  assert.equal($('#in-development .press-ring[aria-hidden=true]').length, 2, 'an empty place pressed into the sheet, for a kit still being made');
   assert.deepEqual($('#in-development .btn').map((i, a) => [[text(a), $(a).attr('data-topic')]]).get(), [['Partner with Us for Early Access', 'early-access']]);
   assert.equal(text('#develop .lead'), "Every LitLife™ kit began with a programme's need. If your hospital, lab chain or state health mission needs a test that doesn't exist, our scientists can develop and validate it.");
   assert.deepEqual($('#develop .develop-when li').map((i, li) => text(li)).get(), ['A condition common in one community or region', 'A regional mutation no test covers', 'A dried blood spot format no manufacturer offers']);

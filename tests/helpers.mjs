@@ -2,6 +2,14 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { load as cheerio } from 'cheerio';
 
+// The stylesheet as it is written: src/css/site.css only names its parts (src/css/parts/), so a rule about
+// the CSS reads them all, in the order they are imported.
+export const styles = () => {
+  const site = readFileSync('src/css/site.css', 'utf8');
+  const parts = [...site.matchAll(/@import "\.\/(parts\/[\w-]+\.css)"/g)].map((m) => readFileSync(`src/css/${m[1]}`, 'utf8'));
+  return [site, ...parts].join('\n');
+};
+
 // '/technology/' is served by dist/technology/index.html; '/404.html' by dist/404.html.
 export const file = (url) => (url.endsWith('.html') ? `dist${url}` : `dist${url}index.html`);
 

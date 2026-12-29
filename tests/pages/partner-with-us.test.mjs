@@ -15,10 +15,10 @@ test('the page: title, description, kicker, heading, lead and proof', () => {
   assert.equal($('title').text(), 'Partner for Genetic Screening in India | Lightening Lives');
   // The three ways to partner, as the tabs name them; the partner network is the Partners page's (5 November 2026).
   assert.equal($('meta[name=description]').attr('content'), 'Three ways to partner with us for genetic screening in India: hospitals and diagnostic labs, public health programmes, and CSR foundations and NGOs.');
-  assert.deepEqual(texts('.page-open .label'), ['Institutional Collaboration Models']);
+  assert.deepEqual(texts('.open .kicker'), ['Institutional Collaboration Models']);
   assert.equal(text('h1'), 'Partner with Us. Choose How We Work Together.');
-  assert.equal(text('.page-open .lead'), 'Diagnostic lab chains, hospitals, national health missions and CSR foundations partner with us to bring confirmed, affordable molecular diagnosis to the people who need it most.');
-  assert.deepEqual(texts('.page-open .page-proof .cred-text'), ['ICMR Approved', '15 Sites, 9 States and Delhi']);
+  assert.equal(text('.open .lead'), 'Diagnostic lab chains, hospitals, national health missions and CSR foundations partner with us to bring confirmed, affordable molecular diagnosis to the people who need it most.');
+  assert.deepEqual(texts('.open .page-proof .cred-text'), ['ICMR Approved', '15 Sites, 9 States and Delhi']);
 });
 
 test('the sections, in order; the three readers\' sections are the tabs', () => {
@@ -38,7 +38,7 @@ test('the sections, in order; the three readers\' sections are the tabs', () => 
 
 test('laboratories and hospitals: three changes, what a lab needs, three steps, one ask', () => {
   assert.equal(text('#laboratories h2'), 'Turn Any Basic PCR Room into a High-Throughput Genetic Lab.');
-  assert.deepEqual(texts('#laboratories .ticks strong'), ['One test instead of two.', 'High throughput.', 'Reports clinicians can act on.']);
+  assert.deepEqual(texts('#laboratories .gains strong'), ['One test instead of two.', 'High throughput.', 'Reports clinicians can act on.']);
   assert.equal($('#laboratories .audience-card a').attr('href'), '/technology/#laboratory');
   assert.deepEqual(texts('#laboratories .flow strong'), ['Scientific consultation.', 'Hands-on training.', 'Supply and support.']);
   const act = $('#laboratories .audience-act .btn');
@@ -59,7 +59,7 @@ test('public health programmes: three bottlenecks, the testing model, two asks',
 test('CSR and NGOs: from testing to complete care, five reasons, three answers, one ask', () => {
   assert.equal(text('#funders h2'), 'From Testing to Complete Care.');
   // The last two came from Solutions' "Beyond the kits" (28 December 2026).
-  assert.deepEqual(texts('#funders .ticks strong'), ['Every rupee reaches a definitive answer.', 'A camp that explains and tests.', 'Families are never left alone with a result.', 'Nutrition alongside genetics.', 'Laboratories and proposals.']);
+  assert.deepEqual(texts('#funders .gains strong'), ['Every rupee reaches a definitive answer.', 'A camp that explains and tests.', 'Families are never left alone with a result.', 'Nutrition alongside genetics.', 'Laboratories and proposals.']);
   assert.equal($('#funders .faq details').length, 3);
   const act = $('#funders .audience-act .btn');
   assert.deepEqual([text(act), act.attr('data-enquire')], ['Fund or Co-Design a Programme', 'funder']);

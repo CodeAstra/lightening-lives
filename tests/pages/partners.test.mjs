@@ -1,5 +1,5 @@
-// Partners (since 28 December 2026 a simple page, the user: "focus on the logo"): a heading and one wall
-// of the thirteen logos, then the close. The ways to partner are on /partner-with-us/; an old link to
+// Partners (since 28 December 2026 a simple page, the user: "focus on the logo"): a heading on an apricot
+// sheet and, on the white one under it, one wall of the thirteen logos, then the close. The ways to partner are on /partner-with-us/; an old link to
 // one of them (/partners/#programmes) is handed on there.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,8 +14,12 @@ test('the page: title, description and a heading, with no lead and no groups', (
   assert.equal($('title').text(), 'Our Genetic Screening Partners in India | Lightening Lives');
   assert.equal($('meta[name=description]').attr('content'), 'CSIR-CCMB, Tata Trusts, Tata Steel Foundation and patient groups across India: the institutions, foundations and NGOs Lightening Lives works with.');
   assert.equal(text('h1'), 'Our Partners');
-  assert.deepEqual($('main > section').map((i, s) => $(s).attr('id') ?? 'closing').get(), ['partners', 'closing']);
-  assert.equal($('#partners p, #partners h2, #partners h3, #partners a, #partners button').length, 0, 'a heading and the logos, nothing else');
+  // Three sheets, one directly after another, so that each is torn over the next.
+  const sheets = $('main > [data-paper]');
+  assert.deepEqual(sheets.map((i, s) => $(s).attr('data-paper')).get(), ['apricot', 'white', 'butter']);
+  assert.ok($(sheets[1]).is('#partners.sheet') && $(sheets[0]).next().is('#partners') && $(sheets[1]).next().is('.closing.sheet'));
+  assert.deepEqual($('.open-words').children().map((i, el) => el.tagName).get(), ['h1'], 'a heading and nothing else');
+  assert.equal($('#partners p, #partners h2, #partners h3, #partners a, #partners button').length, 0, 'the logos and nothing else');
 });
 
 test('one wall of logos: all thirteen in order, each named by its alt and sized by its own shape', () => {

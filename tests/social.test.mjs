@@ -120,8 +120,10 @@ test('an inner page points at its card, and its card page shows its label and ti
   assert.match($('.social-card').text(), /Lightening Lives/);
   assert.match($('.social-card').text(), /lighteninglives\.in/);
   assert.equal($('link[rel=stylesheet][href="/assets/css/site.css"]').length, 1);
-  // The card has no header, footer or script of the site's own.
-  assert.equal($('.site-header, .site-footer, script[src]').length, 0);
+  // The card has no header or footer; and no script: the page's own piece is a picture on it.
+  assert.equal($('.site-header, .site-footer').length, 0);
+  assert.equal($('script').length, 0);
+  assert.equal($('.social-card .cut img').length, 1);
 });
 
 test('a nested page\'s card takes its h1 and a slug from its whole path', () => {

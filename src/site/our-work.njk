@@ -3,7 +3,7 @@ name: "Our work"
 title: "Genetic screening programmes in India | Lightening Lives"
 description: "Our work in photographs: screening camps, sample collection, conferences and awards, with the nine states and Delhi where we have screened."
 label: Our work
-mosaic: true
+paper: white
 ownOpening: true
 h1: 'Our work. <span class="h-mark">In the field, in the lab and on stage.</span>'
 closing:
@@ -23,81 +23,75 @@ closing:
 {%- set arrow = '<svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h15M11 1l5 5-5 5"/></svg>' %}
 
   <!-- 1. The page opens on the photographs, straight under its heading -->
-  <section id="recent" class="section on-mist gallery-band work-open" aria-labelledby="page-h">
+  <section id="recent" class="work-open" data-paper="white" aria-labelledby="page-h">
     <div class="wrap">
-      <h1 id="page-h" class="display rise" style="--i:0">{{ h1 | safe }}</h1>
-      {#- The photographs as a mosaic (26 October 2026; the user found the slideshow's progress bars,
-          pause and arrows "old and not modern", and many more photographs are to come). In sets of
-          six: a feature over two rows, two beside it, three under them; every other set mirrored; a
-          last set short of six is set as one even row. Words, a story's or a caption, sit under their
-          photograph, never over it. Each photograph opens large in the viewer (main.js, PhotoSwipe);
-          without script its link opens the largest file. Past the first twelve the rest wait behind
-          "Show more photographs" (all are in the page; without script all show). Each is sized to its
-          slot, and a slide's position (object-position) keeps faces in a slot that crops; a photograph
-          that comes into view develops once (motion.js). -#}
+      <h1 id="page-h" class="giant rise" style="--i:0">{{ h1 | safe }}</h1>
+      {#- The photographs, whole (28 December 2026; the user: nothing cropped, nothing laid over them). In threes: a
+          large one with two stacked beside it, then three in a row, and round again with the large one on the other
+          side. Every width comes from the photographs' own proportions, so a row's pictures end level and none is
+          cut. Words, a story's or a caption, sit under their photograph. Each opens large in the viewer (main.js,
+          PhotoSwipe); without script its link opens the largest file. Past the first twelve the rest wait behind
+          "Show more photographs" (all are in the page; without script all show). A last group short of three is a
+          row of what there is. -#}
       {%- set n = gallery.slides | length %}
-      {%- set full = (n / 6) | int * 6 %}
-      {%- set tail = n - full %}
-      {#- What each tile asks for (sizes): from 64rem its share of the column's twelve columns (span), as
-          site.css sets the column. The page's rem grows from a 1440 px window to 24px, which sizes
-          cannot read (its rem is 16px), so the root is written
-          out: 1.25rem is clamp(20px, 0.625vw + 11px, 30px), --frame's 82rem, 50vw + 9rem and 96rem,
-          --pad's 1.25rem and 4.5rem likewise; the column is the window or --frame, less --pad twice,
-          and a tile of k columns is k twelfths of it less (12 - k) twelfths of a gap. Two across from
-          40rem (the feature, the middle photograph and a lone last one the full width); one under. -#}
-      {%- set gapLen = "clamp(20px, 0.625vw + 11px, 30px)" %}
-      {%- set column = "min(100vw, clamp(clamp(1312px, 41vw + 721.6px, 1968px), 50vw + clamp(144px, 4.5vw + 79.2px, 216px), clamp(1536px, 48vw + 844.8px, 2304px))) - 2 * clamp(" + gapLen + ", 5vw, clamp(72px, 2.25vw + 39.6px, 108px))" %}
-      {%- set spans = { "slot-1": [8, 8], "slot-2": [4, 4], "slot-3": [4, 4], "slot-4": [5, 4], "slot-5": [3, 3], "slot-6": [4, 5] } %}
-      <ul class="mosaic" data-mosaic>
-        {%- for slide in gallery.slides %}
-        {%- set i = loop.index0 %}
-        {%- if i < full %}{% set slot = "slot-" + (i % 6 + 1) %}{% set mirror = ((i / 6) | int) % 2 == 1 %}{% else %}{% set slot = "slot-tail" %}{% set mirror = false %}{% endif %}
-        {%- if slot != "slot-tail" %}{% set k = spans[slot][1 if mirror else 0] %}{% elif tail == 1 %}{% set k = 12 %}{% elif tail == 2 or tail == 4 or (tail == 5 and loop.revindex <= 2) %}{% set k = 6 %}{% else %}{% set k = 4 %}{% endif %}
-        {%- set across = "100vw" if (slot == "slot-1" or slot == "slot-5" or k == 12) else "(min-width: 40rem) 50vw, 100vw" %}
-        {%- set tileSizes = "(min-width: 64rem) calc((" + column + ") * " + k + " / 12 - " + gapLen + " * " + (12 - k) + " / 12), " + across %}
+      <div class="mosaic" data-mosaic>
+        {%- for group in gallery.slides | photoGroups(images) %}
+        <!-- [html-validate-disable-next no-redundant-role: preflight's list-style: none drops the list role in Safari/VoiceOver] -->
+        <ul role="list" class="mosaic-set is-{{ group.kind }}{{ ' is-mirror' if group.mirror }}{{ ' is-single' if group.single }}" style="{{ group.style }}">
+        {%- for tile in group.tiles %}
+        {%- set slide = tile.slide %}
         {%- set entry = images[slide.image] %}
         {%- set big = entry.widths | last %}
-        <li class="tile {{ slot }}{{ ' is-mirror' if mirror }}{{ ' tail-' + tail if slot == 'slot-tail' }}{% if slide.title %} tile-story{% else %} tile-photo{% endif %}" data-mosaic-tile>
-          <a class="tile-pic" href="/assets/img/{{ slide.image }}-{{ big }}.webp" data-pswp-width="{{ big }}" data-pswp-height="{{ (entry.height * big / entry.widths[0]) | round }}" data-pswp-srcset="{% for w in entry.widths %}/assets/img/{{ slide.image }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" data-pswp-cropped="true">{{ picture(slide.image, slide.alt, tileSizes, { class: "tile-img", eager: i < 3, position: slide.position }) }}<span class="tile-open" aria-hidden="true">{% icon "maximize-2" %}</span></a>
+        <li class="tile{% if slide.title %} tile-story{% else %} tile-photo{% endif %}" data-mosaic-tile>
+          <a class="tile-pic" href="/assets/img/{{ slide.image }}-{{ big }}.webp" data-pswp-width="{{ big }}" data-pswp-height="{{ (entry.height * big / entry.widths[0]) | round }}" data-pswp-srcset="{% for w in entry.widths %}/assets/img/{{ slide.image }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}">{{ picture(slide.image, slide.alt, tile.sizes, { class: "tile-img", eager: tile.index < 3 }) }}<span class="tile-open" aria-hidden="true">{% icon "maximize-2" %}</span></a>
           {%- if not slide.title %}
-          <p class="tile-caption">{% icon slide.icon or "camera" %}<span>{{ slide.caption }}</span></p>
+          <p class="tile-caption"><span>{{ slide.caption }}</span></p>
           {%- else %}
           <div class="tile-words">
-            <p class="tile-kind">{% icon slide.icon or "camera" %}<span>{{ slide.kind }}</span></p>
             <h3>{{ slide.title }}</h3>
+            <p class="tile-kind"><span>{{ slide.kind }}</span></p>
             {%- if slide.body %}<p class="tile-body">{{ slide.body }}</p>{% endif %}
             {%- if slide.link %}<a class="link" href="{{ slide.link.href }}">{{ slide.link.text }} {{ arrow | safe }}</a>{% endif %}
           </div>
           {%- endif %}
         </li>
         {%- endfor %}
-      </ul>
+        </ul>
+        {%- endfor %}
+      </div>
       {%- if n > 12 %}
-      <p class="mosaic-more" data-mosaic-more hidden><button type="button" class="btn btn-line">{% icon "images" %}<span>Show more photographs</span> <small data-mosaic-left></small></button></p>
+      <p class="mosaic-more" data-mosaic-more hidden><button type="button" class="btn btn-line"><span>Show more photographs</span> <small data-mosaic-left></small></button></p>
       {%- endif %}
     </div>
   </section>
 
   <!-- 2. Field programmes: the map, then the accounts, each a click away -->
-  <section id="field" class="section bg-paper" aria-labelledby="field-h">
+  <section id="field" class="band sheet" data-paper="cream" aria-labelledby="field-h">
     <div class="wrap">
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <h2 id="field-h" class="h2 lg:col-span-7">Field programmes. <span class="h-mark">Where we have screened.</span></h2>
-        <p class="lead lg:col-span-5">Fifteen sites in nine states and Delhi, where the need is greatest.</p>
+      <div class="head head-split">
+        <h2 id="field-h" class="h2">Field programmes. <span class="h-mark">Where we have screened.</span></h2>
+        <p class="lead">Fifteen sites in nine states and Delhi, where the need is greatest.</p>
       </div>
-      <div class="fieldmap mt-12" id="sites" data-fieldmap>
+      <div class="fieldmap" id="sites" data-fieldmap>
         <div class="fieldmap-figure">
         <div class="fieldmap-stage">
           <svg class="fieldmap-svg" viewBox="{{ fieldmap.viewBox }}" aria-hidden="true" focusable="false">
-            {#- A field account's state (no site of ours there) is hatched, not filled: the key says so. #}
-            <defs><pattern id="fm-hatch" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="fm-hatch-ground" width="1.6" height="1.6"/><rect class="fm-hatch-line" width="0.55" height="1.6"/></pattern></defs>
-            {%- for st in fieldmap.states %}
-            <path class="fm-state{% if st.worked %} is-worked{% elif st.account %} is-account{% endif %}" d="{{ st.d }}"{% if st.worked or st.account %} data-fm-state="{{ st.id }}"{% endif %}/>
-            {%- endfor %}
+            {#- Each state a piece of paper: plain where we have not worked, coloured and a little raised, over its own shadow,
+                where we have, and paler for a field account. #}
+            <path class="fm-country" d="{% for st in fieldmap.states %}{{ st.d }}{% endfor %}"/>
+            {%- for st in fieldmap.states %}{% if not st.worked and not st.account %}
+            <path class="fm-state" d="{{ st.d }}"/>
+            {%- endif %}{% endfor %}
+            {%- for st in fieldmap.states %}{% if st.worked or st.account %}
+            <path class="fm-shade" d="{{ st.d }}"/>
+            {%- endif %}{% endfor %}
+            {%- for st in fieldmap.states %}{% if st.worked or st.account %}
+            <path class="fm-state {{ 'is-worked' if st.worked else 'is-account' }}" d="{{ st.d }}" data-fm-state="{{ st.id }}"/>
+            {%- endif %}{% endfor %}
           </svg>
           <ul class="fieldmap-pins" aria-hidden="true">
             {%- for st in fieldmap.picks %}
-            <li style="left: {{ st.pin.left }}%; top: {{ st.pin.top }}%" data-fm-pin="{{ st.id }}"{% if st.account %} class="is-account"{% endif %}>{% if st.account %}<i class="fm-ring">{% icon "book-open" %}</i>{% else %}<img src="/assets/logo/lightening-lives-emblem.svg" alt="" width="60" height="60">{% endif %}<span>{{ st.name }}</span></li>
+            <li style="left: {{ st.pin.left }}%; top: {{ st.pin.top }}%" data-fm-pin="{{ st.id }}"{% if st.account %} class="is-account"{% endif %}>{% if st.account %}<i class="fm-ring"></i>{% else %}<img src="/assets/logo/lightening-lives-emblem.svg" alt="" width="60" height="60">{% endif %}<span>{{ st.name }}</span></li>
             {%- endfor %}
           </ul>
         </div>
@@ -108,10 +102,10 @@ closing:
         </ul>
         </div>
         <div class="fieldmap-side">
-          <p class="fieldmap-hint">{% icon "mouse-pointer-click" %}<span>Choose a state, on the map or below.</span></p>
+          <p class="fieldmap-hint"><span>Choose a state, on the map or below.</span></p>
           <ul class="fieldmap-states">
             {%- for st in fieldmap.picks %}
-            <li><button type="button" class="fm-chip{% if st.account %} is-account{% endif %}" data-fm-pick="{{ st.id }}" aria-controls="fm-panel-{{ st.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{% if st.account %}{% icon "book-open" %}{{ st.name }}{% else %}{{ st.name }} <small>{{ st.sites }}</small>{% endif %}</button></li>
+            <li><button type="button" class="fm-chip{% if st.account %} is-account{% endif %}" data-fm-pick="{{ st.id }}" aria-controls="fm-panel-{{ st.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{% if st.account %}{{ st.name }}{% else %}{{ st.name }} <small>{{ st.sites }}</small>{% endif %}</button></li>
             {%- endfor %}
           </ul>
           {%- for st in fieldmap.picks %}
@@ -119,21 +113,21 @@ closing:
             <header class="fm-panel-head">
               <h3 id="fm-h-{{ st.id }}">{{ st.name }}</h3>
               {%- if st.account %}
-              <span class="fm-account">{% icon "book-open" %}Field account</span>
+              <span class="fm-account">Field account</span>
               {%- else %}
-              <span class="fm-sites">{% icon "map-pin" %}{{ st.sites }} {{ "site" if st.sites == 1 else "sites" }}</span>
+              <span class="fm-sites">{{ st.sites }} {{ "site" if st.sites == 1 else "sites" }}</span>
               {%- endif %}
             </header>
             {%- if st.line %}<p class="fm-line">{{ st.line }}</p>{% endif %}
             {%- if st.conditions.length %}
             <ul class="fm-screened">
               {%- for c in st.conditions %}
-              <li><span class="fm-condition">{{ c.condition }}</span><span class="fm-kinds">{% for k in c.kinds %}<span class="fm-kind{% if k == 'Newborn' %} is-newborn{% endif %}">{% icon "baby" if k == "Newborn" else "users" %}{{ k }}</span>{% endfor %}</span></li>
+              <li><span class="fm-condition">{{ c.condition }}</span><span class="fm-kinds">{% for k in c.kinds %}<span class="fm-kind{% if k == 'Newborn' %} is-newborn{% endif %}">{{ k }}</span>{% endfor %}</span></li>
               {%- endfor %}
             </ul>
             {%- endif %}
             {%- if st.stories.length %}
-            <p class="fm-story">{% icon "book-open" %}<span>From the field: {% for story in st.stories %}<a class="link" href="#{{ story.id }}">{{ story.title }}</a>{% endfor %}</span></p>
+            <p class="fm-story"><span>From the field: {% for story in st.stories %}<a class="link" href="#{{ story.id }}">{{ story.title }}</a>{% endfor %}</span></p>
             {%- endif %}
           </article>
           {%- endfor %}
@@ -141,23 +135,22 @@ closing:
       </div>
       <p class="sites-thanks">We thank the participating individuals, clinicians and frontline health workers at every site.</p>
 
-      <h3 class="audience-h mt-16" id="accounts">Three accounts from the field</h3>
-      <ul class="field-stories mt-6">
+      <h3 class="h3 accounts-h" id="accounts">Three accounts from the field</h3>
+      <ul class="field-stories">
         {%- for story in fieldStories %}
         <li class="field-story" id="{{ story.id }}">
-          <div class="field-story-head">
-            <span class="icon-tile">{% icon story.icon %}</span>
-            <span class="field-story-tags"><span>{% icon "map-pin" %}{{ story.state }}</span><span>{{ story.condition }}</span></span>
-          </div>
           <h4>{{ story.title }}</h4>
-          <details class="field-more">
-          <summary><span>Read the account</span>{% icon "chevron-down" %}</summary>
+          <div class="field-story-head">
+            <span class="field-story-tags"><span>{{ story.state }}</span><span>{{ story.condition }}</span></span>
+          </div>
+          <details class="field-more opens">
+          <summary><span>Read the account</span></summary>
           <p>{{ story.first }}</p>
           <div class="field-led">
             <p class="field-led-h">What it led to</p>
-            <ul class="field-impact">
+            <ul class="field-impact points">
               {%- for line in story.impact %}
-              <li>{% icon "arrow-right" %}<span>{{ line }}</span></li>
+              <li><span>{{ line }}</span></li>
               {%- endfor %}
             </ul>
           </div>
@@ -171,18 +164,18 @@ closing:
   {%- set articles = news.articles | sort(true, false, "date") %}
   {%- if articles.length %}
   <!-- In the news: newspaper and media coverage, newest first -->
-  <section id="news" class="section" aria-labelledby="news-h">
+  <section id="news" class="band sheet" data-paper="white" aria-labelledby="news-h">
     <div class="wrap">
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <h2 id="news-h" class="h2 lg:col-span-7">In the news. <span class="h-mark">What the press has written.</span></h2>
-        <p class="lead lg:col-span-5">Newspaper and media coverage of our work and our tests.</p>
+      <div class="head head-split">
+        <h2 id="news-h" class="h2">In the news. <span class="h-mark">What the press has written.</span></h2>
+        <p class="lead">Newspaper and media coverage of our work and our tests.</p>
       </div>
-      <ul class="news-list mt-12">
+      <ul class="news-list">
         {%- for a in articles %}
         <li>
           <a class="news-item" href="{{ a.url }}" rel="noopener">
-            <span class="news-outlet">{% icon "newspaper" %}{{ a.outlet }}{% if a.language %} <small>{{ a.language }}</small>{% endif %}</span>
             <span class="news-headline">{{ a.headline }}</span>
+            <span class="news-outlet">{{ a.outlet }}{% if a.language %} <small>{{ a.language }}</small>{% endif %}</span>
             {%- if a.excerpt %}<span class="news-excerpt">{{ a.excerpt }}</span>{% endif %}
             <span class="news-meta"><time datetime="{{ a.date }}">{{ a.date | newsDate }}</time><span class="news-read">Read the article {% icon "arrow-up-right" %}</span></span>
           </a>

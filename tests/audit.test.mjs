@@ -5,29 +5,23 @@
 // tests hold the rules in place.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { load, pages } from './helpers.mjs';
+import { load, pages, styles } from './helpers.mjs';
 
-const src = readFileSync('src/css/site.css', 'utf8');
+const src = styles();
 const PHONE = '@media (max-width: 47.99rem)';
 
-test('reading text set at 15px or 14px is one token each, 16px on a phone', () => {
-  // The two small reading steps are tokens, so a phone raises every use of them at once.
-  assert.match(src, /--fs-read: 0\.9375rem;/);
-  assert.match(src, /--fs-note: 0\.875rem;/);
-  const phone = src.slice(src.indexOf('/* The production audit'));
-  assert.ok(phone.includes(PHONE), 'a phone block in the audit section');
-  assert.match(phone, /:root \{ --fs-read: 1rem; --fs-note: 1rem; \}/);
-  // No reading text keeps a literal 15px: every use goes through the token.
-  assert.doesNotMatch(src, /font-size: 0\.9375rem/);
+test('nothing meant to be read is set under 16px', () => {
+  // The smallest reading step is 1rem, at every width. The three things under it are not reading text on a
+  // phone: the brand's own line in the header, the names over the gel's lanes, and a label inside the drawn map.
+  assert.match(src, /--fs-small: 1rem;/);
+  assert.match(src, /--fs-body: 1\.0625rem;/);
+  const under = [...src.matchAll(/([^{}]+)\{([^}]*)\}/g)].filter((m) => [...m[2].matchAll(/font-size: (?:clamp\()?(0?\.\d+)rem/g)].some((s) => Number(s[1]) < 0.98));
+  assert.deepEqual(under.map((m) => m[1].trim().split('\n').at(-1).trim()).filter((s) => !/brand-line|lane-name|map-|fm-|gel-|lane-|print|places? |place-/.test(s)), []);
 });
 
 test('on a phone, the footer\'s and the home contact\'s links are 44px tall', () => {
-  const phone = src.slice(src.indexOf('/* The production audit'));
-  for (const sel of ['.site-footer .foot-link', '.foot-legal .foot-link', '.signed .link', '.signed-reach a']) {
-    assert.ok(phone.includes(sel), sel);
-  }
-  assert.match(phone, /min-height: 2\.75rem/);
+  assert.match(src, /@media \(max-width: 61\.99rem\) \{ \.foot-link \{ min-height: 2\.75rem; \} \}/);
+  assert.match(src, /\.signed-reach a \{[^}]*min-height: 2\.75rem/);
 });
 
 test('no complementary landmark inside another landmark (axe: landmark-complementary-is-top-level)', () => {
@@ -45,12 +39,11 @@ test('a light-only design says so, so a phone\'s automatic dark mode leaves it a
 // Printing a page, or saving it as a PDF, from the top: what the scroll reveals have not yet shown
 // (GSAP's inline opacity: 0, e.g. "How a partnership starts" and its four steps) prints, every tab of
 // Partner With Us prints, and the dark slabs keep their ground so their light text is not lost.
-test('a printed page shows everything: unrevealed sections, every tab, the slabs\' grounds', () => {
+test('a printed page shows everything: every tab, every answer, nothing waiting for a script', () => {
   const print = src.slice(src.indexOf('@media print'));
   assert.ok(src.includes('@media print'), 'a print stylesheet');
-  assert.match(print, /\[style\*="opacity"\] \{ opacity: 1 !important; transform: none !important; \}/);
-  assert.match(print, /\.tab-panel\[hidden\] \{ display: block !important; \}/);
-  assert.match(print, /print-color-adjust: exact;/);
+  assert.match(print, /\.tab-panel\[hidden\][^{]*\{ display: block !important; \}/);
+  assert.match(print, /opacity: 1 !important/);
   for (const sel of ['.site-nav', '.tabbar-band', '.skip']) assert.ok(print.includes(sel), sel);
 });
 
@@ -63,19 +56,16 @@ test('each pin in the film is itself a 44px tap area, with its emblem drawn insi
   assert.match(rules('.place-pin'), /width: max\(var\(--pin, 2rem\), 2\.75rem\)/);
   assert.match(rules('.place-pin'), /height: max\(var\(--pin, 2rem\), 2\.75rem\)/);
   assert.match(rules('.place-emblem'), /width: var\(--pin, 2rem\)/);
-  // On a phone the default pin is smaller; the tap area is not.
-  assert.match(rules('.place-pin'), /width: max\(var\(--pin, 1\.375rem\), 2\.75rem\)/);
-  assert.match(rules('.place-emblem'), /width: var\(--pin, 1\.375rem\)/);
   // No second, hidden tap area beside the box.
   assert.doesNotMatch(src, /\.place-pin::after/);
   // The focus ring is drawn round the emblem a reader sees, not the larger box.
-  assert.match(src, /\.place-pin:focus-visible \.place-emblem \{[^}]*outline: 0\.1875rem solid var\(--canopy\)/);
+  assert.match(src, /\.place-pin:focus-visible \.place-emblem \{[^}]*outline: 0\.2rem solid var\(--focus\)/);
 });
 
 // The map's key under the film ("15 sites · 9 states and Delhi", a link) is reading text: on a phone it
 // is 16px like the rest, through the token, never a literal 14px.
-test('the map\'s key under the film is set through the reading token, 16px on a phone', () => {
+test('the map\'s key under the film is never set under 16px', () => {
   const key = [...src.matchAll(/\.hero-key(?:-hint)? \{([^}]*)\}/g)].map((m) => m[1]).join(';');
-  assert.doesNotMatch(key, /font-size: 0\.8(75|125)rem/);
-  assert.match(src, /@media \(max-width: 56\.2499rem\) \{ \.hero-key \{[^}]*font-size: var\(--fs-note\)/);
+  assert.ok(key.length > 0, 'the key has a rule');
+  assert.doesNotMatch(key, /font-size: 0?\.\d+rem/);
 });

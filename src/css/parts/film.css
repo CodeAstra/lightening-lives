@@ -1,0 +1,100 @@
+/* ---- Technology's opening: the film (scene.js) ----------------------------------------------------------------------
+   Without the film, or on a small screen, it is a picture in the run of the text; on a wide one the film fills the
+   opening behind the text, and the text's own ground (--mist, the band's cream) fades into it. scene.js measures the
+   text ([data-hero-text]) and the column ([data-frame]) and places its subject beside them. */
+@property --veil-reach { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --veil-top { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.hero { --text-w: min(43rem, 45vw); --stage-h: 100svh; position: relative; display: flex; flex-direction: column; padding: calc(var(--head-h) + 1rem) var(--edge) 3rem; }
+.hero-text { display: contents; }
+.hero .page-kicker { order: 1; margin-top: 0.9rem; }
+.hero-title { order: 1; font-size: clamp(2rem, 8.8vw, 3.4rem); max-width: 14ch; }
+.hero-title .h-mark { display: block; }
+.film-screen { order: 2; position: relative; width: 100%; max-width: 34rem; margin: 0.5rem auto 1.75rem; aspect-ratio: 100 / 84; }
+.hero-key { order: 3; }
+.hero-lead { order: 4; margin-top: 1.5rem; max-width: 36rem; }
+.hero .hero-actions { order: 5; margin-top: 1.6rem; }
+.hero-note { order: 6; margin-top: 1.4rem; }
+.film-poster { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent), linear-gradient(transparent, #000 8% 84%, transparent); mask-composite: intersect; }
+.film-screen canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.7s ease; }
+html.film-ready .film-screen canvas { opacity: 1; }
+.film-play { position: absolute; left: 50%; bottom: -1.1rem; translate: -50% 0; z-index: 3; white-space: nowrap; }
+.film-play svg { flex: none; }
+.hero-veil, .hero-frame { display: none; }
+@media (min-width: 56.25rem) and (min-aspect-ratio: 21/20) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 2rem 4rem; padding-block: calc(var(--head-h) + 2rem) 4rem; }
+  .hero-text { display: block; grid-column: 1; grid-row: 1; }
+  .hero-title { font-size: clamp(2.2rem, min(3.9vw, 8vh), 4.25rem); max-width: none; }
+  .film-screen { order: 0; grid-column: 2; grid-row: 1; margin: 0; justify-self: center; }
+}
+html.film-live :is(.film-poster, .film-play) { display: none; }
+/* On a phone held upright: a frame of its own under the title, the width of the screen. */
+html.film-live .film-screen { max-width: none; width: auto; margin: 1rem calc(var(--edge) * -1) 0; aspect-ratio: auto; height: max(11rem, min(84vw, 58svh, calc(125svh - 38.5rem))); }
+html.film-live .film-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, var(--mist) 0, transparent 9%, transparent 91%, var(--mist) 100%); }
+/* Held sideways: beside the text. */
+@media (max-width: 56.2499rem) and (min-aspect-ratio: 21/20), (max-height: 26rem) and (min-aspect-ratio: 21/20) {
+  html.film-live .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: 2rem; align-items: start; }
+  html.film-live .hero .page-kicker { grid-column: 1; grid-row: 2; }
+  html.film-live .hero .hero-title { grid-column: 1; grid-row: 1; font-size: clamp(1.7rem, 4.2vw, 2.5rem); }
+  html.film-live .hero .hero-lead { grid-column: 1; grid-row: 3; margin-top: 0.9rem; }
+  html.film-live .hero .hero-actions { grid-column: 1; grid-row: 4; margin-top: 1.1rem; }
+  html.film-live .hero .hero-note { grid-column: 1; grid-row: 5; }
+  html.film-live .film-screen { grid-column: 2; grid-row: 1 / span 5; margin: 0; height: max(12rem, calc(100svh - 9rem)); }
+  html.film-live .film-screen::after { background: linear-gradient(180deg, var(--mist) 0, transparent 9%, transparent 91%, var(--mist) 100%), linear-gradient(90deg, var(--mist) 0, transparent 12%, transparent 88%, var(--mist) 100%); }
+}
+/* A wide window: the film is the opening, and the text stands on it. */
+@media (min-width: 56.25rem) and (min-aspect-ratio: 21/20) {
+  html.film-live .hero { display: flex; flex-direction: row; align-items: center; min-height: max(38rem, var(--stage-h)); padding: calc(var(--head-h) + 1rem) var(--edge) 4.5rem; overflow-x: clip; }
+  html.film-live .film-screen { position: absolute; inset: 0; height: auto; margin: 0; justify-self: stretch; }
+  html.film-live .film-screen::after { content: none; }
+  html.film-live .hero-text { position: relative; z-index: 2; max-width: var(--text-w); }
+  html.film-live .hero-text > :not(.hero-title) { max-width: calc(var(--text-w) * 0.86); }
+  html.film-live .hero-frame { display: block; position: absolute; inset-block: 0; left: var(--edge); right: var(--edge); pointer-events: none; }
+  .hero-veil { --veil-reach: 27rem; --veil-top: 8.25rem; }
+  html.film-live .hero-veil {
+    --veil-edge: var(--text-edge, calc(var(--edge) + var(--text-w)));
+    display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(180deg, var(--mist) 0, color-mix(in srgb, var(--mist) 90%, transparent) calc(var(--veil-top) * 0.55), transparent var(--veil-top)),
+      linear-gradient(90deg, var(--mist) 0, var(--mist) calc(var(--veil-edge) + 0.5rem),
+        color-mix(in srgb, var(--mist) 88%, transparent) calc(var(--veil-edge) + var(--veil-reach) * 0.148),
+        color-mix(in srgb, var(--mist) 62%, transparent) calc(var(--veil-edge) + var(--veil-reach) * 0.333),
+        color-mix(in srgb, var(--mist) 30%, transparent) calc(var(--veil-edge) + var(--veil-reach) * 0.556),
+        color-mix(in srgb, var(--mist) 10%, transparent) calc(var(--veil-edge) + var(--veil-reach) * 0.778),
+        transparent calc(var(--veil-edge) + var(--veil-reach)));
+    transition: --veil-reach 0.9s cubic-bezier(0.22, 1, 0.36, 1), --veil-top 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-film-state="ended"] .hero-veil { --veil-reach: 1.75rem; --veil-top: 5.25rem; }
+}
+
+/* The states we work in, pinned with the emblem once the film has ended: each a button with a card. */
+.places-wrap { display: none; }
+html.film-live .places-wrap { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.places { position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; }
+.places li { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.place-pin { position: absolute; left: 0; top: 0; translate: -50% -50%; display: grid; place-items: center; width: max(var(--pin, 2rem), 2.75rem); height: max(var(--pin, 2rem), 2.75rem); border-radius: 50%; cursor: pointer; pointer-events: none; }
+.places-wrap.is-ready .place-pin { pointer-events: auto; }
+.place-pin:focus-visible { outline: 0; }
+.place-pin:focus-visible .place-emblem { outline: 0.2rem solid var(--focus); outline-offset: 0.15rem; }
+.place-emblem { display: block; max-width: none; width: var(--pin, 2rem); height: var(--pin, 2rem); border-radius: 50%; transition: scale 0.35s var(--ease); }
+.place-pin:hover .place-emblem, .places li.is-open .place-emblem { scale: 1.18; }
+.places li.is-open { z-index: 5; }
+.places b { position: absolute; left: -50%; top: 1.05rem; white-space: nowrap; font-size: 0.95rem; font-weight: 700; line-height: 1.2; pointer-events: none; color: var(--slate); text-shadow: 0 0 0.2rem var(--mist), 0 0 0.2rem var(--mist), 0 0 0.4rem var(--mist); }
+.places li[data-side="left"] b { left: -50%; right: auto; }
+@media (max-width: 47.99rem) { .places b { display: none; } }
+.place-card { box-shadow: var(--lift-more); border-radius: 0.2rem; position: absolute; left: calc(var(--pin, 2rem) / 2 + 0.75rem); top: 0; translate: 0 -50%; z-index: 6; width: min(17rem, 62vw); padding: 1rem 1.15rem 1.1rem; background: var(--paper); color: var(--slate); text-align: left; pointer-events: auto; }
+.places li.is-west .place-card { left: auto; right: calc(var(--pin, 2rem) / 2 + 0.75rem); }
+.place-card.is-docked { left: 1rem; right: 1rem; top: auto; bottom: 0.75rem; translate: none; width: auto; }
+.place-card-h { font-size: 1.2rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+.place-card-line { margin: 0.35rem 0 0.7rem; line-height: 1.4; }
+
+/* The map's key, once the film has ended; scene.js places it under the map on a wide window. */
+.hero-key { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.15rem 0.5rem; margin-top: 0.4rem; font-weight: 600; line-height: 1.3; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s linear 0.4s; }
+.hero-key svg.icon { width: 1.1rem; height: 1.1rem; color: var(--act); }
+.hero-key .link { white-space: nowrap; }
+.hero-key-hint { font-weight: 400; color: var(--soft); }
+html:not(.film-live) .hero-key { display: none; }
+[data-film-state="ended"] .hero-key { opacity: 1; visibility: visible; transition: opacity 0.6s ease 0.15s; }
+@media (min-width: 56.25rem) and (min-aspect-ratio: 21/20) {
+  html.film-live .hero-key { position: absolute; z-index: 2; left: var(--key-x, 75%); top: var(--key-y, 85%); transform: translateX(-50%); flex-wrap: nowrap; width: max-content; margin: 0; }
+}
+@media (max-width: 56.2499rem) and (max-height: 37.5rem) { html.film-live .hero-key { display: none; } }

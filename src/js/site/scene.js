@@ -1,7 +1,7 @@
 // The opening film (the home page's until 12 December 2026, Technology's since), ported from the
 // approved design (designs/src/js/lumen/scene.js) with the client's chosen drop (0.027 of the card's
 // length, 23 October 2026) as its own and nothing left that the comparison toolbar could change. The
-// code printed on the cards is set in the page's label typeface (--ff-mono, Nunito), and everything
+// code printed on the cards is set in the page's own typeface (--ff-mono), and everything
 // the film shows is read from the page's colour tokens.
 //
 // The card and the field of cards are Design 09's, but nothing here follows the scroll, and nothing
@@ -242,7 +242,7 @@ function drawPaper(canvas, theme) {
   ctx.setLineDash([]);
 }
 
-let codeFamily = '"Nunito"'; // the page's text face, read from its CSS
+let codeFamily = '"Anek Latin"'; // the page's typeface, read from its CSS
 function setCodeFont(ctx, size) {
   ctx.font = `700 ${size}px ${codeFamily}, system-ui, sans-serif`;
   ctx.textBaseline = 'alphabetic';
@@ -781,10 +781,8 @@ function init(root) {
   const meadowColor = new Color();
   const tint = new Color();
   const painted = { glow: -1, far: -1 };
-  // Up close a card is paper. From far away the field turns meadow blue so the map reads against
-  // the page, and the cards that are marked turn life green (--sun). Half-way there is a pale mint
-  // (#B6F3DB), not a third blue-green: a marked card is lightened first and moved to green
-  // after, as the map on the page is.
+  // Up close a card is paper. From far away the field turns a deeper cream (--meadow) so the map reads
+  // against the page, and the cards that are marked turn orange (--sun), by way of a paler orange.
   const PALE = 0.45; // the half-way colour: this far from white towards the sun
   function paintField(glow, far, force) {
     if (!force && Math.abs(glow - painted.glow) < 0.004 && Math.abs(far - painted.far) < 0.004) return;
@@ -799,7 +797,7 @@ function init(root) {
     for (let index = 0; index < field.length; index += 1) {
       const mark = marked[index] * glow;
       const shade = baseTint[index];
-      const t = Math.min(mark, 0.5) * 2; // the way to the pale mint
+      const t = Math.min(mark, 0.5) * 2; // the way to the paler orange
       const u = Math.max(mark - 0.5, 0) * 2; // and on to the sun
       colours[index * 3] = (br + (pr - br) * t + (sr - pr) * u) * shade;
       colours[index * 3 + 1] = (bg + (pg - bg) * t + (sg - pg) * u) * shade;
@@ -942,7 +940,7 @@ function init(root) {
     key.castShadow = distance < 40;
 
     const glow = smooth(between(time, TIMING.marked)); // how far the marks have come up
-    const far = smooth(clamp((distance - 40) / 110, 0, 1)); // how far the cards have turned from paper to map green
+    const far = smooth(clamp((distance - 40) / 110, 0, 1)); // how far the cards have turned from paper to the map's sand
     paintField(glow, far, false);
 
     renderer.render(scene, camera);

@@ -1,11 +1,11 @@
-// The motion module (plan, Task 2.1; DESIGN.md, Motion): everything outside the film either answers the
-// reader, briefly, or shows once, the first time it comes into view, what a section says happening (the
-// testing model, the comparison, the path of a new test); nothing at all for a reader who has asked for
-// less motion. Nothing is scrubbed and nothing repeats.
+// The motion module (DESIGN.md, Motion): one piece of paper folds up as its page opens (fold.test.mjs). Nothing follows the
+// scroll; the gel runs once; a landing is ringed; the rest answers the reader, in the
+// stylesheet. Nothing at all for a reader who has asked for less motion, and nothing repeats.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
+import { styles } from './helpers.mjs';
 
 const src = () => readFileSync('src/js/site/motion.js', 'utf8');
 const code = () => src().replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -33,61 +33,48 @@ test('bundle budgets', () => {
 });
 
 test('nothing loops: no endless animation in the stylesheet or the script (WCAG 2.2.2)', () => {
-  const css = readFileSync('src/css/site.css', 'utf8');
+  const css = styles();
   const loops = [...css.matchAll(/([^{}]+)\{[^}]*\binfinite\b[^}]*\}/g)].map((m) => m[1].trim());
   assert.deepEqual(loops, [], 'no endless CSS animation');
   assert.doesNotMatch(code(), /repeat:\s*-1|yoyo/);
   assert.doesNotMatch(code(), /setInterval|cycleLogos/);
 });
 
-test('the one scroll-linked motion settles in once and is never scrubbed (D1, B)', () => {
-  assert.match(code(), /ScrollTrigger/);
-  assert.match(code(), /once:\s*true/);
-  assert.doesNotMatch(code(), /scrub|pin:\s*true|parallax/);
+test('nothing follows the scroll: no section is pinned, scrubbed or played letter by letter (the user, 29 December 2026: "too dizzy and moving")', () => {
+  const js = code();
+  assert.doesNotMatch(js, /scrub:|pin:|parallax|acrostic/);
+  assert.match(js, /once: true/, 'the gel runs once');
+  const main = readFileSync('src/js/site/main.js', 'utf8');
+  const reassured = main.slice(main.indexOf('function initReassured'), main.indexOf('function initFilm'));
+  assert.ok(reassured.length > 200);
+  assert.doesNotMatch(reassured, /setTimeout|IntersectionObserver|gsap/, 'REASSURED only answers the reader');
+  for (const [, sel, rule] of styles().matchAll(/([^{}]+)\{([^{}]*)\}/g))
+    if (/\.(word|criteria|crit-letter|crit-icon)\b/.test(sel)) assert.doesNotMatch(rule, /animation:|transition:[^;]*(transform|translate|scale|\ball\b)/, sel.trim());
 });
 
-test('every tween can be interrupted, and answers the keyboard as it answers the pointer', () => {
-  assert.match(code(), /overwrite:\s*'auto'/);
-  for (const [pointer, key] of [['pointerenter', 'focus'], ['pointerleave', 'blur'], ['pointerdown', 'keydown']])
-    assert.ok(code().includes(pointer) && code().includes(key), `${pointer} and ${key}`);
+test('what answers the pointer is the stylesheet\'s, and answers the keyboard too', () => {
+  assert.doesNotMatch(code(), /pointerenter|mouseenter|mouseover/);
+  const css = styles();
+  for (const sel of ['.door', '.family-list a']) {
+    assert.ok(css.includes(`${sel}:is(:hover, :focus-visible) {`), sel);
+    assert.ok(!css.includes(`${sel}:hover`), `${sel}: never for the pointer alone`);
+  }
+  assert.match(css, /:focus-visible \{[^}]*outline:/, 'and everything shows where the keyboard is');
 });
 
-test('what GSAP moves, the stylesheet no longer transitions, so nothing moves twice', () => {
-  const css = readFileSync('src/css/site.css', 'utf8').replace(/\s+/g, ' ');
-  // The link's arrow and the contact row's slide are GSAP's while motion is on.
-  assert.doesNotMatch(css, /\.link svg \{[^}]*transition/);
-  assert.doesNotMatch(css, /\.actions a \{[^}]*transition:[^;]*padding-left/);
-  assert.doesNotMatch(css, /\.film-caption \{[^}]*transition/);
-  assert.match(css, /\.motion-on \.link:hover svg[^{]*\{[^}]*translate: none/);
+test('what GSAP moves, the stylesheet does not transition, so nothing moves twice', () => {
+  for (const [, sel, rule] of styles().matchAll(/([^{}]+)\{([^{}]*)\}/g))
+    if (/\.lane-band/.test(sel)) assert.doesNotMatch(rule, /transition:[^;]*(transform|translate|scale|\ball\b)/, sel.trim());
 });
 
-test('initMotion binds exactly the listed selectors, and reaches elements only through the list (Task 2.3)', async () => {
+test('initMotion binds exactly the listed selectors, and reaches elements only through the list (Task 2.3)', () => {
   // A later page cannot add a motion by accident: a new one is a new line here and in motion.js.
-  const { BOUND } = await import('../src/js/site/motion.js').catch(() => ({ BOUND: null })) ?? {};
-  const listed = BOUND ?? Function(`return ${src().match(/export const BOUND = (\{[\s\S]*?\n\});/)[1]}`)();
-  assert.deepEqual(listed, {
-    press: '.btn, .nav-link, .tag, .action',
-    arrow: '.link',
-    go: 'svg[data-icon="arrow-right"], svg[data-icon="arrow-up-right"]',
-    slide: '.actions a',
-    settle: 'main > section.section:not(.page-open) > .wrap > :first-child:not(.sr-only), main > section.section:not(.page-open) > .wrap > .sr-only + *',
-    segment: '.seg',
-    disclosure: 'details:not([data-menu])',
-    menu: 'details[data-menu]',
-    gel: '[data-gel]',
-    gelLane: '.lane',
-    gelBand: '.lane-band',
-    model: '.model',
-    compare: '.compare-table',
-    develop: '.develop-path',
-    sequence: '.method-steps, .start-steps',
-    mosaic: '[data-mosaic]',
-    tile: '[data-mosaic-tile]',
-  });
-  // Every query in motion.js goes through all(BOUND.…) or looks inside an element it was given.
-  const queries = [...code().matchAll(/\.querySelector(?:All)?\(\s*(['"`][^'"`]*['"`]|[^)'"`]+)/g)].map((m) => m[1]);
-  for (const q of queries) assert.ok(!/^['"`]/.test(q.trim()) || /^['"`](svg|input:checked|label|span|\.menu-panel|:scope > :not\(summary\)|:scope > summary|\.model-phase-test|\.model-phase-care|\.model-step|\.is-ours|\.develop-node|\.tile-pic|\.tile-img|\.tile-words)['"`]$/.test(q.trim()), `unlisted query ${q}`);
-  assert.doesNotMatch(code(), /document\.querySelectorAll\(\s*['"`]/);
+  const listed = Function(`return ${src().match(/export const BOUND = (\{[\s\S]*?\n\});/)[1]}`)();
+  assert.deepEqual(listed, { gel: '[data-gel]', gelBand: '.lane-band' });
+  // Every query on the page goes through BOUND; a quoted one looks inside an element the list gave.
+  const queries = [...code().matchAll(/(\w+)\.querySelector(?:All)?\(\s*([^)]+)/g)].map((m) => [m[1], m[2].trim()]);
+  assert.ok(queries.length > 0);
+  for (const [on, q] of queries) if (on === 'document') assert.match(q, /^BOUND\.\w+$/, `unlisted query ${q}`);
 });
 
 // Final review (12 December 2026): ScrollTrigger's measuring (to the top and back) could come before
@@ -95,6 +82,6 @@ test('initMotion binds exactly the listed selectors, and reaches elements only t
 // and then opened at the top of the home page. Once the page has loaded, it lands there itself.
 test('an address with a fragment lands on it, even when ScrollTrigger measured first', () => {
   const js = code();
-  assert.match(js, /if \(location\.hash\) \{[\s\S]*?const land = \(\) => \{ if \(window\.scrollY < 1 && target\.getBoundingClientRect\(\)\.top > 1\) target\.scrollIntoView\(\{ block: 'start', behavior: 'instant' \}\); \};/);
+  assert.match(js, /const land = \(\) => \{ if \(Math\.abs\(target\.getBoundingClientRect\(\)\.top\) > window\.innerHeight \* 0\.5\) target\.scrollIntoView\(\{ block: 'start', behavior: 'instant' \}\); \};/);
   assert.match(js, /addEventListener\('load', \(\) => requestAnimationFrame\(land\), \{ once: true, signal \}\)/);
 });

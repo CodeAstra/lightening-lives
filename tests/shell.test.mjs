@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { exists, load, pages } from './helpers.mjs';
+import { exists, load, pages, styles } from './helpers.mjs';
 
 const NAV = [
   ['Technology', '/technology/'],
@@ -12,7 +12,11 @@ const NAV = [
   ['About Us', '/about/'],
 ];
 
+// The papers as tokens.css has them.
+const PAPER = Object.fromEntries([...styles().matchAll(/\[data-paper="?(\w+)"?\][^{]*\{[^}]*--ground: (#[0-9A-F]{6})/g)].map((m) => [m[1], m[2]]));
+
 test('every page has the shell', () => {
+  assert.ok(Object.keys(PAPER).length >= 7, JSON.stringify(PAPER));
   const urls = pages();
   assert.ok(urls.length > 0, 'pages were built');
   for (const url of urls) {
@@ -52,7 +56,8 @@ test('every page has the shell', () => {
     assert.equal($('meta[property="og:url"]').attr('content'), `https://lighteninglives.in${url}`, url);
     assert.ok($('meta[name=description]').attr('content')?.length > 50, url);
     assert.equal($('meta[name=viewport]').attr('content'), 'width=device-width, initial-scale=1', url);
-    assert.equal($('meta[name=theme-color]').attr('content'), '#F0F9FF', url);
+    // The browser's bar takes the paper of the page's own opening, so the sheet runs to the top of the screen.
+    assert.equal($('meta[name=theme-color]').attr('content'), PAPER[$('main [data-paper]').first().attr('data-paper')], url);
     assert.equal($('link[rel=icon][href="/favicon.svg"]').length + $('link[rel=icon][sizes="32x32"]').length, 2, url);
     assert.equal($('link[rel="apple-touch-icon"]').length, 1, url);
     assert.equal($('link[rel=manifest]').attr('href'), '/site.webmanifest', url);

@@ -1,0 +1,98 @@
+/* ---- The papers ----------------------------------------------------------------------------------
+   Seven sheets of soft, warm paper (29 December 2026, the client: "pleasant and warm", in pastels). Apricot, cream and
+   butter lead; sky is only ever a rest between them, and teal and mint belong to the muscle disorders. A band names its
+   paper (data-paper) and everything on it follows: --ground (the sheet), --ink (text), --soft (second text), --hair (an
+   outline), --accent (a list's mark, a chosen tab), --groove and --lip (a line scored into the sheet: its shade and
+   its lit lower edge), --point (what is pointed out in words), --mark and --mark-ink (the same as a filled shape),
+   --act and --act-ink (the solid button), --act-on (the same under the pointer), --quiet (a tint for a pressed or chosen
+   thing), --focus. Text on a sheet is at least 4.5:1, and a button, a mark or the focus ring at least 3:1
+   (tests/contrast.test.mjs). */
+:root,
+[data-paper="white"] {
+  --ground: #FFFDFA; --ink: #2E3950; --soft: #576178; --hair: rgb(46 57 80 / 0.18); --groove: rgb(150 108 78 / 0.36); --lip: #FFFFFF;
+  --accent: #CF6A2B; --point: #2A5F9E; --mark: #FFDDB8; --mark-ink: #2E3950; --act: #2F66A9; --act-ink: #FFFFFF; --act-on: #24568F; --quiet: #FDF1E4; --focus: #2A5F9E;
+}
+[data-paper="cream"] {
+  --ground: #FDF1E4; --ink: #2E3950; --soft: #596074; --hair: rgb(46 57 80 / 0.2); --groove: rgb(176 122 82 / 0.42); --lip: #FFFFFF;
+  --accent: #C7642A; --point: #2A5F9E; --mark: #FFD9AE; --mark-ink: #2E3950; --act: #2F66A9; --act-ink: #FFFFFF; --act-on: #24568F; --quiet: #FFFAF3; --focus: #2A5F9E;
+}
+[data-paper="butter"] {
+  --ground: #FFEBC0; --ink: #2E3950; --soft: #5B5863; --hair: rgb(46 57 80 / 0.24); --groove: rgb(150 105 60 / 0.4); --lip: #FFF9EA;
+  --accent: #B56A12; --point: #265A97; --mark: #2F66A9; --mark-ink: #FFFFFF; --act: #2F66A9; --act-ink: #FFFFFF; --act-on: #24568F; --quiet: #FFF7E2; --focus: #265A97;
+}
+[data-paper="apricot"] {
+  --ground: #FBD0AE; --ink: #2E3950; --soft: #54505F; --hair: rgb(46 57 80 / 0.24); --groove: rgb(152 84 42 / 0.42); --lip: #FFEBDA;
+  --accent: #B0571F; --point: #24568F; --mark: #FFF1DC; --mark-ink: #2E3950; --act: #2F66A9; --act-ink: #FFFFFF; --act-on: #24568F; --quiet: #FDE3CF; --focus: #24568F;
+}
+[data-paper="sky"] {
+  --ground: #E2EAF8; --ink: #2E3950; --soft: #4F5D78; --hair: rgb(46 57 80 / 0.22); --groove: rgb(78 104 154 / 0.36); --lip: #FFFFFF;
+  --accent: #4F7FBF; --point: #AE490E; --mark: #FFD9AE; --mark-ink: #2E3950; --act: #2F66A9; --act-ink: #FFFFFF; --act-on: #24568F; --quiet: #F1F5FC; --focus: #24568F;
+}
+[data-paper="teal"] {
+  --ground: #BFE0DB; --ink: #1B4247; --soft: #33605F; --hair: rgb(27 66 71 / 0.24); --groove: rgb(34 96 94 / 0.38); --lip: #E6F6F3;
+  --accent: #2F7F7B; --point: #1B595B; --mark: #FFEFD6; --mark-ink: #2E3950; --act: #256A6C; --act-ink: #FFFFFF; --act-on: #1B595B; --quiet: #E0F1EE; --focus: #1B595B;
+}
+[data-paper="mint"] {
+  --ground: #E5F4F1; --ink: #1B4247; --soft: #41696A; --hair: rgb(27 66 71 / 0.2); --groove: rgb(48 112 108 / 0.34); --lip: #FFFFFF;
+  --accent: #3C8A85; --point: #1F5F61; --mark: #FFDDB8; --mark-ink: #2E3950; --act: #256A6C; --act-ink: #FFFFFF; --act-on: #1B595B; --quiet: #FFFFFF; --focus: #1F5F61;
+}
+:root, [data-paper] {
+  --score: linear-gradient(var(--groove) 50%, var(--lip) 50%) 0 0 / 100% 0.125rem no-repeat;        /* a line scored across the sheet */
+  --score-down: linear-gradient(90deg, var(--groove) 50%, var(--lip) 50%) 0 0 / 0.125rem 100% no-repeat; /* and one down it */
+  --pressed: inset 0.1rem 0.12rem 0.24rem var(--groove), inset -0.06rem -0.08rem 0.14rem var(--lip), 0.04rem 0.07rem 0 var(--lip); /* a shape pressed into it, lit from the upper left */
+}
+
+:root {
+  /* The same colours by name, for what lies over the page and belongs to no band: the menu, a dialog, a card
+     on the map, the photograph viewer. */
+  --slate: #2E3950;     /* text */
+  --blue: #2F66A9;      /* a button, and what is pointed out */
+  --butter: #FFEBC0;    /* butter's ground */
+  --butter-pale: #FFF7E2;
+  --peach: #FDF1E4;     /* cream's ground */
+  --peach-mid: #FCE3CD;
+  --peach-deep: #FBD0AE; /* apricot's ground */
+
+  /* A country cut from paper (blocks.css, the home page's map; pages.css, Our work's): how strongly a state is marked. */
+  --map-0: #FFFBF5; --map-1: #FAE0C8; --map-2: #F5BD90; --map-3: #E58A4E; --map-line: #E9C9AB;
+
+  /* A gel, as its photograph is printed: pale, the bands apricot and the lane being read blue. */
+  --slab: #FAFBFE; --slab-well: #DCE4F2; --slab-band: #F2BE93; --slab-marker: #B4C3DC;
+
+  /* The film on Technology (scene.js) and the enquiry form read these by name. */
+  --mist: #FDF1E4;    /* the ground the cards fade into */
+  --paper: #FFFFFF;   /* a card */
+  --meadow: #F0D5BB;  /* the field of cards, seen from far enough to be a map */
+  --canopy: #2E3950;  /* the print on a card */
+  --sun: #E58A4E;     /* a card that is pointed out */
+  --drop: #BE4334;    /* the sample falling */
+  --blood: #8F3A2E;   /* and dried into the paper */
+
+  /* ---- Type: Anek Latin for everything. Weight and width do the work a second typeface would: a title
+     says its first part at 700 and its second at 300, names are wide, figures are narrow. */
+  --ff-display: "Anek Latin", "Noto Sans", system-ui, sans-serif;
+  --ff-body: "Anek Latin", "Noto Sans", system-ui, sans-serif;
+  --ff-mono: "Anek Latin", "Noto Sans", system-ui, sans-serif;
+  --fs-giant: clamp(2.2rem, 1.4rem + 2.4vw, 4.5rem);
+  --fs-h2: clamp(1.8rem, 1.35rem + 1.45vw, 3.2rem);
+  --fs-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.6rem);
+  --fs-h4: 1.15rem;
+  --fs-lead: clamp(1.1rem, 1.02rem + 0.3vw, 1.3rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 1rem;
+
+  /* ---- Measures. The text column widens with the window and stops growing past the point where a line
+     could still be read; colour, not a box, carries a band to the edges of a very wide screen. */
+  --pad: clamp(1.25rem, 4.2vw, 6rem);
+  --frame: clamp(80rem, 68vw, 118rem);
+  --edge: max(var(--pad), calc((100vw - var(--frame)) / 2)); /* from the window's edge to the column */
+  --band: clamp(3.25rem, 2.25rem + 3.2vw, 6rem); /* above and below a band's content */
+  --gap: clamp(1rem, 1.8vw, 2rem);
+  --head-h: 4.75rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* What a sheet, or anything cut from one, drops on the paper under it: the sun is low, to the upper left. */
+  --lift: 0 0.06rem 0.12rem rgb(120 62 24 / 0.16), 0.35rem 0.6rem 1.3rem -0.5rem rgb(120 62 24 / 0.3);
+  --lift-more: 0 0.08rem 0.16rem rgb(120 62 24 / 0.18), 0.6rem 1.1rem 2.2rem -0.6rem rgb(120 62 24 / 0.38);
+}
+@media (max-width: 61.99rem) { :root { --head-h: 4.5rem; } }

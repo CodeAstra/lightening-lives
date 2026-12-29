@@ -1,0 +1,141 @@
+/* ---- The map of India, cut from paper --------------------------------------------------------------------------- */
+.map-layout { display: grid; gap: 2.5rem var(--gap); }
+.map-layers { margin-top: clamp(1.5rem, 2.6vw, 2.5rem); }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; }
+.seg label { position: relative; cursor: pointer; }
+.seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.seg span { display: flex; align-items: center; gap: 0.6rem; min-height: 2.9rem; padding: 0.4rem 1.25rem; border: 0.1rem solid var(--hair); border-radius: 2rem; font-weight: 600; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+.seg label:hover span { border-color: var(--ink); }
+.seg input:checked + span { background: var(--mark); border-color: var(--mark); color: var(--mark-ink); box-shadow: var(--lift); }
+.seg input:focus-visible + span { outline: 0.2rem solid var(--focus); outline-offset: 0.2rem; }
+.map-info { margin-top: 1.75rem; }
+.map-readout { font-size: var(--fs-lead); line-height: 1.38; max-width: 34ch; min-height: 4.2em; }
+.map-key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin-top: 1.1rem; }
+.map-key li, .map-key-emblem { display: inline-flex; align-items: center; gap: 0.6rem; }
+.map-key .key { width: 1.35rem; height: 1rem; border-radius: 0.2rem; background: var(--map-3); box-shadow: 0.06rem 0.1rem 0 rgb(120 62 24 / 0.28); }
+.map-key .key-pale { background: var(--map-2); } .map-key .key-faint { background: var(--map-1); box-shadow: inset 0 0 0 0.06rem var(--map-line); }
+.map-key-emblem { margin-top: 0.5rem; }
+.map-key-emblem img { width: 1.6rem; height: 1.6rem; margin-left: -0.28rem; }
+.map-hint { margin-top: 1.4rem; font-weight: 600; }
+.hint-tap, .hint-select { display: none; }
+@media (hover: none) { .hint-point { display: none; } .hint-tap { display: inline; } }
+@media (pointer: none) { .hint-point, .hint-tap { display: none; } .hint-select { display: inline; } }
+.map-note { margin-top: 0.35rem; font-size: var(--fs-small); color: var(--soft); max-width: 44ch; }
+.map-figure { position: relative; align-self: start; container-type: inline-size; }
+.map-still { width: 100%; height: auto; }
+.map-figure.is-live .map-still { display: none; }
+.map-figure svg { position: relative; display: block; width: 100%; height: auto; }
+/* Each state a piece of paper: plain where the layer marks nothing, coloured and a little raised where it does. */
+.map-figure .state { --fill: var(--map-0); fill: var(--fill); stroke: var(--map-line); stroke-width: 0.22; stroke-linejoin: round; cursor: pointer; outline: none; transition: fill 0.45s var(--d, 0ms), stroke 0.2s, translate 0.45s var(--d, 0ms) var(--ease); }
+.map-figure .state.is-faint { --fill: var(--map-1); } .map-figure .state.is-pale { --fill: var(--map-2); } .map-figure .state.is-strong { --fill: var(--map-3); }
+.map-figure .state:is(.is-pale, .is-strong) { stroke: #FFF6EC; translate: -0.16px -0.24px; }
+.map-figure .state.is-on { stroke: var(--slate); stroke-width: 0.5; }
+.map-figure .shade { fill: rgb(120 62 24 / 0.3); translate: 0.1px 0.1px; opacity: 0; pointer-events: none; transition: opacity 0.45s var(--d, 0ms), translate 0.45s var(--d, 0ms) var(--ease); }
+.map-figure .shade.is-up { opacity: 1; translate: 0.42px 0.66px; }
+.map-figure .country { fill: rgb(120 62 24 / 0.16); translate: 0.35px 0.6px; pointer-events: none; }
+.map-names { position: absolute; inset: 0; pointer-events: none; }
+@media (max-width: 61.99rem) { .map-names { overflow-x: clip; } .map-names :is([data-state="Arunachal Pradesh"], [data-state="Andaman and Nicobar Islands"], [data-state="Nagaland"], [data-state="Manipur"]) b { translate: -34% 0; } }
+.map-names li { position: absolute; display: grid; justify-items: center; translate: -50% -50%; white-space: nowrap; }
+.map-names b { font-weight: 700; font-size: 1.05rem; line-height: 1; letter-spacing: -0.01em; color: var(--ink); opacity: 0; transition: opacity 0.35s var(--d, 0ms); padding: 0.18em 0.5em 0.12em; border-radius: 1rem; background: var(--ground); }
+.map-names .is-shown b { opacity: 1; }
+.map-names small { display: none; }
+.map-emblem { width: clamp(1.5rem, 5.4cqi, 3.4rem); height: auto; transition: scale 0.5s var(--d, 0ms) var(--ease); }
+.map-names .has-emblem b { margin-top: 0.15rem; }
+.map-names [data-state="Jharkhand"] b { translate: 0.9rem 0; } /* clear of Chhattisgarh's emblem */
+.is-waiting .map-names b { opacity: 0; } .is-waiting .map-emblem { scale: 0; }
+.map-tip { position: absolute; z-index: 3; width: 20rem; max-width: 100%; padding: 1.15rem 1.25rem 1.2rem; background: var(--paper); color: var(--slate); box-shadow: var(--lift-more); border-radius: 0.2rem; opacity: 0; translate: 0 0.4rem; transition: opacity 0.18s, translate 0.3s var(--ease); pointer-events: none; }
+.map-tip.is-shown { opacity: 1; translate: 0; }
+.map-tip.is-docked { position: relative; left: auto; top: auto; width: 100%; margin-top: 1rem; }
+.map-tip-layer { font-size: var(--fs-small); font-weight: 600; color: var(--blue); }
+.map-tip-name { font-size: 1.25rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+.map-tip-note { margin-top: 0.4rem; line-height: 1.4; }
+.map-tip-rest { display: grid; gap: 0.45rem; margin-top: 0.8rem; padding-top: 0.8rem; font-size: 1rem; line-height: 1.35; background: var(--score); }
+.map-tip-rest dt { font-weight: 700; }
+@media (min-width: 62rem) {
+  .map-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .map-words { position: sticky; top: calc(var(--head-h) + 1.5rem); align-self: start; }
+  .map-figure { width: min(100%, calc((100svh - var(--head-h)) * 0.86)); min-width: 30rem; justify-self: end; margin-top: -1rem; }
+}
+
+/* Our latest work, under the map: two pictures, whole. */
+.map-after { margin-top: clamp(3rem, 6vw, 6.5rem); }
+.work-row { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1.5rem 2rem; }
+.work-row-h { font-size: var(--fs-h2); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+.work-row > .link { padding-bottom: 0.5rem; }
+.work-cards { grid-column: 1 / -1; grid-row: 2; display: grid; gap: 2rem var(--gap); }
+.work-card a { display: grid; gap: 0.35rem; color: inherit; text-decoration: none; }
+.work-pic { overflow: clip; margin-bottom: 0.7rem; }
+.work-pic img { display: block; width: 100%; height: auto; transition: scale 0.9s var(--ease); }
+.work-kind { font-weight: 600; color: var(--point); }
+.work-title { font-size: var(--fs-h3); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; max-width: 26ch; text-wrap: balance; }
+.work-card a:hover .work-title { text-decoration: underline 0.07em; text-underline-offset: 0.2em; }
+@media (min-width: 48rem) { .work-cards { grid-template-columns: 1.08fr 1fr; } }
+
+/* ---- Questions ------------------------------------------------------------------------------------------------- */
+.asked { display: grid; gap: 2.5rem var(--gap); }
+@media (min-width: 62rem) { .asked { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .asked > h2 { position: sticky; top: calc(var(--head-h) + 1.5rem); align-self: start; } }
+.faq details { background: var(--score); }
+.faq summary { position: relative; display: block; padding: 1.3rem 3rem 1.35rem 0; font-size: clamp(1.1rem, 1.02rem + 0.3vw, 1.3rem); font-weight: 600; line-height: 1.16; letter-spacing: -0.018em; cursor: pointer; list-style: none; text-wrap: balance; }
+.faq summary::-webkit-details-marker { display: none; }
+/* What opens says so one way everywhere: a plus, which loses its upright once open. */
+.faq summary::after, .opens > summary::after, .tcard-open::before {
+  --bar: linear-gradient(var(--sign, var(--accent)) 0 0); --up: 100%;
+  content: ""; flex: none; width: 1.05rem; height: 1.05rem;
+  background: var(--bar) 50% 50% / 100% 0.13rem no-repeat, var(--bar) 50% 50% / 0.13rem var(--up) no-repeat;
+  transition: background-size 0.3s var(--ease);
+}
+:is(.faq, .opens)[open] > summary::after, .faq [open] > summary::after { --up: 0%; }
+.faq summary::after { position: absolute; right: 0.2rem; top: 1.6rem; }
+:is(.faq summary, .opens > summary):hover { color: var(--point); }
+.faq details > p { padding: 0 3rem 1.7rem 0; max-width: 58ch; font-size: var(--fs-body); line-height: 1.5; }
+
+/* ---- Things that open in place ------------------------------------------------------------------------------------- */
+.opens > summary { display: inline-flex; align-items: center; gap: 0.65rem; min-height: 2.9rem; font-weight: 600; font-size: var(--fs-body); cursor: pointer; list-style: none; }
+.opens > summary::-webkit-details-marker { display: none; }
+.opens > summary > span { text-decoration: underline 0.07em; text-underline-offset: 0.3em; }
+.opens > summary:hover > span { text-decoration-style: solid; }
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root { interpolate-size: allow-keywords; }
+    :is(.faq details, .opens)::details-content { block-size: 0; overflow-y: clip; transition: block-size 0.4s var(--ease), content-visibility 0.4s allow-discrete; }
+    :is(.faq details, .opens)[open]::details-content { block-size: auto; }
+  }
+}
+
+/* ---- A list, each line led by a short dash ---------------------------------------------------------------------------- */
+.points > li, .kit-points > li, .develop-when > li { position: relative; padding-left: 1.5rem; }
+:is(.points, .kit-points, .develop-when) > li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 0.8rem; height: 0.13rem; border-radius: 0.1rem; background: var(--accent); }
+
+/* ---- Rows that say one thing each: a title and its words, under a scored line -------------------------------------------- */
+.spec { display: grid; gap: 2rem var(--gap); }
+.spec h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; }
+.spec p { margin-top: 0.35rem; line-height: 1.45; max-width: 46ch; }
+.spec > li { padding: 1.3rem 0 0; background: var(--score); } .spec > li::before { content: none; }
+.spec-large h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -0.022em; text-wrap: balance; }
+.spec-large p { font-size: var(--fs-body); }
+@media (min-width: 40rem) { .spec-large { grid-template-columns: 1fr 1fr; row-gap: 3rem; } }
+
+/* ---- The gel, drawn: its photograph, printed on white and laid on the page ------------------------------------------------------------------- */
+.gel { display: grid; gap: 1.1rem; }
+.gel-slab { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(0.4rem, 1.2vw, 1.4rem); padding: 1.25rem clamp(0.8rem, 2vw, 2rem) 1.75rem; background: var(--slab); color: var(--slate); border-radius: 0.2rem; box-shadow: var(--lift); }
+.lane { display: grid; grid-template-rows: auto 1fr; gap: 0.75rem; transition: opacity 0.3s; }
+.lane-name { font-size: clamp(0.82rem, 0.7rem + 0.5vw, 1.1rem); font-weight: 600; text-align: center; line-height: 1.15; min-height: 1.4em; }
+.lane-name b { font-weight: inherit; }
+.lane-track { position: relative; height: clamp(17rem, 31vw, 30rem); }
+.lane-well { position: absolute; inset: 0 8% auto; height: 0.5rem; background: var(--slab-well); }
+.lane-band { position: absolute; left: 8%; right: 8%; top: var(--y); height: 0.62rem; border-radius: 0.31rem; background: var(--slab-band); box-shadow: 0 0 1rem 0.05rem rgb(222 147 174 / 0.4); }
+.lane-marker .lane-band { left: 26%; right: 26%; height: 0.26rem; background: var(--slab-marker); box-shadow: none; }
+.lane-marker .lane-band.is-heavy { left: 16%; right: 16%; height: 0.42rem; }
+.lane-note { position: absolute; left: 0; right: 0; top: 48%; text-align: center; font-size: 0.95rem; color: var(--soft); }
+.gel.is-picking .lane:not(.is-on) { opacity: 0.3; }
+.gel.is-picking .lane.is-on .lane-band { background: var(--blue); box-shadow: 0 0 1.2rem 0.1rem rgb(47 102 169 / 0.3); }
+.gel.is-picking .lane.is-on .lane-name { color: var(--blue); }
+.gel-key { display: grid; gap: 0.6rem; }
+@media (min-width: 40rem) { .gel-key { grid-template-columns: repeat(3, 1fr); } }
+.gel-key-btn { display: flex; align-items: center; gap: 0.9rem; width: 100%; min-height: 4rem; padding: 0.7rem 1rem; text-align: left; line-height: 1.2; cursor: pointer; border: 0.11rem solid var(--hair); transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+.gel-key-btn strong { display: block; font-size: var(--fs-body); }
+.gel-key-btn.is-on, .gel-key-btn[aria-pressed="true"] { background: var(--mark); color: var(--mark-ink); border-color: var(--mark); }
+.gel-glyph { position: relative; flex: none; display: grid; gap: 0.3rem; width: 2rem; }
+.gel-glyph i { height: 0.3rem; border-radius: 0.2rem; background: currentColor; }
+.gel-glyph.is-lower i:nth-child(2), .gel-glyph.is-upper i:nth-child(3) { opacity: 0.22; }
+.gel figcaption { font-size: var(--fs-small); color: var(--soft); max-width: 60ch; }

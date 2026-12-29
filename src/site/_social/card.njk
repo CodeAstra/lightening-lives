@@ -19,14 +19,20 @@ layout: false
 <title>Preview card: {{ target.data.title | replace(" | " + site.name, "") }}</title>
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
+{#- The card is its page's own paper, with the page's own piece on it; a page that has none takes the one nearest its
+    subject (a sample card for the method, the sickled cell for the field, three petals for partners). -#}
+{%- set figure = target.data.cut or { "/technology/": "card", "/our-work/": "sickle", "/partners/": "petals", "/about/": "cell" }[target.url] %}
 <body class="social-body">
-<div class="social-card">
+<div class="social-card" data-paper="{{ target.data.paper or "white" }}">
+  {%- if figure %}
+  <div class="cut" aria-hidden="true"><img src="/assets/paper/cut-{{ figure }}-1200.webp" width="1200" height="1200" alt=""></div>
+  {%- endif %}
   <p class="social-brand"><img src="/assets/logo/lightening-lives-emblem.svg" width="96" height="96" alt=""><span>{{ site.name }}</span></p>
   <div class="social-text">
+    <h1>{{ (target.data.og_title or target.data.h1) | unbracket | safe }}</h1>
     {%- if target.data.label %}
     <p class="label">{{ target.data.label }}</p>
     {%- endif %}
-    <h1>{{ (target.data.og_title or target.data.h1) | unbracket | safe }}</h1>
   </div>
   <p class="social-domain">{{ site.domain | replace("https://", "") }}</p>
 </div>

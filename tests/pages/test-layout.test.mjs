@@ -12,7 +12,7 @@ import { load } from '../helpers.mjs';
 
 const PAGES = ['/solutions/sickle-cell-anaemia/', '/solutions/thalassaemia/', '/solutions/spinal-muscular-atrophy/'];
 const text = ($, el) => $(el).text().replace(/\s+/g, ' ').trim();
-const bands = ($) => $('main > section').map((i, s) => $(s).attr('id') ?? ($(s).hasClass('page-open') ? 'opening' : $(s).hasClass('closing') ? 'closing' : '?')).get();
+const bands = ($) => $('main > section').map((i, s) => $(s).attr('id') ?? ($(s).hasClass('open') ? 'opening' : $(s).hasClass('closing') ? 'closing' : '?')).get();
 
 test('the seven parts, in order: opening, about the condition, detects, why, laboratory, evidence, questions, close', () => {
   assert.deepEqual(bands(load(PAGES[0])), ['opening', 'about', 'detects', 'read-out', 'why-dna', 'compared', 'laboratory', 'evidence', 'questions', 'closing'],
@@ -68,13 +68,13 @@ test('Sickle cell carries what is true of it alone: read and report, the control
   for (const url of PAGES.slice(1)) assert.doesNotMatch(load(url)('main').text(), /know-how|100%/i, url);
 });
 
-test('the opening: a two-tone heading, no label over it, the proof with icons', () => {
+test('the opening: a heading in two weights, no label, the proof with icons', () => {
   for (const url of PAGES) {
     const $ = load(url);
     assert.equal($('h1 .h-mark').length, 1, url);
-    assert.equal($('.page-open .label').length, 0, url);
+    assert.equal($('.open .kicker').length, 0, url);
     // Each proof is a credential led by its mark (a seal, the countries' flags, or its own icon).
-    assert.equal($('.page-open .page-proof li .cred-mark').length, url === PAGES[1] ? 0 : 3, url);
+    assert.equal($('.open .page-proof li .cred-mark').length, url === PAGES[1] ? 0 : 3, url);
   }
   assert.equal(text(load(PAGES[0]), 'h1'), 'Sickle Cell Anaemia, Screened and Confirmed in One Test.');
 });
@@ -90,16 +90,22 @@ test('hide the explanation, never the proof: the condition and the kit open on a
     assert.ok($('#detects .spec li').length >= 2, url);
   }
   assert.equal(load(PAGES[0])('#laboratory details.kit-contents li').length, 4);
-  assert.equal(load(PAGES[2])('#laboratory details.kit-contents .kit-h').length, 2);
+  assert.equal(load(PAGES[2])('#laboratory details.kit-contents .kit h3').length, 2);
+  // What opens says so one way everywhere (blocks.css, .opens).
+  for (const url of PAGES) assert.equal(load(url)('main details:not(.opens, .faq details)').length, 0, url);
 });
 
-test('the bands after the opening alternate paper and stone, paper first; the close is sprout', () => {
+test('each page takes the papers of its disorder: apricot and cream for blood, teal and mint for muscle; no two bands alike run on', () => {
+  const papers = (url) => load(url)('main > section').map((i, s) => s.attribs['data-paper']).get();
   for (const url of PAGES) {
-    const $ = load(url);
-    const after = $('main > section').not('.page-open, #about, .closing');
-    after.each((i, s) => assert.equal($(s).hasClass('bg-paper'), i % 2 === 0, `${url} ${$(s).attr('id')}`));
-    assert.ok($('main > section.closing').length === 1, url);
+    const own = papers(url);
+    assert.equal(own.at(-1), 'butter', `${url}: the close`);
+    // The opening and "About the condition" are one band; after them every seam is a change of colour.
+    assert.equal(own[0], own[1], url);
+    for (let i = 2; i < own.length; i += 1) assert.notEqual(own[i], own[i - 1], `${url} band ${i}: ${own.join(' ')}`);
   }
+  assert.ok(!papers(PAGES[0]).concat(papers(PAGES[1])).some((d) => ['teal', 'mint'].includes(d)));
+  assert.ok(!papers(PAGES[2]).some((d) => ['apricot', 'sky', 'cream'].includes(d)));
 });
 
 test('a row, a question or a line that is only a bracket is left out; a trailing bracket is stripped', () => {

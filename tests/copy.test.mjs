@@ -33,7 +33,7 @@ function overLimits($, url) {
     const n = words(text($, e));
     if (n > limit) found.push(`${url} ${what} (${n} words): ${text($, e).slice(0, 60)}`);
   });
-  over('.page-open .lead, section .lead', 30, 'lead');
+  over('.open .lead, section .lead', 30, 'lead');
   // A test page's rows, its numbered gaps and the problems answered (.spec, .gaps, .answers) stop at 35;
   // the conditions a test also reads (.subs) are written as the condition is, and may run to 60.
   over('.steps li > p:not(.label), .why p, .kinds p, .test-what > p, .proof p, .audiences p, .steps-numbered li p, .rows > :is(li, div) p, .families p:not(.label), .pair p, .spec p, .gaps p, .answers p', home ? 25 : 35, 'body');
@@ -46,7 +46,7 @@ function overLimits($, url) {
   $('.label:not(h1, h2, h3, h4), .tag, .places b').each((i, e) => {
     const t = $(e).clone().children('small').remove().end().text().replace(/\s+/g, ' ').trim();
     if ($(e).is('.tag-proof') && PROOF_TAGS.includes(t)) return;
-    if (url === '/solutions/develop-a-test/' && $(e).closest('.page-open').length && t === OPEN_PLACE) return;
+    if (url === '/solutions/develop-a-test/' && $(e).closest('.open').length && t === OPEN_PLACE) return;
     if (words(t) > 4) found.push(`${url} label (${words(t)} words): ${t}`);
   });
   return found;

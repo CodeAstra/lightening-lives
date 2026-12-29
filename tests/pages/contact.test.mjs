@@ -20,9 +20,9 @@ const LABELS = { who: ENQUIRE.who, condition: ENQUIRE.conditions, topic: ENQUIRE
 test('the page: title, a two-tone heading, no label, no closing band asking for contact again', () => {
   assert.equal($('title').text(), 'Contact Our Genetic Testing Team | Lightening Lives');
   assert.equal(text('h1'), 'Talk to Us. Tell Us Who You Are and What You Need.');
-  assert.equal($('.page-open .label').length, 0);
+  assert.equal($('.open .kicker').length, 0);
   assert.equal($('.closing').length, 0);
-  assert.deepEqual($('main > section[id]').map((i, s) => $(s).attr('id')).get(), ['enquiry', 'direct']);
+  assert.deepEqual($('main .contact-split > section[id]').map((i, s) => $(s).attr('id')).get(), ['enquiry', 'direct']);
   assert.match($('main').text(), /We work with institutions and don't test individuals/);
 });
 

@@ -3,6 +3,7 @@ name: "Technology"
 title: "Dried blood spot PCR, no DNA extraction | Lightening Lives"
 description: "How LitLife™ reads disease-causing mutations from a dried blood spot, with no DNA extraction: the method, what a laboratory needs, and the approvals."
 label: Technology
+paper: cream
 kicker: "Indigenous molecular diagnosis platform"
 h1: 'Without the molecular <span class="h-mark">laboratory''s burden.</span>'
 lead: "LitLife™ reads disease-causing mutations directly from a dried blood spot. No DNA extraction. No cold chain. Built for hospitals, diagnostic lab networks and public health programmes."
@@ -38,15 +39,15 @@ closing:
        pinned. The home page's film markup (scene.js plays it), less the announcement and the partners'
        row; the pins' card and the map's key go to the home page's map, since this page has none.
        hero-tech scopes what this page's longer text column needs (site.css). -->
-  <section class="hero hero-tech" data-film data-film-state="playing" aria-labelledby="hero-h">
+  <section class="hero hero-tech" data-paper="cream" data-film data-film-state="playing" aria-labelledby="hero-h">
     <div class="hero-veil"></div>
     <div class="hero-frame" data-frame></div>
 
     <div class="hero-text" data-hero-text>
-      <p class="label page-kicker rise" style="--i:0">{{ kicker }}</p>
-      <h1 id="hero-h" class="display rise" style="--i:1">{{ h1 | unbracket | safe }}</h1>
+      <h1 id="hero-h" class="giant hero-title rise" style="--i:0">{{ h1 | unbracket | safe }}</h1>
+      <p class="kicker page-kicker rise" style="--i:1">{{ kicker }}</p>
       <p class="hero-lead lead rise" style="--i:2">{{ lead | unbracket }}</p>
-      <div class="hero-actions rise" style="--i:3">
+      <div class="btns hero-actions rise" style="--i:3">
         {%- for action in openingActions %}
         <a class="btn {{ 'btn-solid' if action.solid else 'btn-line' }}" {{ { who: action.who, condition: action.condition, topic: action.topic } | enquire | safe }}>{{ action.text }}</a>
         {%- endfor %}
@@ -83,13 +84,13 @@ closing:
   </section>
 
   <!-- 2. The method: the poster's pictures, step by step -->
-  <section id="method" class="section bg-paper" aria-labelledby="method-h">
+  <section id="method" class="band sheet" data-paper="white" aria-labelledby="method-h">
     <div class="wrap">
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <h2 id="method-h" class="h2 lg:col-span-7">The five-step method. <span class="h-mark">Nothing hidden.</span></h2>
-        <p class="lead lg:col-span-5">Textbook PCR and agarose gel electrophoresis. Our patented innovation lets them work directly on a raw dried blood spot, with no DNA extraction.</p>
+      <div class="head head-split">
+        <h2 id="method-h" class="h2">The five-step method. <span class="h-mark">Nothing hidden.</span></h2>
+        <p class="lead">Textbook PCR and agarose gel electrophoresis. Our patented innovation lets them work directly on a raw dried blood spot, with no DNA extraction.</p>
       </div>
-      <div class="method mt-12">
+      <div class="method">
         <!-- [html-validate-disable-next no-redundant-role, prefer-native-element: preflight's list-style: none drops the list role in Safari/VoiceOver] -->
         <ol role="list" class="method-steps">
           {%- set steps = [
@@ -101,9 +102,11 @@ closing:
           ] %}
           {%- for step in steps %}
           <li>
-            {{ picture("work-method-" + loop.index, step.alt, "(min-width: 64rem) 18vw, (min-width: 40rem) 30vw, 92vw", { class: "method-img" }) }}
-            <h3><span class="sr-only">Step {{ loop.index }}: </span>{{ step.title }}</h3>
-            <p>{{ step.body }}</p>
+            <div class="method-pic">{{ picture("work-method-" + loop.index, step.alt, "(min-width: 62rem) 30vw, (min-width: 40rem) 46vw, 92vw", { class: "method-img" }) }}</div>
+            <div class="method-words">
+              <h3><span class="sr-only">Step {{ loop.index }}: </span>{{ step.title }}</h3>
+              <p>{{ step.body }}</p>
+            </div>
           </li>
           {%- endfor %}
         </ol>
@@ -112,25 +115,25 @@ closing:
   </section>
 
   <!-- 3. What your laboratory needs -->
-  <section id="laboratory" class="section" aria-labelledby="laboratory-h">
+  <section id="laboratory" class="band sheet" data-paper="cream" aria-labelledby="laboratory-h">
     <div class="wrap">
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <h2 id="laboratory-h" class="h2 lg:col-span-7">If you run PCR today, <span class="h-mark">you can run LitLife™.</span></h2>
-        <p class="lead lg:col-span-5">Built for everyday diagnostic labs and hospitals, not only genetics institutes. Use the equipment you already own.</p>
+      <div class="head head-split">
+        <h2 id="laboratory-h" class="h2">If you run PCR today, <span class="h-mark">you can run LitLife™.</span></h2>
+        <p class="lead">Built for everyday diagnostic labs and hospitals, not only genetics institutes. Use the equipment you already own.</p>
       </div>
-      <dl class="lab-needs mt-12">
+      <dl class="lab-needs">
         {%- for row in [
-          { icon: "microscope", term: "Equipment needed", def: "A thermal cycler, a gel electrophoresis tank and a card punch. No proprietary system." },
-          { icon: "flask-conical", term: "DNA extraction", def: "None. A disc from the card goes straight into the reaction." },
-          { icon: "thermometer", term: "Sample logistics", def: "Cards keep and travel at room temperature. Zero cold chain." },
-          { icon: "layers", term: "Throughput", def: "High. Many cards in a single run, for mass screening." },
-          { icon: "timer", term: "Time to result", def: "Same-day turnaround.", link: "Full protocol timing in the technical dossier.", dossier: true },
-          { icon: "package", term: "Storage and shelf life", def: "Long-term stability for dried samples and kits.", link: "Full data in the technical dossier.", dossier: true },
-          { icon: "graduation-cap", term: "Staff and training", def: "Any technician who has run basic PCR. We provide hands-on training and certification." },
-          { icon: "scan-barcode", term: "Monitoring", def: "Every card is barcoded, so each sample can be followed from collection to report." }
+          { term: "Equipment needed", def: "A thermal cycler, a gel electrophoresis tank and a card punch. No proprietary system." },
+          { term: "DNA extraction", def: "None. A disc from the card goes straight into the reaction." },
+          { term: "Sample logistics", def: "Cards keep and travel at room temperature. Zero cold chain." },
+          { term: "Throughput", def: "High. Many cards in a single run, for mass screening." },
+          { term: "Time to result", def: "Same-day turnaround.", link: "Full protocol timing in the technical dossier.", dossier: true },
+          { term: "Storage and shelf life", def: "Long-term stability for dried samples and kits.", link: "Full data in the technical dossier.", dossier: true },
+          { term: "Staff and training", def: "Any technician who has run basic PCR. We provide hands-on training and certification." },
+          { term: "Monitoring", def: "Every card is barcoded, so each sample can be followed from collection to report." }
         ] %}
         <div{% if row.dossier %} class="is-dossier"{% endif %}>
-          <dt><span class="icon-tile">{% icon row.icon %}</span>{{ row.term }}</dt>
+          <dt>{{ row.term }}</dt>
           <dd>{{ row.def }}{% if row.dossier %} <a class="link" href="#documents">{{ row.link }}</a>{% endif %}</dd>
         </div>
         {%- endfor %}
@@ -139,20 +142,20 @@ closing:
   </section>
 
   <!-- 4. Approved, patented, published -->
-  <section id="approvals" class="section bg-paper" aria-labelledby="approvals-h">
+  <section id="approvals" class="band sheet" data-paper="apricot" aria-labelledby="approvals-h">
     <div class="wrap">
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <h2 id="approvals-h" class="h2 lg:col-span-7">Approved. Patented. <span class="h-mark">Published.</span></h2>
-        <p class="lead lg:col-span-5">The clinical and regulatory evidence that hospital purchase committees, NABL-accredited labs and government technical bodies ask for.</p>
+      <div class="head head-split">
+        <h2 id="approvals-h" class="h2">Approved. Patented. <span class="h-mark">Published.</span></h2>
+        <p class="lead">The clinical and regulatory evidence that hospital purchase committees, NABL-accredited labs and government technical bodies ask for.</p>
       </div>
-      <ul class="approvals mt-12" id="patents">
+      <ul class="approvals" id="patents">
         <li>
           <span class="approval-mark">{% icon "badge-check" %}</span>
           <h3>ICMR approved</h3>
           <p>LitLife™-SCA, our sickle cell test, is approved by the Indian Council of Medical Research.</p>
         </li>
         <li>
-          <span class="approval-mark">{% icon "clipboard-check" %}</span>
+          <span class="approval-mark">{% icon "hourglass" %}</span>
           <h3>CDSCO approvals in progress</h3>
           <p>CDSCO approvals are in progress for all the kits.</p>
         </li>
@@ -171,18 +174,18 @@ closing:
   </section>
 
   <!-- 5. Documents, on request -->
-  <section id="documents" class="section" aria-labelledby="documents-h">
+  <section id="documents" class="band sheet" data-paper="white" aria-labelledby="documents-h">
     <div class="wrap">
       <div class="documents">
         <div>
           <h2 id="documents-h" class="h2">The technical dossier. <span class="h-mark">On request.</span></h2>
-          <p class="lead mt-5">Instructions for use, the product sheet and the validation summary, in one dossier for your laboratory or procurement team.</p>
-          <a class="btn btn-line mt-8" {{ { topic: "dossier" } | enquire | safe }}>Request the technical dossier</a>
+          <p class="lead">Instructions for use, the product sheet and the validation summary, in one dossier for your laboratory or procurement team.</p>
+          <a class="btn btn-line" {{ { topic: "dossier" } | enquire | safe }}>Request the technical dossier</a>
         </div>
         <ul class="doc-list">
-          <li><span class="doc-icon">{% icon "file-text" %}</span><span><b>Instructions for use</b><small>How to run the test, step by step</small></span><span class="doc-tag">On request</span></li>
-          <li><span class="doc-icon">{% icon "file-text" %}</span><span><b>Product sheet</b><small>Each test, what it detects and what comes with it</small></span><span class="doc-tag">On request</span></li>
-          <li><span class="doc-icon">{% icon "file-check" %}</span><span><b>Validation summary</b><small>How the test was validated, and against what</small></span><span class="doc-tag">On request</span></li>
+          <li><span><b>Instructions for use</b><small>How to run the test, step by step</small></span><span class="doc-tag">On request</span></li>
+          <li><span><b>Product sheet</b><small>Each test, what it detects and what comes with it</small></span><span class="doc-tag">On request</span></li>
+          <li><span><b>Validation summary</b><small>How the test was validated, and against what</small></span><span class="doc-tag">On request</span></li>
         </ul>
       </div>
     </div>

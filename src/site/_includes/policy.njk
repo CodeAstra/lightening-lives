@@ -11,7 +11,7 @@
 {{ words | escape | replace(site.email, '<a class="link" href="mailto:' + site.email + '">' + site.email + '</a>') | safe }}
 {%- endmacro -%}
 {%- macro policy(parts, updated) %}
-<div class="section policy-band">
+<div class="policy-band" data-paper="white">
   <div class="wrap">
     {%- if updated | unbracket %}
     <p class="policy-updated">Last updated {{ updated | unbracket }}</p>

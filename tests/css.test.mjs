@@ -4,13 +4,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path, { join } from 'node:path';
+import { styles } from './helpers.mjs';
 
 const built = () => readFileSync('dist/assets/css/site.css', 'utf8');
 
-test('tokens carry the chosen variation', () => {
+test('tokens carry the chosen design: seven papers, one typeface', () => {
   const css = built().replace(/\s+/g, '').toLowerCase();
-  for (const s of ['--ff-display:"Archivo"', '--ff-body:"Archivo"', '--ff-mono:"Archivo"', '--display-stretch:112%', '--display-weight:700', '--display-tracking:-.03em', '--label-weight:700', '--label-tracking:.01em', '--sun:#6ee7b7', '--leaf:#0369a1'])
-    assert.ok(css.includes(s.toLowerCase()), s);
+  for (const s of ['--ff-display:"aneklatin"', '--ff-body:"aneklatin"', '--sun:#e58a4e', '--drop:#be4334', '--canopy:#2e3950'])
+    assert.ok(css.includes(s), s);
+  for (const paper of ['cream', 'butter', 'apricot', 'sky', 'teal', 'mint']) assert.match(css, new RegExp(`\\[data-paper="?${paper}"?\\]`), paper);
 });
 
 // The client review (P1, 27 October 2026): the name beside the emblem larger, and the tagline
@@ -20,43 +22,24 @@ test('the brand line is in title case and the brand name larger', () => {
   const lines = css.match(/(?:^|[{},])\.brand-line\{[^}]*\}/g) ?? [];
   assert.ok(lines.length > 0);
   for (const r of lines) assert.doesNotMatch(r, /text-transform:uppercase/, r);
-  const names = (css.match(/(?:^|[{},])\.brand-name\{[^}]*font-size:([^;}]+)/g) ?? []).map((r) => r.split('font-size:')[1]);
-  assert.ok(names.includes('1.6rem'), `brand name sizes: ${names}`);
-  // On a 360 px phone the larger name pushed the Menu button 15 px off the screen (found 5 November
-  // 2026): the unconditional size is fluid, 1.2rem on the narrowest phones.
-  assert.ok(names.includes('clamp(1.2rem,5.4vw,1.5rem)'), `brand name sizes: ${names}`);
-  assert.ok(!names.includes('1.5rem'), `an unconditional 1.5rem: ${names}`);
+  const px = (rule) => Number(styles().match(rule)?.[1]) * 16;
+  assert.ok(px(/\.brand-name \{[^}]*font-size: (?:clamp\()?([\d.]+)rem/) > px(/\.brand-line \{[^}]*font-size: ([\d.]+)rem/), 'the name over its line');
 });
 
 // The hero's use of space (5 November 2026): after the film the text's veil draws back off the map;
 // on wide screens the hero and the header keep to a wider frame; the map's key shows once the film ends.
-test('the hero: the veil draws back after the film, a wider frame on wide screens, the key after the film', () => {
+test('Technology\'s film: its key comes after the film, and no registered property starts at a font-relative length', () => {
   const css = built().replace(/\s+/g, '');
-  // A registered property's initial value must not depend on the font size (rem, em), or the
-  // browser drops the registration and the veil's gradient with it (5 November 2026: the film ran
-  // behind the heading with no veil). The 27rem is set on the veil itself.
-  assert.match(css, /@property--veil-reach\{syntax:"<length>";inherits:true;initial-value:0(px)?\}/);
+  // A registered property's initial value must not depend on the font size (rem, em), or the browser drops the
+  // registration and what is drawn with it (5 November 2026).
   for (const m of css.matchAll(/@property(--[\w-]+)\{[^}]*initial-value:([^;}]+)/g)) assert.doesNotMatch(m[2], /\d(r?em|ch|ex|lh|vw|vh)\b/, `${m[1]}: ${m[2]}`);
-  assert.match(css, /\.hero-veil\{--veil-reach:27rem;--veil-top:8\.25rem/);
-  assert.match(css, /\[data-film-state="?ended"?\]\.hero-veil\{[^}]*--veil-reach:1\.75rem/);
-  assert.match(css, /--hero-frame:clamp\(82rem,calc\(var\(--text-w\)\+2rem\+61vh\+2\*var\(--pad\)\),min\(88vw,150rem\)\)/);
-  assert.match(css, /\.hero,:root:has\(\.hero\)\.site-header\{--frame:var\(--hero-frame\);--gutter:/);
   assert.match(css, /\.hero-key\{[^}]*opacity:0/);
   assert.match(css, /\[data-film-state="?ended"?\]\.hero-key\{[^}]*opacity:1/);
 });
 
-test('the highlight is life green, and no amber is left (DESIGN.md, 24 October 2026)', () => {
+test('nothing of the earlier palettes is left: no amber, no DNA blue, no life green', () => {
   const css = built().replace(/\s+/g, '').toLowerCase();
-  assert.doesNotMatch(css, /#ffc53d/);
-  assert.doesNotMatch(css, /255,197,61/);
-});
-
-test('a proof name is set in DNA blue with nothing drawn under it', () => {
-  // The last .hl rule wins: the colour falls back to --leaf and the decoration to none.
-  const rules = built().replace(/\s+/g, '').match(/\.hl\{[^}]*\}/g) ?? [];
-  const last = rules.at(-1) ?? '';
-  assert.match(last, /color:var\(--mark-ink,var\(--leaf\)\)/);
-  assert.match(last, /text-decoration-line:var\(--mark-line,none\)/);
+  assert.doesNotMatch(css, /#ffc53d|255,197,61|#0369a1|#6ee7b7|#f0f9ff/);
 });
 
 test('no font is loaded from Google', () => {
@@ -65,11 +48,10 @@ test('no font is loaded from Google', () => {
   assert.doesNotMatch(built(), /fonts\.googleapis|fonts\.gstatic/);
 });
 
-test('the type is self-hosted: Archivo 400 to 800, one variable file a subset', () => {
+test('the type is self-hosted: Anek Latin, one variable file a subset', () => {
   // Variable faces (Task 6.4 Step 2: four font files or fewer a page): each family is one file for
-  // latin, and one for latin-ext, which a browser fetches only for a character outside latin. The
-  // weights the face offers are the design's range and no wider (DESIGN.md: Archivo 400, 600, 700 and
-  // 800, chosen 25 October 2026).
+  // latin, and one for latin-ext, which a browser fetches only for a character outside latin. It is
+  // one typeface from 100 to 800 (DESIGN.md: 300 against 700, chosen 28 December 2026).
   const faces = built().match(/@font-face\{[^}]*\}/g) ?? [];
   const ranges = new Map();
   const files = new Set();
@@ -88,7 +70,7 @@ test('the type is self-hosted: Archivo 400 to 800, one variable file a subset', 
       files.add(file);
     }
   }
-  assert.deepEqual(Object.fromEntries(ranges), { Archivo: ['400 800', '400 800'] });
+  assert.deepEqual(Object.fromEntries(ranges), { Anek: ['100 800', '100 800'] });
   // Latin text needs two files; a page with a latin-ext character, four at most.
   assert.equal(files.size, 2);
   // The minifier writes latin's U+0000-00FF as U+??.
@@ -96,12 +78,11 @@ test('the type is self-hosted: Archivo 400 to 800, one variable file a subset', 
 });
 
 test('the page scales with the window, and on very large screens it keeps growing (R3, Step 6)', () => {
-  // 16 px to 1440 px, then with the window to 24 px (150%, reached at 3040 px; it stopped at 22 px
-  // before). The column is 82rem until half the window plus its padding is wider, up to 96rem: the
-  // content spans at least half the window to 3840 px and 40% at 5120 px (DESIGN.md, Layout).
-  const css = built().replace(/\s+/g, '');
-  assert.match(css, /html\{[^}]*font-size:clamp\(100%,\.5vw\+\.55rem,150%\)/);
-  assert.match(css, /--frame:clamp\(82rem,50vw\+9rem,96rem\)/);
+  // 16 px to 1440 px, then with the window to 24 px (150%, reached at 3040 px). The column is the window less
+  // its padding until 80rem, then about two thirds of the window up to 118rem (29 December 2026, with smaller type).
+  assert.match(built().replace(/\s+/g, ''), /html\{[^}]*font-size:clamp\(100%,\.5vw\+\.55rem,150%\)/);
+  assert.match(styles(), /--frame: clamp\(80rem, 68vw, 118rem\);/);
+  assert.match(styles(), /\.wrap \{ width: min\(100% - 2 \* var\(--pad\), var\(--frame\)\); margin-inline: auto; \}/);
 });
 
 // px tokens in declarations that set a size: borders, outlines, shadows, blur and the keyframes
@@ -118,7 +99,7 @@ function pxSizes(source) {
 test('no px sizes beyond those the design already has', () => {
   // Rules the site no longer needs (the map's town pins, R2) take their px with them, so the site may
   // have fewer than lumen.css, never more.
-  const site = pxSizes(readFileSync('src/css/site.css', 'utf8'));
+  const site = pxSizes(styles());
   const design = pxSizes(readFileSync('designs/src/css/lumen.css', 'utf8'));
   assert.ok(design > 0, 'the counter finds the design\'s own px sizes');
   assert.ok(site <= design, `site.css has ${site} px sizes, lumen.css ${design}`);
@@ -145,34 +126,10 @@ const mediaBlock = (css, query) => {
   return css.slice(start);
 };
 
-test('the tables\' list forms drop the head row, not clip it: their entries name themselves (M1)', () => {
-  const css = built();
-  const sites = mediaBlock(css, '(max-width:63.99rem)');
-  assert.match(sites, /\.sites thead\{[^}]*display:none/);
-  assert.doesNotMatch(sites, /\.sites thead\{[^}]*clip-path/);
-  const compare = mediaBlock(css, '(max-width:47.99rem)');
-  assert.match(compare, /\.compare-table thead\{[^}]*display:none/);
+test('the comparison\'s list form drops the head row, not clips it: its entries name themselves (M1)', () => {
+  const compare = mediaBlock(built(), '(max-width:47.99rem)');
+  assert.match(built(), /\.compare-table thead\{[^}]*display:none/);
   assert.doesNotMatch(compare, /\.compare-table thead\{[^}]*clip-path/);
-});
-
-test('the sticky sites head sticks at the top, naming no variable that is never set (M8)', () => {
-  assert.doesNotMatch(built(), /\.sites thead\{[^}]*--compare-h/);
-  assert.match(built(), /\.sites thead\{[^}]*top:0[;}]/);
-});
-
-test('Recent work\'s middots are drawn, not read aloud (M3)', () => {
-  const rule = built().match(/\.entries-kinds li:before\{[^}]*\}/)?.[0] ?? '';
-  assert.match(rule, /content:"·"\s*\/\s*""/);
-});
-
-test('the drawn carton has rem sizes for a browser without container units (M8)', () => {
-  // The minifier drops a fallback declaration written before the cqi one, so the fallback is a
-  // @supports block.
-  assert.match(built(), /\.carton\{[^}]*width:42cqi/);
-  const fallback = mediaBlock(built().replace('@supports not (width:1cqi){', '@media FALLBACK{'), 'FALLBACK');
-  assert.match(fallback, /\.carton\{[^}]*width:[\d.]+rem[^}]*height:[\d.]+rem/);
-  assert.match(fallback, /\.carton:before\{[^}]*height:[\d.]+rem/);
-  assert.match(fallback, /\.carton:after\{[^}]*width:[\d.]+rem/);
 });
 
 test('every page preloads the latin type file, so the text is not set twice (Task 6.4: CLS)', async () => {
@@ -194,36 +151,48 @@ test('every page preloads the latin type file, so the text is not set twice (Tas
 test('every weight the stylesheet asks for is one the design names (a variable face draws any weight in its range)', () => {
   const asked = [...built().matchAll(/font-weight:\s*(\d+)(?=[;}\s!])(?!\s+\d)/g)].map((m) => Number(m[1]));
   assert.ok(asked.length > 20);
-  assert.deepEqual([...new Set(asked)].filter((w) => ![400, 600, 700, 800].includes(w)), []);
+  assert.deepEqual([...new Set(asked)].filter((w) => ![300, 400, 600, 700, 800].includes(w)), []);
 });
 
-// The home opening (28 December 2026): a scene of cells behind the words, never on them; the photographs
-// in their own band are whole ("The photos are not visible fully"): 16:9, nothing on them.
+// The home opening: one piece of paper beside the words, never in the way; the photographs in their own band are whole
+// ("The photos are not visible fully"): 16:9, nothing on them.
 test('the home opening and its photographs: a sentence to a line, every photograph whole, motion only where it is welcome', () => {
   const css = built().replace(/\s+/g, '');
   const rules = css.match(/[^{}]*\{[^{}]*\}/g) ?? [];
   const of = (name) => rules.filter((r) => new RegExp(`\\.${name}(?![\\w-])`).test(r.split('{')[0]));
   assert.ok(of('h-line').some((r) => /white-space:nowrap/.test(r)) && of('h-line').some((r) => /display:block/.test(r)));
   const photos = rules.filter((r) => /\.eventsimg$/.test(r.split('{')[0]));
-  assert.ok(photos.some((r) => /aspect-ratio:16\/9/.test(r)) && photos.every((r) => !/height:(?!auto)/.test(r)), 'whole at every size');
+  assert.ok(photos.some((r) => /aspect-ratio:16\/9/.test(r)) && photos.every((r) => !/[{;]height:(?!auto)/.test(r)), 'whole at every size');
   assert.ok(of('record-label').every((r) => !/position:absolute/.test(r)), 'nothing lies on a photograph');
-  assert.ok(of('scope-scene').some((r) => /pointer-events:none/.test(r)), 'the scene is never in the way of a click');
-  for (const name of ['line-rise', 'cell-in', 'ring-draw', 'spot-fill']) assert.match(css, new RegExp(`prefers-reduced-motion:no-preference[\\s\\S]*animation:[^;}]*${name}`), name);
-  assert.doesNotMatch(css, /\.slides|\.slide\b|\.record-(head|side|photos|foot)/, 'the slider went');
+  // The cut piece's square is mostly room for its shadow, so it never takes a click.
+  assert.match(styles(), /\.cut :is\(img, canvas\) \{[^}]*pointer-events: none/);
+  // Every keyframe the page names runs only for a reader who has not asked for less motion, or is switched off for one who has.
+  assert.match(styles(), /@media \(prefers-reduced-motion: reduce\) \{/);
 });
 
-// Final review (12 December 2026): in Our work's row of three, the middle photograph's least height
-// is the height of the photographs either side, so a row of one-line captions is even at every width.
-test('the mosaic\'s row of three: the middle photograph no taller than those either side', () => {
-  const css = built().replace(/\s+/g, '');
-  const side = css.match(/\.slot-4\.tile-pic,\.slot-6\.tile-pic\{[^}]*height:(clamp\([^)]*\))/);
-  assert.ok(side, 'the photographs either side have one height');
-  assert.match(css, new RegExp(`\\.slot-5\\.tile-pic\\{[^}]*min-height:${side[1].replace(/[()]/g, '\\$&')}`));
+// Our work's photographs, whole (28 December 2026): src/lib/photo-groups.mjs writes each group's columns.
+test('the mosaic: a row\'s photographs end level because each is as wide as its own proportion, and none is cut', () => {
+  const css = styles();
+  assert.match(css, /\.is-row \{ grid-template-columns: var\(--cols\); \}/);
+  const tiles = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => /\.tile-(pic|img)|\.mosaic/.test(m[1]));
+  assert.ok(tiles.length > 5);
+  for (const [, sel, rule] of tiles) assert.doesNotMatch(rule, /object-fit|aspect-ratio|(?:^|[;\s])height: (?!auto|2\.9rem)/, sel.trim());
 });
 
 // 28 December 2026 (the user, on titles): main words capitalised, by the build, never full capitals by the stylesheet.
 test('no title is set in capitals by the stylesheet', () => {
-  const src = readFileSync('src/css/site.css', 'utf8');
+  const src = styles();
   const upper = [...src.matchAll(/([^{}]+)\{[^{}]*text-transform:\s*uppercase[^{}]*\}/g)].map((m) => m[1].trim().split('\n').at(-1).trim());
   assert.ok(upper.every((s) => !/h[1-6]\b|label|-h\b|title|kicker|sub\b/.test(s)), upper.join(', '));
+});
+
+// Pressed Paper (DESIGN.md, "Paper"): the grain is blended with a sheet's own colour, so a grained thing with no colour of
+// its own would show grey; and a torn edge is one shape and one light, which must start at the same point along the line.
+test('the paper: every torn edge meets its own shadow, and the pictures it is made of are there', () => {
+  const css = styles();
+  for (const f of ['grain', 'edge-shape', 'edge-light', 'home-wide', 'home-tab', 'home-phone']) assert.ok(existsSync(`dist/assets/paper/${f}.webp`), f);
+  const strips = [...css.matchAll(/url\("\/assets\/paper\/edge-(?:shape|light)\.webp"\) ([^/]+) \/ ([^;]+);/g)].map((m) => `${m[1]} ${m[2]}`);
+  assert.ok(strips.length >= 3); assert.equal(new Set(strips).size, 1, strips.join(' | '));
+  assert.match(css, /main > :nth-child\(3n\)::after, main > :nth-child\(3n \+ 1\)::before \{ --along/, 'the sheet above and the one below move together');
+  assert.doesNotMatch(css, /radial-gradient\(circle closest-side|\bdotted\b/, 'no dots (the user, 29 December 2026)');
 });

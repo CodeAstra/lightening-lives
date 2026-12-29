@@ -6,9 +6,9 @@ import { titleCase } from './title-case.mjs';
 // What counts as a title: headings, the menu and footer, buttons, tabs, and the names on cards, rows
 // and tables. Paragraphs, captions, text links and questions stay as sentences.
 const TITLES = [
-  'title', 'h1', 'h2', 'h3', 'h4', '.label', '.nav-link', '.foot-h', '.foot-link', '.btn', '.tab', 'summary', 'th', 'dt',
+  'title', 'h1', 'h2', 'h3', 'h4', '.label', '.kicker', '.notice-h', '.nav-link', '.foot-h', '.foot-link', '.btn', '.tab', 'summary', 'th', 'dt',
   '.cred-text', '.kit-proof', '.kit-act', '.kit-more', '.door-go', '.link:not(p .link, dd .link)', '.lineup-more a', '.tcard-role', '.bio-role', '.founder-role', '.spots strong', '.model-phase', '.family-sub', 'a:has(> .family-code) > span', '.work-kind', '.work-title', '.door-who',
-  '.kit-condition', '.lineup-condition', '.lineup-family-h', '.next-tag', '.fm-condition', '.field-story-tags span',
+  '.kit-condition', '.kit-ask .kit-name', '.lineup-condition', '.lineup-family-h', '.next-tag', '.fm-condition', '.field-story-tags span',
   '.field-led-h', '.develop-when-h', 'li > span > b', 'li > div > b',
 ].join(', ');
 

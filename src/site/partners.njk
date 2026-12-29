@@ -3,7 +3,7 @@ name: "Partners"
 title: "Our genetic screening partners in India | Lightening Lives"
 description: "CSIR-CCMB, Tata Trusts, Tata Steel Foundation and patient groups across India: the institutions, foundations and NGOs Lightening Lives works with."
 label: Partners
-ownOpening: true
+paper: apricot
 h1: "Our partners"
 closing:
   h2: 'Join them. <span class="h-mark">Partner with us.</span>'
@@ -13,19 +13,20 @@ closing:
 ---
 {#- Partners: a heading and the logos, nothing else (28 December 2026, the user: "Make partners page a
     simple page ... focus on the logo"; before it, three groups with a paragraph each and a cycling
-    row). The logos come from src/site/_data/partners.json in its order: science, foundations, patient
-    groups. No name is printed, so each picture's alt is the partner's name. The ways to partner are on
-    /partner-with-us/; the script hands an old link to one of them (/partners/#programmes) on there. -#}
-<script>if (/^#(laboratories|programmes|funders|how-it-starts|start)$/.test(location.hash)) location.replace('/partner-with-us/' + location.hash);</script>
-
-  <section id="partners" class="section partners-wall" aria-labelledby="page-h">
-    <div class="wrap">
-      <h1 id="page-h" class="display rise" style="--i:0">{{ h1 | safe }}</h1>
-      <!-- [html-validate-disable-next no-redundant-role: preflight's list-style: none drops the list role in Safari/VoiceOver] -->
-      <ul role="list" class="logo-wall">
-        {%- for p in partners.logos | where("published", true) %}
-        <li><img src="/assets/logo/partners/{{ p.file }}" width="{{ p.width }}" height="{{ p.height }}" alt="{{ p.name }}" style="--ratio: {{ (p.width / p.height) | round(3) }}{% if not p.file.endsWith(".svg") %}; --tall: {{ p.height }}px{% endif %}" decoding="async"></li>
-        {%- endfor %}
-      </ul>
-    </div>
-  </section>
+    row). Since 29 December 2026 the heading has an apricot sheet and the logos the white one under it,
+    scored into a place for each. The logos come from src/site/_data/partners.json in its order: science,
+    foundations, patient groups; the rows in pages.css are cut to that order, so a logo added or taken
+    away changes both. No name is printed, so each picture's alt is the partner's name. The ways to
+    partner are on /partner-with-us/; the script hands an old link to one of them (/partners/#programmes)
+    on there. -#}
+<div id="partners" class="partners-wall sheet" data-paper="white">
+  <script>if (/^#(laboratories|programmes|funders|how-it-starts|start)$/.test(location.hash)) location.replace('/partner-with-us/' + location.hash);</script>
+  <div class="wrap">
+    <!-- [html-validate-disable-next no-redundant-role: preflight's list-style: none drops the list role in Safari/VoiceOver] -->
+    <ul role="list" class="logo-wall">
+      {%- for p in partners.logos | where("published", true) %}
+      <li><img src="/assets/logo/partners/{{ p.file }}" width="{{ p.width }}" height="{{ p.height }}" alt="{{ p.name }}" style="--ratio: {{ (p.width / p.height) | round(3) }}{% if not p.file.endsWith(".svg") %}; --tall: {{ p.height }}px{% endif %}" decoding="async"></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</div>

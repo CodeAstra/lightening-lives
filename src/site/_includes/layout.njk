@@ -1,7 +1,8 @@
 {%- from "opening.njk" import opening -%}
 {#- Every page. An inner page sets title, description, label, h1, lead and chips in its front matter,
     and the layout opens it and closes it with the closing band (closing: false leaves the band out;
-    closing: { h2, body, solid, line } replaces its words). Each flag means one thing (12 December
+    closing: { h2, body, solid, line } replaces its words). paper names the opening's paper and cut the
+    piece of blue paper folded up off it (tokens.css; fold.js). Each flag means one thing (12 December
     2026): ownOpening: true leaves out the standard opening, for a page that writes its own (the home
     page, Technology); film: true loads the opening film (the head's script below), nothing else.
     notice: true adds the notice for individuals. leadLine is a line under
@@ -61,7 +62,7 @@
 <link rel="canonical" href="{{ url }}">
 {%- endif %}
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#F0F9FF">
+<meta name="theme-color" content="{{ { white: "#FFFDFA", cream: "#FDF1E4", butter: "#FFEBC0", apricot: "#FBD0AE", sky: "#E2EAF8", teal: "#BFE0DB", mint: "#E5F4F1" }[paper or "white"] }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.name }}">
 <meta property="og:locale" content="en_IN">
@@ -82,9 +83,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icons/icon-32.png">
 <link rel="apple-touch-icon" href="/assets/logo/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-{#- The two latin type files (src/css/fonts.css), fetched with the stylesheet rather than after it, so
+{#- The latin type file (src/css/fonts.css), fetched with the stylesheet rather than after it, so
     the text is set once in its own type and does not move when the type arrives. #}
-<link rel="preload" href="/assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/anek-latin-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 {%- if film %}
 <script>
@@ -101,12 +102,17 @@
 })();
 </script>
 {%- endif %}
-{%- if mosaic %}
+{%- if cut %}
 <script>
-/* Our work's photographs develop as the page opens (motion.js). Marked before the first paint, so a
-   photograph is never shown and then hidden to be shown again; for a reader who asked for less motion
-   nothing is marked. The stylesheet uncovers them by itself after 2.5 s if the script never runs. */
-if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('mosaic-pending');
+/* The page's piece of paper folds up off it once, where the browser can draw it and the reader has not asked for less
+   motion or to save data (fold.js). Decided before first paint, so the finished picture never shows and then goes; it
+   comes back if the script never arrives. */
+(function () {
+  var root = document.documentElement, net = navigator.connection;
+  if (!window.WebGL2RenderingContext || (net && net.saveData) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.classList.add('folds');
+  setTimeout(function () { if (!document.querySelector('.cut.is-live')) root.classList.remove('folds'); }, 4000);
+})();
 </script>
 {%- endif %}
 <script src="/assets/js/site.js" type="module" defer></script>
@@ -122,17 +128,18 @@ if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matche
 {%- endif %}
 </head>
 <body>
+{# The design (DESIGN.md has it in full): Pressed Paper. Sheets of soft, warm paper lit by one low sun from the upper left, each torn along its foot over the next (data-paper, .sheet); on a main page one piece is cut from blue paper and folds up off it. #}
 <a class="skip" href="#main">Skip to content</a>
 {% include "header.njk" %}
 <main id="main">
 {%- if not ownOpening %}
-{{ opening(label, h1, lead | unbracket, chips | bracketless("text"), leadLine | unbracket, proof, openingActions, openingWide, kicker, openingStacked) }}
+{{ opening({ h1: h1, lead: lead | unbracket, chips: chips | bracketless("text"), line: leadLine | unbracket, proof: proof, actions: openingActions, kicker: kicker, paper: paper, cut: cut }) }}
 {%- endif %}
 {{ content | safe }}
 {%- if closing !== false %}
 {% include "closing.njk" %}
 {%- elif notice %}
-<section class="section notice-band" aria-label="{{ site.notice.label }}">
+<section class="band notice-band" data-paper="cream" aria-label="{{ site.notice.label }}">
   <div class="wrap">
     {% include "notice.njk" %}
   </div>
@@ -143,11 +150,18 @@ if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matche
 {%- from "enquire.njk" import enquireDialog with context %}
 {{ enquireDialog() }}
 <script>
-/* The header takes a solid ground once the page moves under it. */
+/* The header takes the paper of the band it stands on, and is a sheet of its own once the page moves under it. */
 (function () {
-  var head = document.querySelector('.site-header');
-  function stuck() { head.classList.toggle('is-stuck', window.scrollY > 8); }
-  addEventListener('scroll', stuck, { passive: true }); stuck();
+  var head = document.querySelector('.site-header'), bands = document.querySelectorAll('main > [data-paper], main [data-paper-band], .site-footer'), due = 0;
+  function dip() {
+    due = 0;
+    var y = head.offsetHeight * 0.6, paper = '';
+    for (var i = 0; i < bands.length; i++) { var r = bands[i].getBoundingClientRect(); if (r.top <= y && r.bottom > y && r.width > innerWidth * 0.7) paper = bands[i].dataset.paper; }
+    if (paper && head.dataset.paper !== paper) head.dataset.paper = paper;
+    head.classList.toggle('is-stuck', window.scrollY > 8);
+  }
+  addEventListener('scroll', function () { if (!due) due = requestAnimationFrame(dip); }, { passive: true });
+  addEventListener('resize', dip); dip();
 })();
 </script>
 </body>

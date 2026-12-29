@@ -11,16 +11,16 @@ const $ = load('/technology/');
 const text = (el) => $(el).text().replace(/\s+/g, ' ').trim();
 const texts = (selector) => $(selector).map((i, el) => text(el)).get();
 
-test('the page: title, kicker, the client\'s heading and lead, four credentials, two asks', () => {
+test('the page: title, kicker, the client\'s heading and lead, three credentials, one ask', () => {
   assert.equal($('title').text(), 'Dried Blood Spot PCR, No DNA Extraction | Lightening Lives');
   // The client review's opening label (U2, 5 November 2026); since 12 December 2026 the opening is the
   // film's (the client: the film moves here from the home page), its words still the page's own.
-  assert.deepEqual($('.hero .label').map((i, e) => $(e).text().trim()).get(), ['Indigenous Molecular Diagnosis Platform']);
+  assert.deepEqual($('.hero .kicker').map((i, e) => $(e).text().trim()).get(), ['Indigenous Molecular Diagnosis Platform']);
   assert.equal(text('h1'), "Without the Molecular Laboratory's Burden.");
   assert.equal(text('h1 .h-mark'), "Laboratory's Burden.");
   assert.equal(text('.hero .hero-lead'), 'LitLife™ reads disease-causing mutations directly from a dried blood spot. No DNA extraction. No cold chain. Built for hospitals, diagnostic lab networks and public health programmes.');
-  assert.deepEqual(texts('.hero .hero-proof .cred-text'), ['ICMR Approved', 'Patents Granted in India and Japan', 'CDSCO Approvals in Progress']);
-  assert.equal($('.hero .hero-proof .cred').last().find('a').attr('href'), '#approvals');
+  assert.deepEqual(texts('.hero .hero-note .cred-text'), ['ICMR Approved', 'Patents Granted in India and Japan', 'CDSCO Approvals in Progress']);
+  assert.equal($('.hero .hero-note .cred').last().find('a').attr('href'), '#approvals');
   const acts = $('.hero .hero-actions a').map((i, a) => [[text(a), $(a).attr('data-topic'), $(a).is('.btn-solid')]]).get();
   assert.deepEqual(acts, [['Book a Lab Demo', 'demo', true]]);
 });
@@ -37,7 +37,7 @@ test('the opening is the film: the page\'s own words beside it, the pins, and th
   assert.equal($('.hero [data-place-link]').attr('href'), '/#map');
   assert.equal($('.hero-key a').attr('href'), '/#map');
   assert.equal($('.hero [data-logos]').length, 0);
-  assert.equal($('.page-open').length, 0);
+  assert.equal($('.open').length, 0);
   assert.match($.html(), /film-can/);
 });
 

@@ -6,7 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { load, pages } from '../helpers.mjs';
+import { load, pages, styles } from '../helpers.mjs';
 
 const $ = load('/about/');
 const text = (el) => $(el).text().replace(/\s+/g, ' ').trim();
@@ -15,7 +15,7 @@ const TEAM = JSON.parse(readFileSync('src/site/_data/team.json', 'utf8'));
 
 test('no opening: the founders come first, the page\'s heading is kept for screen readers, and no patents are mentioned', () => {
   assert.equal($('title').text(), 'Genetic Diagnostics Company in Hyderabad | Lightening Lives');
-  assert.equal($('.page-open').length, 0);
+  assert.equal($('.open').length, 0);
   assert.equal($('h1').length, 1);
   assert.ok($('h1').is('.sr-only'));
   assert.equal(text('h1'), 'The People Behind Lightening Lives.');
@@ -80,11 +80,10 @@ test('the team: one grid of six lighter cards, no categories, no dark scrim', ()
     assert.equal($(c).find(`button.tcard-face[popovertarget="bio-${$(c).attr('id')}"]`).length, 1);
     assert.equal($(c).find('img').attr('alt'), text($(c).find('.tcard-name')));
   });
-  const css = readFileSync('src/css/site.css', 'utf8');
-  assert.doesNotMatch(css, /\.tcard-face::after/, 'no gradient over the photographs');
+  const css = styles();
+  assert.doesNotMatch(css, /\.tcard-(?:face|pic|photo)::(?:before|after)/, 'nothing over the photographs');
   // As many columns as people, so the row is always complete (the user, 5 November 2026).
-  assert.equal($('#team .tgrid').attr('style'), `--n: ${TEAM.team.length}`);
-  assert.match(css, /\.tgrid\.is-team \{ grid-template-columns: repeat\(var\(--n, 5\), minmax\(0, 1fr\)\); gap: 1rem; \}/);
+  assert.ok(css.includes(`.tgrid.is-team:has(> :nth-child(${TEAM.team.length}):last-child) { grid-template-columns: repeat(${TEAM.team.length}, 1fr); }`));
 });
 
 test('patron and advisers: what each brings, on the card', () => {

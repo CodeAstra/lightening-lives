@@ -1,6 +1,7 @@
 ---
 name: "Terms"
 title: "Terms of use | Lightening Lives"
+paper: white
 description: "The terms on which Lightening Lives LLP publishes this website."
 h1: Terms of use
 lead: "The terms on which Lightening Lives LLP publishes this website."
@@ -44,11 +45,11 @@ parts:
 
   <!-- Credits: the photographs and the map by others, with their licences (moved here from every
        page's footer at the user's request, 25 October 2026; the licences ask for a credit). -->
-  <section id="credits" class="section" aria-labelledby="credits-h">
+  <section id="credits" class="band sheet" data-paper="cream" aria-labelledby="credits-h">
     <div class="wrap">
       <h2 id="credits-h" class="h2">Photo and map credits</h2>
-      <p class="mt-4 text-moss">{{ site.footer.representative }}</p>
-      <ul class="credit-list mt-6">
+      <p class="credits-note">{{ site.footer.representative }}</p>
+      <ul class="credit-list">
         {%- for row in credits | photographsAndMap %}
         <li data-credit="{{ row.basename }}">{{ row.label }}: {% if row.authorUrl %}<a href="{{ row.authorUrl }}" rel="noopener">{{ row.author }}</a>{% else %}{{ row.author }}{% endif %}, {% if row.licenceUrl %}<a href="{{ row.licenceUrl }}" rel="noopener">{{ row.licence }}</a>{% else %}{{ row.licence }}{% endif %}, <a href="{{ row.sourceUrl }}" rel="noopener">{{ row.source }}</a>{% if row.changes %} ({{ row.changes }}){% endif %}.</li>
         {%- endfor %}

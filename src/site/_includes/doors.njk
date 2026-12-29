@@ -4,7 +4,7 @@
 <ul class="doors{{ ' ' + cls if cls }}">
   {%- for door in doors %}
   <li><a class="door" href="{{ door.href }}">
-    <span class="icon-tile">{% icon door.icon %}</span>
+    <span class="door-mark" aria-hidden="true">{% icon door.icon %}</span>
     <span class="door-who">{{ door.who }}</span>
     <span class="door-line">{{ door.line }}</span>
     <span class="door-go">{{ door.text }} {% icon "arrow-right" %}</span>

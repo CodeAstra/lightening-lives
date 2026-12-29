@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { icon, brand } from './src/lib/icons.mjs';
 import { upcoming } from './src/lib/announcements.mjs';
 import { titleCasePage } from './src/lib/title-case-page.mjs';
+import { photoGroups } from './src/lib/photo-groups.mjs';
 // Eleventy builds the pages from src/site into dist/. Everything in src/assets (the logo, pictures,
 // type, and the stylesheet and scripts that scripts/build.mjs compiles) is copied to dist/assets.
 
@@ -39,6 +40,7 @@ export default function (eleventyConfig) {
   // A news article's date as it reads: 14 October 2026.
   eleventyConfig.addFilter('newsDate', (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }));
   eleventyConfig.addFilter('where', (list, key, value) => (list ?? []).filter((item) => item[key] === value)); // the items whose key has the value (Our work's sites by state)
+  eleventyConfig.addFilter('photoGroups', photoGroups); // Our work's photographs in threes, each whole (src/lib/photo-groups.mjs)
   eleventyConfig.addFilter('unknownImage', (name) => {
     throw new Error(`picture(): no image "${name}" in src/site/_data/images.json (run npm run images)`);
   });

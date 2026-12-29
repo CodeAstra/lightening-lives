@@ -16,7 +16,7 @@
 //              of the text's widest line: the text (and the header, the caption bar and the labels)
 //              are hidden, the film is held at each of those moments and at its end, and the
 //              screenshot is searched, in the rows the text occupies, for the leftmost pixel that is
-//              not the page's ice white. The veil stays: it is what the reader sees the film through,
+//              not the band's plain ground. The veil stays: it is what the reader sees the film through,
 //              and the field of cards behind the subject reaches under the text by design
 //   4 screen   on a television or laptop the heading, lead and both buttons are on the first screen;
 //              on a phone the first button is within 1.25 screens; on a landscape phone the film and
@@ -173,7 +173,14 @@ for (let n = walker.nextNode(); n; n = walker.nextNode()) {
 // A film pin's button is its tap area, drawn as nothing (DESIGN.md: at least 2.75rem, a tap goes to the
 // nearest pin): what is seen is its emblem, measured as a picture.
 const things = 'img, button:not(.place-pin), input, select, textarea, summary, .tag, .places b, .map-names li.is-shown b';
-for (const el of scope.querySelectorAll(things)) if (seen(el)) add(el, el.getBoundingClientRect(), el.matches('.places b, .map-names b') ? 'chip' : el.tagName.toLowerCase());
+// The home page's sheet of paper is the ground its words stand on (home.css, .hero-paper). A piece cut from blue paper is
+// measured by the piece, not by its square, which is mostly room for its shadow: the part of the square it fills, by kind.
+const PIECE = {"sickle":[0.28,0.11,0.6,0.71],"cell":[0.14,0.14,0.7,0.69],"nerve":[0.13,0.11,0.7,0.71],"card":[0.09,0.18,0.74,0.67],"petals":[0.14,0.17,0.69,0.68],"envelope":[0.1,0.2,0.72,0.64]};
+for (const el of scope.querySelectorAll('.cut[data-fold]')) if (seen(el)) {
+  const r = el.getBoundingClientRect(); const [l, t, rr, b] = PIECE[el.dataset.fold];
+  add(el, { left: r.left + l * r.width, top: r.top + t * r.height, right: r.left + rr * r.width, bottom: r.top + b * r.height }, 'piece');
+}
+for (const el of scope.querySelectorAll(things)) if (seen(el) && !el.closest('.hero-paper, .cut')) add(el, el.getBoundingClientRect(), el.matches('.places b, .map-names b') ? 'chip' : el.tagName.toLowerCase());
 const docW = document.documentElement.scrollWidth;
 const live = boxes.filter((b) => b.x + b.w > 0 && b.x < docW);
 const label = (el) => {
@@ -186,6 +193,8 @@ for (let i = 0; i < live.length; i += 1) {
   for (let j = i + 1; j < live.length; j += 1) {
     const a = live[i]; const b = live[j];
     if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el)) continue;
+    // Two lines of one heading, set tighter than the type's own box: their boxes cross, their letters do not.
+    if (a.kind === 'text' && b.kind === 'text' && a.el.closest('h1, h2') && a.el.closest('h1, h2') === b.el.closest('h1, h2')) continue;
     // The film's own button stands on its still by design (DESIGN.md: reduced motion, "a solid Play
     // the film button on it").
     const onStill = (p, q) => p.el.matches('img.film-poster') && q.el.closest('[data-film] button');
@@ -306,12 +315,12 @@ async function sweepOne(page, [kind, width, height], url) {
 
   // 4, the first screen.
   const first = await page.evaluate(`
-    const hero = document.querySelector('.hero, .scope'); // Technology's opening, and the home page's
+    const hero = document.querySelector('.hero, .hero-home'); // Technology's opening, and the home page's
     if (!hero) return null;
     const r = (s) => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return { top: b.top, bottom: b.bottom, left: b.left, right: b.right }; };
     const btns = [...document.querySelectorAll('.hero-actions a')].map((a) => a.getBoundingClientRect());
-    const chips = [...document.querySelectorAll('.places b')].map((b) => b.getBoundingClientRect()).map((b) => ({ top: b.top, bottom: b.bottom, left: b.left, right: b.right }));
-    return { ih: innerHeight, iw: innerWidth, h1: r('.hero h1'), lead: r('.hero-lead'), b1: btns[0] && { top: btns[0].top, bottom: btns[0].bottom }, last: btns.length ? { top: btns.at(-1).top, bottom: btns.at(-1).bottom } : null, screen: r('.film-screen'), text: r('.hero-text') || r('.hero h1'), chips, live: document.documentElement.classList.contains('film-live') };
+    const chips = [...document.querySelectorAll('.places b')].map((b) => b.getBoundingClientRect()).filter((b) => b.width).map((b) => ({ top: b.top, bottom: b.bottom, left: b.left, right: b.right })); // a small map names only the state picked
+    return { ih: innerHeight, iw: innerWidth, h1: r('.hero h1, .hero-home h1'), lead: r('.hero-lead'), b1: btns[0] && { top: btns[0].top, bottom: btns[0].bottom }, last: btns.length ? { top: btns.at(-1).top, bottom: btns.at(-1).bottom } : null, screen: r('.film-screen'), text: r('.hero-text') || r('.hero h1, .hero-home h1'), chips, live: document.documentElement.classList.contains('film-live') };
   `);
   if (first) {
     const { ih } = first;
@@ -361,7 +370,7 @@ async function sweepOne(page, [kind, width, height], url) {
         for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.textContent.trim()) continue; range.selectNodeContents(n); for (const r of range.getClientRects()) { if (r.width < 1) continue; top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); right = Math.max(right, r.right); } }
         text.querySelectorAll('a').forEach((a) => { const r = a.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); right = Math.max(right, r.right); });
         const s = document.createElement('style'); s.id = 'sweep-hide';
-        s.textContent = '.site-header, .hero-text, .film-foot, .places, .hero-key { visibility: hidden !important; }';
+        s.textContent = '.site-header, .hero-text, .places, .hero-key { visibility: hidden !important; }';
         document.head.append(s);
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         // On a wide screen the partners' band lies over the film's foot, ruled along its top to the
@@ -380,17 +389,17 @@ async function sweepOne(page, [kind, width, height], url) {
         for (let x = 0; x < Math.min(leftmost, info.width); x += 1) {
           const k = (y * info.width + x) * info.channels;
           const [r, g, b] = [data[k], data[k + 1], data[k + 2]];
-          if (Math.min(r, g, b) < 215 || Math.max(r, g, b) - Math.min(r, g, b) > 40) { leftmost = x; break; }
+          if (Math.min(r, g, b) < 194 || Math.max(r, g, b) - Math.min(r, g, b) > 56) { leftmost = x; break; }
         }
       }
       const clear = leftmost - band.right;
       if (clear < band.rem * 3 - 1) result.fails.push(`film at ${at}: drawn ${Math.round(clear)} px from the text (needs ${Math.round(band.rem * 3)})`);
       if (t === null) {
         result.notes.push(`film clear ${Number.isFinite(clear) ? Math.round(clear) : 'all'} px`);
-        // At its end the film is the map alone on the page's ice white: it must be whole on the first
+        // At its end the film is the map alone on the band's plain ground: it must be whole on the first
         // screen, touching neither the fold (or the partners' band laid over the film's foot) nor the
         // window's right edge.
-        const drawn = (x, y) => { const k = (y * info.width + x) * info.channels; const [r, g, b] = [data[k], data[k + 1], data[k + 2]]; return Math.min(r, g, b) < 215 || Math.max(r, g, b) - Math.min(r, g, b) > 40; };
+        const drawn = (x, y) => { const k = (y * info.width + x) * info.channels; const [r, g, b] = [data[k], data[k + 1], data[k + 2]]; return Math.min(r, g, b) < 194 || Math.max(r, g, b) - Math.min(r, g, b) > 56; };
         const floor = band.over === null ? info.height : Math.max(1, Math.min(info.height, Math.floor(band.over)));
         let cut = 0;
         for (let x = Math.ceil(band.right); x < info.width; x += 1) if (drawn(x, floor - 2)) cut += 1;
@@ -401,7 +410,7 @@ async function sweepOne(page, [kind, width, height], url) {
     // Back to the end, and let it finish there, so the pictures show the film as a reader leaves it.
     await page.evaluate(`window.llFilm.show(window.llFilm.timing.end); window.llFilm.play(); await new Promise((r) => setTimeout(r, 300)); return 1;`);
     // 8 (final review, 12 December 2026): the map's key, laid over the film under the map on a wide
-    // window once the film has ended, stands on the page's ice white. Its box is taken, it is hidden
+    // window once the film has ended, stands on the band's plain ground. Its box is taken, it is hidden
     // with the text, and the picture is searched there for the map's pixels.
     if (wide) {
       const key = await page.evaluate(`
@@ -415,7 +424,7 @@ async function sweepOne(page, [kind, width, height], url) {
         if (ks.display === 'none' || ks.visibility === 'hidden' || Number(ks.opacity) < 0.5 || ks.position !== 'absolute') return null;
         const r = k.getBoundingClientRect();
         const s = document.createElement('style'); s.id = 'sweep-hide';
-        s.textContent = '.site-header, .hero-text, .film-foot, .places, .hero-key { visibility: hidden !important; }';
+        s.textContent = '.site-header, .hero-text, .places, .hero-key { visibility: hidden !important; }';
         document.head.append(s);
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
@@ -425,7 +434,7 @@ async function sweepOne(page, [kind, width, height], url) {
         await page.call('screenshot', file);
         await page.evaluate(`document.getElementById('sweep-hide')?.remove(); return 1;`);
         const { data, info } = await sharp(file).raw().toBuffer({ resolveWithObject: true });
-        const drawn = (x, y) => { const k = (y * info.width + x) * info.channels; const [r, g, b] = [data[k], data[k + 1], data[k + 2]]; return Math.min(r, g, b) < 215 || Math.max(r, g, b) - Math.min(r, g, b) > 40; };
+        const drawn = (x, y) => { const k = (y * info.width + x) * info.channels; const [r, g, b] = [data[k], data[k + 1], data[k + 2]]; return Math.min(r, g, b) < 194 || Math.max(r, g, b) - Math.min(r, g, b) > 56; };
         const x0 = Math.max(0, Math.floor(key.left)); const x1 = Math.min(info.width, Math.ceil(key.right));
         let under = 0;
         for (let y = Math.max(0, Math.floor(key.top)); y < Math.min(info.height, Math.ceil(key.bottom)); y += 1) for (let x = x0; x < x1; x += 1) if (drawn(x, y)) under += 1;

@@ -21,7 +21,7 @@ const COLUMNS = [
 ];
 const ORDER = ['DL', 'RJ', 'MP', 'JH', 'CG', 'MH', 'GJ', 'TS', 'KA', 'TN'];
 // States with an account from the field but no site of ours (client review, 27 October 2026: Odisha).
-// Selectable and marked apart (hatched, a ring pin, no count), never in the totals.
+// Selectable and marked apart (a paler colour, a ring for a pin, no count), never in the totals.
 const ACCOUNTS = { OD: 'An account from community dried blood spot screening, outside our 15 sites.' };
 
 const states = STATES.map((s, i) => {

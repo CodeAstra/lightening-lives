@@ -6,9 +6,8 @@
 // Writes into src/assets/img: site-blank, site-drop, site-sample, site-batch and site-map (the film,
 // held at a moment and cropped round its subject, from Technology, which the film has opened since
 // 12 December 2026), and site-map-sickle, -thal and -work (the home page's drawn map under each layer).
-// The home page's preview card, social.png (1200 by 630, the opening at the film's end), is no longer
-// captured: the home page opens on photographs now, and the existing file is kept as its card (a card
-// with the Prime Minister on it would travel further than the page and without its label).
+// And social.png, the home page's preview card: Technology's opening at the film's end, 1200 by 630, with
+// the card's own title and the map (index.njk's socialAlt describes it).
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -54,7 +53,7 @@ const webp = (input, crop, file, size) => sharp(input).extract(crop).resize(size
 // --- The film, on Technology: an 1800 by 1000 window, cropped round the film's subject (DESIGN.md: it sits 74% of
 // the way across the page's column), as the approved stills were taken.
 open(1800, 1000);
-hide('.site-header, .hero-text, .hero-veil, .film-foot, .hero-foot, .hero-key'); // the partners' row and the map's key are the page's, not the film's
+hide('.site-header, .hero-text, .hero-veil, .hero-foot, .hero-key'); // the partners' row and the map's key are the page's, not the film's
 const frame = run('const r = document.querySelector("[data-frame]").getBoundingClientRect(); JSON.stringify({ left: r.left, width: r.width })');
 const centre = Math.round(frame.left + frame.width * 0.74);
 const square = { left: centre - 500, top: 0, width: 1000, height: 1000 };
@@ -89,6 +88,17 @@ for (const layer of ['sickle', 'thal', 'work']) {
   await webp(shot(`map-${layer}.png`), crop, `site-map-${layer}.webp`, { width: 1000, height: 1000 });
   console.log(`  site-map-${layer}.webp: the map under its ${layer} layer`);
 }
+
+// --- The home page's preview card: the film's end, with its title and the company's name.
+open(1200, 630);
+hide('.site-nav, .menu, .hero-lead, .hero-actions, .hero-note, .page-kicker, .hero-key');
+// The card keeps its own words (index.njk's socialAlt), set in the opening's title.
+run(`document.querySelector('.hero-title').innerHTML = 'One test to screen. <span class="h-mark">The same test to confirm.</span>'; 1`);
+hold(6.56);
+run(`document.querySelector('[data-places]').style.visibility = 'visible'; 1`);
+pause(900);
+await sharp(shot('social.png')).resize(1200, 630, { fit: 'cover', position: 'left top' }).png({ compressionLevel: 9, palette: true, quality: 90, effort: 10 }).toFile(out('social.png'));
+console.log('  social.png: the film at its end, with its title');
 
 browser('close');
 for (const file of readdirSync(staged)) copyFileSync(path.join(staged, file), path.join(root, 'src/assets/img', file));
