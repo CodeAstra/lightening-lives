@@ -7,7 +7,7 @@
 <meta name="description" content="How LitLife™ reads disease-causing mutations from a dried blood spot, with no DNA extraction: the method, what a laboratory needs, and the approvals.">
 <link rel="canonical" href="https://lighteninglives.in/technology/">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#FDF1E4">
+<meta name="theme-color" content="#F0F9FF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lightening Lives">
 <meta property="og:locale" content="en_IN">
@@ -22,8 +22,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icons/icon-32.png">
 <link rel="apple-touch-icon" href="/assets/logo/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/anek-latin-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=391f3e9ded">
+<link rel="preload" href="/assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=4725de763c">
 <script>
 /* The opening film needs WebGL, and it plays by itself only for a reader who has not asked for reduced
    motion (anyone else is offered a button to start it). Decide before first paint, so the still image
@@ -37,15 +37,14 @@
   setTimeout(function () { if (!root.classList.contains('film-ready')) root.classList.remove('film-live'); }, 7000);
 })();
 </script>
-<script src="/assets/js/site.js?v=391f3e9ded" type="module" defer></script>
+<script src="/assets/js/site.js?v=4725de763c" type="module" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Lightening Lives","legalName":"Lightening Lives LLP","url":"https://lighteninglives.in","logo":"https://lighteninglives.in/assets/logo/lightening-lives-logo-512.png","slogan":"Every Life Matters","description":"An innovation-driven healthcare technology company in Hyderabad. We develop molecular diagnostics for inherited blood and muscle conditions that work from a spot of blood on a card, for hospitals, laboratories and public health programmes.","disambiguatingDescription":"We currently work with hospitals, diagnostic laboratories, public health programmes and NGOs across India.","areaServed":{"@type":"Country","name":"India"},"knowsAbout":["Genetic testing","Molecular diagnostics","Sickle cell anaemia","Thalassaemia","Spinal muscular atrophy","Newborn screening","Carrier screening","Dried blood spot testing"],"foundingDate":"2023-09","foundingLocation":{"@type":"Place","name":"Hyderabad, India"},"founder":[{"@type":"Person","name":"Giriraj Ratan Chandak","honorificPrefix":"Dr.","jobTitle":"Founder and CEO","url":"https://lighteninglives.in/about/#giriraj-ratan-chandak"},{"@type":"Person","name":"Nidhi Chandak","jobTitle":"Co-Founder","url":"https://lighteninglives.in/about/#nidhi-chandak"}],"sameAs":["https://www.linkedin.com/in/lightening-lives-llp-32a12b392/","https://www.youtube.com/@LighteningLivesLLP","https://x.com/LivesLlp85686"],"email":"admin@lighteninglives.in","telephone":"+91 91825 88191","address":[{"@type":"PostalAddress","name":"Laboratory and corporate office","streetAddress":"Flat No. 201, 2nd Floor, S B Hare Krishna Towers, H.No. 4-7-195/2/55, HMT Nagar, Nacharam","addressLocality":"Hyderabad","addressRegion":"Telangana","postalCode":"500076","addressCountry":"IN"},{"@type":"PostalAddress","name":"Registered office","streetAddress":"D-306, Sy. No. 117, Indu Aranya Pallavi, GSI (SR), Bandlaguda, Hayathnagar","addressLocality":"Hyderabad","addressRegion":"Telangana","postalCode":"500068","addressCountry":"IN"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lighteninglives.in/"},{"@type":"ListItem","position":2,"name":"Technology","item":"https://lighteninglives.in/technology/"}]}</script>
 
 </head>
 <body>
-
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header" data-paper="cream">
+<header class="site-header">
   <a href="/" class="brand" aria-label="Lightening Lives home">
     <img class="brand-mark" src="/assets/logo/lightening-lives-emblem.svg" alt="" width="60" height="60">
     <span class="brand-text"><span class="brand-name">Lightening Lives</span><span class="brand-line">Every Life Matters</span></span>
@@ -56,19 +55,18 @@
     <a class="nav-link" href="/our-work/">Our Work</a>
     <a class="nav-link" href="/partners/">Partners</a>
     <a class="nav-link" href="/about/">About Us</a>
-    <a class="btn btn-solid" href="/partner-with-us/">Partner with Us</a>
+    <a class="btn btn-solid ml-3" href="/partner-with-us/">Partner with Us</a>
   </nav>
   <details class="menu" data-menu>
-    <summary class="btn btn-line" aria-label="Menu"><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
+    <summary class="btn btn-line bg-mist" aria-label="Menu"><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
     <nav class="menu-panel" aria-label="Main (mobile)">
-      <ul class="menu-list">
-        <li><a class="nav-link" href="/">Home</a></li>
+      <ul class="grid gap-0.5">
         <li><a class="nav-link" href="/technology/" aria-current="page">Technology</a></li>
         <li><a class="nav-link" href="/solutions/">Solutions</a></li>
         <li><a class="nav-link" href="/our-work/">Our Work</a></li>
         <li><a class="nav-link" href="/partners/">Partners</a></li>
         <li><a class="nav-link" href="/about/">About Us</a></li>
-        <li class="menu-cta"><a class="btn btn-solid" href="/partner-with-us/">Partner with Us</a></li>
+        <li class="pt-2"><a class="btn btn-solid w-full" href="/partner-with-us/">Partner with Us</a></li>
       </ul>
     </nav>
   </details>
@@ -82,21 +80,21 @@
        pinned. The home page's film markup (scene.js plays it), less the announcement and the partners'
        row; the pins' card and the map's key go to the home page's map, since this page has none.
        hero-tech scopes what this page's longer text column needs (site.css). -->
-  <section class="hero hero-tech" data-paper="cream" data-film data-film-state="playing" aria-labelledby="hero-h">
+  <section class="hero hero-tech" data-film data-film-state="playing" aria-labelledby="hero-h">
     <div class="hero-veil"></div>
     <div class="hero-frame" data-frame></div>
 
     <div class="hero-text" data-hero-text>
-      <h1 id="hero-h" class="giant hero-title rise" style="--i:0">Without the Molecular <span class="h-mark">Laboratory's Burden.</span></h1>
-      <p class="kicker page-kicker rise" style="--i:1">Indigenous Molecular Diagnosis Platform</p>
+      <p class="label page-kicker rise" style="--i:0">Indigenous Molecular Diagnosis Platform</p>
+      <h1 id="hero-h" class="display rise" style="--i:1">Without the Molecular <span class="h-mark">Laboratory's Burden.</span></h1>
       <p class="hero-lead lead rise" style="--i:2">LitLife™ reads disease-causing mutations directly from a dried blood spot. No DNA extraction. No cold chain. Built for hospitals, diagnostic lab networks and public health programmes.</p>
-      <div class="btns hero-actions rise" style="--i:3">
+      <div class="hero-actions rise" style="--i:3">
         <a class="btn btn-solid" href="/contact/?topic=demo" data-enquire="" data-topic="demo">Book a Lab Demo</a>
       </div>
       <ul class="hero-proof creds hero-note rise" style="--i:4">
-  <li class="cred cred-icmr"><span class="cred-mark cred-seal"><svg class="icon" data-icon="badge-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m16 9-5.5 5.5L8 12" /></svg></span><span class="cred-text">ICMR Approved</span></li>
-  <li class="cred cred-patent"><span class="flags cred-mark cred-flags" aria-hidden="true"><svg viewBox="0 0 30 20" width="30" height="20" focusable="false"><path fill="#ff671f" d="M0 0h30v6.67H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path fill="#046a38" d="M0 13.33h30V20H0z"/><g fill="none" stroke="#06038d"><circle cx="15" cy="10" r="2.6" stroke-width=".7"/><path stroke-width=".35" d="M15 7.4v5.2M12.4 10h5.2M13.16 8.16l3.68 3.68M16.84 8.16l-3.68 3.68"/></g></svg><svg viewBox="0 0 30 20" width="30" height="20" focusable="false"><path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg></span><span class="cred-text">Patents Granted in India and Japan</span></li>
-  <li class="cred"><span class="cred-mark cred-icon"><svg class="icon" data-icon="clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span><span class="cred-text">CDSCO Approvals in Progress</span></li>
+  <li class="cred cred-icmr"><a href="/technology/#approvals"><span class="cred-mark cred-seal"><svg class="icon" data-icon="badge-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m16 9-5.5 5.5L8 12" /></svg></span><span class="cred-text">ICMR Approved</span></a></li>
+  <li class="cred cred-patent"><a href="/technology/#patents"><span class="flags cred-mark cred-flags" aria-hidden="true"><svg viewBox="0 0 30 20" width="30" height="20" focusable="false"><path fill="#ff671f" d="M0 0h30v6.67H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path fill="#046a38" d="M0 13.33h30V20H0z"/><g fill="none" stroke="#06038d"><circle cx="15" cy="10" r="2.6" stroke-width=".7"/><path stroke-width=".35" d="M15 7.4v5.2M12.4 10h5.2M13.16 8.16l3.68 3.68M16.84 8.16l-3.68 3.68"/></g></svg><svg viewBox="0 0 30 20" width="30" height="20" focusable="false"><path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg></span><span class="cred-text">Patents Granted in India and Japan</span></a></li>
+  <li class="cred"><a href="#approvals"><span class="cred-mark cred-icon"><svg class="icon" data-icon="clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span><span class="cred-text">CDSCO Approvals in Progress</span></a></li>
 </ul>
     </div>
 
@@ -132,106 +130,108 @@
     </div>
 
     <!-- The map's key, under the map once the film ends (scene.js places it on a wide screen) -->
-    <p class="hero-key" data-hero-key><svg class="icon" data-icon="map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg><span class="hero-key-sites">15 sites · 9 states and Delhi</span><span class="hero-key-hint">Choose a state</span></p>
+    <p class="hero-key" data-hero-key><svg class="icon" data-icon="map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg><a class="link" href="/#map">15 sites · 9 states and Delhi</a><span class="hero-key-hint">Choose a state</span></p>
   </section>
 
-  <!-- 2. The method: five drawings in a row on one sheet -->
-  <section id="method" class="band sheet" data-paper="sky" aria-labelledby="method-h">
+  <!-- 2. The method: the poster's pictures, step by step -->
+  <section id="method" class="section bg-paper" aria-labelledby="method-h">
     <div class="wrap">
-      <div class="head head-split">
-        <h2 id="method-h" class="h2">The Five-Step Method. <span class="h-mark">Nothing Hidden.</span></h2>
-        <p class="lead">Textbook PCR and agarose gel electrophoresis. Our patented innovation lets them work directly on a raw dried blood spot, with no DNA extraction.</p>
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+        <h2 id="method-h" class="h2 lg:col-span-7">The Five-Step Method. <span class="h-mark">Nothing Hidden.</span></h2>
+        <p class="lead lg:col-span-5">Textbook PCR and agarose gel electrophoresis. Our patented innovation lets them work directly on a raw dried blood spot, with no DNA extraction.</p>
       </div>
-      <!-- [html-validate-disable-next no-redundant-role, prefer-native-element: preflight's list-style: none drops the list role in Safari/VoiceOver] -->
-      <ol role="list" class="method-steps" data-paper="white" data-steps>
-        <li>
-          <img class="method-img" src="/assets/paper/drawing-spot-640.webp" srcset="/assets/paper/drawing-spot-640.webp 640w, /assets/paper/drawing-spot-1200.webp 1200w" sizes="(min-width: 62rem) 18vw, 36vw" width="1200" height="800" alt="" loading="lazy" decoding="async">
-          <h3><span><span class="sr-only">Step 1: </span>Spot</span></h3>
-          <p>A finger-prick sample is spotted on a barcoded card and dried.</p>
-        </li>
-        <li>
-          <img class="method-img" src="/assets/paper/drawing-punch-640.webp" srcset="/assets/paper/drawing-punch-640.webp 640w, /assets/paper/drawing-punch-1200.webp 1200w" sizes="(min-width: 62rem) 18vw, 36vw" width="1200" height="800" alt="" loading="lazy" decoding="async">
-          <h3><span><span class="sr-only">Step 2: </span>Punch</span></h3>
-          <p>A small disc is punched from the spot into a PCR tube.</p>
-        </li>
-        <li>
-          <img class="method-img" src="/assets/paper/drawing-mix-640.webp" srcset="/assets/paper/drawing-mix-640.webp 640w, /assets/paper/drawing-mix-1200.webp 1200w" sizes="(min-width: 62rem) 18vw, 36vw" width="1200" height="800" alt="" loading="lazy" decoding="async">
-          <h3><span><span class="sr-only">Step 3: </span>Mix</span></h3>
-          <p>A ready reaction mix specific to the mutation is added.</p>
-        </li>
-        <li>
-          <img class="method-img" src="/assets/paper/drawing-amplify-640.webp" srcset="/assets/paper/drawing-amplify-640.webp 640w, /assets/paper/drawing-amplify-1200.webp 1200w" sizes="(min-width: 62rem) 18vw, 36vw" width="1200" height="800" alt="" loading="lazy" decoding="async">
-          <h3><span><span class="sr-only">Step 4: </span>Amplify</span></h3>
-          <p>PCR runs in a standard thermal cycler, many cards in one run.</p>
-        </li>
-        <li>
-          <img class="method-img" src="/assets/paper/drawing-separate-640.webp" srcset="/assets/paper/drawing-separate-640.webp 640w, /assets/paper/drawing-separate-1200.webp 1200w" sizes="(min-width: 62rem) 18vw, 36vw" width="1200" height="800" alt="" loading="lazy" decoding="async">
-          <h3><span><span class="sr-only">Step 5: </span>Separate</span></h3>
-          <p>The product is run on an agarose gel, where the result is read.</p>
-        </li>
-      </ol>
+      <div class="method mt-12">
+        <!-- [html-validate-disable-next no-redundant-role, prefer-native-element: preflight's list-style: none drops the list role in Safari/VoiceOver] -->
+        <ol role="list" class="method-steps">
+          <li>
+            <img src="/assets/img/work-method-1-640.webp" srcset="/assets/img/work-method-1-640.webp 640w, /assets/img/work-method-1-846.webp 846w" sizes="(min-width: 64rem) 18vw, (min-width: 40rem) 30vw, 92vw" width="640" height="397" class="method-img" alt="A finger pricked with a lancet, and a drop of blood going to the circle on a barcoded dried blood spot card." loading="lazy" decoding="async">
+            <h3><span class="sr-only">Step 1: </span>Spot</h3>
+            <p>A finger-prick sample is spotted on a barcoded card and dried.</p>
+          </li>
+          <li>
+            <img src="/assets/img/work-method-2-640.webp" srcset="/assets/img/work-method-2-640.webp 640w, /assets/img/work-method-2-846.webp 846w" sizes="(min-width: 64rem) 18vw, (min-width: 40rem) 30vw, 92vw" width="640" height="397" class="method-img" alt="A hand punch taking a disc from the dried spot into a PCR tube." loading="lazy" decoding="async">
+            <h3><span class="sr-only">Step 2: </span>Punch</h3>
+            <p>A small disc is punched from the spot into a PCR tube.</p>
+          </li>
+          <li>
+            <img src="/assets/img/work-method-3-640.webp" srcset="/assets/img/work-method-3-640.webp 640w, /assets/img/work-method-3-846.webp 846w" sizes="(min-width: 64rem) 18vw, (min-width: 40rem) 30vw, 92vw" width="640" height="397" class="method-img" alt="The two LitLife™ reagent tubes, a pipette adding mix to the PCR tube, and a strand of DNA with the mutation marked." loading="lazy" decoding="async">
+            <h3><span class="sr-only">Step 3: </span>Mix</h3>
+            <p>A ready reaction mix specific to the mutation is added.</p>
+          </li>
+          <li>
+            <img src="/assets/img/work-method-4-640.webp" srcset="/assets/img/work-method-4-640.webp 640w, /assets/img/work-method-4-852.webp 852w" sizes="(min-width: 64rem) 18vw, (min-width: 40rem) 30vw, 92vw" width="640" height="394" class="method-img" alt="A gloved hand loading a 96-well plate into an open thermal cycler." loading="lazy" decoding="async">
+            <h3><span class="sr-only">Step 4: </span>Amplify</h3>
+            <p>PCR runs in a standard thermal cycler, many cards in one run.</p>
+          </li>
+          <li>
+            <img src="/assets/img/work-method-5-640.webp" srcset="/assets/img/work-method-5-640.webp 640w, /assets/img/work-method-5-852.webp 852w" sizes="(min-width: 64rem) 18vw, (min-width: 40rem) 30vw, 92vw" width="640" height="394" class="method-img" alt="A rack of tubes beside an agarose gel electrophoresis tank, a pipette loading the gel." loading="lazy" decoding="async">
+            <h3><span class="sr-only">Step 5: </span>Separate</h3>
+            <p>The product is run on an agarose gel, where the result is read.</p>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
   <!-- 3. What your laboratory needs -->
-  <section id="laboratory" class="band sheet" data-paper="cream" aria-labelledby="laboratory-h">
+  <section id="laboratory" class="section" aria-labelledby="laboratory-h">
     <div class="wrap">
-      <div class="head head-split">
-        <h2 id="laboratory-h" class="h2">If You Run PCR Today, <span class="h-mark">You Can Run LitLife™.</span></h2>
-        <p class="lead">Built for everyday diagnostic labs and hospitals, not only genetics institutes. Use the equipment you already own.</p>
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+        <h2 id="laboratory-h" class="h2 lg:col-span-7">If You Run PCR Today, <span class="h-mark">You Can Run LitLife™.</span></h2>
+        <p class="lead lg:col-span-5">Built for everyday diagnostic labs and hospitals, not only genetics institutes. Use the equipment you already own.</p>
       </div>
-      <dl class="lab-needs">
+      <dl class="lab-needs mt-12">
         <div>
-          <dt>Equipment Needed</dt>
-          <dd><b>No proprietary system.</b> A thermal cycler, a gel electrophoresis tank and a card punch.</dd>
+          <dt><span class="icon-tile"><svg class="icon" data-icon="microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18h8" /><path d="M3 22h18" /><path d="M14 22a7 7 0 1 0 0-14h-1" /><path d="M9 14h2" /><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></svg></span>Equipment Needed</dt>
+          <dd>A thermal cycler, a gel electrophoresis tank and a card punch. No proprietary system.</dd>
         </div>
         <div>
-          <dt>DNA Extraction</dt>
-          <dd><b>None.</b> A disc from the card goes straight into the reaction.</dd>
+          <dt><span class="icon-tile"><svg class="icon" data-icon="flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /><path d="M6.453 15h11.094" /><path d="M8.5 2h7" /></svg></span>DNA Extraction</dt>
+          <dd>None. A disc from the card goes straight into the reaction.</dd>
         </div>
         <div>
-          <dt>Sample Logistics</dt>
-          <dd><b>Zero cold chain.</b> Cards keep and travel at room temperature.</dd>
+          <dt><span class="icon-tile"><svg class="icon" data-icon="thermometer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" /></svg></span>Sample Logistics</dt>
+          <dd>Cards keep and travel at room temperature. Zero cold chain.</dd>
         </div>
         <div>
-          <dt>Throughput</dt>
-          <dd><b>High.</b> Many cards in a single run, for mass screening.</dd>
+          <dt><span class="icon-tile"><svg class="icon" data-icon="layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg></span>Throughput</dt>
+          <dd>High. Many cards in a single run, for mass screening.</dd>
         </div>
         <div class="is-dossier">
-          <dt>Time to Result</dt>
-          <dd><b>Same-day turnaround.</b> <a class="link" href="#documents">Full protocol timing in the technical dossier.</a></dd>
+          <dt><span class="icon-tile"><svg class="icon" data-icon="timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg></span>Time to Result</dt>
+          <dd>Same-day turnaround. <a class="link" href="#documents">Full protocol timing in the technical dossier.</a></dd>
         </div>
         <div class="is-dossier">
-          <dt>Storage and Shelf Life</dt>
-          <dd><b>Long-term stability</b> for dried samples and kits. <a class="link" href="#documents">Full data in the technical dossier.</a></dd>
+          <dt><span class="icon-tile"><svg class="icon" data-icon="package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></svg></span>Storage and Shelf Life</dt>
+          <dd>Long-term stability for dried samples and kits. <a class="link" href="#documents">Full data in the technical dossier.</a></dd>
         </div>
         <div>
-          <dt>Staff and Training</dt>
-          <dd><b>Any technician who has run basic PCR.</b> We provide hands-on training and certification.</dd>
+          <dt><span class="icon-tile"><svg class="icon" data-icon="graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg></span>Staff and Training</dt>
+          <dd>Any technician who has run basic PCR. We provide hands-on training and certification.</dd>
         </div>
         <div>
-          <dt>Monitoring</dt>
-          <dd><b>Every card is barcoded,</b> so each sample can be followed from collection to report.</dd>
+          <dt><span class="icon-tile"><svg class="icon" data-icon="scan-barcode" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M8 7v10" /><path d="M12 7v10" /><path d="M17 7v10" /></svg></span>Monitoring</dt>
+          <dd>Every card is barcoded, so each sample can be followed from collection to report.</dd>
         </div>
       </dl>
     </div>
   </section>
 
   <!-- 4. Approved, patented, published -->
-  <section id="approvals" class="band sheet" data-paper="apricot" aria-labelledby="approvals-h">
+  <section id="approvals" class="section bg-paper" aria-labelledby="approvals-h">
     <div class="wrap">
-      <div class="head head-split">
-        <h2 id="approvals-h" class="h2">Approved. Patented. <span class="h-mark">Published.</span></h2>
-        <p class="lead">The clinical and regulatory evidence that hospital purchase committees, NABL-accredited labs and government technical bodies ask for.</p>
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+        <h2 id="approvals-h" class="h2 lg:col-span-7">Approved. Patented. <span class="h-mark">Published.</span></h2>
+        <p class="lead lg:col-span-5">The clinical and regulatory evidence that hospital purchase committees, NABL-accredited labs and government technical bodies ask for.</p>
       </div>
-      <ul class="approvals" id="patents" data-paper="white">
+      <ul class="approvals mt-12" id="patents">
         <li>
           <span class="approval-mark"><svg class="icon" data-icon="badge-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m16 9-5.5 5.5L8 12" /></svg></span>
           <h3>ICMR Approved</h3>
           <p>LitLife™-SCA, our sickle cell test, is approved by the Indian Council of Medical Research.</p>
         </li>
         <li>
-          <span class="approval-mark"><svg class="icon" data-icon="hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></svg></span>
+          <span class="approval-mark"><svg class="icon" data-icon="clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span>
           <h3>CDSCO Approvals in Progress</h3>
           <p>CDSCO approvals are in progress for all the kits.</p>
         </li>
@@ -250,46 +250,48 @@
   </section>
 
   <!-- 5. Documents, on request -->
-  <section id="documents" class="band sheet" data-paper="white" aria-labelledby="documents-h">
+  <section id="documents" class="section" aria-labelledby="documents-h">
     <div class="wrap">
       <div class="documents">
         <div>
           <h2 id="documents-h" class="h2">The Technical Dossier. <span class="h-mark">On Request.</span></h2>
-          <p class="lead">Instructions for use, the product sheet and the validation summary, in one dossier for your laboratory or procurement team.</p>
-          <a class="btn btn-line" href="/contact/?topic=dossier" data-enquire="" data-topic="dossier">Request the Technical Dossier</a>
+          <p class="lead mt-5">Instructions for use, the product sheet and the validation summary, in one dossier for your laboratory or procurement team.</p>
+          <a class="btn btn-line mt-8" href="/contact/?topic=dossier" data-enquire="" data-topic="dossier">Request the Technical Dossier</a>
         </div>
         <ul class="doc-list">
-          <li><span><b>Instructions for Use</b><small>How to run the test, step by step</small></span></li>
-          <li><span><b>Product Sheet</b><small>Each test, what it detects and what comes with it</small></span></li>
-          <li><span><b>Validation Summary</b><small>How the test was validated, and against what</small></span></li>
+          <li><span class="doc-icon"><svg class="icon" data-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span><span><b>Instructions for Use</b><small>How to run the test, step by step</small></span><span class="doc-tag">On request</span></li>
+          <li><span class="doc-icon"><svg class="icon" data-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span><span><b>Product Sheet</b><small>Each test, what it detects and what comes with it</small></span><span class="doc-tag">On request</span></li>
+          <li><span class="doc-icon"><svg class="icon" data-icon="file-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="m9 15 2 2 4-4" /></svg></span><span><b>Validation Summary</b><small>How the test was validated, and against what</small></span><span class="doc-tag">On request</span></li>
         </ul>
       </div>
     </div>
   </section>
 
-<section class="band closing sheet" data-paper="butter" aria-labelledby="closing-h">
-  <div class="wrap closing-grid">
-    <h2 id="closing-h" class="giant closing-h">See It Run in Your Laboratory. <span class="h-mark">Book a Lab Demo.</span></h2>
-    <div class="closing-rest">
-      <p class="lead">Our scientists show your team the method on your own equipment.</p>
-      <div class="btns">
-        <a class="btn btn-solid" href="/contact/?topic=demo" data-enquire="" data-topic="demo">Book a Lab Demo</a>
-        <a class="btn btn-line" href="/solutions/#develop">Develop a Test with Us</a>
+<section class="section bg-paper closing" aria-labelledby="closing-h">
+  <div class="wrap">
+    <div class="section-head grid gap-6 lg:grid-cols-12 lg:items-start">
+      <h2 id="closing-h" class="h2 lg:col-span-6">See It Run in Your Laboratory. <span class="h-mark">Book a Lab Demo.</span></h2>
+      <div class="lg:col-span-6">
+        <p class="lead">Our scientists show your team the method on your own equipment.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a class="btn btn-solid" href="/contact/?topic=demo" data-enquire="" data-topic="demo">Book a Lab Demo</a>
+          <a class="btn btn-line" href="/solutions/#develop">Develop a Test with Us</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 </main>
-<footer class="site-footer sheet" data-paper="sky">
+<footer class="site-footer">
   <div class="wrap foot-wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <a href="/" class="brand foot-name" aria-label="Lightening Lives home">
+        <a href="/" class="brand" aria-label="Lightening Lives home">
           <img class="brand-mark" src="/assets/logo/lightening-lives-emblem.svg" alt="" width="60" height="60" loading="lazy">
           <span class="brand-text"><span class="brand-name">Lightening Lives</span><span class="brand-line">Every Life Matters</span></span>
         </a>
-        <p class="foot-about">An innovation-driven healthcare technology company. Molecular diagnostics for inherited blood and muscle conditions, from a spot of blood on a card.</p>
+        <p class="foot-about">An innovation-driven healthcare technology company in Hyderabad. We develop molecular diagnostics for inherited blood and muscle conditions that work from a spot of blood on a card, for hospitals, laboratories and public health programmes.</p>
         <ul class="foot-social">
           <li><a href="https://www.linkedin.com/in/lightening-lives-llp-32a12b392/" rel="noopener" aria-label="Lightening Lives on LinkedIn"><svg class="icon icon-brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a></li>
           <li><a href="https://www.youtube.com/@LighteningLivesLLP" rel="noopener" aria-label="Lightening Lives on YouTube"><svg class="icon icon-brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
@@ -309,11 +311,12 @@
       <nav class="foot-group" aria-label="Company">
         <p class="foot-h">Company</p>
         <ul>
-          <li><a class="foot-link" href="/">Home</a></li>
           <li><a class="foot-link" href="/technology/">Technology</a></li>
-          <li><a class="foot-link" href="/our-work/">Our Work</a></li>
           <li><a class="foot-link" href="/partners/">Partners</a></li>
+          <li><a class="foot-link" href="/our-work/">Our Work</a></li>
           <li><a class="foot-link" href="/about/">About Us</a></li>
+          <li><a class="foot-link" href="/about/#team">Team</a></li>
+          <li><a class="foot-link" href="/partner-with-us/">Partner with Us</a></li>
         </ul>
       </nav>
       <div class="foot-group foot-contact">
@@ -353,21 +356,11 @@
   </div>
 </dialog>
 <script>
-/* The header takes the paper of the band it stands on, and is a sheet of its own once the page moves under it. */
+/* The header takes a solid ground once the page moves under it. */
 (function () {
-  var head = document.querySelector('.site-header'), bands = document.querySelectorAll('main > [data-paper], main [data-paper-band], .site-footer'), due = 0;
-  function dip() {
-    due = 0;
-    var y = head.offsetHeight * 0.6, paper = '';
-    for (var i = 0; i < bands.length; i++) { var r = bands[i].getBoundingClientRect(); if (r.top <= y && r.bottom > y && r.width > innerWidth * 0.7) paper = bands[i].dataset.paper; }
-    if (paper && head.dataset.paper !== paper) head.dataset.paper = paper;
-    // Its colour arrives at once with its grain: faded in from nothing, the grey grain showed first (29 December 2026).
-    var stuck = window.scrollY > 8;
-    if (stuck && !head.classList.contains('is-stuck')) { head.style.transition = 'none'; head.classList.add('is-stuck'); void head.offsetWidth; head.style.transition = ''; }
-    head.classList.toggle('is-stuck', stuck);
-  }
-  addEventListener('scroll', function () { if (!due) due = requestAnimationFrame(dip); }, { passive: true });
-  addEventListener('resize', dip); dip();
+  var head = document.querySelector('.site-header');
+  function stuck() { head.classList.toggle('is-stuck', window.scrollY > 8); }
+  addEventListener('scroll', stuck, { passive: true }); stuck();
 })();
 </script>
 </body>

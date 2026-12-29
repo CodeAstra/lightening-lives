@@ -7,7 +7,7 @@
 <meta name="description" content="Genetic testing for inherited conditions, from a dried blood spot. Currently for hospitals, diagnostic labs, public health programmes and NGOs in India.">
 <link rel="canonical" href="https://lighteninglives.in/">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#FBD0AE">
+<meta name="theme-color" content="#F0F9FF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lightening Lives">
 <meta property="og:locale" content="en_IN">
@@ -23,27 +23,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icons/icon-32.png">
 <link rel="apple-touch-icon" href="/assets/logo/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/anek-latin-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=391f3e9ded">
-<script>
-/* What stands in the page's opening may move where the browser can draw it and the reader has not asked for less motion or
-   to save data (boxes.js, conditions.js, hero.js). Decided before first paint; the finished picture comes back if the script
-   never arrives. */
-(function () {
-  var root = document.documentElement, net = navigator.connection;
-  if (!window.WebGL2RenderingContext || (net && net.saveData) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  root.classList.add('folds');
-  setTimeout(function () { if (!document.querySelector('.cut.is-live')) root.classList.remove('folds'); }, 4000);
-})();
-</script>
-<script src="/assets/js/site.js?v=391f3e9ded" type="module" defer></script>
+<link rel="preload" href="/assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=4725de763c">
+<script src="/assets/js/site.js?v=4725de763c" type="module" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Lightening Lives","legalName":"Lightening Lives LLP","url":"https://lighteninglives.in","logo":"https://lighteninglives.in/assets/logo/lightening-lives-logo-512.png","slogan":"Every Life Matters","description":"An innovation-driven healthcare technology company in Hyderabad. We develop molecular diagnostics for inherited blood and muscle conditions that work from a spot of blood on a card, for hospitals, laboratories and public health programmes.","disambiguatingDescription":"We currently work with hospitals, diagnostic laboratories, public health programmes and NGOs across India.","areaServed":{"@type":"Country","name":"India"},"knowsAbout":["Genetic testing","Molecular diagnostics","Sickle cell anaemia","Thalassaemia","Spinal muscular atrophy","Newborn screening","Carrier screening","Dried blood spot testing"],"foundingDate":"2023-09","foundingLocation":{"@type":"Place","name":"Hyderabad, India"},"founder":[{"@type":"Person","name":"Giriraj Ratan Chandak","honorificPrefix":"Dr.","jobTitle":"Founder and CEO","url":"https://lighteninglives.in/about/#giriraj-ratan-chandak"},{"@type":"Person","name":"Nidhi Chandak","jobTitle":"Co-Founder","url":"https://lighteninglives.in/about/#nidhi-chandak"}],"sameAs":["https://www.linkedin.com/in/lightening-lives-llp-32a12b392/","https://www.youtube.com/@LighteningLivesLLP","https://x.com/LivesLlp85686"],"email":"admin@lighteninglives.in","telephone":"+91 91825 88191","address":[{"@type":"PostalAddress","name":"Laboratory and corporate office","streetAddress":"Flat No. 201, 2nd Floor, S B Hare Krishna Towers, H.No. 4-7-195/2/55, HMT Nagar, Nacharam","addressLocality":"Hyderabad","addressRegion":"Telangana","postalCode":"500076","addressCountry":"IN"},{"@type":"PostalAddress","name":"Registered office","streetAddress":"D-306, Sy. No. 117, Indu Aranya Pallavi, GSI (SR), Bandlaguda, Hayathnagar","addressLocality":"Hyderabad","addressRegion":"Telangana","postalCode":"500068","addressCountry":"IN"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Lightening Lives","url":"https://lighteninglives.in","inLanguage":"en-IN"}</script>
 </head>
 <body>
-
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header" data-paper="apricot">
+<header class="site-header">
   <a href="/" class="brand" aria-label="Lightening Lives home">
     <img class="brand-mark" src="/assets/logo/lightening-lives-emblem.svg" alt="" width="60" height="60">
     <span class="brand-text"><span class="brand-name">Lightening Lives</span><span class="brand-line">Every Life Matters</span></span>
@@ -54,19 +42,18 @@
     <a class="nav-link" href="/our-work/">Our Work</a>
     <a class="nav-link" href="/partners/">Partners</a>
     <a class="nav-link" href="/about/">About Us</a>
-    <a class="btn btn-solid" href="/partner-with-us/">Partner with Us</a>
+    <a class="btn btn-solid ml-3" href="/partner-with-us/">Partner with Us</a>
   </nav>
   <details class="menu" data-menu>
-    <summary class="btn btn-line" aria-label="Menu"><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
+    <summary class="btn btn-line bg-mist" aria-label="Menu"><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
     <nav class="menu-panel" aria-label="Main (mobile)">
-      <ul class="menu-list">
-        <li><a class="nav-link" href="/" aria-current="page">Home</a></li>
+      <ul class="grid gap-0.5">
         <li><a class="nav-link" href="/technology/">Technology</a></li>
         <li><a class="nav-link" href="/solutions/">Solutions</a></li>
         <li><a class="nav-link" href="/our-work/">Our Work</a></li>
         <li><a class="nav-link" href="/partners/">Partners</a></li>
         <li><a class="nav-link" href="/about/">About Us</a></li>
-        <li class="menu-cta"><a class="btn btn-solid" href="/partner-with-us/">Partner with Us</a></li>
+        <li class="pt-2"><a class="btn btn-solid w-full" href="/partner-with-us/">Partner with Us</a></li>
       </ul>
     </nav>
   </details>
@@ -75,109 +62,57 @@
 <main id="main">
 
 
-  <!-- 1. The opening: seven slides, each a sheet of paper; then the credentials -->
-  <div id="top">
-  <section class="hero-home" data-hero data-paper="apricot" data-paper-band aria-labelledby="hero-h">
-    <div class="slides">
-      <div class="slide" data-paper="apricot">
-        <picture class="hero-paper">
-          <source media="(orientation: portrait) and (max-width: 39.99rem)" srcset="/assets/paper/home-phone.webp" width="1170" height="2412">
-          <source media="(orientation: portrait)" srcset="/assets/paper/home-tab.webp" width="1720" height="2150">
-          <img src="/assets/paper/home-wide.webp" width="3240" height="1543" alt="">
-        </picture>
-        <div class="slide-piece slide-piece-open" data-object="opening"><picture>
-          <source media="(orientation: portrait)" srcset="/assets/paper/slide-opening-tall-800.webp 800w, /assets/paper/slide-opening-tall-1600.webp 1600w" sizes="100vw" width="1600" height="1600">
-          <img src="/assets/paper/slide-opening-wide-1600.webp" srcset="/assets/paper/slide-opening-wide-800.webp 800w, /assets/paper/slide-opening-wide-1600.webp 1600w" sizes="52vw" width="1600" height="1600" fetchpriority="high" alt="A model of DNA in blue and cream with one of its letters red, and beside it a sickled red blood cell of the same red, curved to a point at each end, among round ones.">
-        </picture></div>
-        <p class="cell-tag">One changed letter of DNA does this</p>
-        <div class="hero-words">
-          <h1 id="hero-h" class="hero-h"><span class="h-line">Precision Genetic Diagnostics.</span> <span class="h-line h-mark">Built in India for the World.</span></h1>
-          <div class="btns hero-actions">
-            <a class="btn btn-solid" href="/partner-with-us/">Partner with Us</a>
-            <a class="btn btn-line" href="/technology/">How the Test Works</a>
-          </div>
+  <!-- 1. The opening (28 December 2026, after mylabglobal.com, whose hero the user likes: a scene of
+       cells, few words, one thing to look at). Red cells drift in behind the words; one among them is
+       sickled, and a fine ring finds it: precision, shown. The scene is ours (scripts/cell-stills.mjs).
+       Every cell keeps clear of the words. Along the foot, the six reasons to choose LitLife™. -->
+  <section class="scope" id="top" aria-labelledby="hero-h">
+    <div class="scope-stage">
+      <div class="scope-words">
+        <h1 id="hero-h" class="display"><span class="h-line">Precision Genetic Diagnostics.</span> <span class="h-line h-mark">Built in India for the World.</span></h1>
+        <div class="hero-actions rise" style="--i:3">
+          <a class="btn btn-solid" href="/partner-with-us/">Partner with Us</a>
+          <a class="btn btn-line" href="/technology/">How the Test Works</a>
         </div>
-        <span class="slide-edge" aria-hidden="true"></span><span class="slide-edge slide-edge-right" aria-hidden="true"></span>
       </div>
-      <div class="slide" data-paper="sky">
-        <div class="slide-piece" data-object="coin"><img src="/assets/paper/slide-coin-1200.webp" srcset="/assets/paper/slide-coin-640.webp 640w, /assets/paper/slide-coin-1200.webp 1200w" sizes="(orientation: portrait) 92vw, 40vw" width="1200" height="1200" loading="lazy" alt=""></div>
-        <div class="hero-words">
-          <h2 class="hero-h rise" style="--i:0"><span class="h-line">Low Cost per Test.</span> <span class="h-line h-mark">One Test Does the Work of Two.</span></h2>
-          <div class="btns hero-actions rise" style="--i:1"><a class="btn btn-line" href="/solutions/sickle-cell-anaemia/#compared">See the Sickle Cell Test</a></div>
+      <div class="scope-scene" data-cells>
+        <span class="cell cell-far-a" style="--x:96%;--y:51%;--s:3.6;--px:36%;--py:91%;--ps:9;--near:0.3;--fx:-3rem;--fy:3rem;--t:20deg;--i:0"><img src="/assets/cells/far-a-240.webp" width="282" height="295" alt="" decoding="async"></span>
+        <span class="cell cell-far-b" style="--x:47%;--y:19%;--s:4;--px:88%;--py:46%;--ps:10;--near:0.3;--fx:4rem;--fy:-1rem;--t:-25deg;--i:1"><img src="/assets/cells/far-b-240.webp" width="282" height="236" alt="" decoding="async"></span>
+        <span class="cell cell-round-c" style="--x:62%;--y:22%;--s:9;--px:88%;--py:13%;--ps:23;--near:0.7;--fx:-5rem;--fy:-4rem;--t:-18deg;--i:2"><img src="/assets/cells/round-c-320.webp" srcset="/assets/cells/round-c-320.webp 320w, /assets/cells/round-c-560.webp 560w" sizes="(min-aspect-ratio: 1/1) 9vw, 23vw" width="320" height="222" alt="" decoding="async"></span>
+        <span class="cell cell-round-b" style="--x:62%;--y:91%;--s:9.5;--px:9%;--py:17%;--ps:22;--near:0.9;--fx:-6rem;--fy:4rem;--t:28deg;--i:3"><img src="/assets/cells/round-b-320.webp" srcset="/assets/cells/round-b-320.webp 320w, /assets/cells/round-b-560.webp 560w" sizes="(min-aspect-ratio: 1/1) 9.5vw, 22vw" width="320" height="345" alt="" decoding="async"></span>
+        <span class="cell cell-round-d" style="--x:99%;--y:23%;--s:8;--px:4%;--py:53%;--ps:23;--near:0.8;--fx:7rem;--fy:-3rem;--t:24deg;--i:4"><img src="/assets/cells/round-d-320.webp" srcset="/assets/cells/round-d-320.webp 320w, /assets/cells/round-d-560.webp 560w" sizes="(min-aspect-ratio: 1/1) 8vw, 23vw" width="320" height="321" alt="" decoding="async"></span>
+        <span class="cell cell-round-a" style="--x:104%;--y:98%;--s:21;--px:104%;--py:96%;--ps:38;--near:1.3;--fx:8rem;--fy:6rem;--t:-16deg;--i:5"><img src="/assets/cells/round-a-480.webp" srcset="/assets/cells/round-a-480.webp 480w, /assets/cells/round-a-900.webp 900w" sizes="(min-aspect-ratio: 1/1) 21vw, 38vw" width="480" height="451" alt="" decoding="async"></span>
+        <span class="cell cell-near-a" style="--x:-1%;--y:99%;--s:17;--near:1.8;--fx:-9rem;--fy:7rem;--t:14deg;--i:6"><img src="/assets/cells/near-a-640.webp" width="772" height="680" alt="" decoding="async"></span>
+        <div class="scope-find">
+          <svg class="scope-ring" aria-hidden="true" viewBox="0 0 200 200" fill="none" stroke="currentColor"><circle cx="100" cy="100" r="92" pathLength="100"/><path d="M100 2v13M100 185v13M2 100h13M185 100h13"/></svg>
+          <img src="/assets/cells/sickle-480.webp" srcset="/assets/cells/sickle-480.webp 480w, /assets/cells/sickle-900.webp 900w" sizes="(min-aspect-ratio: 1/1) 13vw, 30vw" width="480" height="692" alt="A sickled red blood cell, curved to a point at each end, picked out by a fine ring among round ones." decoding="async">
+          <a class="scope-tag" href="/solutions/sickle-cell-anaemia/">One changed letter of DNA does this<svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
         </div>
-        <span class="slide-edge" aria-hidden="true"></span><span class="slide-edge slide-edge-right" aria-hidden="true"></span>
       </div>
-      <div class="slide" data-paper="butter">
-        <div class="slide-photo"><div class="slide-photo-in"><img src="/assets/img/lab-gel-640.webp" srcset="/assets/img/lab-gel-640.webp 640w, /assets/img/lab-gel-1280.webp 1280w, /assets/img/lab-gel-1920.webp 1920w" sizes="(orientation: portrait) 130vw, 70vw" width="640" height="400" style="object-position: 50% 40%" alt="Gloved hands over an agarose gel glowing blue, its rows of DNA bands ready to be read." loading="lazy" decoding="async"></div><span class="tear tear-side" aria-hidden="true"></span><span class="tear tear-head" aria-hidden="true"></span><span class="tear tear-foot" aria-hidden="true"></span><span class="slide-flap" aria-hidden="true"><span class="tear"></span></span></div>
-        <div class="slide-piece is-front" data-object="clock"><img src="/assets/paper/slide-clock-1200.webp" srcset="/assets/paper/slide-clock-640.webp 640w, /assets/paper/slide-clock-1200.webp 1200w" sizes="(orientation: portrait) 92vw, 40vw" width="1200" height="1200" loading="lazy" alt=""></div>
-        <div class="hero-words">
-          <h2 class="hero-h rise" style="--i:0"><span class="h-line">Same-Day Results.</span> <span class="h-line h-mark">Read and Reported the Day It Is Run.</span></h2>
-          <div class="btns hero-actions rise" style="--i:1"><a class="btn btn-line" href="/technology/#method">See the Five-Step Method</a></div>
-        </div>
-        <span class="slide-edge" aria-hidden="true"></span><span class="slide-edge slide-edge-right" aria-hidden="true"></span>
-      </div>
-      <div class="slide" data-paper="apricot">
-        <div class="slide-piece" data-object="platform"><img src="/assets/paper/slide-platform-1200.webp" srcset="/assets/paper/slide-platform-640.webp 640w, /assets/paper/slide-platform-1200.webp 1200w" sizes="(orientation: portrait) 92vw, 40vw" width="1200" height="1200" loading="lazy" alt=""></div>
-        <div class="hero-words">
-          <h2 class="hero-h rise" style="--i:0"><span class="h-line">Easy to Scale and Adapt.</span> <span class="h-line h-mark">One Platform, Many Conditions.</span></h2>
-          <div class="btns hero-actions rise" style="--i:1"><a class="btn btn-line" href="/solutions/">See Our Solutions</a></div>
-        </div>
-        <span class="slide-edge" aria-hidden="true"></span><span class="slide-edge slide-edge-right" aria-hidden="true"></span>
-      </div>
-      <div class="slide" data-paper="sky">
-        <div class="slide-photo"><div class="slide-photo-in"><img src="/assets/img/method-fingerprick-640.webp" srcset="/assets/img/method-fingerprick-640.webp 640w, /assets/img/method-fingerprick-1280.webp 1280w, /assets/img/method-fingerprick-1920.webp 1920w" sizes="(orientation: portrait) 130vw, 70vw" width="640" height="427" style="object-position: 52% 50%" alt="A health worker&#39;s gloved hands press a small lancet against a fingertip." loading="lazy" decoding="async"></div><span class="tear tear-side" aria-hidden="true"></span><span class="tear tear-head" aria-hidden="true"></span><span class="tear tear-foot" aria-hidden="true"></span><span class="slide-flap" aria-hidden="true"><span class="tear"></span></span></div>
-        <div class="slide-piece is-front" data-object="sample"><img src="/assets/paper/slide-sample-1200.webp" srcset="/assets/paper/slide-sample-640.webp 640w, /assets/paper/slide-sample-1200.webp 1200w" sizes="(orientation: portrait) 92vw, 40vw" width="1200" height="1200" loading="lazy" alt=""></div>
-        <div class="hero-words">
-          <h2 class="hero-h rise" style="--i:0"><span class="h-line">Simple Blood Collection.</span> <span class="h-line h-mark">A Finger or Heel Prick on a Card.</span></h2>
-          <div class="btns hero-actions rise" style="--i:1"><a class="btn btn-line" href="/our-work/">See Our Work</a></div>
-        </div>
-        <span class="slide-edge" aria-hidden="true"></span><span class="slide-edge slide-edge-right" aria-hidden="true"></span>
-      </div>
-      <div class="slide" data-paper="apricot">
-        <div class="slide-photo"><div class="slide-photo-in"><img src="/assets/img/lab-tubes-640.webp" srcset="/assets/img/lab-tubes-640.webp 640w, /assets/img/lab-tubes-1280.webp 1280w, /assets/img/lab-tubes-1920.webp 1920w" sizes="(orientation: portrait) 130vw, 70vw" width="640" height="427" style="object-position: 60% 50%" alt="Small PCR tubes with their lids open, standing in a blue rack." loading="lazy" decoding="async"></div><span class="tear tear-side" aria-hidden="true"></span><span class="tear tear-head" aria-hidden="true"></span><span class="tear tear-foot" aria-hidden="true"></span><span class="slide-flap" aria-hidden="true"><span class="tear"></span></span></div>
-        <div class="slide-piece is-front" data-object="tube"><img src="/assets/paper/slide-tube-1200.webp" srcset="/assets/paper/slide-tube-640.webp 640w, /assets/paper/slide-tube-1200.webp 1200w" sizes="(orientation: portrait) 92vw, 40vw" width="1200" height="1200" loading="lazy" alt=""></div>
-        <div class="hero-words">
-          <h2 class="hero-h rise" style="--i:0"><span class="h-line">No DNA Extraction.</span> <span class="h-line h-mark">The Spot Goes Straight into PCR.</span></h2>
-          <div class="btns hero-actions rise" style="--i:1"><a class="btn btn-line" href="/technology/">How the Test Works</a></div>
-        </div>
-        <span class="slide-edge" aria-hidden="true"></span><span class="slide-edge slide-edge-right" aria-hidden="true"></span>
-      </div>
-      <div class="slide" data-paper="butter">
-        <div class="slide-photo"><div class="slide-photo-in"><img src="/assets/img/lab-strip-640.webp" srcset="/assets/img/lab-strip-640.webp 640w, /assets/img/lab-strip-1280.webp 1280w, /assets/img/lab-strip-1920.webp 1920w" sizes="(orientation: portrait) 130vw, 70vw" width="640" height="427" style="object-position: 56% 50%" alt="An eight-channel pipette fills a strip of small PCR tubes in an amber rack." loading="lazy" decoding="async"></div><span class="tear tear-side" aria-hidden="true"></span><span class="tear tear-head" aria-hidden="true"></span><span class="tear tear-foot" aria-hidden="true"></span><span class="slide-flap" aria-hidden="true"><span class="tear"></span></span></div>
-        <div class="slide-piece is-front" data-object="cycler"><img src="/assets/paper/slide-cycler-1200.webp" srcset="/assets/paper/slide-cycler-640.webp 640w, /assets/paper/slide-cycler-1200.webp 1200w" sizes="(orientation: portrait) 92vw, 40vw" width="1200" height="1200" loading="lazy" alt=""></div>
-        <div class="hero-words">
-          <h2 class="hero-h rise" style="--i:0"><span class="h-line">No Big Infrastructure.</span> <span class="h-line h-mark">Runs on Standard PCR Equipment.</span></h2>
-          <div class="btns hero-actions rise" style="--i:1"><a class="btn btn-line" href="/technology/#laboratory">What Your Laboratory Needs</a></div>
-        </div>
-        <span class="slide-edge" aria-hidden="true"></span><span class="slide-edge slide-edge-right" aria-hidden="true"></span>
-      </div>
+      <ul class="hero-proof creds scope-proof rise" style="--i:4">
+  <li class="cred cred-icmr"><a href="/technology/#approvals"><span class="cred-mark cred-seal"><svg class="icon" data-icon="badge-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m16 9-5.5 5.5L8 12" /></svg></span><span class="cred-text">ICMR Approved</span></a></li>
+  <li class="cred cred-patent"><a href="/technology/#patents"><span class="flags cred-mark cred-flags" aria-hidden="true"><svg viewBox="0 0 30 20" width="30" height="20" focusable="false"><path fill="#ff671f" d="M0 0h30v6.67H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path fill="#046a38" d="M0 13.33h30V20H0z"/><g fill="none" stroke="#06038d"><circle cx="15" cy="10" r="2.6" stroke-width=".7"/><path stroke-width=".35" d="M15 7.4v5.2M12.4 10h5.2M13.16 8.16l3.68 3.68M16.84 8.16l-3.68 3.68"/></g></svg><svg viewBox="0 0 30 20" width="30" height="20" focusable="false"><path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg></span><span class="cred-text">Patents Granted in India and Japan</span></a></li>
+  <li class="cred cred-sites"><a href="#map"><span class="cred-mark cred-icon"><svg class="icon" data-icon="map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg></span><span class="cred-text">15 Sites Across 9 States and Delhi</span></a></li>
+</ul>
     </div>
-    <div class="rail" role="group" aria-label="Slides" hidden>
-      <button type="button" aria-current="true"><span class="rail-line" aria-hidden="true"><i class="rail-fill"></i></span><span class="rail-name">Built in India</span></button>
-      <button type="button"><span class="rail-line" aria-hidden="true"><i class="rail-fill"></i></span><span class="rail-name">Low Cost per Test</span></button>
-      <button type="button"><span class="rail-line" aria-hidden="true"><i class="rail-fill"></i></span><span class="rail-name">Same-Day Results</span></button>
-      <button type="button"><span class="rail-line" aria-hidden="true"><i class="rail-fill"></i></span><span class="rail-name">Easy to Scale and Adapt</span></button>
-      <button type="button"><span class="rail-line" aria-hidden="true"><i class="rail-fill"></i></span><span class="rail-name">Simple Blood Collection</span></button>
-      <button type="button"><span class="rail-line" aria-hidden="true"><i class="rail-fill"></i></span><span class="rail-name">No DNA Extraction</span></button>
-      <button type="button"><span class="rail-line" aria-hidden="true"><i class="rail-fill"></i></span><span class="rail-name">No Big Infrastructure</span></button>
+    <!-- Why choose it (the user, 28 December 2026: "highlight our USP in the hero"): six reasons in the
+         user's order, each a spot on the card, whose dashed collection circles fill in turn, once. -->
+    <div class="scope-why">
+      <ul class="spots">
+      <li style="--i:0"><span class="spot" aria-hidden="true"><svg class="icon" data-icon="indian-rupee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12" /><path d="M6 8h12" /><path d="m6 13 8.5 8" /><path d="M6 13h3" /><path d="M9 13c6.667 0 6.667-10 0-10" /></svg></span><p><strong>Low Cost per Test</strong> <span>One test does the work of two.</span></p></li>
+      <li style="--i:1"><span class="spot" aria-hidden="true"><svg class="icon" data-icon="timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg></span><p><strong>Same-Day Results</strong> <span>Read and reported the day it is run.</span></p></li>
+      <li style="--i:2"><span class="spot" aria-hidden="true"><svg class="icon" data-icon="layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg></span><p><strong>Easy to Scale and Adapt</strong> <span>One platform, many conditions.</span></p></li>
+      <li style="--i:3"><span class="spot" aria-hidden="true"><svg class="icon" data-icon="droplet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" /></svg></span><p><strong>Simple Blood Collection</strong> <span>A finger or heel prick on a card.</span></p></li>
+      <li style="--i:4"><span class="spot" aria-hidden="true"><svg class="icon" data-icon="flask-conical-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v2.343" /><path d="M14 2v6.343" /><path d="m2 2 20 20" /><path d="M20 20a2 2 0 0 1-2 2H6a2 2 0 0 1-1.755-2.96l5.227-9.563" /><path d="M6.453 15H15" /><path d="M8.5 2h7" /></svg></span><p><strong>No DNA Extraction</strong> <span>The spot goes straight into PCR.</span></p></li>
+      <li style="--i:5"><span class="spot" aria-hidden="true"><svg class="icon" data-icon="microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18h8" /><path d="M3 22h18" /><path d="M14 22a7 7 0 1 0 0-14h-1" /><path d="M9 14h2" /><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></svg></span><p><strong>No Big Infrastructure</strong> <span>Runs on standard PCR equipment.</span></p></li>
+    </ul>
     </div>
   </section>
 
-  <!-- The credentials: a strip of the cream sheet below, torn along its head -->
-  <div class="proof-band" data-paper="cream" data-paper-band>
-    <span class="proof-edge" aria-hidden="true"></span>
-    <div class="wrap">
-      <ul class="hero-proof creds">
-  <li class="cred cred-icmr"><span class="cred-mark cred-seal"><svg class="icon" data-icon="badge-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m16 9-5.5 5.5L8 12" /></svg></span><span class="cred-text">ICMR Approved</span></li>
-  <li class="cred cred-patent"><span class="flags cred-mark cred-flags" aria-hidden="true"><svg viewBox="0 0 30 20" width="30" height="20" focusable="false"><path fill="#ff671f" d="M0 0h30v6.67H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path fill="#046a38" d="M0 13.33h30V20H0z"/><g fill="none" stroke="#06038d"><circle cx="15" cy="10" r="2.6" stroke-width=".7"/><path stroke-width=".35" d="M15 7.4v5.2M12.4 10h5.2M13.16 8.16l3.68 3.68M16.84 8.16l-3.68 3.68"/></g></svg><svg viewBox="0 0 30 20" width="30" height="20" focusable="false"><path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg></span><span class="cred-text">Patents Granted in India and Japan</span></li>
-  <li class="cred cred-sites"><span class="cred-mark cred-icon"><svg class="icon" data-icon="map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg></span><span class="cred-text">15 Sites Across 9 States and Delhi</span></li>
-</ul>
-    </div>
-  </div>
-  </div>
-
-  <!-- 2. Recent events -->
-  <section id="events" class="band sheet" data-paper="white" aria-labelledby="events-h">
+  <!-- 2. Recent events: the company's own photographs, out of the opening (28 December 2026) and side by
+       side, each whole with a dated label under it and nothing on it. A record of events, not an
+       endorsement: the labels say when, what and where. -->
+  <section id="events" class="section" aria-labelledby="events-h">
     <div class="wrap">
       <div class="events-head">
         <h2 id="events-h" class="h2"><span class="h-mark">On the National Stage.</span> Recent Events.</h2>
@@ -185,74 +120,30 @@
       </div>
       <ul class="events">
         <li><figure>
-          <img src="/assets/img/work-hero-estic-640.webp" srcset="/assets/img/work-hero-estic-640.webp 640w, /assets/img/work-hero-estic-1280.webp 1280w, /assets/img/work-hero-estic-1920.webp 1920w, /assets/img/work-hero-estic-2560.webp 2560w" sizes="(min-width: 62rem) 68vw, 100vw" width="640" height="360" alt="At the company&#39;s stand at ESTIC 2026: a man in a black waistcoat and a man in a brown waistcoat talk across a table of LitLife kit boxes, four people in formal dress listening behind them, before the exhibition&#39;s blue backdrop and its ESTIC 2026 sign." loading="lazy" decoding="async">
+          <img src="/assets/img/work-hero-estic-640.webp" srcset="/assets/img/work-hero-estic-640.webp 640w, /assets/img/work-hero-estic-1280.webp 1280w, /assets/img/work-hero-estic-1920.webp 1920w, /assets/img/work-hero-estic-2560.webp 2560w" sizes="(min-width: 64rem) 56vw, 100vw" width="640" height="360" alt="At the company&#39;s stand at ESTIC 2026: a man in a black waistcoat and a man in a brown waistcoat talk across a table of LitLife kit boxes, four people in formal dress listening behind them, before the exhibition&#39;s blue backdrop and its ESTIC 2026 sign." loading="lazy" decoding="async">
           <figcaption class="record-label"><span class="record-bar" aria-hidden="true"></span><span class="record-words"><time datetime="2026-10-27">27 Oct 2026</time><span class="record-sep"> · </span><span>ESTIC 2026, New Delhi</span><span class="record-sep"> · </span><span>Prime Minister Narendra&nbsp;Modi with Dr.&nbsp;Chandak</span></span></figcaption>
         </figure></li>
         <li><figure>
-          <img src="/assets/img/work-hero-summit-640.webp" srcset="/assets/img/work-hero-summit-640.webp 640w, /assets/img/work-hero-summit-1280.webp 1280w, /assets/img/work-hero-summit-1920.webp 1920w" sizes="(min-width: 62rem) 30vw, (min-width: 40rem) 48vw, 92vw" width="640" height="360" alt="Six people stand on a stage before the 2nd Global Genomics Summit 2026 screen, two of them holding a framed certificate made out to Lightening Lives LLP and two an award with a coloured DNA helix." loading="lazy" decoding="async">
-          <figcaption class="record-label"><span class="record-bar" aria-hidden="true"></span><span class="record-words"><time datetime="2026-11">Nov 2026</time><span class="record-sep"> · </span><span>Global Genomics Summit 2026, New&nbsp;Delhi</span><span class="record-sep"> · </span><span>CII&nbsp;Platinum&nbsp;Award</span></span></figcaption>
+          <img src="/assets/img/work-hero-startup-640.webp" srcset="/assets/img/work-hero-startup-640.webp 640w, /assets/img/work-hero-startup-1152.webp 1152w" sizes="(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, 100vw" width="640" height="360" alt="Five people stand on a stage behind a bank of flowers, the three in the middle holding a small award together, before the Startup Conclave Hyderabad screen; photographers&#39; cameras are raised in the foreground." loading="lazy" decoding="async">
+          <figcaption class="record-label"><span class="record-bar" aria-hidden="true"></span><span class="record-words"><time datetime="2025-04">Apr 2025</time><span class="record-sep"> · </span><span>Startup Conclave, Hyderabad</span></span></figcaption>
         </figure></li>
         <li><figure>
-          <img src="/assets/img/work-hero-run-640.webp" srcset="/assets/img/work-hero-run-640.webp 640w, /assets/img/work-hero-run-1280.webp 1280w, /assets/img/work-hero-run-1920.webp 1920w" sizes="(min-width: 62rem) 30vw, (min-width: 40rem) 48vw, 92vw" width="640" height="360" alt="Eight people, most in Run for SMA shirts, stand on a red carpet around a Lightening Lives banner, before the blue backdrop of the fourth Run for SMA." loading="lazy" decoding="async">
-          <figcaption class="record-label"><span class="record-bar" aria-hidden="true"></span><span class="record-words"><time datetime="2026">2026</time><span class="record-sep"> · </span><span>Run for SMA, 4th edition</span></span></figcaption>
+          <img src="/assets/img/work-hero-atc-640.webp" srcset="/assets/img/work-hero-atc-640.webp 640w, /assets/img/work-hero-atc-1280.webp 1280w, /assets/img/work-hero-atc-1664.webp 1664w" sizes="(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, 100vw" width="640" height="360" alt="Two women in saris and a man in a black waistcoat hold a trophy together on a stage, before the Asian Thalassaemia Conclave 2026 backdrop." loading="lazy" decoding="async">
+          <figcaption class="record-label"><span class="record-bar" aria-hidden="true"></span><span class="record-words"><time datetime="2026-01">Jan 2026</time><span class="record-sep"> · </span><span>At the Asian Thalassaemia Conclave, Hyderabad</span></span></figcaption>
         </figure></li>
       </ul>
     </div>
   </section>
 
-  <!-- 3. One platform: what is tested for, on one white sheet -->
-  <section id="tests" class="band sheet" data-paper="sky" aria-labelledby="tests-h">
-    <div class="wrap">
-      <div class="head head-split">
-        <h2 id="tests-h" class="h2">One Platform. <span class="h-mark">Built for Any Inherited Condition.</span></h2>
-        <p class="lead">The LitLife™ method adapts to new mutations. So far it reads inherited blood and muscle disorders.</p>
-      </div>
-      <div class="platform" data-paper="white">
-        <div class="family">
-          <div class="family-head">
-            <h3>Blood Disorders</h3>
-            <p class="family-sub">Haemoglobinopathies</p>
-            <img class="family-shot" src="/assets/paper/drawing-cells-640.webp" srcset="/assets/paper/drawing-cells-640.webp 640w, /assets/paper/drawing-cells-1200.webp 1200w" sizes="13rem" width="1200" height="800" alt="" loading="lazy" decoding="async">
-          </div>
-          <ul class="family-list">
-            <li><a href="/solutions/sickle-cell-anaemia/"><span>Sickle Cell Anaemia</span><span class="family-code">LitLife™-SCA</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
-            <li><a href="/solutions/sickle-cell-anaemia/"><span>Sickle-Beta Thalassaemia</span><span class="family-code">LitLife™-SiβThal217</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
-            <li><a href="/solutions/thalassaemia/"><span>Beta Thalassaemia</span><span class="family-code">LitLife™-βThal</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
-            <li><a href="/solutions/thalassaemia/"><span>Alpha Thalassaemia</span><span class="family-code">LitLife™-αThal</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
-            <li><a href="/solutions/#kit-hbe"><span>Haemoglobin E</span><span class="family-code">LitLife™-HbE</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
-            <li><a href="/solutions/#kit-hbd"><span>Haemoglobin D</span><span class="family-code">LitLife™-HbD</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
-          </ul>
-        </div>
-        <div class="family">
-          <div class="family-head">
-            <h3>Muscle Disorders</h3>
-            <p class="family-sub">Musculopathies</p>
-            <img class="family-shot" src="/assets/paper/drawing-muscle-640.webp" srcset="/assets/paper/drawing-muscle-640.webp 640w, /assets/paper/drawing-muscle-1200.webp 1200w" sizes="13rem" width="1200" height="800" alt="" loading="lazy" decoding="async">
-          </div>
-          <ul class="family-list">
-            <li><a href="/solutions/spinal-muscular-atrophy/"><span>Spinal Muscular Atrophy</span><span class="family-code">LitLife™-SMA</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
-            <li><a href="/solutions/#dmd"><span>Duchenne Muscular Dystrophy</span><span class="family-code">LitLife™-DMD</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
-            <li><a href="/solutions/#lgmd"><span>Limb-Girdle Muscular Dystrophy</span><span class="family-code">Talk to Us</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
-          </ul>
-        </div>
-        <p class="family-dev"><strong>In development:</strong> a blood coagulation panel and pharmacogenomics.</p>
-        <a class="next-tile" href="/solutions/#develop">
-          <span><strong>Your condition next.</strong> We develop and validate a test when a programme needs one.</span>
-          <svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. REASSURED -->
-  <section id="reassured" class="band sheet" data-paper="butter" aria-labelledby="reassured-h">
+  <!-- 3. REASSURED -->
+  <section id="reassured" class="section bg-paper" aria-labelledby="reassured-h">
   <div class="wrap">
-    <div class="head head-split">
-      <h2 id="reassured-h" class="h2">The Standard We Design To, <span class="h-mark">Letter by Letter</span></h2>
-      <p class="lead">We are an innovation-driven company developing REASSURED genetic tests, making molecular diagnosis accessible to all.</p>
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+      <h2 id="reassured-h" class="h2 lg:col-span-7">The Standard We Design To, <span class="h-mark">Letter by Letter</span></h2>
+      <p class="lead lg:col-span-5">We are an innovation-driven company developing REASSURED genetic tests, making molecular diagnosis accessible to all.</p>
     </div>
 
-    <div class="word" role="group" aria-label="REASSURED, one letter for each criterion" data-word>
+    <div class="word mt-12" role="group" aria-label="REASSURED, one letter for each criterion" data-word>
       <button type="button" aria-label="R: Real-time monitoring">R</button>
       <button type="button" aria-label="E: Easy specimen collection">E</button>
       <button type="button" aria-label="A: Affordable">A</button>
@@ -264,7 +155,7 @@
       <button type="button" aria-label="D: Deliverable to end-users">D</button>
     </div>
 
-    <ol class="criteria" data-criteria>
+    <ol class="criteria mt-10" data-criteria>
       <li><span class="crit-letter" aria-hidden="true">R</span><div><h3><span class="crit-name">Real‑Time Monitoring</span><span class="crit-icon"><svg class="icon" data-icon="smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></svg></span></h3><p>Test details captured on a mobile app.</p></div></li>
       <li><span class="crit-letter" aria-hidden="true">E</span><div><h3><span class="crit-name">Easy Specimen Collection</span><span class="crit-icon"><svg class="icon" data-icon="droplet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" /></svg></span></h3><p>Blood collected by a painless finger prick, dried on a card.</p></div></li>
       <li><span class="crit-letter" aria-hidden="true">A</span><div><h3><span class="crit-name">Affordable</span><span class="crit-icon"><svg class="icon" data-icon="indian-rupee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12" /><path d="M6 8h12" /><path d="m6 13 8.5 8" /><path d="M6 13h3" /><path d="M9 13c6.667 0 6.667-10 0-10" /></svg></span></h3><p>Affordable testing.</p></div></li>
@@ -279,11 +170,50 @@
 </section>
 
 
-  <!-- 5. The map, and our latest work: the pictures and their words are plain, and the link beside the title leads on --><section id="map" class="band sheet map-band" data-paper="cream" aria-labelledby="map-h">
+  <!-- 4. One platform: what we test for, and the open place for the next condition -->
+  <section id="tests" class="section" aria-labelledby="tests-h">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+        <h2 id="tests-h" class="h2 lg:col-span-7">One Platform. <span class="h-mark">Built for Any Inherited Condition.</span></h2>
+        <p class="lead lg:col-span-5">The LitLife™ method adapts to new mutations. So far it reads inherited blood and muscle disorders, with coagulation and pharmacogenomics next.</p>
+      </div>
+      <div class="platform mt-12">
+        <div class="family">
+          <div class="family-head"><span class="icon-tile"><svg class="icon" data-icon="droplets" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" /><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /></svg></span><div><h3 class="h3">Blood Disorders</h3><p class="family-sub">Haemoglobinopathies</p></div></div>
+          <ul class="family-list">
+            <li><a href="/solutions/sickle-cell-anaemia/"><span>Sickle Cell Anaemia</span><span class="family-code">LitLife™-SCA</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
+            <li><a href="/solutions/sickle-cell-anaemia/"><span>Sickle-Beta Thalassaemia</span><span class="family-code">LitLife™-SiβThal217</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
+            <li><a href="/solutions/thalassaemia/"><span>Beta Thalassaemia</span><span class="family-code">LitLife™-βThal</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
+            <li><a href="/solutions/thalassaemia/"><span>Alpha Thalassaemia</span><span class="family-code">LitLife™-αThal</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
+            <li><a href="/solutions/#kit-hbe"><span>Haemoglobin E</span><span class="family-code">LitLife™-HbE</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
+            <li><a href="/solutions/#kit-hbd"><span>Haemoglobin D</span><span class="family-code">LitLife™-HbD</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
+          </ul>
+        </div>
+        <div class="family">
+          <div class="family-head"><span class="icon-tile"><svg class="icon" data-icon="activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg></span><div><h3 class="h3">Muscle Disorders</h3><p class="family-sub">Musculopathies</p></div></div>
+          <ul class="family-list">
+            <li><a href="/solutions/spinal-muscular-atrophy/"><span>Spinal Muscular Atrophy</span><span class="family-code">LitLife™-SMA</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
+            <li><a href="/solutions/#dmd"><span>Duchenne Muscular Dystrophy</span><span class="family-code">LitLife™-DMD</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
+            <li><a href="/solutions/#lgmd"><span>Limb-Girdle Muscular Dystrophy</span><span class="family-code">Talk to Us</span><svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
+          </ul>
+        </div>
+        <div class="family-next">
+          <p class="family-dev"><svg class="icon" data-icon="flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /><path d="M6.453 15h11.094" /><path d="M8.5 2h7" /></svg><span><strong>In development:</strong> a blood coagulation panel and pharmacogenomics.</span></p>
+          <a class="next-tile" href="/solutions/#develop">
+            <span class="icon-tile"><svg class="icon" data-icon="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span>
+            <span><strong>Your condition next.</strong> We develop and validate a test when a programme needs one.</span>
+            <svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. The need and our work, with the latest work beneath the map --><section id="map" class="section map-band bg-paper" aria-labelledby="map-h">
     <div class="wrap map-layout" data-map-layout>
       <div class="map-words">
         <h2 id="map-h" class="h2">Where the Need Is, <span class="h-mark">and Where We Work</span></h2>
-        <fieldset class="map-layers">
+        <fieldset class="mt-6">
           <legend class="sr-only">Show on the map</legend>
           <div class="seg">
             <label><input type="radio" name="map-layer" value="sickle" checked data-still="/assets/img/site-map-sickle.webp" data-readout="Sickle cell disease is most common in a belt across central India, from Gujarat to Odisha."><span>Sickle cell</span></label>
@@ -316,7 +246,7 @@
         <p class="sr-only">Where we have worked: population and newborn screening at 15 sites in nine states and Delhi: Delhi, Rajasthan, Madhya Pradesh, Jharkhand, Chhattisgarh, Maharashtra, Gujarat, Telangana, Karnataka and Tamil Nadu.</p>
       </div>
       <div class="map-figure" data-map>
-        <img class="map-still" data-map-still src="/assets/img/site-map-sickle.webp" width="1000" height="1000" alt="A map of India with state borders drawn on it. The states the chosen layer marks are shown in orange and named." loading="lazy" decoding="async">
+        <img class="map-still" data-map-still src="/assets/img/site-map-sickle.webp" width="1000" height="1000" alt="A map of India with state borders drawn on it. The states the chosen layer marks are shown in green and named." loading="lazy" decoding="async">
       </div>
     </div>
     <div class="wrap map-after">
@@ -324,70 +254,71 @@
         <h3 class="work-row-h">Our Latest Work</h3>
         <ul class="work-cards">
           <li class="work-card">
-            <div class="work-pic"><img src="/assets/img/work-camp-1-640.webp" srcset="/assets/img/work-camp-1-640.webp 640w, /assets/img/work-camp-1-1280.webp 1280w, /assets/img/work-camp-1-1920.webp 1920w" sizes="(min-width: 62rem) 46vw, 92vw" width="640" height="359" alt="The company&#39;s founder and a member of the team speak at a World Sickle Cell Day camp, three people seated at the table beside them." loading="lazy" decoding="async"></div>
-            <p class="work-title">Population and Newborn Screening in Nine States and Delhi</p>
-            <p class="work-kind">Field Programmes</p>
+            <a href="/our-work/#sites">
+              <span class="work-pic"><img src="/assets/img/method-fingerprick-640.webp" srcset="/assets/img/method-fingerprick-640.webp 640w, /assets/img/method-fingerprick-1280.webp 1280w, /assets/img/method-fingerprick-1920.webp 1920w" sizes="(min-width: 64rem) 37rem, (min-width: 40rem) 45vw, 90vw" width="640" height="427" style="object-position: 50% 45%" alt="A health worker&#39;s gloved hands press a small lancet against a fingertip." loading="lazy" decoding="async"></span>
+              <span class="work-kind">Field Programmes</span>
+              <span class="work-title">Population and Newborn Screening in Nine States and Delhi</span>
+            </a>
           </li>
           <li class="work-card">
-            <div class="work-pic"><img src="/assets/img/work-estic-4-640.webp" srcset="/assets/img/work-estic-4-640.webp 640w, /assets/img/work-estic-4-1280.webp 1280w, /assets/img/work-estic-4-1920.webp 1920w" sizes="(min-width: 62rem) 46vw, 92vw" width="640" height="391" alt="A member of the team explains the tests to four visitors leaning over the table of kits at ESTIC 2026." loading="lazy" decoding="async"></div>
-            <p class="work-title">Our Tests, Explained at ESTIC 2026 and the GANSID Congress 2026</p>
-            <p class="work-kind">Conferences</p>
+            <a href="/our-work/">
+              <span class="work-pic"><img src="/assets/img/work-estic-4-640.webp" srcset="/assets/img/work-estic-4-640.webp 640w, /assets/img/work-estic-4-1280.webp 1280w" sizes="(min-width: 64rem) 37rem, (min-width: 40rem) 45vw, 90vw" width="640" height="391" style="object-position: 50% 35%" alt="A member of the team explains the tests to four visitors leaning over the table of kits at ESTIC 2026." loading="lazy" decoding="async"></span>
+              <span class="work-kind">Conferences</span>
+              <span class="work-title">Our Tests, Explained at ESTIC 2026 and the GANSID Congress 2026</span>
+            </a>
           </li>
         </ul>
-        <a class="link" href="/our-work/">All Our Work
+        <a class="link mt-6" href="/our-work/">All Our Work
           <svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h15M11 1l5 5-5 5"/></svg>
         </a>
       </div></div>
   </section>
 
-  <!-- 6. Three ways to partner: the page's close, on butter as every page's is -->
-  <section id="contact" class="band sheet" data-paper="butter" aria-labelledby="contact-h">
+  <!-- 6. Three ways to partner, signed by the founder -->
+  <section id="contact" class="section closing-home" aria-labelledby="contact-h">
     <div class="wrap">
-      <div class="head head-split">
-        <h2 id="contact-h" class="h2">Partner with Us. <span class="h-mark">Tell Us What You Need to Test For.</span></h2>
-        <p class="lead">Laboratories, health programmes and funders work with us to bring confirmed genetic diagnosis to the people who need it.</p>
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+        <h2 id="contact-h" class="h2 lg:col-span-7">Partner with Us. <span class="h-mark">Tell Us What You Need to Test For.</span></h2>
+        <p class="lead lg:col-span-5">Laboratories, health programmes and funders work with us to bring confirmed genetic diagnosis to the people who need it.</p>
       </div>
-      <ul class="doors" data-paper="white">
+      <ul class="doors mt-12">
   <li><a class="door" href="/partner-with-us/#laboratories">
-    <span class="door-mark" aria-hidden="true"><svg class="icon" data-icon="hospital" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M14 9h-4" /><path d="M18 11h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2" /><path d="M18 21V5a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16" /></svg></span>
+    <span class="icon-tile"><svg class="icon" data-icon="hospital" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M14 9h-4" /><path d="M18 11h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2" /><path d="M18 21V5a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16" /></svg></span>
     <span class="door-who">Hospitals, Standalone Labs and Diagnostic Chains</span>
     <span class="door-line">Run LitLife™ in your own laboratory on standard PCR equipment, or widen your sample collection without cold-chain costs.</span>
     <span class="door-go">View Lab Partnership <svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
   </a></li>
   <li><a class="door" href="/partner-with-us/#programmes">
-    <span class="door-mark" aria-hidden="true"><svg class="icon" data-icon="landmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 18v-7" /><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /><path d="M14 18v-7" /><path d="M18 18v-7" /><path d="M3 22h18" /><path d="M6 18v-7" /></svg></span>
+    <span class="icon-tile"><svg class="icon" data-icon="landmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 18v-7" /><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /><path d="M14 18v-7" /><path d="M18 18v-7" /><path d="M3 22h18" /><path d="M6 18v-7" /></svg></span>
     <span class="door-who">Public Health and Government Programmes</span>
     <span class="door-line">Screen and confirm in a single visit, at block, district or state scale, from newborns to adults.</span>
     <span class="door-go">View Programme Partnership <svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
   </a></li>
   <li><a class="door" href="/partner-with-us/#funders">
-    <span class="door-mark" aria-hidden="true"><svg class="icon" data-icon="hand-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" /><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95" /><path d="m2 15 6 6" /><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91" /></svg></span>
+    <span class="icon-tile"><svg class="icon" data-icon="hand-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" /><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95" /><path d="m2 15 6 6" /><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91" /></svg></span>
     <span class="door-who">CSR Foundations and NGOs</span>
     <span class="door-line">Fund genetic and nutritional screening that ends in a confirmed diagnosis and a family in care.</span>
     <span class="door-go">View CSR and NGO Partnership <svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
   </a></li>
 </ul>
       <div class="signed">
-        <img src="/assets/img/person-founders-640.webp" srcset="/assets/img/person-founders-640.webp 640w, /assets/img/person-founders-670.webp 670w" sizes="10rem" width="640" height="821" class="signed-pic" alt="Dr. Giriraj Ratan Chandak and Nidhi Chandak" loading="lazy" decoding="async">
-        <p><strong>Dr. Giriraj Ratan Chandak</strong>, MD, PhD, DNB. Founder and CEO; formerly Chief Scientist at CSIR-CCMB and Director of <span class="nowrap">BRIC-CDFD.</span> <a class="link nowrap" href="/about/">About us <svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a></p>
-        <div class="signed-act">
-          <a class="btn btn-solid" href="/contact/" data-enquire="">Talk to Our Scientific Team</a>
-          <p class="signed-reach"><a href="mailto:admin@lighteninglives.in"><svg class="icon" data-icon="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>admin@lighteninglives.in</a><a href="tel:+919182588191"><svg class="icon" data-icon="phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>+91&nbsp;91825&nbsp;88191</a></p>
-        </div>
+        <img src="/assets/img/person-founders-640.webp" srcset="/assets/img/person-founders-640.webp 640w, /assets/img/person-founders-670.webp 670w" sizes="5rem" width="640" height="821" class="signed-pic" alt="Dr. Giriraj Ratan Chandak and Nidhi Chandak" loading="lazy" decoding="async">
+        <p><strong>Dr. Giriraj Ratan Chandak</strong>, MD, PhD, DNB. Founder and CEO; formerly Chief Scientist at CSIR-CCMB and Director of BRICK-CDFD. <a class="link" href="/about/">About us <svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a></p>
+        <p class="signed-reach"><a href="mailto:admin@lighteninglives.in"><svg class="icon" data-icon="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>admin@lighteninglives.in</a><a href="tel:+919182588191"><svg class="icon" data-icon="phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>+91&nbsp;91825&nbsp;88191</a></p>
       </div>
     </div>
   </section>
 
 </main>
-<footer class="site-footer sheet" data-paper="sky">
+<footer class="site-footer">
   <div class="wrap foot-wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <a href="/" class="brand foot-name" aria-label="Lightening Lives home">
+        <a href="/" class="brand" aria-label="Lightening Lives home">
           <img class="brand-mark" src="/assets/logo/lightening-lives-emblem.svg" alt="" width="60" height="60" loading="lazy">
           <span class="brand-text"><span class="brand-name">Lightening Lives</span><span class="brand-line">Every Life Matters</span></span>
         </a>
-        <p class="foot-about">An innovation-driven healthcare technology company. Molecular diagnostics for inherited blood and muscle conditions, from a spot of blood on a card.</p>
+        <p class="foot-about">An innovation-driven healthcare technology company in Hyderabad. We develop molecular diagnostics for inherited blood and muscle conditions that work from a spot of blood on a card, for hospitals, laboratories and public health programmes.</p>
         <ul class="foot-social">
           <li><a href="https://www.linkedin.com/in/lightening-lives-llp-32a12b392/" rel="noopener" aria-label="Lightening Lives on LinkedIn"><svg class="icon icon-brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a></li>
           <li><a href="https://www.youtube.com/@LighteningLivesLLP" rel="noopener" aria-label="Lightening Lives on YouTube"><svg class="icon icon-brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
@@ -407,11 +338,12 @@
       <nav class="foot-group" aria-label="Company">
         <p class="foot-h">Company</p>
         <ul>
-          <li><a class="foot-link" href="/">Home</a></li>
           <li><a class="foot-link" href="/technology/">Technology</a></li>
-          <li><a class="foot-link" href="/our-work/">Our Work</a></li>
           <li><a class="foot-link" href="/partners/">Partners</a></li>
+          <li><a class="foot-link" href="/our-work/">Our Work</a></li>
           <li><a class="foot-link" href="/about/">About Us</a></li>
+          <li><a class="foot-link" href="/about/#team">Team</a></li>
+          <li><a class="foot-link" href="/partner-with-us/">Partner with Us</a></li>
         </ul>
       </nav>
       <div class="foot-group foot-contact">
@@ -451,21 +383,11 @@
   </div>
 </dialog>
 <script>
-/* The header takes the paper of the band it stands on, and is a sheet of its own once the page moves under it. */
+/* The header takes a solid ground once the page moves under it. */
 (function () {
-  var head = document.querySelector('.site-header'), bands = document.querySelectorAll('main > [data-paper], main [data-paper-band], .site-footer'), due = 0;
-  function dip() {
-    due = 0;
-    var y = head.offsetHeight * 0.6, paper = '';
-    for (var i = 0; i < bands.length; i++) { var r = bands[i].getBoundingClientRect(); if (r.top <= y && r.bottom > y && r.width > innerWidth * 0.7) paper = bands[i].dataset.paper; }
-    if (paper && head.dataset.paper !== paper) head.dataset.paper = paper;
-    // Its colour arrives at once with its grain: faded in from nothing, the grey grain showed first (29 December 2026).
-    var stuck = window.scrollY > 8;
-    if (stuck && !head.classList.contains('is-stuck')) { head.style.transition = 'none'; head.classList.add('is-stuck'); void head.offsetWidth; head.style.transition = ''; }
-    head.classList.toggle('is-stuck', stuck);
-  }
-  addEventListener('scroll', function () { if (!due) due = requestAnimationFrame(dip); }, { passive: true });
-  addEventListener('resize', dip); dip();
+  var head = document.querySelector('.site-header');
+  function stuck() { head.classList.toggle('is-stuck', window.scrollY > 8); }
+  addEventListener('scroll', stuck, { passive: true }); stuck();
 })();
 </script>
 </body>
