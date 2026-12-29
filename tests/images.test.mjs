@@ -111,7 +111,7 @@ test('the company\'s own pictures are written at their true widths, never upscal
 // above the backdrop's address lines, which name a town), 2x; ESTIC as made.
 test('the hero photographs are enhanced masters of the client\'s own, all 16:9', async () => {
   // 21 December 2026: ESTIC is a kept master, enlarged 4x with Upscayl on this machine, every face put back from the plain enlargement (scripts/enhance.mjs, "Kept masters").
-  const want = { 'work-hero-estic': [3200, 1800], 'work-hero-startup': [1152, 648], 'work-hero-atc': [1664, 936] };
+  const want = { 'work-hero-estic': [3200, 1800], 'work-hero-startup': [1152, 648], 'work-hero-atc': [1664, 936], 'work-hero-summit': [2400, 1350], 'work-hero-run': [2400, 1350] };
   for (const [name, [w, h]] of Object.entries(want)) {
     const meta = await sharp(`src/images-src/${name}.jpg`).metadata();
     assert.deepEqual([meta.width, meta.height], [w, h], name);
@@ -136,8 +136,8 @@ test('the mosaic\'s masters of the client\'s photographs are crops, never enlarg
   const masters = readdirSync('src/images-src').filter((f) => /^work-(?!hero-)[a-z]+-\d+\.jpg$/.test(f)).map((f) => f.replace(/\.jpg$/, ''));
   assert.deepEqual(masters.sort(), [...shown].sort(), 'no master left behind for a photograph taken out');
   for (const job of mosaic) {
-    // Four are kept from the user's own enlargements, every face as in the original (29 December 2026; enhance.mjs, "Kept masters").
-    if (job.kept) assert.ok(['work-camp-1', 'work-sma-1', 'work-sma-2', 'work-atc-1'].includes(job.to), job.to);
+    // Thirteen are kept from the user's own enlargements, every face as in the original (29 December 2026; enhance.mjs, "Kept masters").
+    if (job.kept) assert.ok(['work-camp-1', 'work-sma-1', 'work-sma-2', 'work-atc-1', 'work-estic-1', 'work-estic-2', 'work-estic-3', 'work-estic-4', 'work-estic-6', 'work-estic-7', 'work-gansid-1', 'work-gansid-2', 'work-gansid-4'].includes(job.to), job.to);
     else assert.ok(job.width <= job.crop.width, `${job.to} is enlarged`);
     assert.ok(!job.denoise, `${job.to} is denoised`);
     const meta = await sharp(`src/images-src/${job.to}.jpg`).metadata();

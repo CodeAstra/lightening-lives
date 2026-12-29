@@ -80,16 +80,16 @@ test('recent work: the photographs as a mosaic, all at once, a caption under eac
 });
 
 // 28 December 2026 (the user: the page "should highlight the images and visuals related to our work"):
-// the company's own photographs first, eighteen of them; the six stand-ins after them, behind
+// the company's own photographs first, twenty of them since 29 December (the CII award and the Run for SMA); the six stand-ins after them, behind
 // "Show more photographs". Captions give an event, a place or a date read from the photographs. No one
 // is named, and no patient is shown.
 test('the company\'s own photographs come first; the stand-ins wait behind "Show more"', () => {
   const { slides } = JSON.parse(readFileSync('src/site/_data/gallery.json', 'utf8'));
-  assert.equal(slides.length, 24);
-  assert.ok(slides.slice(0, 18).every((s) => s.image.startsWith('work-')));
-  assert.ok(slides.slice(18).every((s) => s.image.startsWith('gallery-')));
+  assert.equal(slides.length, 26);
+  assert.ok(slides.slice(0, 20).every((s) => s.image.startsWith('work-')));
+  assert.ok(slides.slice(20).every((s) => s.image.startsWith('gallery-')));
   assert.equal(slides[0].image, 'work-hero-estic', 'the Prime Minister\'s visit leads');
-  assert.equal(new Set(slides.map((s) => s.image)).size, 24, 'no photograph twice');
+  assert.equal(new Set(slides.map((s) => s.image)).size, 26, 'no photograph twice');
   for (const s of slides) {
     assert.ok(s.alt.length > 30, s.image);
     assert.ok(s.caption && s.caption.split(' ').length <= 8, s.image);

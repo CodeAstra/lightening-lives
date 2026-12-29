@@ -266,15 +266,17 @@
   },
   "person-abhishek-chandak": {
     "widths": [
-      370
+      640,
+      740
     ],
-    "height": 431
+    "height": 746
   },
   "person-d-nageshwar-reddy": {
     "widths": [
-      370
+      640,
+      740
     ],
-    "height": 431
+    "height": 746
   },
   "person-founders": {
     "widths": [
@@ -285,9 +287,10 @@
   },
   "person-giriraj-ratan-chandak": {
     "widths": [
-      400
+      640,
+      900
     ],
-    "height": 520
+    "height": 832
   },
   "person-gv-krishnaveni": {
     "widths": [
@@ -297,9 +300,10 @@
   },
   "person-jyothi-vislavath": {
     "widths": [
-      370
+      640,
+      740
     ],
-    "height": 431
+    "height": 746
   },
   "person-kalyanaraman-kumaran": {
     "widths": [
@@ -309,33 +313,38 @@
   },
   "person-manisha-arumalla": {
     "widths": [
-      370
+      640,
+      740
     ],
-    "height": 431
+    "height": 746
   },
   "person-mehraj-begum": {
     "widths": [
-      370
+      640,
+      740
     ],
-    "height": 431
+    "height": 746
   },
   "person-nidhi-chandak": {
     "widths": [
-      272
+      640,
+      680
     ],
-    "height": 340
+    "height": 800
   },
   "person-pruthvi-bellamkonda": {
     "widths": [
-      370
+      640,
+      740
     ],
-    "height": 431
+    "height": 746
   },
   "person-punyasri-pskdb": {
     "widths": [
-      370
+      640,
+      740
     ],
-    "height": 431
+    "height": 746
   },
   "place-gudalur": {
     "widths": [
@@ -420,42 +429,48 @@
   "work-estic-1": {
     "widths": [
       640,
-      1008
+      1280,
+      1920
     ],
     "height": 427
   },
   "work-estic-2": {
     "widths": [
       640,
-      904
+      1280,
+      1920
     ],
-    "height": 588
+    "height": 587
   },
   "work-estic-3": {
     "widths": [
       640,
-      1280
+      1280,
+      1920
     ],
     "height": 480
   },
   "work-estic-4": {
     "widths": [
       640,
-      1280
+      1280,
+      1920
     ],
     "height": 391
   },
   "work-estic-6": {
     "widths": [
       640,
-      1068
+      1280,
+      1920
     ],
     "height": 629
   },
   "work-estic-7": {
     "widths": [
       640,
-      1280
+      1280,
+      1920
     ],
     "height": 427
   },
@@ -470,16 +485,18 @@
   "work-gansid-1": {
     "widths": [
       640,
-      1280
+      1280,
+      1920
     ],
     "height": 451
   },
   "work-gansid-2": {
     "widths": [
       640,
-      900
+      1280,
+      1920
     ],
-    "height": 498
+    "height": 497
   },
   "work-gansid-3": {
     "widths": [
@@ -491,7 +508,8 @@
   "work-gansid-4": {
     "widths": [
       640,
-      960
+      1280,
+      1920
     ],
     "height": 567
   },
@@ -512,10 +530,26 @@
     ],
     "height": 360
   },
+  "work-hero-run": {
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "height": 360
+  },
   "work-hero-startup": {
     "widths": [
       640,
       1152
+    ],
+    "height": 360
+  },
+  "work-hero-summit": {
+    "widths": [
+      640,
+      1280,
+      1920
     ],
     "height": 360
   },

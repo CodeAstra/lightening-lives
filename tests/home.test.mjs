@@ -129,11 +129,11 @@ test('no data source is cited on the page (the user, 28 December 2026)', () => {
 test('recent events: three photographs, each whole, labelled underneath; only the first names anyone', () => {
   const figures = $('#events .events > li > figure');
   assert.equal(figures.length, 3);
-  assert.deepEqual(figures.find('img').map((i, el) => $(el).attr('src').match(/img\/(.+)-\d+\.webp/)[1]).get(), ['work-hero-estic', 'work-hero-startup', 'work-hero-atc']);
+  assert.deepEqual(figures.find('img').map((i, el) => $(el).attr('src').match(/img\/(.+)-\d+\.webp/)[1]).get(), ['work-hero-estic', 'work-hero-summit', 'work-hero-run']);
   assert.deepEqual(figures.find('.record-label').map((i, el) => text(el)).get(), [
     '27 Oct 2026 · ESTIC 2026, New Delhi · Prime Minister Narendra Modi with Dr. Chandak',
-    'Apr 2025 · Startup Conclave, Hyderabad',
-    'Jan 2026 · At the Asian Thalassaemia Conclave, Hyderabad',
+    'Nov 2026 · Global Genomics Summit 2026, New Delhi · CII Platinum Award',
+    '2026 · Run for SMA, 4th edition',
   ]);
   // Names are held together by no-break spaces.
   assert.ok(figures.first().find('.record-label').text().includes(`Narendra${String.fromCharCode(160)}Modi with Dr.${String.fromCharCode(160)}Chandak`));
@@ -256,7 +256,7 @@ test('three ways to partner, signed by the founder, with the email and the phone
   assert.deepEqual($('#contact .door').map((i, a) => a.attribs.href).get(), ['/partner-with-us/#laboratories', '/partner-with-us/#programmes', '/partner-with-us/#funders']);
   assert.equal($('#contact .door .door-mark svg').length, 3, 'each led by its icon, pressed into the sheet');
   assert.equal($('#contact .door .door-mark[aria-hidden=true] svg').length, 3, 'which says nothing the words do not');
-  assert.match(text('#contact .signed'), /Dr\. Giriraj Ratan Chandak, MD, PhD, DNB\. Founder and CEO; formerly Chief Scientist at CSIR-CCMB and Director of BRICK-CDFD\./);
+  assert.match(text('#contact .signed'), /Dr\. Giriraj Ratan Chandak, MD, PhD, DNB\. Founder and CEO; formerly Chief Scientist at CSIR-CCMB and Director of BRIC-CDFD\./);
   assert.deepEqual($('#contact .signed-reach a').map((i, a) => a.attribs.href).get(), ['mailto:admin@lighteninglives.in', 'tel:+919182588191']);
 });
 

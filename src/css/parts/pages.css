@@ -498,51 +498,111 @@
 /* ---- About --------------------------------------------------------------------------------------------------------------------------------- */
 .founders-band { padding-top: calc(var(--head-h) + clamp(1.75rem, 3.5vw, 4rem)); padding-bottom: var(--band); }
 .founders-band h2 { font-size: var(--fs-giant); }
-.founders { display: grid; gap: clamp(3.5rem, 6vw, 7rem); margin-top: clamp(1.75rem, 2.8vw, 3.25rem); }
-.founder { display: grid; gap: 1.5rem clamp(1.75rem, 4vw, 4.5rem); align-items: start; }
-.founder-photo { display: block; width: min(60vw, 16rem); aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
-.founder-name { font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.6rem); font-weight: 700; line-height: 0.96; letter-spacing: -0.038em; text-wrap: balance; }
-.founder-cred { display: block; margin-top: 0.35rem; font-size: 1.15rem; font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; }
-.founder-role { margin-top: 0.7rem; font-weight: 700; font-size: var(--fs-body); line-height: 1.3; }
-.founder-line { margin-top: 0.8rem; font-size: var(--fs-lead); line-height: 1.4; max-width: 44ch; }
-.founder-act { margin-top: 1.5rem; }
-.founder-record { display: grid; gap: 0 clamp(1.5rem, 3vw, 3.5rem); }
-.founder-record li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; padding-block: 1.15rem; line-height: 1.4; background: var(--score); }
-.founder-record li > span:only-child { grid-column: 1 / -1; }
-.founder-record img { width: 3.1rem; height: auto; }
-.founder-record b { display: block; font-size: 1.1rem; line-height: 1.18; letter-spacing: -0.012em; margin-bottom: 0.2rem; }
-@media (min-width: 40rem) { .founder { grid-template-columns: auto minmax(0, 1fr); } .founder-photo { width: clamp(13rem, 24vw, 24rem); } .founder-record { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; } }
-@media (min-width: 62rem) { .founder-main { padding-top: 0.4rem; } .founder:nth-child(2) { margin-left: 25%; } .founder:nth-child(2) .founder-photo { width: clamp(11rem, 18vw, 17rem); } }
+/* The founders are a pair. Both have the same parts in the same order, and a portrait of one size in the shape the
+   team's have. His honours are beside or under him, never under her. */
+.founders { display: grid; gap: clamp(3.25rem, 6vw, 4.5rem); margin-top: clamp(1.75rem, 2.8vw, 3.25rem); }
+.founder { display: grid; grid-template-columns: min(40vw, 10rem) minmax(0, 1fr); column-gap: clamp(1rem, 4vw, 2.25rem); align-items: start; }
+.founder-pic { overflow: clip; aspect-ratio: 0.86; background: var(--quiet); box-shadow: var(--lift); }
+.founder-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; box-shadow: none; }
+/* He was photographed from further back. Drawn larger from its top edge, his face is the size of hers and their eyes are level. */
+.founder:first-child .founder-photo { object-position: 50% 0; scale: 1.3; transform-origin: 68% 0; }
+.founder-name { font-size: clamp(1.45rem, 1.1rem + 1.6vw, 1.9rem); font-weight: 700; line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+.founder-cred { display: block; margin-top: 0.45rem; font-size: var(--fs-body); font-weight: 400; letter-spacing: 0; line-height: 1.3; }
+.founder-role { margin-top: 0.45rem; font-weight: 700; font-size: var(--fs-body); line-height: 1.3; } .founder-name:has(.founder-cred) + .founder-role { margin-top: 0.15rem; }
+.founder-line { grid-column: 1 / -1; margin-top: 1.1rem; font-size: var(--fs-lead); line-height: 1.4; max-width: 44ch; text-wrap: pretty; }
+.founder-act { grid-column: 1 / -1; margin-top: 1.35rem; }
+/* What he has led, in two rows, and what he has been elected to, on a white sheet laid on the cream one, so that the two are
+   not one long list. An institution's logo is at the end of its row, so it moves no words, and is never recoloured. */
+.founder-record { grid-column: 1 / -1; display: grid; gap: 1.75rem; margin-top: 1.75rem; text-wrap: pretty; }
+.founder-posts { display: grid; column-gap: clamp(1.5rem, 3vw, 3.5rem); }
+.founder-record > ul > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: start; }
+.founder-record > ul > li > span { grid-area: 1 / 1; } .founder-record > ul > li > img { grid-area: 1 / 2; width: 3.1rem; height: auto; }
+.founder-record > ul > li > img[src*="cdfd"] { width: 5.6rem; } .founder-record > ul > li > img[src*="twas"] { width: 4.6rem; }
+.founder-posts > li { padding-block: 1.05rem; line-height: 1.4; background: var(--score); }
+.founder-record b { display: block; font-size: 1.15rem; line-height: 1.18; letter-spacing: -0.012em; }
+.founder-posts b { font-size: 1.3rem; margin-bottom: 0.3rem; }
+.founder-honours { padding: 0.35rem clamp(1.15rem, 2.2vw, 1.75rem) 0.6rem; line-height: 1.4; box-shadow: var(--lift); }
+.founder-honours > li { padding-block: 1rem; } .founder-honours > li + li { background: var(--score); }
+.founder-honours b:not(:last-child), .founder-honours > li:first-child b { margin-bottom: 0.2rem; }
+/* The four academies by their seals: a line each where the sheet is narrow, and side by side, seal over name, where it is not. */
+.founder-honours { container-type: inline-size; }
+.founder-record > ul > li:has(.founder-academies) { display: block; }
+.founder-academies { display: grid; gap: 0.75rem; margin-top: 0.9rem; }
+.founder-academies li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.6rem 0.9rem; align-items: center; line-height: 1.3; }
+.founder-academies img { width: 100%; height: auto; }
+@container (min-width: 22rem) {
+  .founder-academies { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; margin-top: 0.9rem; }
+  .founder-academies li { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; align-content: start; line-height: 1.22; } .founder-academies img { width: 4.4rem; }
+}
+@media (min-width: 40rem) {
+  .founder { grid-template: auto auto 1fr / 15rem minmax(0, 1fr); }
+  .founder-pic { grid-row: 1 / span 3; }
+  .founder-line, .founder-act { grid-column: 2; }
+  .founder-posts { grid-template-columns: 1fr 1fr; }
+}
+/* From 62rem both are in the first view: portraits at the two ends, their names, sentences and buttons on shared
+   rows, and his honours down the column between, close to him and well clear of her. */
+@media (min-width: 62rem) {
+  .founders { grid-template: auto auto auto 1fr / var(--who) minmax(0, 1fr) var(--who); gap: 0 2.25rem; --who: clamp(15.5rem, 25%, 21.5rem); }
+  .founder { grid-row: 1 / span 4; grid-template-rows: subgrid; grid-template-columns: subgrid; column-gap: 2.25rem; }
+  .founder:first-child { grid-column: 1 / span 2; } .founder:last-child { grid-column: 3; }
+  .founder-pic, .founder-id, .founder-line, .founder-act { grid-column: 1; grid-row: auto; }
+  .founder-id { margin-top: 1.25rem; }
+  .founder-name { font-size: clamp(1.5rem, 2.2vw, 1.9rem); } /* his whole name on one line of his column */
+  .founder-line { margin-top: 0.8rem; font-size: var(--fs-body); line-height: 1.5; }
+  /* The posts begin level with the portraits' heads, and the sheet fills what is left, down to the foot of the buttons. */
+  .founder-record { grid-column: 2; grid-row: 1 / span 4; align-self: stretch; grid-template-rows: auto 1fr; margin: 0 clamp(1.5rem, 4vw, 4.5rem) 0 0; }
+  .founder-posts { grid-template-columns: 1fr; } .founder-posts > li { padding-block: 1.2rem; }
+  .founder-honours { display: grid; align-content: space-between; padding-block: 0.35rem; }
+}
+@media (min-width: 62rem) and (max-width: 71.99rem) { .founder-academies { gap: 0.45rem; margin-top: 0.7rem; } .founder-academies li { grid-template-columns: 2.4rem minmax(0, 1fr); } .founder-honours > li { padding-block: 0.8rem; } }
+@media (min-width: 80rem) {
+  .founder-honours > li { padding-block: 1.05rem; } .founder-honours b { font-size: 1.2rem; }
+}
 
-/* A person: the portrait, the name; the whole of it opens their story where there is one. */
-.tgrid { display: grid; gap: 2.5rem var(--gap); margin-top: clamp(1.75rem, 2.8vw, 3.25rem); grid-template-columns: 1fr 1fr; }
-.tcard-face { position: relative; display: grid; gap: 0.9rem; align-content: start; width: 100%; height: 100%; text-align: left; color: inherit; }
-button.tcard-face { cursor: pointer; }
+/* A person: the portrait with nothing on it, and beside it the name, the role and, under one scored line, a sentence on what
+   they bring. Where there is a story, the name's button covers the whole card and opens it. */
+.tgrid { display: grid; gap: clamp(1.75rem, 2.6vw, 2.75rem) clamp(1.5rem, 3vw, 3rem); margin-top: clamp(1.75rem, 2.8vw, 3.25rem); }
+.tcard { position: relative; display: grid; grid-template-columns: min(29vw, 7rem) minmax(0, 1fr); gap: 1.1rem; align-items: start; }
 .tcard-pic { position: relative; display: block; overflow: clip; aspect-ratio: 0.86; background: var(--quiet); }
 .tcard-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transition: scale 0.8s var(--ease); }
-button.tcard-face:hover .tcard-photo { scale: 1.04; }
 .tcard-initials { display: grid; place-items: center; width: 100%; height: 100%; font-size: clamp(2rem, 3.4vw, 3.25rem); font-weight: 300; letter-spacing: -0.03em; }
-.tcard-text { display: grid; gap: 0.2rem; align-content: start; }
-.tcard-name { font-size: clamp(1.1rem, 1rem + 0.25vw, 1.3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.022em; }
-.tcard-role { line-height: 1.3; color: var(--soft); }
-.tcard-line { line-height: 1.42; margin-top: 0.3rem; }
-.tcard-open { position: absolute; right: 0; top: 0; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; background: var(--mark); color: var(--mark-ink); transition: background-color 0.25s, color 0.25s; }
+.tcard-name { font-size: 1.3rem; font-weight: 700; line-height: 1.08; letter-spacing: -0.025em; }
+.tcard-role { margin-top: 0.3rem; font-weight: 700; line-height: 1.3; }
+.tcard-line { margin-top: 0.8rem; padding-top: 0.75rem; line-height: 1.45; background: var(--score); text-wrap: pretty; }
+.tcard-btn { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; align-items: start; width: 100%; font: inherit; letter-spacing: inherit; text-align: left; color: inherit; cursor: pointer; }
+.tcard-btn::after { content: ""; position: absolute; inset: 0; } /* the whole card is the button */
+.tcard-btn:focus-visible { outline: none; } .tcard-btn:focus-visible::after { outline: 0.2rem solid var(--focus); outline-offset: 0.5rem; }
+.tcard-open { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; margin-block: -0.2rem; border-radius: 50%; background: var(--mark); color: var(--mark-ink); transition: background-color 0.25s, color 0.25s; }
 .tcard-open::before { --sign: currentColor; }
-button.tcard-face:hover .tcard-open { background: var(--act); color: var(--act-ink); }
-@media (min-width: 48rem) { .tgrid { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 72rem) { .tgrid { grid-template-columns: repeat(4, 1fr); } .tgrid.is-team:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, 1fr); } .tgrid.is-team:has(> :nth-child(6):last-child) { grid-template-columns: repeat(6, 1fr); } .is-team .tcard-name { font-size: 1.1rem; } }
-/* The patron and the advisers: what each brings, beside the portrait. */
-.tgrid.is-advisers { grid-template-columns: 1fr; }
-.is-advisers .tcard-face { grid-template-columns: clamp(7rem, 26vw, 9.5rem) 1fr; gap: 1.25rem; }
-@media (min-width: 62rem) { .tgrid.is-advisers { grid-template-columns: repeat(3, 1fr); column-gap: clamp(1.5rem, 3vw, 3.5rem); } }
+.tcard.has-story:hover .tcard-photo { scale: 1.04; } .tcard.has-story:hover .tcard-open, .tcard-btn:focus-visible .tcard-open { background: var(--act); color: var(--act-ink); }
+@media (min-width: 40rem) { .tgrid { grid-template-columns: 1fr 1fr; } .tcard { grid-template-columns: 9rem minmax(0, 1fr); } }
+@media (min-width: 40rem) and (max-width: 51.99rem) { .is-team .tcard { grid-template-columns: clamp(6rem, 14vw, 7rem) minmax(0, 1fr); } }
+@media (min-width: 72rem) { .tgrid { grid-template-columns: repeat(3, 1fr); } }
+/* The patron on a white sheet laid on the cream one, and the two advisers beside him, together as tall as he is. */
+.guides { display: grid; gap: clamp(2rem, 3.5vw, 3.75rem); margin-top: clamp(1.75rem, 2.8vw, 3.25rem); }
+.patron { display: grid; grid-template-columns: min(34vw, 8rem) minmax(0, 1fr); gap: 1.1rem 1.25rem; align-items: start; padding: clamp(1.15rem, 2.2vw, 1.9rem); box-shadow: var(--lift); }
+.patron .tcard-name { font-size: clamp(1.35rem, 0.35rem + 1.8vw, 1.9rem); line-height: 1.02; letter-spacing: -0.035em; }
+.patron-record { margin-top: 1rem; line-height: 1.4; } .patron-record li { padding-block: 0.8rem; background: var(--score); }
+.patron-record b { display: block; font-size: 1.15rem; line-height: 1.18; letter-spacing: -0.012em; } .patron-record b:not(:last-child) { margin-bottom: 0.15rem; }
+.patron .tcard-line { margin-top: 0; }
+.advisers { display: grid; gap: 2rem; align-content: space-between; }
+@media (max-width: 39.99rem) { .patron-text { display: contents; } .patron-text > :is(.patron-record, .tcard-line) { grid-column: 1 / -1; margin-top: 0; } .patron .tcard-pic { grid-row: 1 / span 2; } .patron .tcard-name { align-self: end; } .patron .tcard-role { margin-top: 0; } .patron { row-gap: 0.5rem; } }
+@media (min-width: 40rem) { .patron { grid-template-columns: 13rem minmax(0, 1fr); column-gap: 1.75rem; } }
+@media (min-width: 62rem) { .guides { grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); } .patron { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); } }
+@media (min-width: 62rem) and (max-width: 71.99rem) { .patron { align-self: start; } .patron .tcard-name { font-size: 1.35rem; } }
 
 /* A story, in a panel from the side (a native popover). */
 .bio-panel { position: fixed; inset: 0 0 0 auto; width: min(40rem, 100vw); height: 100dvh; max-height: none; margin: 0; padding: clamp(1.5rem, 4vw, 3.5rem); border: 0; overflow-y: auto; background: var(--paper); color: var(--slate); }
 .bio-panel::backdrop { background: rgb(253 241 228 / 0.84); }
-.bio-photo { display: block; width: 11rem; aspect-ratio: 0.8; object-fit: cover; object-position: 50% 15%; margin-bottom: 1.5rem; }
+.bio-head { display: grid; grid-template-columns: clamp(7rem, 34%, 11.5rem) minmax(0, 1fr); gap: 1.25rem clamp(1.1rem, 4vw, 1.9rem); align-items: end; margin-bottom: 1.75rem; }
+.bio-pic { display: block; overflow: clip; aspect-ratio: 0.86; box-shadow: var(--lift); }
+.bio-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; box-shadow: none; }
+#bio-giriraj-ratan-chandak .bio-photo { object-position: 50% 0; scale: 1.3; transform-origin: 68% 0; } /* as on the page itself */
 .bio-name { font-size: clamp(1.6rem, 1.3rem + 0.8vw, 2.1rem); font-weight: 700; line-height: 1; letter-spacing: -0.035em; } .bio-name span { display: block; margin-top: 0.3rem; font-size: var(--fs-body); font-weight: 400; letter-spacing: 0; line-height: 1.3; }
 .bio-role { margin-top: 0.6rem; font-weight: 600; color: var(--blue); }
-.bio-body > p:not(.bio-role) { margin-top: 1rem; font-size: var(--fs-body); line-height: 1.55; max-width: 60ch; }
+.bio-body > p { margin-top: 1rem; font-size: var(--fs-body); line-height: 1.55; max-width: 60ch; }
+.bio-head + p:not(:last-child) { font-size: var(--fs-lead); line-height: 1.42; } /* a longer story opens on its first thought */
 .bio-close { position: fixed; right: 1rem; top: 1rem; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--blue); color: var(--paper); cursor: pointer; }
 .bio-close:hover { background: var(--slate); }
 @media (prefers-reduced-motion: no-preference) {

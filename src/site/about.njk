@@ -26,10 +26,14 @@ closing:
 {%- macro bioPanel(p) -%}
 <div class="bio-panel" id="bio-{{ p.slug }}" popover role="dialog" aria-labelledby="bio-{{ p.slug }}-h">
   <button type="button" class="bio-close" popovertarget="bio-{{ p.slug }}" popovertargetaction="hide" aria-label="Close">{% icon "x" %}</button>
-  {{ picture("person-" + p.slug, p.name, "12rem", { class: "bio-photo" }) }}
   <div class="bio-body">
-    <h3 id="bio-{{ p.slug }}-h" class="bio-name">{{ p.name }}{% if p.credentials %} <span>{{ p.credentials }}</span>{% endif %}</h3>
-    <p class="bio-role">{{ p.role }}</p>
+    <div class="bio-head">
+      <span class="bio-pic">{{ picture("person-" + p.slug, p.name, "16rem", { class: "bio-photo" }) }}</span>
+      <div>
+        <h3 id="bio-{{ p.slug }}-h" class="bio-name">{{ p.name }}{% if p.credentials %} <span>{{ p.credentials }}</span>{% endif %}</h3>
+        <p class="bio-role">{{ p.role }}</p>
+      </div>
+    </div>
     {%- for para in p.bio | paragraphs %}
     <p>{{ para }}</p>
     {%- endfor %}
@@ -37,32 +41,33 @@ closing:
 </div>
 {%- endmacro %}
 
-{#- A person's card: the portrait (or their initials, until a photograph arrives) on a pale ground, the
-    name and role on a light panel under it, and what they bring where the card says it. The whole card
-    opens the bio where there is one. -#}
+{#- A person's card: the portrait (or their initials, until a photograph arrives) with nothing on it, and beside it the
+    name, the role and, under one scored line, a sentence on what they bring (the team's are taken from their own stories).
+    Where there is a story the name is the button that opens it, and the button covers the card. -#}
 {%- macro card(p, sizes) -%}
-<li id="{{ p.slug }}" class="tcard">
-  {%- set inner %}
-    <span class="tcard-pic">{% if p.photo %}{{ picture("person-" + p.slug, p.name, sizes or "(min-width: 72rem) 17rem, (min-width: 40rem) 30vw, 46vw", { class: "tcard-photo" }) }}{% else %}<span class="tcard-initials" aria-hidden="true">{{ p.initials }}</span>{% endif %}</span>
-    <span class="tcard-text">
-      <span class="tcard-name">{{ p.name }}</span>
-      <span class="tcard-role">{{ p.role }}</span>
-      {%- if p.line %}<span class="tcard-line">{{ p.line }}</span>{% endif %}
-    </span>
-    {%- if p.bio %}<span class="tcard-open" aria-hidden="true"></span>{% endif %}
-  {%- endset %}
-  {%- if p.bio %}
-  <button type="button" class="tcard-face" popovertarget="bio-{{ p.slug }}">{{ inner | safe }}</button>
-  {{- bioPanel(p) }}
-  {%- else %}
-  <div class="tcard-face">{{ inner | safe }}</div>
-  {%- endif %}
+<li id="{{ p.slug }}" class="tcard{{ ' has-story' if p.bio }}">
+  <span class="tcard-pic">{% if p.photo %}{{ picture("person-" + p.slug, p.name, sizes, { class: "tcard-photo" }) }}{% else %}<span class="tcard-initials" aria-hidden="true">{{ p.initials }}</span>{% endif %}</span>
+  <div class="tcard-text">
+    {%- if p.bio %}
+    <p class="tcard-name"><button type="button" class="tcard-btn" popovertarget="bio-{{ p.slug }}"><span>{{ p.name }}</span><span class="tcard-open" aria-hidden="true"></span></button></p>
+    {%- else %}
+    <p class="tcard-name">{{ p.name }}</p>
+    {%- endif %}
+    <p class="tcard-role">{{ p.role }}</p>
+    {%- if p.line %}
+    <p class="tcard-line">{{ p.line }}</p>
+    {%- endif %}
+  </div>
+  {%- if p.bio %}{{ bioPanel(p) }}{% endif %}
 </li>
 {%- endmacro %}
 
 {%- set ff = team.founders[0] %}
 
-  <!-- 1. The founders: one after the other, each a row with its own portrait -->
+  {#- Both founders are built of the same parts in the same order: portrait, name and role, sentence, story.
+      On a wide window the two stand level, and his honours take the column between, beside his portrait. His
+      portrait is drawn 1.3 times larger inside its frame (pages.css), and its sizes say so. #}
+  <!-- 1. The founders: a pair, each with a portrait of one size -->
   <section id="founders" class="founders-band" data-paper="cream" aria-labelledby="founders-h">
     <div class="wrap">
       <h1 class="sr-only">{{ h1 | striptags }}</h1>
@@ -71,22 +76,37 @@ closing:
         {%- for p in team.founders %}
         {%- set story = "His story" if loop.first else "Her story" %}
         <article class="founder" id="{{ p.slug }}" aria-labelledby="{{ p.slug }}-h">
-          {{ picture("person-" + p.slug, p.name, "(min-width: 62rem) 19rem, (min-width: 40rem) 15rem, 60vw", { class: "founder-photo" }) }}
-          <div class="founder-main">
+          <div class="founder-pic">{{ picture("person-" + p.slug, p.name, "(min-width: 62rem) clamp(20rem, 29vw, 42rem), (min-width: 40rem) 20rem, 52vw" if loop.first else "(min-width: 62rem) clamp(15.5rem, 22.3vw, 32.5rem), (min-width: 40rem) 15rem, 40vw", { class: "founder-photo" }) }}</div>
+          <div class="founder-id">
             <h3 id="{{ p.slug }}-h" class="founder-name">{{ p.name }}{% if p.credentials %} <span class="founder-cred">{{ p.credentials }}</span>{% endif %}</h3>
             <p class="founder-role">{{ p.role }}</p>
-            <p class="founder-line">{{ p.line }}</p>
-            <div class="founder-act">
-              <button type="button" class="btn btn-line" popovertarget="bio-{{ p.slug }}" aria-label="{{ story }}: {{ p.name }}">{{ story }}</button>
-            </div>
+          </div>
+          <p class="founder-line">{{ p.line }}</p>
+          <div class="founder-act">
+            <button type="button" class="btn btn-line" popovertarget="bio-{{ p.slug }}" aria-label="{{ story }}: {{ p.name }}">{{ story }}</button>
           </div>
           {%- if loop.first %}
-          <ul class="founder-record">
-            <li><img src="/assets/logo/partners/logo-ccmb.webp" alt="" width="282" height="345" loading="lazy" decoding="async"><span><b>Former Chief Scientist and Mission Director</b>CSIR-Sickle Cell Anaemia Mission, CSIR-CCMB, Hyderabad</span></li>
-            <li><span><b>Former Director</b>Founding Faculty, BRICK-CDFD, Hyderabad</span></li>
-            <li><span><b>Sir J.C. Bose National Fellow</b>ANRF, Government of India</span></li>
-            <li><span><b>Fellow of the four Indian national science academies</b>Indian National Science Academy, Indian Academy of Sciences, National Academy of Sciences, India, and National Academy of Medical Sciences; and The World Academy of Sciences</span></li>
-          </ul>
+          {#- What he has led, then what he has been elected to: two groups, the second on a sheet of its own, each beside its
+              institution's logo (src/assets/logo/institutions; decorative, for the words name them). The four academies' round
+              seals stand in a row, as on a certificate. #}
+          <div class="founder-record">
+            <ul class="founder-posts">
+              <li><img src="/assets/logo/partners/logo-ccmb.webp" alt="" width="282" height="345" loading="lazy" decoding="async"><span><b>Former Chief Scientist and Mission Director</b>CSIR-Sickle Cell Anaemia Mission, <span class="nowrap">CSIR-CCMB</span>, Hyderabad</span></li>
+              <li><img src="/assets/logo/institutions/cdfd.webp" alt="" width="491" height="199" loading="lazy" decoding="async"><span><b>Former Director</b>Founding Faculty, <span class="nowrap">BRIC-CDFD</span>, Hyderabad</span></li>
+            </ul>
+            <ul class="founder-honours" data-paper="white">
+              <li><img src="/assets/logo/institutions/anrf.webp" alt="" width="189" height="169" loading="lazy" decoding="async"><span><b>Sir J.C. Bose National Fellow</b>ANRF, Government of India</span></li>
+              <li><span><b>Fellow of the four Indian national science academies</b></span>
+                <ul class="founder-academies">
+                  <li><img src="/assets/logo/institutions/insa.webp" alt="" width="270" height="270" loading="lazy" decoding="async"><span>Indian National Science Academy</span></li>
+                  <li><img src="/assets/logo/institutions/ias.webp" alt="" width="319" height="319" loading="lazy" decoding="async"><span>Indian Academy of Sciences</span></li>
+                  <li><img src="/assets/logo/institutions/nasi.webp" alt="" width="319" height="319" loading="lazy" decoding="async"><span>National Academy of Sciences, India</span></li>
+                  <li><img src="/assets/logo/institutions/nams.webp" alt="" width="136" height="136" loading="lazy" decoding="async"><span>National Academy of Medical Sciences</span></li>
+                </ul>
+              </li>
+              <li><img src="/assets/logo/institutions/twas.webp" alt="" width="225" height="103" loading="lazy" decoding="async"><span><b>Fellow of The World Academy of Sciences</b></span></li>
+            </ul>
+          </div>
           {%- endif %}
           {{- bioPanel(p) }}
         </article>
@@ -101,7 +121,7 @@ closing:
       <h2 id="team-h" class="h2">Our team. <span class="h-mark">The people behind Lightening Lives.</span></h2>
       {#- One grid, no categories (the user, 5 November 2026), in the data's order. #}
       <ul class="tgrid is-team">
-        {%- for p in team.team %}{{ card(p, "(min-width: 72rem) 14rem, (min-width: 48rem) 30vw, 5.5rem") }}{% endfor %}
+        {%- for p in team.team %}{{ card(p, "(min-width: 72rem) clamp(9rem, 10vw, 15rem), (min-width: 40rem) 9rem, 7rem") }}{% endfor %}
       </ul>
     </div>
   </section>
@@ -110,10 +130,27 @@ closing:
   <section id="advisers" class="band sheet" data-paper="cream" aria-labelledby="advisers-h">
     <div class="wrap">
       <h2 id="advisers-h" class="h2">Patron and scientific advisory board. <span class="h-mark">Guided by leaders in medicine, genetics and public health.</span></h2>
-      <ul class="tgrid is-advisers">
-        {%- for p in team.patron %}{{ card(p) }}{% endfor %}
-        {%- for p in team.advisers %}{{ card(p) }}{% endfor %}
-      </ul>
+      {#- The patron on a sheet of his own; the two advisers beside him, under scored lines. #}
+      <div class="guides">
+        {%- for p in team.patron %}
+        <article class="patron" id="{{ p.slug }}" data-paper="white" aria-label="{{ p.name }}">
+          <span class="tcard-pic">{{ picture("person-" + p.slug, p.name, "(min-width: 62rem) clamp(13rem, 17vw, 24rem), (min-width: 40rem) 13rem, 40vw", { class: "tcard-photo" }) }}</span>
+          <div class="patron-text">
+            <p class="tcard-name">{{ p.name }}</p>
+            <p class="tcard-role">{{ p.role }}</p>
+            <ul class="patron-record">
+              {%- for r in p.record %}
+              <li><b>{{ r.title }}</b>{% if r.place %}{{ r.place }}{% endif %}</li>
+              {%- endfor %}
+            </ul>
+            <p class="tcard-line">{{ p.line }}</p>
+          </div>
+        </article>
+        {%- endfor %}
+        <ul class="advisers">
+          {%- for p in team.advisers %}{{ card(p, "(min-width: 40rem) 9rem, 7rem") }}{% endfor %}
+        </ul>
+      </div>
     </div>
   </section>
 

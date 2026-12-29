@@ -17,7 +17,7 @@
 //            { lower: 1, upper: 99 } unless a picture's darkest 1% is detail that would be lost;
 //            false leaves the tones as they are
 //
-// Only the home hero's three (work-hero-*) and the masters marked `kept` are enlarged. Every other master (Our work's mosaic) is
+// Only the home hero's (work-hero-*) and the masters marked `kept` are enlarged. Every other master (Our work's mosaic) is
 // its crop at its own size or smaller: width no more than the crop's, 2400 at most on its long side.
 //
 // A file is written only when its bytes change, so running it twice changes nothing.
@@ -40,6 +40,23 @@
 // enlargements of the Startup Conclave, the thalassaemia conclave's award and TWAS were not used: the model had redrawn the
 // small faces in the first and the last, and drawn a grid over the screen in the other. To go back for these four, set
 // `width` to the crop's as well.
+//
+// Nine more of the mosaic's since later the same day (the user: "Once done you can use it"), from the user's 4x Upscayl
+// enlargements of the originals: work-estic-1, -2, -3, -4, -6, -7 and work-gansid-1, -2, -4, 1920 to 2400 px wide, about
+// twice their crops or less; every crop is as it was, and the levels where a job has them. How: the enlargement, cropped and
+// reduced, its tones brought back to the original's; then the plain Lanczos enlargement of the original, lightly sharpened, put
+// back through soft-edged shapes over every face with its ears, front, profile or passer-by, the badges, the lanyards' and the
+// boxes' small print, the posters and screens, and wherever the enlargement, reduced to the original's size again, no longer
+// matched it (print the model had made up). So the faces are the original's, the Prime Minister's in work-estic-1 included, and
+// the model's part is the clothes, hair, hall and large lettering. Softened, for at 1920 px they came near to being
+// read: the printed cards of the badges in work-estic-3, -4 and -6 and work-gansid-1, the institute's name on a visitor's
+// lanyard in work-estic-3 and -4, and the small print on a scarf in work-gansid-4. Not done: work-gansid-3, where a
+// delegate's name can be read when it is larger. To go back for these nine, take `kept` off and set `width` to the
+// crop's.
+//
+// Nine of the portraits (person-*, not made by this script) were done the same way that day, at about twice their size: the whole
+// face, ears and neck are the original's, only hair, clothes and edges the model's. person-gv-krishnaveni and
+// person-kalyanaraman-kumaran stay as they were: with the face put back, nothing was clearly better.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -93,8 +110,34 @@ export const JOBS = [
     levels: false,
   },
 
+  // Two more of the client's, in Recent events on the home page and near the head of Our work since 29 December 2026, both kept
+  // masters made as "Kept masters" says, from the user's own 4x enlargements. The CII Platinum Award at the Global Genomics
+  // Summit 2026, New Delhi: 16:9, less the ceiling lights and a strip of the floor. The faces, the certificate, the award and
+  // the screen's small print are the original's.
+  {
+    from: 'WhatsApp Image 2026-12-28 at 7.57.08 PM.jpeg',
+    to: 'work-hero-summit',
+    kept: true,
+    crop: { left: 0, top: 62, width: 1600, height: 900 },
+    width: 2400,
+    denoise: false,
+    sharpen: false,
+    levels: false,
+  },
+  // The team at the fourth Run for SMA, 2026: 16:9, less the empty head of the backdrop and a strip of the carpet.
+  {
+    from: 'WhatsApp Image 2026-12-28 at 7.56.36 PM.jpeg',
+    to: 'work-hero-run',
+    kept: true,
+    crop: { left: 0, top: 228, width: 1280, height: 720 },
+    width: 2400,
+    denoise: false,
+    sharpen: false,
+    levels: false,
+  },
+
   // Our work's mosaic (12 December 2026): the client's other photographs, chosen few and good: one set
-  // of six, five from ESTIC 2026 and the GANSID stand. None is enlarged, denoised or sharpened; levels
+  // of six, five from ESTIC 2026 and the GANSID stand. None is enlarged, denoised or sharpened by this script; levels
   // only where a picture is plainly dull (lifted blacks or a dim room), judged against the original.
   // Each crop takes off what may not be published: a neighbouring exhibitor's sign. Every master was
   // read at full size for name badges and place names: none is legible.
@@ -105,8 +148,9 @@ export const JOBS = [
   {
     from: 'ESTIC 2026/GRC and PM Modi.jpg',
     to: 'work-estic-1',
+    kept: true, // see "Kept masters"
     crop: { left: 0, top: 190, width: 1008, height: 672 },
-    width: 1008,
+    width: 2016,
     denoise: false,
     sharpen: false,
     levels: false,
@@ -117,8 +161,9 @@ export const JOBS = [
   {
     from: 'ESTIC 2026/WhatsApp Image 2026-10-27 at 11.32.20 (1).jpeg',
     to: 'work-estic-2',
+    kept: true, // see "Kept masters"
     crop: { left: 0, top: 130, width: 904, height: 830 },
-    width: 904,
+    width: 1920,
     denoise: false,
     sharpen: false,
     levels: { lower: 1, upper: 99 },
@@ -127,8 +172,9 @@ export const JOBS = [
   {
     from: 'ESTIC 2026/WhatsApp Image 2026-10-28 at 10.34.24 AM.jpeg',
     to: 'work-estic-3',
+    kept: true, // see "Kept masters"
     crop: { left: 0, top: 0, width: 1280, height: 960 },
-    width: 1280,
+    width: 2400,
     denoise: false,
     sharpen: false,
     levels: false,
@@ -138,8 +184,9 @@ export const JOBS = [
   {
     from: 'ESTIC 2026/WhatsApp Image 2026-10-28 at 2.51.50 PM.jpeg',
     to: 'work-estic-4',
+    kept: true, // see "Kept masters"
     crop: { left: 0, top: 0, width: 1470, height: 899 },
-    width: 1470,
+    width: 2400,
     denoise: false,
     sharpen: false,
     levels: false,
@@ -151,8 +198,9 @@ export const JOBS = [
   {
     from: 'ESTIC 2026/WhatsApp Image 2026-10-28 at 10.39.59 AM.jpeg',
     to: 'work-estic-6',
+    kept: true, // see "Kept masters"
     crop: { left: 200, top: 150, width: 1068, height: 1050 },
-    width: 1068,
+    width: 2136,
     denoise: false,
     sharpen: false,
     levels: { lower: 1, upper: 99 },
@@ -162,8 +210,9 @@ export const JOBS = [
   {
     from: 'GANSID 2026/IMG-20261023-WA0010.jpg',
     to: 'work-gansid-1',
+    kept: true, // see "Kept masters"
     crop: { left: 0, top: 0, width: 1599, height: 1128 },
-    width: 1599,
+    width: 2400,
     denoise: false,
     sharpen: false,
     levels: false,
@@ -208,8 +257,9 @@ export const JOBS = [
   {
     from: 'ESTIC 2026/WhatsApp Image 2026-10-28 at 2.46.47 PM.jpeg',
     to: 'work-estic-7',
+    kept: true, // see "Kept masters"
     crop: { left: 0, top: 110, width: 1600, height: 1067 },
-    width: 1600,
+    width: 2400,
     denoise: false,
     sharpen: false,
     levels: false,
@@ -218,8 +268,9 @@ export const JOBS = [
   {
     from: 'GANSID 2026/IMG-20261023-WA0001.jpg',
     to: 'work-gansid-2',
+    kept: true, // see "Kept masters"
     crop: { left: 0, top: 100, width: 900, height: 700 },
-    width: 900,
+    width: 1920,
     denoise: false,
     sharpen: false,
     levels: false,
@@ -238,8 +289,9 @@ export const JOBS = [
   {
     from: 'GANSID 2026/IMG-20261025-WA0079.jpg',
     to: 'work-gansid-4',
+    kept: true, // see "Kept masters"
     crop: { left: 0, top: 430, width: 960, height: 850 },
-    width: 960,
+    width: 1920,
     denoise: false,
     sharpen: false,
     levels: false,
