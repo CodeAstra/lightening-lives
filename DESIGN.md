@@ -419,20 +419,23 @@ Templates are in `src/site` and `src/site/_includes`; styles in `src/css/parts` 
 
 The client asked for them on 29 December 2026: "i want slide which says 'Low Cost per Test' etc with some 3d elements or images like mylabglobal". `hero.js` changes them, `home.css` places them, `hero-objects.js` draws the objects with three.js.
 
-| Slide | Object | Paper |
-| --- | --- | --- |
-| Precision genetic diagnostics. | A helix with one letter red, and a sickled cell in the same red among round ones: "One changed letter of DNA does this" | apricot, with cells pressed into it |
-| Low cost per test. | Rupee coins; the large one turns over | sky |
-| Same-day results. | A clock whose hands run through a working day | butter |
-| Easy to scale and adapt. | A tile with a dried spot, and other tiles joining it | apricot |
-| Simple blood collection. | A sample card whose four places are filled, a drop at a time | sky |
-| No DNA extraction. | A disc from a dried spot falling into a PCR tube | apricot |
-| No big infrastructure. | A PCR machine; its lid closes and its curves rise | butter |
+| Slide | Object | Photograph | Paper |
+| --- | --- | --- | --- |
+| Precision genetic diagnostics. | A globe with India raised on it in orange, every state scored, and beside it a double helix of DNA turning on its own axis: "Built in India for the world" | - | apricot, with cells pressed into it |
+| Low cost per test. | Rupee coins; the large one turns over | - | sky |
+| Same-day results. | A clock whose hands run through a working day | `lab-gel`: a gel being read | butter |
+| Easy to scale and adapt. | A tile with a dried spot, and other tiles joining it | - | apricot |
+| Simple blood collection. | A sample card whose four places are filled, a drop at a time | `method-fingerprick`: a finger prick | sky |
+| No DNA extraction. | A disc from a dried spot falling into a PCR tube | `lab-tubes`: PCR tubes in a blue rack | apricot |
+| No big infrastructure. | A PCR machine; its lid closes and its curves rise | `lab-strip`: a strip of PCR tubes being filled | butter |
 
 - **A slide is a sheet of paper.** The next one slides in over the last, torn edge first (`.slide-edge`). No two neighbours share a paper; the order is in `reasons` in `index.njk`, and `SHEETS` in `hero-objects.js` must match it, for a shadow is the colour of its sheet.
-- **Words:** the reason's name at 700 and its line at 300, as the first slide's title, and one line button to the page that shows it. The solid button is on the first slide only.
+- **Photographs** are used where there is a scene to show ("It is not a necessity to have 3d objects in all the seven slides... introduce image where it makes sense", the client, 29 December 2026). The sheet is torn open over the photograph (`.slide-photo`, `.tear`) on its head, its foot and the side towards the words, and it runs off the page on the other; on a tall window it crosses the page above the words. As the slide arrives the last strip of paper is ripped away (`.slide-flap`), and the object stands in front, across the torn edge (`.is-front`). Hands or instruments, never a face; nothing is written on it. Its colours belong with the papers: blues, whites, amber (a glossy red PCR machine was dropped on 29 December 2026, for it "does not sync with the website theme"). These are stock photographs, credited on Terms: the company's own should replace them. To change one, put it in `src/images-src`, add its row to `CREDITS.md`, run `npm run images`, and change `photo`, `at` (which part is kept) and `alt` in `reasons` in `index.njk`.
+- **Words:** the reason's name at 700 and its line at 300, as the first slide's title, arriving a word at a time (`.hero-word`), and one line button to the page that shows it. The solid button is on the first slide only.
 - **The rail** (`.rail`) along the foot names every slide, and a line fills while a slide stays. Below 62rem only the lines are seen.
-- **They change by themselves** every 6.5 seconds, and stop for good once the reader chooses one: the rail, an arrow key on it, or a swipe. They wait while a link or the rail is pointed at or focused, and out of sight.
+- **The globe** draws India from the site's approved map (`india-borders.js`, through `unproject` in `map-layers.js`) and the rest of the world from coastlines alone (`world-land.js`, Natural Earth, public domain). Never draw another country's border on it, and never take India's outline from anywhere else. India is always in full view.
+- **The helix** is built as DNA is: right-handed, ten and a half pairs to a turn, a turn about 1.7 times as long as it is wide, a wide groove and a narrow one, flat bases that always pair with the same partner (A orange with T red, G teal with C butter). A piece this short is stiff, so it is straight and turns as one body. It is a thing of its own, not tied to the globe: a version that rose out of India and went round the world was dropped on 29 December 2026 because it "does not look natural".
+- **They change by themselves** every 4.5 seconds (6.5 was "too long", the client), and stop for good once the reader chooses one: the rail, an arrow key on it, or a swipe. They wait while a link or the rail is pointed at or focused, and out of sight.
 - **There is no pause button in any opening**, at the client's request of the same day. Do not add one.
 - **Objects** are solid and matte, in the site's blue, the papers and one red, lit from the upper left, each over its own soft shadow. They keep clear of the menu, the words and the rail.
 - **Without the script, or with reduced motion or data saving,** each slide has a finished picture (`slide-<object>-1200.webp`, made by `node scripts/paper-stills.mjs slides`; run it after changing an object). Without any script the slides are a row to scroll sideways.
@@ -489,8 +492,10 @@ One piece of paper folds up as its page opens and then floats, at the client's r
 | --- | --- | --- | --- |
 | The cut piece folds up off the sheet | once, when first seen | about 1.2s, on a spring | the finished picture |
 | It floats: rises and settles over its shadow, sways, turns a few degrees | after folding, while in view | slow, periods of 10 to 27s | none |
-| A home slide slides in over the last | every 6.5s until the reader chooses one, or when chosen | 1s | changes at once, only when chosen |
-| A slide's object arrives, then floats and does its one thing | its slide is shown | about 1.5s, then while shown | the finished picture |
+| A home slide slides in over the last | every 4.5s until the reader chooses one, or when chosen | 0.85s | changes at once, only when chosen |
+| A strip of paper is ripped off a slide's photograph, which draws back a little | its slide is shown | 0.9s; 5s | already open |
+| A slide's title comes a word at a time | its slide is shown | 0.65s a word, 0.045s apart | in place |
+| A slide's object arrives, then floats and does its one thing | its slide is shown | about 1.1s, and its story within 4.5s | the finished picture |
 | It tilts a few degrees with the mouse | mouse only | follows it | none |
 | `.rise`: an opening's words | page opens | 0.7s, 0.08s apart | in place |
 | One page gives way to the next | following a link, where the browser can | 0.28s | plain change |

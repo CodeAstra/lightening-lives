@@ -252,6 +252,30 @@
     "changes": ""
   },
   {
+    "basename": "lab-tubes",
+    "shows": "Small PCR tubes with their lids open, standing in a blue rack",
+    "label": "PCR tubes in a rack",
+    "author": "Ioanna Chernova (Иоанна Чернова)",
+    "authorUrl": null,
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B0%D0%B1%D0%BE%D1%80%D0%B0%D1%82%D0%BE%D1%80%D0%BD%D0%B0%D1%8F_%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D1%80%D0%BA%D0%B0_%D0%B4%D0%BB%D1%8F_%D0%9F%D0%A6%D0%A0.jpg",
+    "changes": ""
+  },
+  {
+    "basename": "lab-strip",
+    "shows": "An eight-channel pipette filling a strip of PCR tubes in an amber rack",
+    "label": "Filling PCR tubes",
+    "author": "U.S. Department of Agriculture",
+    "authorUrl": null,
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:APHIS-Moore_Air_Base_in_Texas-Plant_Protection_and_Quarantine_Science_and_Technology_Insect_Management_and_Molecular_Diagnostics_Laboratory_%2820230621-CDP-APHIS-0577%29.jpg",
+    "changes": ""
+  },
+  {
     "basename": "map-india",
     "shows": "The outline of India and its state boundaries, under the film's map and the map section",
     "label": "Map outline and state boundaries",

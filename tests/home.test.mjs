@@ -45,9 +45,9 @@ test('headings in two weights: the key phrase light beside the bold, in the same
 // The opening since later on 29 December 2026. The user: "For home hero..i want slide which says 'Low Cost per Test' etc
 // with some 3d elements or images like mylabglobal". Seven slides: the title, then the six reasons.
 const NAMES = ['Low Cost per Test', 'Same-Day Results', 'Easy to Scale and Adapt', 'Simple Blood Collection', 'No DNA Extraction', 'No Big Infrastructure'];
-test('the opening: the title and two buttons on the first of seven slides; no photograph, no film', () => {
+test('the opening: the title and two buttons on the first of seven slides, no photograph on it, and no film', () => {
   assert.equal($('[data-film], .film-screen, [data-places], .hero-key, #top figure').length, 0);
-  assert.equal($('#top img, #top picture, #top video').filter((i, el) => !/^\/assets\/paper\//.test($(el).attr('src') ?? $(el).find('img').attr('src') ?? '')).length, 0);
+  assert.equal($('#top .slide').first().find('img').filter((i, el) => !/^\/assets\/paper\//.test($(el).attr('src'))).length, 0);
   assert.equal($('#top .slides > .slide').length, 7);
   assert.equal(text('#top h1'), 'Precision Genetic Diagnostics. Built in India for the World.');
   assert.deepEqual(texts('#top h1 .h-line'), ['Precision Genetic Diagnostics.', 'Built in India for the World.']); // a sentence to a line
@@ -55,8 +55,7 @@ test('the opening: the title and two buttons on the first of seven slides; no ph
   const first = $('#top .slide').first();
   assert.equal(first.find('h1').length, 1);
   assert.equal(first.find('picture.hero-paper source[media]').length, 2, 'its sheet is drawn for a wide window, a tall one and a phone');
-  // The label says what is true of the disease, not that the test looks at cells (it reads DNA).
-  assert.deepEqual(first.find('a').map((i, a) => [[text(a), $(a).attr('href')]]).get(), [['One changed letter of DNA does this', '/solutions/sickle-cell-anaemia/'], ['Partner with Us', '/partner-with-us/'], ['How the Test Works', '/technology/']]);
+  assert.deepEqual(first.find('a').map((i, a) => [[text(a), $(a).attr('href')]]).get(), [['Partner with Us', '/partner-with-us/'], ['How the Test Works', '/technology/']]);
   assert.deepEqual(texts('#top .proof-band .hero-proof .cred-text'), ['ICMR Approved', 'Patents Granted in India and Japan', '15 Sites Across 9 States and Delhi'], 'the credentials stand straight under the slides');
 });
 
@@ -83,16 +82,40 @@ test('each slide lies on its own paper, no two alike side by side, and its objec
   for (const name of Object.keys(sheets)) assert.match(source, new RegExp(`\\n  ${name}\\(\\{`), `${name} is drawn`);
 });
 
+// The globe (the user, the same day: "Can we improve the first built in india 3d"). India is the site's own approved map, and
+// the world is coastlines alone, so no border is drawn that nobody has approved.
+test('the globe draws India from the approved map, and no other country\'s borders', async () => {
+  const source = readFileSync('src/js/site/hero-objects.js', 'utf8');
+  assert.match(source, /import \{ BORDERS \} from '\.\.\/map\/india-borders\.js'/); assert.match(source, /import \{ LAND \} from '\.\.\/map\/world-land\.js'/);
+  const { project, unproject } = await import('../src/js/map/map-layers.js');
+  for (const [lat, lon] of [[34.5, 77], [8.1, 77.5], [27.5, 96], [23.2, 68.9], [17.39, 78.49]]) { const p = project(lat, lon); const back = unproject(p.x, p.z); assert.ok(Math.abs(back.lat - lat) < 0.02 && Math.abs(back.lon - lon) < 0.02, `${lat}, ${lon}`); }
+  const { LAND } = await import('../src/js/map/world-land.js');
+  assert.ok(LAND.length > 50 && LAND.every((ring) => ring.length >= 6 && ring.length % 2 === 0));
+});
+
 test('the slides are whole without script, and each object has its finished picture', () => {
   assert.equal($('#top .slide[hidden]').length, 0, 'none is hidden by the page itself: without script they are a row to scroll');
   assert.ok($('#top .rail').is('[hidden]'), 'the rail is only there when it works');
   assert.match(styles(), /\.slides \{[^}]*overflow-x: auto; scroll-snap-type: x mandatory/);
   assert.equal($('#top canvas').length, 0);
   $('#top img').each((i, el) => { assert.ok($(el).attr('width') && $(el).attr('height'), 'room is kept for it'); for (const src of [$(el).attr('src'), ...($(el).attr('srcset') ?? '').split(', ').filter(Boolean).map((s) => s.split(' ')[0])]) assert.ok(existsSync(`dist${src}`), src); });
-  const described = $('#top img').filter((i, el) => $(el).attr('alt') !== '');
+  const described = $('#top img').not('.slide-photo img').filter((i, el) => $(el).attr('alt') !== '');
   assert.equal(described.length, 1, 'the reasons\' objects say nothing their titles do not');
-  assert.match(described.attr('alt'), /DNA .* sickled red blood cell/);
+  assert.match(described.attr('alt'), /globe with India raised .*DNA/, '"Built in India for the World", as the title says');
   assert.equal($('#top .slide').slice(1).find('img:not([loading=lazy])').length, 0, 'only the first slide\'s picture is fetched at once');
+});
+
+// The user, the same day: "It is not a ncessity to have 3d objects in all the seven slides. you can add text + image ...
+// Introduce image where it make sense". Four reasons have a scene to show; the first slide, the cost and the platform have none.
+test('four of the reasons have a photograph, seen through a tear in the sheet, its object in front of the torn edge', () => {
+  const shown = $('#top .slide').map((i, s) => [[$(s).find('[data-object]').attr('data-object'), $(s).find('.slide-photo img').attr('src')?.match(/img\/(.+)-640/)[1] ?? null]]).get();
+  assert.deepEqual(shown, [['opening', null], ['coin', null], ['clock', 'lab-gel'], ['platform', null], ['sample', 'method-fingerprick'], ['tube', 'lab-tubes'], ['cycler', 'lab-strip']]);
+  $('#top .slide-photo').each((i, el) => { assert.equal($(el).next('.slide-piece.is-front').length, 1); assert.equal($(el).find('.slide-flap[aria-hidden=true], .tear[aria-hidden=true]').length, 4); });
+  const css = styles();
+  assert.match(css, /\.slide-flap \{ display: none;/, 'without script, or with less motion asked for, the tear is already open');
+  assert.match(css, /@media \(prefers-reduced-motion: no-preference\) \{\s*\.is-on \.slide-flap \{ display: block;/);
+  // A photograph of the page's is not shown twice on it.
+  const all = $('main img[src^="/assets/img/"]').map((i, el) => $(el).attr('src')).get(); assert.equal(new Set(all).size, all.length);
 });
 
 test('the rail names every slide; choosing one stops the slides, and there is no pause button (the user, 29 December 2026)', () => {
@@ -100,6 +123,7 @@ test('the rail names every slide; choosing one stops the slides, and there is no
   assert.equal($('#top .rail button[aria-current=true]').length, 1);
   const code = readFileSync('src/js/site/hero.js', 'utf8');
   assert.match(code, /const choose = [^\n]*auto = false;/);
+  assert.doesNotMatch(code, /getAnimations\(/, 'a sheet that comes back while it is being pushed away keeps its own arrival (29 December 2026: two slides were left showing)');
   assert.match(code, /let auto = moving;/, 'they change by themselves only where motion is welcome');
   assert.match(code, /prefers-reduced-motion: reduce/);
   assert.match(code, /visibilitychange/); assert.match(code, /'focus'/); assert.match(code, /'pointer'/);

@@ -1,5 +1,5 @@
 // The 3D objects on the home page's slides (29 December 2026, the user: "i want slide which says 'Low Cost per Test' etc with
-// some 3d elements"; DESIGN.md, "The slides"). The opening has a helix with one letter changed and the sickled cell that makes.
+// some 3d elements"; DESIGN.md, "The slides"). The opening has a globe with India raised on it, and a helix of DNA.
 // Then one to a reason: a rupee coin, a clock, tiles that join, a sample card with its drops, a PCR tube and a PCR machine. They are solid, where a page's cut piece is a sheet, but they belong to the same
 // table: matte, in the site's blue and its papers, lit by the same sun from the upper left, each over its own soft shadow.
 //
@@ -8,10 +8,13 @@
 // loaded and only where the pieces may move (layout.njk, .folds). Everywhere else, and until it arrives, the finished
 // picture in the slide is what is seen (scripts/paper-stills.mjs draws it with this file).
 import {
-  BoxGeometry, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, CylinderGeometry, DirectionalLight, DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Group,
-  HemisphereLight, LatheGeometry, Mesh, MeshStandardMaterial, NoToneMapping, PerspectiveCamera, PlaneGeometry, RepeatWrapping,
+  BoxGeometry, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, CylinderGeometry, DirectionalLight, DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Group, InstancedMesh,
+  HemisphereLight, LatheGeometry, Mesh, MeshStandardMaterial, NoToneMapping, Object3D, PerspectiveCamera, PlaneGeometry, RepeatWrapping,
   SRGBColorSpace, Scene, ShadowMaterial, Shape, SphereGeometry, TubeGeometry, Vector2, Vector3, VSMShadowMap, WebGLRenderer,
 } from 'three';
+import { BORDERS } from '../map/india-borders.js';
+import { unproject } from '../map/map-layers.js';
+import { LAND } from '../map/world-land.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 const TAU = Math.PI * 2;
@@ -64,38 +67,82 @@ function kit() {
 // ---- The seven -----------------------------------------------------------------------------------------------------
 // Each gives { node, tick(t) }: t is seconds since its slide was shown. At rest (the picture) t is Infinity.
 const MAKE = {
-  // The opening: a helix too long for the sheet, one of its letters changed, and what that letter does: a sickled cell, in the
-  // same red, among round ones. It comes in from the sheet's right edge, or on a tall sheet crosses it, clear of the menu, the words and the rail. It has no arrival, for its picture is on the page before it is: it takes over from that.
-  opening({ mesh, group, cell, mat }) {
-    const L = 11; const R = 1.14; const TURNS = 2.5; const N = 25; const CHANGED = 11;
-    const at = (s, side) => { const a = s * TURNS * TAU + (side ? Math.PI * 0.8 : 0); return new Vector3(Math.cos(a) * R, (s - 0.5) * L, Math.sin(a) * R); };
-    const strand = (side) => new TubeGeometry(new CatmullRomCurve3(Array.from({ length: 90 }, (_, i) => at(i / 89, side))), 300, 0.19, 20, false);
-    const rung = (i) => {
-      const s = (i + 0.5) / N; const a = at(s, 0); const b = at(s, 1); const mid = a.clone().lerp(b, 0.5); const thick = i === CHANGED ? 0.17 : 0.11;
-      const half = (from, to, colour) => { const d = to.clone().sub(from); const m = mesh(new CylinderGeometry(thick, thick, d.length() * 0.97, 24), colour); m.position.copy(from).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), d.normalize()); return m; };
-      return i === CHANGED ? group(half(a, mid, 'red'), half(mid, b, 'red')) : group(half(a, mid, i % 2 ? 'butter' : 'blue'), half(mid, b, i % 2 ? 'blue' : 'butter'));
-    };
-    const ends = [0, 1].flatMap((side) => [0, 1].map((s) => mesh(new SphereGeometry(0.19, 24, 16), side ? 'pale' : 'blue', at(s, side).toArray())));
-    const spin = group(mesh(strand(0), 'blue'), mesh(strand(1), 'pale'), ...ends, ...Array.from({ length: N }, (_, i) => rung(i))); const helix = group(spin);
-    // The sickled cell: a crescent, thick along its spine and drawn out to a point at each end.
-    const sickle = (() => {
-      const U = 96; const V = 28; const A = 1.32; const C = 0.94; const at3 = []; const faces = [];
-      for (let u = 0; u <= U; u += 1) { const s = (u / U) * 2 - 1; const a = s * A; const w = 0.35 * Math.max(1 - s * s, 0) ** 0.95 + 0.012;
-        for (let v = 0; v <= V; v += 1) { const b = (v / V) * TAU; const r = C + Math.cos(b) * w * (Math.cos(b) < 0 ? 0.82 : 1); const dent = 1 - 0.42 * Math.exp(-((Math.cos(b) / 0.5) ** 2)) * (1 - s * s); at3.push(Math.cos(a) * r - C, Math.sin(a) * r, Math.sin(b) * w * 0.72 * dent); } }
-      for (let u = 0; u < U; u += 1) for (let v = 0; v < V; v += 1) { const i = u * (V + 1) + v; faces.push(i, i + V + 1, i + 1, i + 1, i + V + 1, i + V + 2); }
-      const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(at3, 3)); g.setIndex(faces); g.computeVertexNormals();
-      return group(mesh(g, mat('red', { side: DoubleSide, roughness: 0.5, bumpScale: 0 })));
-    })();
-    const round = [0.5, 0.36, 0.44].map((r) => group(mesh(cell(r), mat('pale', { color: new Color(0xf7dfc6), roughness: 0.7 }))));
-    // Where each stands, on a wide sheet and on a tall one: x, y, z, and for a cell how it is turned.
-    const wide = { helix: [2.25, 1.3, 0.35, -1.0], sickle: [1.86, -1.5, 0.9, 0.92], round: [[-1.35, 1.85, 0.4], [0.5, 2.25, 0.2], [2.98, -1.0, 0.1]] };
-    const tall = { helix: [0, 0.35, 0.3, -1.12], sickle: [1.55, -1.35, 1.0, 0.86], round: [[-1.7, 1.95, 0.4], [-0.25, -1.75, 0.3], [2.5, 2.35, 0.1]] };
-    const node = group(helix, sickle, ...round);
-    return { node, arrived: true, tick(t, isTall) {
-      const w = Number.isFinite(t) ? t : 0; const p = isTall ? tall : wide; const s = isTall ? 0.74 : 0.84;
-      helix.position.set(p.helix[0], p.helix[1], p.helix[2]); helix.rotation.set(0.1, 0, p.helix[3]); helix.scale.setScalar(s); spin.rotation.y = 0.1 + w * 0.17; // the changed letter lies across the view while the slide is first read
-      sickle.position.set(p.sickle[0], p.sickle[1] + 0.12 * Math.sin(w * 0.7), p.sickle[2] + 0.15 * Math.sin(w * 0.5)); sickle.rotation.set(0.34 + 0.16 * Math.sin(w * 0.55), -0.5 + 0.38 * Math.sin(w * 0.42), -0.34 + 0.12 * Math.sin(w * 0.36)); sickle.scale.setScalar(p.sickle[3]);
-      round.forEach((c, i) => { const [x, y, z] = p.round[i]; c.position.set(x + 0.1 * Math.sin(w * 0.33 + i * 2), y + 0.16 * Math.sin(w * 0.47 + i * 1.7), z + 0.1 * Math.sin(w * 0.6 + i)); c.rotation.set(1.2 + 0.3 * Math.sin(w * 0.4 + i), 0, 0.3 - 0.25 * i + 0.35 * Math.sin(w * 0.31 + i * 3)); c.scale.setScalar(isTall ? 0.86 : 1); });
+  // The opening, "Built in India for the World": a globe with its land raised, India raised above the rest, and a helix of DNA beside
+  // it. They have no arrival, for their picture is on the page before they are: they take over from that.
+  opening({ mesh, group, mat, box }) {
+    const R = 2.34; const RAD = Math.PI / 180; const MID = { lat: 14, lon: 81 }; const REACH = 112; // the globe is built round the point that faces the reader, as far as can be seen
+    const SEA = '#3f7cc2'; const LAND_ = '#f2dfc5'; const HOME = '#ec7f38';
+    // Where a place lies on the flat drawing (its distance and bearing from MID), and on the ball.
+    const flat = (lat, lon) => { const a = lat * RAD; const b = MID.lat * RAD; const d = (lon - MID.lon) * RAD; const c = Math.acos(clamp(Math.sin(a) * Math.sin(b) + Math.cos(a) * Math.cos(b) * Math.cos(d), -1, 1)); const e = Math.atan2(Math.sin(d) * Math.cos(a), Math.cos(b) * Math.sin(a) - Math.sin(b) * Math.cos(a) * Math.cos(d)); return [c / RAD, e]; };
+    const ball = (deg, bearing, r) => new Vector3(Math.sin(deg * RAD) * Math.sin(bearing) * r, Math.sin(deg * RAD) * Math.cos(bearing) * r, Math.cos(deg * RAD) * r);
+    const drawing = (size, sea, paint) => { const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = sea; g.fillRect(0, 0, size, size); const k = size / 2 / REACH; const at = (lat, lon) => { const [d, e] = flat(lat, lon); return [size / 2 + Math.sin(e) * d * k, size / 2 - Math.cos(e) * d * k]; }; paint(g, at, size); return c; };
+    const line = (g, at, points) => { points.forEach(([lat, lon], i) => { const [x, y] = at(lat, lon); if (i) g.lineTo(x, y); else g.moveTo(x, y); }); };
+    const lands = LAND.map((ring) => { let x = 0; let y = 0; const out = []; for (let i = 0; i < ring.length; i += 2) { x += ring[i]; y += ring[i + 1]; out.push([y / 4, x / 4]); } return out; });
+    // India, from the site's own approved map (india-borders.js), every state.
+    const states = BORDERS.flatMap((d) => d.split('M').filter(Boolean).map((part) => part.replace('Z', '').split('L').map((p) => { const [x, z] = p.trim().split(' ').map(Number); const { lat, lon } = unproject(x, z); return [lat, lon]; })));
+    const lay = (g, at, rings) => { g.beginPath(); for (const ring of rings) { line(g, at, ring); g.closePath(); } };
+    const face = new CanvasTexture(drawing(2048, SEA, (g, at) => {
+      g.strokeStyle = 'rgba(255,255,255,0.2)'; g.lineWidth = 2; g.beginPath();
+      for (let lon = -180; lon < 180; lon += 20) line(g, at, Array.from({ length: 41 }, (_, i) => [-80 + i * 4, lon]));
+      for (let lat = -60; lat <= 80; lat += 20) line(g, at, Array.from({ length: 121 }, (_, i) => [lat, -180 + i * 3]));
+      g.stroke();
+      lay(g, at, lands); g.fillStyle = LAND_; g.fill(); g.strokeStyle = LAND_; g.lineWidth = 5; g.stroke();
+      lay(g, at, states); g.fillStyle = HOME; g.fill(); g.strokeStyle = HOME; g.lineWidth = 7; g.stroke(); g.strokeStyle = 'rgba(255,240,222,0.75)'; g.lineWidth = 1.6; g.stroke();
+    })); face.colorSpace = SRGBColorSpace; face.anisotropy = 8;
+    // How high the paper stands: the same drawing in two heights, its edges eased.
+    const N = 768; const map = drawing(N, '#000', (g, at) => { lay(g, at, lands); g.fillStyle = '#6e6e6e'; g.fill(); lay(g, at, states); g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineWidth = 2; g.fill(); g.stroke(); });
+    const px = map.getContext('2d').getImageData(0, 0, N, N).data; let high = new Float32Array(N * N); for (let i = 0; i < high.length; i += 1) high[i] = px[i * 4] / 255;
+    for (let pass = 0; pass < 2; pass += 1) { const next = new Float32Array(N * N); for (let y = 1; y < N - 1; y += 1) for (let x = 1; x < N - 1; x += 1) { let s = 0; for (let j = -1; j <= 1; j += 1) for (let i = -1; i <= 1; i += 1) s += high[(y + j) * N + x + i]; next[y * N + x] = s / 9; } high = next; }
+    const height = (u, v) => { const x = clamp(u * N - 0.5, 0, N - 2); const y = clamp((1 - v) * N - 0.5, 0, N - 2); const i = Math.floor(x); const j = Math.floor(y); const a = x - i; const b = y - j; return (high[j * N + i] * (1 - a) + high[j * N + i + 1] * a) * (1 - b) + (high[(j + 1) * N + i] * (1 - a) + high[(j + 1) * N + i + 1] * a) * b; };
+    const RINGS = 230; const TURN = 400; const spots = []; const uvs = []; const faces = [];
+    for (let i = 0; i <= RINGS; i += 1) for (let j = 0; j <= TURN; j += 1) { const deg = (i / RINGS) * REACH; const e = (j / TURN) * TAU; const u = 0.5 + (Math.sin(e) * deg) / REACH / 2; const v = 0.5 + (Math.cos(e) * deg) / REACH / 2; const p = ball(deg, e, R * (1 + 0.062 * height(u, v))); spots.push(p.x, p.y, p.z); uvs.push(u, v); }
+    for (let i = 0; i < RINGS; i += 1) for (let j = 0; j < TURN; j += 1) { const a = i * (TURN + 1) + j; faces.push(a, a + TURN + 1, a + 1, a + 1, a + TURN + 1, a + TURN + 2); }
+    const shell = new BufferGeometry(); shell.setAttribute('position', new Float32BufferAttribute(spots, 3)); shell.setAttribute('uv', new Float32BufferAttribute(uvs, 2)); shell.setIndex(faces); shell.computeVertexNormals();
+    const globe = mesh(shell, mat('white', { map: face, color: new Color(0xffffff), roughness: 0.72, bumpScale: 0.12, side: DoubleSide })); globe.castShadow = false; globe.receiveShadow = false; // (nor take one: on a ball this large the soft shadow leaves a smudge)
+    // A plain ball inside it throws the globe's shadow, for its raised land would speckle under its own.
+    const core = mesh(new SphereGeometry(R * 0.8, 48, 32), new MeshStandardMaterial({ colorWrite: false, depthWrite: false }));
+
+    const world = group(core, globe);
+
+    // The helix: a short piece of DNA as it is built, on its own beside the globe. Right-handed, ten and a half pairs to a turn, a turn
+    // 1.7 times as long as it is wide, and the two strands not opposite each other, so that a wide groove and a narrow one follow each
+    // other along it. Each strand is a smooth ribbon of a backbone. Each pair is two flat bases lying across the axis, the larger of
+    // the two (A or G) reaching past the middle to the smaller (T or C), a little light between them. A piece this short is stiff:
+    // it is straight, and turns as one body on its own axis, so it is made once and no part of it is rebuilt for a frame.
+    const W = 0.47; const PITCH = W * 2 * 1.7; const TURNS_ = 2.9; const LONG = PITCH * TURNS_; const PAIRS = Math.round(TURNS_ * 10.5); const GROOVE = Math.PI * 0.76; const STEPS = 240; const TUBE = 14;
+    const place = (s, a, target) => target.set(Math.cos(a) * W, (s - 0.5) * LONG, Math.sin(a) * W);
+    const angle = (s) => -(s * LONG / PITCH) * TAU;
+    const cap = (i) => Math.sqrt(1 - (1 - clamp(Math.min(i, STEPS - i) / 4)) ** 2); // a strand's ends are round
+    const turning = group(); const dna = group(turning);
+    const a = new Vector3(); const b = new Vector3(); const way = new Vector3(); const n = new Vector3(); const o = new Vector3(); const p = new Vector3();
+    for (const side of [0, 1]) {
+      const path = Array.from({ length: STEPS + 1 }, (_, i) => place(i / STEPS, angle(i / STEPS) + side * GROOVE, new Vector3()));
+      const at = new Float32Array((STEPS + 1) * (TUBE + 1) * 3); const nm = new Float32Array(at.length); const f = [];
+      for (let i = 0; i <= STEPS; i += 1) {
+        way.copy(path[Math.min(i + 1, STEPS)]).sub(path[Math.max(i - 1, 0)]).normalize(); n.set(path[i].x, 0, path[i].z).normalize(); o.crossVectors(way, n);
+        const r = Math.max(cap(i), 0.001);
+        for (let j = 0; j <= TUBE; j += 1) { const e = (j / TUBE) * TAU; const c = Math.cos(e); const d = Math.sin(e); const q = (i * (TUBE + 1) + j) * 3; p.copy(path[i]).addScaledVector(n, c * 0.07 * r).addScaledVector(o, d * 0.125 * r); at[q] = p.x; at[q + 1] = p.y; at[q + 2] = p.z; p.set(0, 0, 0).addScaledVector(n, c / 0.07).addScaledVector(o, d / 0.125).normalize(); nm[q] = p.x; nm[q + 1] = p.y; nm[q + 2] = p.z; }
+      }
+      for (let i = 0; i < STEPS; i += 1) for (let j = 0; j < TUBE; j += 1) { const q = i * (TUBE + 1) + j; f.push(q, q + 1, q + TUBE + 1, q + 1, q + TUBE + 2, q + TUBE + 1); }
+      const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(at, 3)); g.setAttribute('normal', new Float32BufferAttribute(nm, 3)); g.setIndex(f);
+      turning.add(mesh(g, mat(side ? 'white' : 'deep', { bumpScale: 0, roughness: 0.5 })));
+    }
+    // The bases: A orange, C butter, G teal, T red, and each across from its own partner.
+    const BASE = 0.42; const bases = new InstancedMesh(box(BASE, 0.094, 0.25, 0.04), mat('white', { bumpScale: 0, roughness: 0.56, color: new Color(0xffffff) }), PAIRS * 2); bases.castShadow = true; bases.receiveShadow = true; turning.add(bases);
+    const LETTERS = [0xe58a4e, 0xffd98f, 0x6fb9af, 0xc2452f].map((c) => new Color(c)); const ORDER = [0, 2, 1, 3, 2, 0, 3, 1, 1, 2, 0, 3]; const ghost = new Object3D();
+    for (let i = 0; i < PAIRS; i += 1) {
+      const l = ORDER[i % 12]; const s = 0.014 + (0.972 * (i + 0.5)) / PAIRS; const g = angle(s); place(s, g, a); place(s, g + GROOVE, b); way.copy(b).sub(a); const long = way.length(); way.normalize();
+      const meet = long * (l % 2 ? 0.43 : 0.57); // where the two bases meet, measured from the first strand
+      [[0, meet - 0.022, l], [meet + 0.022, long, 3 - l]].forEach(([from, to, letter], h) => { ghost.position.copy(a).addScaledVector(way, (from + to) / 2); ghost.rotation.set(0, Math.atan2(-way.z, way.x), 0); ghost.scale.set((to - from) / BASE, 1, 1); ghost.updateMatrix(); bases.setMatrixAt(i * 2 + h, ghost.matrix); bases.setColorAt(i * 2 + h, LETTERS[letter]); });
+    }
+    const node = group(world, dna);
+    return { node, arrived: true, shade: 0.24, tick(t, isTall) {
+      const w = Number.isFinite(t) ? Math.max(t, 0) : 0; turning.rotation.y = 0.9 + w * 0.42;
+      world.rotation.set(0.05 * Math.sin(w * 0.33), 0.16 * Math.sin(w * 0.27) - 0.06, 0);
+      // The helix floats by itself, clear of the globe: it rises and leans in its own time.
+      const rise = 0.06 * Math.sin(w * 0.52 + 0.6); const sway = 0.022 * Math.sin(w * 0.41);
+      if (isTall) { world.position.set(0.95, 0.1 + 0.05 * Math.sin(w * 0.6), 0.1); world.scale.setScalar(0.9); dna.position.set(-2.3, 0.12 + rise, 0.35); dna.rotation.set(0.1, 0, -0.17 + sway); dna.scale.setScalar(0.78); }
+      else { world.position.set(1.55, 0.02 + 0.05 * Math.sin(w * 0.6), 0.1); world.scale.setScalar(0.92); dna.position.set(-1.42, 0.2 + rise, 0.35); dna.rotation.set(0.1, 0, -0.2 + sway); dna.scale.setScalar(0.78); }
     } };
   },
 
@@ -174,7 +221,7 @@ const MAKE = {
     const bead = turned([[0, -0.3], [0.13, -0.29, 0.06], [0.245, -0.16, 0.09], [0.245, 0.02, 0.1], [0.12, 0.27, 0.12], [0.03, 0.47, 0.05], [0, 0.5]], 40);
     const drop = mesh(bead, mat('red', { roughness: 0.22, bumpScale: 0 }));
     const node = group(group(card, head, ...lines, ...bars, ...rings, ...spots, drop));
-    const STEP = 1.45; const FIRST = 0.9;
+    const STEP = 1.22; const FIRST = 0.85;
     return { node, tick(t) {
       const w = Number.isFinite(t) ? t : 0; const at = Number.isFinite(t) ? (t - FIRST) / STEP : 2.42; const n = Math.floor(at);
       spots.forEach((s, i) => { const k = out((at - i - 0.62) / 0.7); s.visible = at > i + 0.62; s.scale.set(0.25 + 0.75 * k, 1, 0.25 + 0.75 * k); });
@@ -232,6 +279,7 @@ export const OBJECTS = Object.keys(MAKE);
 // ---- The table they stand over ---------------------------------------------------------------------------------------
 const SPAN = 7; // the square's side, as the cut pieces' (fold.js)
 const OFF = [-0.45, 0.1]; // an object stands up and to the left of the middle, for its shadow falls down and to the right
+const PACE = 1.35; // an object's story is told a little faster than it was drawn, so that it ends before its slide does (hero.js, HOLD)
 const SHADE = { warm: 0x7d4521, sky: 0x44598c }; // the sheet's own colour with the sun taken out of it
 export function stage(options = {}) {
   let renderer;
@@ -242,7 +290,7 @@ export function stage(options = {}) {
   camera.position.set(0, -0.9, SPAN / 2 / Math.tan((13 * Math.PI) / 180)); camera.lookAt(0, 0, 0);
   scene.add(new HemisphereLight(0xffffff, 0xffe6d0, 2.35));
   const sun = new DirectionalLight(0xfff6ea, 1.9); sun.position.set(-5.2, 6.2, 9.4); sun.castShadow = true;
-  Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 26 }); sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 13; sun.shadow.blurSamples = 25; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
+  Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 26 }); sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 13; sun.shadow.blurSamples = 25; sun.shadow.bias = -0.0012; sun.shadow.normalBias = 0.05;
   scene.add(sun);
   const page = new Mesh(new PlaneGeometry(SPAN * 1.6, SPAN * 1.6), new ShadowMaterial({ color: SHADE.warm, opacity: 0.36 })); page.receiveShadow = true; page.position.z = -0.75; scene.add(page);
   const parts = kit(); const made = {}; let side = 0;
@@ -251,7 +299,7 @@ export function stage(options = {}) {
     renderer,
     // Draws one object at a moment of its slide, leaned a little to the pointer, on to a square canvas.
     draw(name, canvas, t, leanX = 0, leanY = 0, sheet = 'warm', isTall = false) {
-      const object = get(name); page.material.color.set(SHADE[sheet] ?? SHADE.warm); const px = canvas.width;
+      const object = get(name); if (Number.isFinite(t) && !object.arrived) t *= PACE; page.material.color.set(SHADE[sheet] ?? SHADE.warm); page.material.opacity = object.shade ?? 0.36; const px = canvas.width;
       if (px !== side) { side = px; renderer.setPixelRatio(1); renderer.setSize(px, px, false); }
       for (const other of Object.values(made)) other.seat.visible = other === object;
       const still = object.arrived; const come = Number.isFinite(t) && !still ? land(t / 1.5) : 1; const w = Number.isFinite(t) ? t : 0;

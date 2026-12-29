@@ -21,7 +21,7 @@ import { load, pages } from './helpers.mjs';
 const SHORTLIST = [
   'place-nandurbar', 'place-kothagudem', 'place-jharkhand', 'place-hyderabad',
   'place-udaipur', 'place-mysore', 'place-gudalur', 'place-valsad',
-  'lab-gel', 'lab-pipette', 'lab-bench',
+  'lab-gel', 'lab-pipette', 'lab-bench', 'lab-tubes', 'lab-strip',
   'method-fingerprick', 'method-paper',
   'care-newborn', 'care-anganwadi',
 ];
@@ -219,10 +219,10 @@ test('every placed photograph comes through the picture include: every width, si
   }
 });
 
-test('the home page\'s latest work: a sample being taken, our stand', () => {
+test('the home page\'s latest work: a newborn\'s sample being taken, our stand', () => {
   const $ = load('/');
   const pics = $('#map .work-card img').map((i, img) => baseOf(img.attribs.src)).get();
-  assert.deepEqual(pics, ['method-fingerprick', 'work-estic-4']);
+  assert.deepEqual(pics, ['method-paper', 'work-estic-4']); // the finger prick is on the opening's slides since 29 December 2026
   $('#map .work-card img').each((i, img) => assert.ok(img.attribs.alt.length > 20, baseOf(img.attribs.src)));
 });
 

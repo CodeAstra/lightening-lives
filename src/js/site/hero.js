@@ -6,8 +6,8 @@
 // wait while a link or the rail is pointed at or focused, and while the opening is out of sight. There is no pause button
 // (the user, the same day). A reader who has asked for less motion, or to save data, gets finished pictures and a slide
 // that changes only when asked. Without script the slides are a row to scroll sideways (home.css).
-const HOLD = 6500; // how long a slide stays
-const OVER = 1000; // how long the next one takes to slide over it
+const HOLD = 4500; // how long a slide stays, its arrival included: time to read its line and see its object's story through (the user: 6.5 s was "too long")
+const OVER = 850; // how long the next one takes to slide over it
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const objectsUrl = '/assets/js/site-hero.js';
 
@@ -23,6 +23,15 @@ export function initHero() {
   hero.classList.add('is-on'); rail.hidden = false;
   slides.forEach((slide, i) => { slide.hidden = i !== 0; });
 
+  // The reasons' titles arrive a word at a time. The words are the same to a screen reader, and to anyone who has asked for less motion.
+  if (!calm.matches) for (const title of hero.querySelectorAll('h2')) {
+    let w = 0; title.classList.remove('rise');
+    for (const line of title.querySelectorAll('.h-line')) line.innerHTML = line.textContent.trim().split(/\s+/).map((word) => `<span class="hero-word" style="--w:${w++}">${word}</span>`).join(' ');
+  }
+  // The next slide's photograph is fetched before it is wanted.
+  const fetchPhotos = (slide) => slide.querySelectorAll('.slide-photo img').forEach((img) => { img.loading = 'eager'; });
+  rail.addEventListener('pointerenter', () => slides.forEach(fetchPhotos), { once: true });
+
   // ---- Which slide, and for how long
   const waits = new Set();
   const wait = (why, on) => { if (on) waits.add(why); else waits.delete(why); if (timer?.playState === 'finished') return; if (waits.size) timer?.pause(); else timer?.play(); };
@@ -30,11 +39,13 @@ export function initHero() {
     names.forEach((name, i) => { if (i === at) name.setAttribute('aria-current', 'true'); else name.removeAttribute('aria-current'); });
     hero.dataset.paper = slides[at].dataset.paper; window.dispatchEvent(new Event('scroll')); // the header takes the sheet's colour
     timer?.cancel(); timer = null;
+    if (moving && document.readyState === 'complete') fetchPhotos(slides[(at + 1) % slides.length]);
     if (!auto) return;
     timer = names[at].querySelector('.rail-fill').animate([{ scale: '0 1' }, { scale: '1 1' }], { duration: HOLD, fill: 'both' });
     timer.onfinish = () => go(at + 1, 1);
     if (waits.size) timer.pause();
   }
+  const pushed = new Map();
   const settle = () => { slides.forEach((slide, i) => { if (i === at) return; slide.hidden = true; slide.style.zIndex = ''; slide.style.translate = ''; leave(slide); }); top = 1; slides[at].style.zIndex = 1; };
   function go(to, dir, from) {
     const next = slides[(to + slides.length) % slides.length]; const last = slides[at];
@@ -44,9 +55,10 @@ export function initHero() {
     mark();
     if (calm.matches) { settle(); return; }
     const width = hero.clientWidth; const start = from ?? dir * (width + 40);
-    last.animate([{ translate: '0px' }, { translate: `${-dir * width * 0.07}px` }], { duration: OVER, easing: EASE, fill: 'forwards' });
+    // Each sheet's push is kept by itself: one that comes back while it is still being pushed away must not lose its own arrival.
+    pushed.get(next)?.cancel(); const push = last.animate([{ translate: '0px' }, { translate: `${-dir * width * 0.07}px` }], { duration: OVER, easing: EASE, fill: 'forwards' }); pushed.set(last, push);
     const slid = next.animate([{ translate: `${start}px` }, { translate: '0px' }], { duration: from === undefined ? OVER : OVER * 0.6, easing: EASE });
-    slid.onfinish = () => { last.getAnimations().forEach((a) => { if (!(a instanceof CSSAnimation)) a.cancel(); }); if (slides[at] === next) settle(); };
+    slid.onfinish = () => { push.cancel(); if (slides[at] === next) settle(); };
   }
   const choose = (to, dir, from) => { auto = false; slides[0].parentElement.setAttribute('aria-live', 'polite'); go(to, dir, from); mark(); };
 
@@ -115,7 +127,10 @@ export function initHero() {
     raf = requestAnimationFrame(frame);
   }
   function wake() { if (!raf) raf = requestAnimationFrame(frame); }
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) hero.addEventListener('pointermove', (event) => { lean.tx = (event.clientX / window.innerWidth - 0.5) * 0.34; lean.ty = (event.clientY / window.innerHeight - 0.5) * 0.24; }, { passive: true });
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) hero.addEventListener('pointermove', (event) => {
+    const x = event.clientX / window.innerWidth - 0.5; const y = event.clientY / window.innerHeight - 0.5; lean.tx = x * 0.34; lean.ty = y * 0.24;
+    if (!calm.matches) { hero.style.setProperty('--look-x', x.toFixed(3)); hero.style.setProperty('--look-y', y.toFixed(3)); } // a photograph moves a little behind its torn edge
+  }, { passive: true });
   if (moving) {
     const idle = (work) => (window.requestIdleCallback ? requestIdleCallback(work, { timeout: 1500 }) : setTimeout(work, 200));
     const fetchObjects = () => import(objectsUrl).then((module) => {
@@ -123,11 +138,11 @@ export function initHero() {
       table.renderer.domElement.addEventListener('webglcontextlost', () => { for (const view of views.values()) view.host.classList.remove('is-live'); table = null; });
       if (at === 0) enter(slides[0]); // from the very pose of its picture; any other slide keeps its picture until it comes round again
       // The others are made ready while nothing else is happening, so none is late to its slide.
-      const spare = document.createElement('canvas'); spare.width = 64; spare.height = 64; const rest = slides.slice(1).map((slide) => slide.querySelector('[data-object]').dataset.object);
+      const spare = document.createElement('canvas'); spare.width = 64; spare.height = 64; const rest = slides.slice(1).flatMap((slide) => slide.querySelector('[data-object]')?.dataset.object ?? []);
       const ready = () => { const name = rest.shift(); if (!name || !table) return; table.draw(name, spare, 0.5); idle(ready); };
       idle(ready);
     }).catch(() => { /* the pictures stay */ });
-    const soon = () => idle(fetchObjects);
+    const soon = () => { fetchPhotos(slides[(at + 1) % slides.length]); fetchPhotos(slides[2]); idle(fetchObjects); };
     if (document.readyState === 'complete') soon(); else window.addEventListener('load', soon, { once: true });
   }
   mark();

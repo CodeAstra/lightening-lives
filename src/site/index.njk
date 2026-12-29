@@ -10,8 +10,8 @@ cut: sickle
 ---
 {#- Home (29 December 2026; DESIGN.md "Pressed Paper"): sheets of soft, warm paper, each torn along its foot over the next.
       1  the opening: seven slides, each its own sheet, slid over the last (hero.js). The first has the title, two buttons and a
-         helix with one letter changed; then the six reasons, each a name, a line, a link and one object in 3D
-         (hero-objects.js); under them, on cream, the three credentials
+         globe with India raised on it beside a helix of DNA; then the six reasons, each a name, a line, a link and one object in 3D
+         (hero-objects.js), four of them in front of a photograph seen through a tear in the sheet; under them, on cream, the three credentials
       2  recent events, on white: three whole photographs
       3  REASSURED, on butter: the word over its nine criteria, standing still
       4  one platform: a sheet of apricot for the blood disorders beside a teal one for the muscle disorders
@@ -30,11 +30,11 @@ cut: sickle
   <!-- 1. The opening: seven slides, each a sheet of paper; then the credentials -->
   {%- set reasons = [
     { object: "coin", paper: "sky", name: "Low cost per test", line: "One test does the work of two.", go: "See the sickle cell test", href: "/solutions/sickle-cell-anaemia/#compared" },
-    { object: "clock", paper: "butter", name: "Same-day results", line: "Read and reported the day it is run.", go: "See the five-step method", href: "/technology/#method" },
+    { object: "clock", paper: "butter", name: "Same-day results", line: "Read and reported the day it is run.", photo: "lab-gel", at: "50% 40%", alt: "Gloved hands over an agarose gel glowing blue, its rows of DNA bands ready to be read.", go: "See the five-step method", href: "/technology/#method" },
     { object: "platform", paper: "apricot", name: "Easy to scale and adapt", line: "One platform, many conditions.", go: "See our solutions", href: "/solutions/" },
-    { object: "sample", paper: "sky", name: "Simple blood collection", line: "A finger or heel prick on a card.", go: "See our work", href: "/our-work/" },
-    { object: "tube", paper: "apricot", name: "No DNA extraction", line: "The spot goes straight into PCR.", go: "How the test works", href: "/technology/" },
-    { object: "cycler", paper: "butter", name: "No big infrastructure", line: "Runs on standard PCR equipment.", go: "What your laboratory needs", href: "/technology/#laboratory" }
+    { object: "sample", paper: "sky", name: "Simple blood collection", line: "A finger or heel prick on a card.", photo: "method-fingerprick", at: "52% 50%", alt: "A health worker's gloved hands press a small lancet against a fingertip.", go: "See our work", href: "/our-work/" },
+    { object: "tube", paper: "apricot", name: "No DNA extraction", line: "The spot goes straight into PCR.", photo: "lab-tubes", at: "60% 50%", alt: "Small PCR tubes with their lids open, standing in a blue rack.", go: "How the test works", href: "/technology/" },
+    { object: "cycler", paper: "butter", name: "No big infrastructure", line: "Runs on standard PCR equipment.", photo: "lab-strip", at: "56% 50%", alt: "An eight-channel pipette fills a strip of small PCR tubes in an amber rack.", go: "What your laboratory needs", href: "/technology/#laboratory" }
   ] %}
   <div id="top">
   <section class="hero-home" data-hero data-paper="apricot" data-paper-band aria-labelledby="hero-h">
@@ -47,9 +47,8 @@ cut: sickle
         </picture>
         <div class="slide-piece slide-piece-open" data-object="opening"><picture>
           <source media="(orientation: portrait)" srcset="/assets/paper/slide-opening-tall-800.webp 800w, /assets/paper/slide-opening-tall-1600.webp 1600w" sizes="100vw" width="1600" height="1600">
-          <img src="/assets/paper/slide-opening-wide-1600.webp" srcset="/assets/paper/slide-opening-wide-800.webp 800w, /assets/paper/slide-opening-wide-1600.webp 1600w" sizes="52vw" width="1600" height="1600" fetchpriority="high" alt="A model of DNA in blue and cream with one of its letters red, and beside it a sickled red blood cell of the same red, curved to a point at each end, among round pale ones.">
+          <img src="/assets/paper/slide-opening-wide-1600.webp" srcset="/assets/paper/slide-opening-wide-800.webp 800w, /assets/paper/slide-opening-wide-1600.webp 1600w" sizes="52vw" width="1600" height="1600" fetchpriority="high" alt="A globe with India raised in orange, and beside it a double helix of DNA.">
         </picture></div>
-        <a class="cell-tag" href="/solutions/sickle-cell-anaemia/">One changed letter of DNA does this{% icon "arrow-right" %}</a>
         <div class="hero-words">
         {%- set news = announcements.items | upcoming %}
         {%- if news.length %}
@@ -72,7 +71,10 @@ cut: sickle
       </div>
       {%- for r in reasons %}
       <div class="slide" data-paper="{{ r.paper }}">
-        <div class="slide-piece" data-object="{{ r.object }}"><img src="/assets/paper/slide-{{ r.object }}-1200.webp" srcset="/assets/paper/slide-{{ r.object }}-640.webp 640w, /assets/paper/slide-{{ r.object }}-1200.webp 1200w" sizes="(orientation: portrait) 92vw, 40vw" width="1200" height="1200" loading="lazy" alt=""></div>
+        {%- if r.photo %}
+        <div class="slide-photo"><div class="slide-photo-in">{{ picture(r.photo, r.alt, "(orientation: portrait) 130vw, 70vw", { position: r.at }) }}</div><span class="tear tear-side" aria-hidden="true"></span><span class="tear tear-head" aria-hidden="true"></span><span class="tear tear-foot" aria-hidden="true"></span><span class="slide-flap" aria-hidden="true"><span class="tear"></span></span></div>
+        {%- endif %}
+        <div class="slide-piece{{ ' is-front' if r.photo }}" data-object="{{ r.object }}"><img src="/assets/paper/slide-{{ r.object }}-1200.webp" srcset="/assets/paper/slide-{{ r.object }}-640.webp 640w, /assets/paper/slide-{{ r.object }}-1200.webp 1200w" sizes="(orientation: portrait) 92vw, 40vw" width="1200" height="1200" loading="lazy" alt=""></div>
         <div class="hero-words">
           <h2 class="hero-h rise" style="--i:0"><span class="h-line">{{ r.name }}.</span> <span class="h-line h-mark">{{ r.line }}</span></h2>
           <div class="btns hero-actions rise" style="--i:1"><a class="btn btn-line" href="{{ r.href }}">{{ r.go }}</a></div>
@@ -180,7 +182,7 @@ cut: sickle
         <ul class="work-cards">
           <li class="work-card">
             <a href="/our-work/#sites">
-              <span class="work-pic">{{ picture("method-fingerprick", "A health worker's gloved hands press a small lancet against a fingertip.", workSizes) }}</span>
+              <span class="work-pic">{{ picture("method-paper", "Gloved hands hold a newborn's foot to a filter-paper card, two of its circles filled with dried blood.", workSizes) }}</span>
               <span class="work-title">Population and newborn screening in nine states and Delhi</span>
               <span class="work-kind">Field programmes</span>
             </a>

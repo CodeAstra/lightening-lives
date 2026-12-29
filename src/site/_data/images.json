@@ -232,6 +232,22 @@
     ],
     "height": 427
   },
+  "lab-strip": {
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "height": 427
+  },
+  "lab-tubes": {
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "height": 427
+  },
   "method-fingerprick": {
     "widths": [
       640,
