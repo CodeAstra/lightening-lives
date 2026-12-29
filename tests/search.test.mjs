@@ -94,8 +94,8 @@ test('the structured data says where we work and who with, beside the footer\'s 
       assert.ok(org.knowsAbout.includes(topic), `${url}: ${topic}`);
     }
   }
-  // The footer, which people read, keeps the sentence and gains nothing.
-  assert.equal(load('/')('.foot-about').text().trim(), site.about);
+  // The footer, which people read, has a shorter line of its own, in that sentence's words (29 December 2026).
+  assert.equal(load('/')('.foot-about').text().trim(), site.footer.about); assert.ok(site.footer.about.split(' ').length <= 24);
 });
 
 test('llms.txt says who we work with straight after the company\'s sentence', () => {

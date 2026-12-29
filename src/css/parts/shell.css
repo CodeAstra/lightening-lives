@@ -153,31 +153,33 @@
 .social-domain { font-size: 1.5rem; font-weight: 600; }
 
 /* ---- Footer ------------------------------------------------------------------------------------------------- */
-.site-footer { position: relative; padding-block: clamp(3.5rem, 5vw, 6rem) 2rem; }
-.site-footer .foot-name { gap: clamp(0.8rem, 1.5vw, 1.75rem); margin-bottom: clamp(2rem, 3.5vw, 3.5rem); }
-.foot-name .brand-mark { width: clamp(3.2rem, 4.8vw, 5.25rem); height: auto; aspect-ratio: 1; }
-.foot-name .brand-text { gap: 0.12em; font-size: clamp(1.5rem, 3.1vw, 3.4rem); line-height: 0.95; }
+.site-footer { position: relative; padding-block: clamp(2.75rem, 4vw, 5rem) 1.5rem; }
+.site-footer .foot-name { gap: clamp(0.8rem, 1vw, 1.1rem); }
+.foot-name .brand-mark { width: clamp(3.2rem, 3.9vw, 4rem); height: auto; aspect-ratio: 1; }
+.foot-name .brand-text { gap: 0.12em; font-size: clamp(1.5rem, 2.1vw, 2.2rem); line-height: 0.95; }
 .foot-name .brand-name { font-size: 1em; letter-spacing: -0.04em; }
 .foot-name .brand-line { font-size: max(0.3em, 1rem); line-height: 1.1; font-weight: 300; letter-spacing: -0.01em; }
-.foot-top { display: grid; gap: 2.5rem var(--gap); }
-.foot-top > .foot-name { grid-column: 1 / -1; justify-self: start; }
-.foot-about { max-width: 38ch; font-size: var(--fs-body); line-height: 1.45; color: var(--soft); }
-.foot-social { display: flex; gap: 0.6rem; margin-top: 1.5rem; }
+.foot-top { display: grid; gap: 2rem var(--gap); }
+.foot-brand { display: grid; justify-items: start; align-content: start; gap: 1.1rem; }
+.foot-about { max-width: 38ch; text-wrap: balance; font-size: var(--fs-body); line-height: 1.45; color: var(--soft); }
+.foot-social { display: flex; gap: 0.6rem; }
 .foot-social a { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 0.1rem solid var(--hair); border-radius: 50%; color: var(--ink); transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
 .foot-social a:hover { background: var(--mark); color: var(--mark-ink); border-color: var(--mark); }
 .foot-social svg { width: 1.15rem; height: 1.15rem; }
-.foot-h { font-weight: 700; margin-bottom: 0.6rem; }
+.foot-h { font-weight: 700; margin-bottom: 0.4rem; }
 .foot-link { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.3rem; color: var(--soft); text-decoration: none; }
 @media (max-width: 61.99rem) { .foot-link { min-height: 2.75rem; } }
 .foot-link:hover { color: var(--ink); text-decoration: underline 0.07em; text-underline-offset: 0.28em; }
 .foot-link svg.icon { width: 1.1rem; height: 1.1rem; }
-.foot-bar { display: grid; gap: 0.75rem 3rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); padding-top: 1.4rem; background: var(--score); }
-.foot-fine { font-size: 1rem; line-height: 1.5; color: var(--soft); max-width: 92ch; }
+.foot-bar { display: grid; gap: 0.75rem 3rem; margin-top: clamp(1.75rem, 2.8vw, 3rem); padding-top: 1.25rem; background: var(--score); }
+.foot-fine { font-size: 1rem; line-height: 1.5; color: var(--soft); max-width: 120ch; }
 .foot-legal { display: flex; gap: 1.5rem; }
+/* A tablet: the social marks stand at the right of the name, over the last list. */
+@media (min-width: 40rem) and (max-width: 61.99rem) { .foot-brand { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .foot-about { grid-column: 1 / -1; max-width: 68ch; } .foot-social { grid-area: 1 / 2; } }
 /* On a phone the two lists of pages stand side by side. */
-@media (min-width: 22rem) and (max-width: 39.99rem) { .foot-top { grid-template-columns: 1fr 1fr; } .foot-brand, .foot-contact { grid-column: 1 / -1; } }
+@media (min-width: 22rem) and (max-width: 39.99rem) { .foot-top { grid-template-columns: 1fr 1fr; } .foot-brand, .foot-contact { grid-column: 1 / -1; } .foot-contact ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); } .foot-contact li:is(:first-child, :last-child) { grid-column: 1 / -1; } }
 @media (min-width: 40rem) { .foot-top { grid-template-columns: repeat(3, auto); justify-content: space-between; } .foot-brand { grid-column: 1 / -1; } }
-@media (min-width: 62rem) { .foot-top { grid-template-columns: minmax(0, 5fr) auto auto auto; column-gap: clamp(2rem, 5vw, 6rem); } .foot-brand { grid-column: auto; } .foot-bar { grid-template-columns: 1fr auto; align-items: start; } }
+@media (min-width: 62rem) { .foot-top { grid-template-columns: minmax(0, 23rem) auto auto auto; column-gap: clamp(1.5rem, 3vw, 4rem); } .foot-brand { grid-column: auto; } .foot-bar { grid-template-columns: 1fr auto; align-items: start; } .foot-legal { margin-top: -0.4rem; } }
 
 /* ---- The enquiry dialog and the form in the page ------------------------------------------------------------- */
 .enquire { box-shadow: var(--lift-more); width: min(50rem, 100vw - 2rem); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; background: var(--paper); color: var(--slate); overflow: hidden; }

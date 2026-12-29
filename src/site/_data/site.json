@@ -4,7 +4,7 @@
   "tagline": "Every Life Matters",
   "about": "An innovation-driven healthcare technology company in Hyderabad. We develop molecular diagnostics for inherited blood and muscle conditions that work from a spot of blood on a card, for hospitals, laboratories and public health programmes.",
   "search": {
-    "_note": "Read behind the scenes, not shown on the page (26 October 2026, the user's choice: the visible text, the footer's sentence above among it, stays as it is). worksWith follows that sentence in the Organization schema (disambiguatingDescription) and in llms.txt; areaServed, knowsAbout and the founding date and place are the schema's (founding: About's \"Established in September 2023\", added 5 November 2026). Content file 6.5.",
+    "_note": "Read behind the scenes, not shown on the page (26 October 2026, the user's choice: the visible text stays as it is; since 29 December 2026 the footer has a shorter line of its own, footer.about). worksWith follows the sentence above in the Organization schema (disambiguatingDescription) and in llms.txt; areaServed, knowsAbout and the founding date and place are the schema's (founding: About's \"Established in September 2023\", added 5 November 2026). Content file 6.5.",
     "worksWith": "We currently work with hospitals, diagnostic laboratories, public health programmes and NGOs across India.",
     "areaServed": "India",
     "foundingDate": "2023-09",
@@ -78,40 +78,27 @@
     "href": "/partner-with-us/"
   },
   "footer": {
-    "whatWeDo": [
+    "about": "An innovation-driven healthcare technology company. Molecular diagnostics for inherited blood and muscle conditions, from a spot of blood on a card.",
+    "company": [
+      {
+        "text": "Home",
+        "href": "/"
+      },
       {
         "text": "Technology",
         "href": "/technology/"
       },
       {
-        "text": "Solutions",
-        "href": "/solutions/"
+        "text": "Our work",
+        "href": "/our-work/"
       },
       {
         "text": "Partners",
         "href": "/partners/"
       },
       {
-        "text": "Our work",
-        "href": "/our-work/"
-      }
-    ],
-    "company": [
-      {
         "text": "About us",
         "href": "/about/"
-      },
-      {
-        "text": "Team",
-        "href": "/about/#team"
-      },
-      {
-        "text": "Partner with us",
-        "href": "/partner-with-us/"
-      },
-      {
-        "text": "Contact",
-        "href": "/contact/"
       }
     ],
     "disclaimer": "We work with hospitals, laboratories, clinicians, NGOs, CSR funders and government health programmes. We don't offer testing to individuals. Information on this website is general and is not medical advice.",

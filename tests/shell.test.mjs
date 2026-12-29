@@ -74,11 +74,24 @@ test('the notice for individuals: on Contact, and in every footer; nowhere else 
   assert.match(load('/solutions/')('#faq').text(), /Do you test individuals\?/);
 });
 
-test('the footer links Partner with us; no page links the old ways to partner on /partners/', () => {
+test('Partner with us is the header\'s button, once, and not in the footer too; no page links the old ways to partner on /partners/', () => {
   for (const url of pages()) {
     const $ = load(url);
-    assert.equal($('footer a[href="/partner-with-us/"]').length, 1, url);
+    assert.equal($('footer a[href="/partner-with-us/"]').length, 0, url); assert.ok($('header a[href="/partner-with-us/"]').length >= 1, url);
     assert.equal($('a[href^="/partners/#"]').length, 0, url);
+  }
+});
+
+// The user, 29 December 2026: "can you better the footer". It filled four fifths of a laptop's screen, the name on a row of its own and a
+// hole beside the sentence. The name, one line and the social marks are now one block, and the links begin level with it.
+test('the footer is one block beside three short lists, and nothing in it is said twice', () => {
+  for (const url of pages({ include404: true })) {
+    const $ = load(url); const links = (name) => $(`footer nav[aria-label="${name}"] a`).map((i, a) => $(a).text().trim()).get();
+    assert.deepEqual($('.foot-top').children().map((i, el) => el.attribs.class).get(), ['foot-brand', 'foot-group', 'foot-group', 'foot-group foot-contact'], url);
+    assert.deepEqual($('.foot-brand').children().map((i, el) => el.attribs.class).get(), ['brand foot-name', 'foot-about', 'foot-social'], url);
+    assert.deepEqual(links('Company'), ['Home', 'Technology', 'Our Work', 'Partners', 'About Us'], url);
+    assert.equal(links('Solutions').length, 5, 'the two lists end level');
+    const all = $('footer a:not(.brand)').map((i, a) => a.attribs.href).get(); assert.equal(new Set(all).size, all.length, url);
   }
 });
 

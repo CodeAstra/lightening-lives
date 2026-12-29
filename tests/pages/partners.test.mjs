@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { load } from '../helpers.mjs';
+import { load, styles } from '../helpers.mjs';
 
 const $ = load('/partners/');
 const text = (el) => $(el).text().replace(/\s+/g, ' ').trim();
@@ -20,6 +20,15 @@ test('the page: title, description and a heading, with no lead and no groups', (
   assert.ok($(sheets[1]).is('#partners.sheet') && $(sheets[0]).next().is('#partners') && $(sheets[1]).next().is('.closing.sheet'));
   assert.deepEqual($('.open-words').children().map((i, el) => el.tagName).get(), ['h1'], 'a heading and nothing else');
   assert.equal($('#partners p, #partners h2, #partners h3, #partners a, #partners button').length, 0, 'the logos and nothing else');
+});
+
+// The user, 29 December 2026: "as soon as you land in partners page, you see a lot of space and not logos". So the heading is a strip,
+// and the rows are measured by the window's height as well as its width: on a computer all thirteen are on the first screen.
+test('the logos are what the reader lands on: a slim heading, and rows that fit the window', () => {
+  const sheet = styles();
+  assert.match(sheet, /\.open:has\(\+ \.partners-wall\) \{ padding-top: calc\(var\(--head-h\) \+ clamp\(0\.5rem, 1vw, 1\.5rem\)\);/);
+  assert.match(sheet, /\.logo-wall \{ display: grid; --y: clamp\([^;]*svh[^;]*\);/); assert.match(sheet, /repeat\(20, 1fr\); --side: clamp\([^;]*svh[^;]*\);/);
+  assert.equal($('.open [data-scene], .open [data-boxes], .open .cut').length, 0, 'nothing beside the heading');
 });
 
 test('one wall of logos: all thirteen in order, each named by its alt and sized by its own shape', () => {

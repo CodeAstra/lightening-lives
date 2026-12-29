@@ -337,8 +337,11 @@
 .news-outlet { font-weight: 600; color: var(--point); } .news-excerpt { max-width: 62ch; line-height: 1.45; } .news-meta { display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; color: var(--soft); } .news-read { display: inline-flex; align-items: center; gap: 0.4rem; }
 
 /* ---- Partners: one white sheet, scored into a place for each logo ------------------------------------ */
+/* The logos are what the reader lands on (the user, 29 December 2026: "a lot of space and not logos"): the heading is a strip, and the
+   rows go by the window's height too, so that on a computer all thirteen are on the first screen. */
+.open:has(+ .partners-wall) { padding-top: calc(var(--head-h) + clamp(0.5rem, 1vw, 1.5rem)); padding-bottom: clamp(1.6rem, 2vw, 2.75rem); }
 /* The scores run to the sheet's own edges: down it from one tear to the next, and across it from side to side. */
-.logo-wall { display: grid; --y: clamp(1.6rem, 3vw, 3.5rem); }
+.logo-wall { display: grid; --y: clamp(1.1rem, min(3vw, 2.6svh), 3.5rem); }
 .logo-wall li { display: grid; place-items: center; padding: var(--y) clamp(0.9rem, 1.6vw, 2.25rem); background: var(--score-down); }
 .logo-wall li::before { position: absolute; left: 0; right: 0; place-self: start stretch; height: 0.125rem; margin-top: calc(-1 * var(--y)); background: var(--score); }
 /* Each logo the same area, whatever its shape; a bitmap never larger than it is. Printed on the sheet: a file's own white ground gives way to the
@@ -348,7 +351,7 @@
    the tear above it, the last of the one below; a row's first place has the line across, and none down its side. */
 @media (max-width: 39.99rem) {
   .logo-wall { grid-template-columns: repeat(2, 1fr); --side: clamp(6.4rem, 28vw, 9rem); }
-  .logo-wall li:first-child { grid-column: 1 / -1; padding-top: calc(var(--y) + 2rem); background: none; }
+  .logo-wall li:first-child { grid-column: 1 / -1; padding-top: calc(var(--y) + 1rem); background: none; }
   .logo-wall li:nth-child(n + 12) { padding-bottom: calc(var(--y) + 1rem); }
   .logo-wall li:nth-child(even) { background: none; }
   .logo-wall li:nth-child(even)::before { content: ""; }
@@ -363,9 +366,9 @@
   .logo-wall li:is(:nth-child(4), :nth-child(6), :nth-child(10))::before { content: ""; }
 }
 @media (min-width: 62rem) {
-  .logo-wall { grid-template-columns: repeat(20, 1fr); --side: clamp(7.5rem, 10.4vw, 13rem); }
+  .logo-wall { grid-template-columns: repeat(20, 1fr); --side: clamp(6.75rem, min(10.4vw, 14.5svh), 13rem); }
   .logo-wall li { grid-column: span 5; }
-  .logo-wall li:nth-child(-n + 5) { grid-column: span 4; padding-top: calc(var(--y) + 1.75rem); }
+  .logo-wall li:nth-child(-n + 5) { grid-column: span 4; padding-top: calc(var(--y) + 0.9rem); }
   .logo-wall li:nth-child(n + 10) { padding-bottom: calc(var(--y) + 1rem); }
   .logo-wall li:is(:nth-child(1), :nth-child(6), :nth-child(10)) { background: none; }
   .logo-wall li:is(:nth-child(6), :nth-child(10))::before { content: ""; }

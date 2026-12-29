@@ -233,6 +233,8 @@ Logo (the full mark, unchanged: sun, tree, name, "Every Life Matters" stays in t
 
 Four columns on desktop, stacked on phones.
 
+**As built since 29 December 2026:** the logo, one line ("An innovation-driven healthcare technology company. Molecular diagnostics for inherited blood and muscle conditions, from a spot of blood on a card.") and the social marks · Solutions: All kits, Sickle cell anaemia, Thalassaemia, Spinal muscular atrophy, Develop a test with us · Company: Home, Technology, Our work, Partners, About us · Contact. Team and Partner with us are no longer repeated here. The list below is the first plan.
+
 1. **Logo** and the sentence: *"Lightening Lives develops REASSURED genetic tests for inherited disorders. Every Life Matters."*
 2. **Solutions:** Sickle cell anaemia · Thalassaemia · SMA · DMD · LGMD · Develop a test with us
 3. **Company:** Technology · Partners · Our work · About · Hospitals and laboratories · Public health programmes · CSR and NGOs
@@ -1001,7 +1003,7 @@ Each page carries MedicalWebPage + MedicalCondition + Product schema (Part 6).
 
 #### 5.6.0 The hub `/partners/`
 
-**Since 28 December 2026 (the user: "Make partners page a simple page ... focus on the logo"):** the heading "Our partners", one wall of the thirteen logos in their own colours (science, foundations, patient groups, in that order; no names printed, each logo named for screen readers), and the closing band. No groups, no paragraphs, nothing that moves. The ways to partner stay on `/partner-with-us/`.
+**Since 28 December 2026 (the user: "Make partners page a simple page ... focus on the logo"):** the heading "Our partners", one wall of the thirteen logos in their own colours (science, foundations, patient groups, in that order; no names printed, each logo named for screen readers), and the closing band. No groups, no paragraphs, nothing that moves. The ways to partner stay on `/partner-with-us/`. Since 29 December 2026 the heading is a slim strip, so that the logos are on the first screen.
 
 **Since 25 October 2026: one page, not four (3.1).** The reviewer found the three audience pages about 70% repetition of Technology and home, with one distinct section each. `/partners/` holds them as sections: 1 Opening, the three doors above the fold (`#start`; the button lands here) · 2 For hospitals and laboratories (`#laboratories`: evaluate on your samples, procurement, when to order; "Talk to our scientific team") · 3 For public health programmes (`#programmes`: screen and confirm in one visit, how a rollout runs, procurement route; "Plan a programme") · 4 For CSR and NGOs (`#funders`: what a funded programme delivers and what you receive; "Fund a programme") · 5 We work with (logos grouped) and how a partnership starts (four steps) · closing. Cut: "What partners say" (none on file). 5.6.1 to 5.6.3 below are the source for sections 2 to 4.
 

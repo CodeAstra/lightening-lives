@@ -1,15 +1,16 @@
-{#- The footer (25 October 2026, "big and ugly" redone): one compact band. The brand, a line on the
-    company and the social marks; three short link groups (solutions, the company's pages, how to
-    reach it, with icons); then one bar of small print. The addresses live on Contact. -#}
+{#- The footer (25 October 2026, "big and ugly" redone; 29 December 2026, "can you better the footer"): one compact
+    band. The emblem and name, one line on the company and the social marks are one block; beside it, level with it, three
+    short lists (solutions, the company's pages, how to reach it, with icons); then one bar of small print. Partner with
+    us is the header's button and Team is part of About, so neither is here. The addresses live on Contact. -#}
 <footer class="site-footer sheet" data-paper="sky">
   <div class="wrap foot-wrap">
     <div class="foot-top">
-      <a href="/" class="brand foot-name" aria-label="{{ site.name }} home">
-        <img class="brand-mark" src="/assets/logo/lightening-lives-emblem.svg" alt="" width="60" height="60" loading="lazy">
-          <span class="brand-text"><span class="brand-name">{{ site.name }}</span><span class="brand-line">{{ site.tagline }}</span></span>
-      </a>
       <div class="foot-brand">
-        <p class="foot-about">{{ site.about }}</p>
+        <a href="/" class="brand foot-name" aria-label="{{ site.name }} home">
+          <img class="brand-mark" src="/assets/logo/lightening-lives-emblem.svg" alt="" width="60" height="60" loading="lazy">
+          <span class="brand-text"><span class="brand-name">{{ site.name }}</span><span class="brand-line">{{ site.tagline }}</span></span>
+        </a>
+        <p class="foot-about">{{ site.footer.about }}</p>
         <ul class="foot-social">
           {%- for account in site.social %}
           <li><a href="{{ account.href }}" rel="noopener" aria-label="{{ site.name }} on {{ account.text }}">{% brand account.icon %}</a></li>
@@ -27,13 +28,9 @@
       <nav class="foot-group" aria-label="Company">
         <p class="foot-h">Company</p>
         <ul>
-          <li><a class="foot-link" href="/">Home</a></li>
-          {%- for link in site.footer.whatWeDo %}{% if link.href != "/solutions/" %}
+          {%- for link in site.footer.company %}
           <li><a class="foot-link" href="{{ link.href }}">{{ link.text }}</a></li>
-          {%- endif %}{% endfor %}
-          {%- for link in site.footer.company %}{% if link.href != "/contact/" %}
-          <li><a class="foot-link" href="{{ link.href }}">{{ link.text }}</a></li>
-          {%- endif %}{% endfor %}
+          {%- endfor %}
         </ul>
       </nav>
       <div class="foot-group foot-contact">
