@@ -75,7 +75,7 @@ test('nothing is fetched for it with reduced motion, or before the opening is re
   assert.match(start, /if \(!list \|\| reducedMotion\.matches[^\n]*\) return;/);
   assert.match(start, /contains\('film-live'\) && !root\.classList\.contains\('film-ready'\)/); assert.match(start, /rootMargin: '100% 0px'/);
   assert.match(start, /import\(stepsUrl\)\.then\(\(\{ mount \}\) => mount\(list\)\)\.catch\(\(\) => \{\}\)/, 'a failed download leaves the pictures');
-  assert.match(main, /const stepsUrl = '\/assets\/js\/site-steps\.js';/); assert.match(main, /\n  initSteps\(\);\n/);
+  assert.match(main, /const stepsUrl = beside\('site-steps\.js'\);/); assert.match(main, /\n  initSteps\(\);\n/);
   assert.ok(existsSync('dist/assets/js/site-steps.js')); const size = statSync('dist/assets/js/site-steps.js').size; assert.ok(size <= 24 * 1024, Math.round(size / 1024) + ' KB');
   assert.doesNotMatch(readFileSync('dist/assets/js/site.js', 'utf8'), /forceContextLoss/, 'the page\'s own script does not carry it');
 });

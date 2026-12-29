@@ -86,7 +86,7 @@
 {#- The latin type file (src/css/fonts.css), fetched with the stylesheet rather than after it, so
     the text is set once in its own type and does not move when the type arrives. #}
 <link rel="preload" href="/assets/fonts/anek-latin-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | versioned }}">
 {%- if film %}
 <script>
 /* The opening film needs WebGL, and it plays by itself only for a reader who has not asked for reduced
@@ -115,7 +115,7 @@
 })();
 </script>
 {%- endif %}
-<script src="/assets/js/site.js" type="module" defer></script>
+<script src="{{ '/assets/js/site.js' | versioned }}" type="module" defer></script>
 {%- set beacon = site.analytics | analytics %}
 {%- if beacon %}
 <script defer src="{{ beacon.src }}"{% for name, value in beacon.attrs %} {{ name }}='{{ value }}'{% endfor %}></script>

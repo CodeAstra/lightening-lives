@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
 import { icon, brand } from './src/lib/icons.mjs';
 import { upcoming } from './src/lib/announcements.mjs';
 import { titleCasePage } from './src/lib/title-case-page.mjs';
@@ -33,6 +34,18 @@ export default function (eleventyConfig) {
   eleventyConfig.addShortcode('brand', brand); // {% brand "linkedin" %}: a social mark
   // The hero's announcements still to come or running (src/lib/announcements.mjs); the dev server
   // previews the latest when none is.
+  // The stylesheet and the script keep their names, and GitHub Pages lets a browser keep a file for ten minutes, so each is asked for
+  // by what is in them: a page from after a deploy is never set with a stylesheet from before it (tests/cache.test.mjs).
+  let version;
+  eleventyConfig.on('eleventy.before', () => { version = undefined; });
+  eleventyConfig.addFilter('versioned', (url) => {
+    if (!version) {
+      const hash = createHash('sha256');
+      for (const dir of ['css', 'js']) for (const name of readdirSync(new URL(`./src/assets/${dir}/`, import.meta.url)).sort()) hash.update(name).update(readFileSync(new URL(`./src/assets/${dir}/${name}`, import.meta.url)));
+      version = hash.digest('hex').slice(0, 10);
+    }
+    return `${url}?v=${version}`;
+  });
   eleventyConfig.addFilter('upcoming', (items) => upcoming(items, Date.now(), process.env.ELEVENTY_RUN_MODE === 'serve'));
   // Where an old address's forwarding page is written: /partnerships/ → partnerships/index.html, and an
   // old .php address as a folder of its name (content 3.3), which GitHub Pages serves at /x.php/.

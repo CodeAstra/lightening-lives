@@ -6,10 +6,12 @@
 // wait while a link or the rail is pointed at or focused, and while the opening is out of sight. There is no pause button
 // (the user, the same day). A reader who has asked for less motion, or to save data, gets finished pictures and a slide
 // that changes only when asked. Without script the slides are a row to scroll sideways (home.css).
+import { beside } from './beside.js';
+
 const HOLD = 4500; // how long a slide stays, its arrival included: time to read its line and see its object's story through (the user: 6.5 s was "too long")
 const OVER = 850; // how long the next one takes to slide over it
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
-const objectsUrl = '/assets/js/site-hero.js';
+const objectsUrl = beside('site-hero.js');
 
 export function initHero() {
   const root = document.documentElement;

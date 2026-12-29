@@ -12,10 +12,11 @@ import { initEnquire } from './enquire.js';
 import { initNotFound, initLostGel } from './not-found.js';
 import { initTabs } from './tabs.js';
 import { initHero } from './hero.js';
+import { beside } from './beside.js';
 
 // This file is loaded as a module, where document.currentScript is null: the film's bundle is found
-// beside this one through import.meta.url.
-const sceneUrl = new URL('site-scene.js', import.meta.url).href;
+// beside this one through import.meta.url (beside.js), and so are the scripts fetched only where they are wanted.
+const sceneUrl = beside('site-scene.js');
 const root = document.documentElement;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -26,7 +27,7 @@ function ready(fn) {
 
 // Solutions' opening: its eight boxes in 3D (boxes.js, a script of its own), on a wide window where the piece may move
 // (layout.njk, .folds). A phone keeps the finished picture, which shows the same thing for a tenth of the download.
-const boxesUrl = '/assets/js/site-boxes.js';
+const boxesUrl = beside('site-boxes.js');
 function initBoxes() {
   const host = document.querySelector('[data-boxes]');
   if (!host) return;
@@ -37,7 +38,7 @@ function initBoxes() {
 
 // A condition's page: its cells, or its nerve and muscle, in 3D (conditions.js, a script of its own), on a wide window where the
 // piece may move. The finished picture is in the page and stays until the drawing lies over it; a phone keeps it.
-const conditionsUrl = '/assets/js/site-conditions.js';
+const conditionsUrl = beside('site-conditions.js');
 function initConditions() {
   const host = document.querySelector('[data-scene]');
   if (!host) return;
@@ -49,7 +50,7 @@ function initConditions() {
 // Technology's five steps, each doing its one action in turn, once (steps.js, a script of its own): only for a reader who
 // welcomes motion and is not saving data, and nothing is fetched for it until the page's opening is ready and the steps are about
 // a window away. Everyone else, and everyone until then, has the finished pictures.
-const stepsUrl = '/assets/js/site-steps.js';
+const stepsUrl = beside('site-steps.js');
 function initSteps() {
   const list = document.querySelector('[data-steps]');
   const net = navigator.connection;

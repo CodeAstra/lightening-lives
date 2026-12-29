@@ -119,7 +119,7 @@ test('an inner page points at its card, and its card page shows its label and ti
   assert.equal($('.social-card img[src="/assets/logo/lightening-lives-emblem.svg"]').length, 1);
   assert.match($('.social-card').text(), /Lightening Lives/);
   assert.match($('.social-card').text(), /lighteninglives\.in/);
-  assert.equal($('link[rel=stylesheet][href="/assets/css/site.css"]').length, 1);
+  assert.equal($('link[rel=stylesheet][href^="/assets/css/site.css?v="]').length, 1);
   // The card has no header or footer; and no script: the page's own piece is a picture on it.
   assert.equal($('.site-header, .site-footer').length, 0);
   assert.equal($('script').length, 0);
