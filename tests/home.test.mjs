@@ -36,7 +36,7 @@ test('six sections, in order, each labelled by its own heading', () => {
 
 test('headings in two weights: the key phrase light beside the bold, in the same colour, and no eyebrow labels', () => {
   assert.equal(text('h1 .h-mark'), 'Built in India for the World.'); // title case, a sentence to a line (the user, 28 December 2026)
-  assert.deepEqual(texts('main > section h2 .h-mark'), ['On the National Stage.', 'Built for Any Inherited Condition.', 'Letter by Letter', 'and Where We Work', 'Tell Us What You Need to Test For.']);
+  assert.deepEqual(texts('main > section h2 .h-mark'), ['Recent Events.', 'Built for Any Inherited Condition.', 'Letter by Letter', 'and Where We Work', 'Tell Us What You Need to Test For.']);
   const mark = [...styles().matchAll(/(?:^|[\s}])\.h-mark \{([^}]*)\}/g)].map((m) => m[1]).join(';');
   assert.match(mark, /font-weight: 300/);
   assert.doesNotMatch(mark, /color/);

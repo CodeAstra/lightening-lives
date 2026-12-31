@@ -60,8 +60,8 @@ test('what answers the pointer is the stylesheet\'s, and answers the keyboard to
   assert.doesNotMatch(code(), /pointerenter|mouseenter|mouseover/);
   const css = styles();
   for (const sel of ['.door', '.family-list a']) {
-    assert.ok(css.includes(`${sel}:is(:hover, :focus-visible) {`), sel);
-    assert.ok(!css.includes(`${sel}:hover`), `${sel}: never for the pointer alone`);
+    const [keys, pointer] = [':focus-visible', ':hover'].map((state) => css.match(new RegExp(`${sel.replace('.', '\\.')}${state} \\{([^}]*)\\}`))?.[1]);
+    assert.ok(keys, sel); assert.equal(keys, pointer, `${sel}: never for the pointer alone`);
   }
   assert.match(css, /:focus-visible \{[^}]*outline:/, 'and everything shows where the keyboard is');
 });

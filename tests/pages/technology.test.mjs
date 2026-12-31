@@ -15,7 +15,7 @@ test('the page: title, kicker, the client\'s heading and lead, three credentials
   assert.equal($('title').text(), 'Dried Blood Spot PCR, No DNA Extraction | Lightening Lives');
   // The client review's opening label (U2, 5 November 2026); since 12 December 2026 the opening is the
   // film's (the client: the film moves here from the home page), its words still the page's own.
-  assert.deepEqual($('.hero .kicker').map((i, e) => $(e).text().trim()).get(), ['Indigenous Molecular Diagnosis Platform']);
+  assert.deepEqual(texts('.hero .kicker'), ['Indigenous Molecular Diagnosis Platform']);
   assert.equal(text('h1'), "Without the Molecular Laboratory's Burden.");
   assert.equal(text('h1 .h-mark'), "Laboratory's Burden.");
   assert.equal(text('.hero .hero-lead'), 'LitLife™ reads disease-causing mutations directly from a dried blood spot. No DNA extraction. No cold chain. Built for hospitals, diagnostic lab networks and public health programmes.');

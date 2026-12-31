@@ -52,7 +52,7 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ title | unbracket }}</title>
 <meta name="description" content="{{ description | unbracket }}">
 {%- if notFound %}
@@ -152,19 +152,30 @@
 <script>
 /* The header takes the paper of the band it stands on, and is a sheet of its own once the page moves under it. */
 (function () {
-  var head = document.querySelector('.site-header'), bands = document.querySelectorAll('main > [data-paper], main [data-paper-band], .site-footer'), due = 0;
+  var root = document.documentElement, head = document.querySelector('.site-header'), foot = document.querySelector('.site-footer'), bar = document.querySelector('meta[name=theme-color]'),
+    bands = document.querySelectorAll('main > [data-paper], main [data-paper-band], .site-footer'), due = 0, was = '';
+  // What a phone shows round the page, its own bar and what is seen past the page's two ends, is the sheet that is there.
+  function round() {
+    var end = scrollY + innerHeight > root.scrollHeight - 60 && scrollY > 8, now = head.dataset.paper + end;
+    if (now === was) return; was = now;
+    var ground = function (el) { return getComputedStyle(el).getPropertyValue('--ground').trim(); };
+    bar.content = ground(head); root.style.backgroundColor = ground(end ? foot : head);
+  }
+  // A scroll bar that takes room (most Windows computers) is not part of the page's width: --edge leaves it out.
+  function measure() { root.style.setProperty('--bar', innerWidth - root.clientWidth + 'px'); dip(); }
   function dip() {
     due = 0;
     var y = head.offsetHeight * 0.6, paper = '';
     for (var i = 0; i < bands.length; i++) { var r = bands[i].getBoundingClientRect(); if (r.top <= y && r.bottom > y && r.width > innerWidth * 0.7) paper = bands[i].dataset.paper; }
     if (paper && head.dataset.paper !== paper) head.dataset.paper = paper;
-    // Its colour arrives at once with its grain: faded in from nothing, the grey grain showed first (29 December 2026).
+    round();
+    // Its colour arrives at once with its grain: faded in from nothing, the grain showed first (29 December 2026).
     var stuck = window.scrollY > 8;
     if (stuck && !head.classList.contains('is-stuck')) { head.style.transition = 'none'; head.classList.add('is-stuck'); void head.offsetWidth; head.style.transition = ''; }
     head.classList.toggle('is-stuck', stuck);
   }
   addEventListener('scroll', function () { if (!due) due = requestAnimationFrame(dip); }, { passive: true });
-  addEventListener('resize', dip); dip();
+  addEventListener('resize', measure); measure();
 })();
 </script>
 </body>

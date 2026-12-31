@@ -246,7 +246,7 @@ test('the credits: none in any footer; every photograph and the map by others cr
     if (row.licenceUrl) assert.ok(li.find(`a[href="${row.licenceUrl}"]`).length >= 1, `${row.basename}: licence link`);
   }
   assert.equal($('[rel~="license"]').length, 0, 'a link declares the page\'s own licence');
-  assert.equal($('#credits > .wrap > p').first().text().trim(), JSON.parse(readFileSync('src/site/_data/site.json', 'utf8')).footer.representative);
+  assert.equal($('#credits > .wrap > p').first().text().replace(/\s+/g, ' ').trim(), JSON.parse(readFileSync('src/site/_data/site.json', 'utf8')).footer.representative);
 });
 
 // Fixture pages, rendered through the real config, layout and data, test the include and the

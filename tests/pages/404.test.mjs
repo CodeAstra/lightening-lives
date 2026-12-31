@@ -32,7 +32,7 @@ test('the gel: the expected band at 404, none for the address, the stamp, a stil
 
 test('the six links, in 5.18\'s order', () => {
   const links = $('[data-not-found] ul a');
-  assert.deepEqual(links.map((i, a) => text(a)).get(), ['Home', 'Solutions', 'Partners', 'Our work', 'About', 'Contact']);
+  assert.deepEqual(links.map((i, a) => text(a)).get(), ['Home', 'Solutions', 'Partners', 'Our Work', 'About', 'Contact']);
   assert.deepEqual(links.map((i, a) => $(a).attr('href')).get(), ['/', '/solutions/', '/partners/', '/our-work/', '/about/', '/contact/']);
 });
 

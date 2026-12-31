@@ -292,7 +292,7 @@ The weights in use are 300, 400, 600, 700 and 800; 800 is only for the REASSURED
 
 **The Quiet Scale Rule.** A section title is two and a half times the size of the text under it, and a page title no more than three and a half. Weight and colour make a title, not size (the client, 29 December 2026: "don't you think the fonts etc are too big"). Text a reader reads through is `--fs-body`; do not add sizes between it and the lead.
 
-**The Two Weights Rule.** A section or page title is one sentence in two weights: the part that matters at 700 and the rest at 300, by `<span class="h-mark">`. Usually the heavy part comes first. Same size, same colour. A short title ("Our Latest Work") stays at 700.
+**The Two Weights Rule.** A section or page title is one sentence in two weights: the part that matters at 700 and the rest at 300, by `<span class="h-mark">`. The heavy part comes first. Same size, same colour. A short title ("Our Latest Work") stays at 700. Where the heavy part ends a sentence or a clause, the light part has a line of its own, on every page (`.h-own`, added at build): a sentence to a line. Where it runs on ("At a Glance", "Questions We Are Asked"), it stays in the line. A title or paragraph never ends on one short word by itself: the build joins its last two words (`keepLastWords` in `src/lib/title-case-page.mjs`), since Safari balances lines only since iOS 17.5.
 
 **The Label Under Rule.** A label, category, kit code or scientific name goes under its heading, never over it: "Blood Disorders", then "Haemoglobinopathies". There are no eyebrows. The page opening's `.kicker` follows the `h1` in the markup and on the screen, in spite of its name.
 
@@ -337,6 +337,16 @@ The site is built for a 320px phone up to a 5120px ultrawide and a television. `
 
 It looks for sideways scroll, text overlapping by more than 2px, the film nearer than 3rem to the words, a first screen without its heading and action, content narrower than half the window (40% beyond 3840px), phone controls under 44px, text under 16px at 390px, and the map key covered.
 
+What every device is owed (31 December 2026, the user: "It is not mobile ready as i see a odd gray color etc in mobile"; `tests/devices.test.mjs`):
+
+- **No grey, ever.** Two things made it, and neither can come back: a grain that had to be blended (Paper, below), and a shadow under a 3D object on a phone whose graphics cannot draw one, which came out as a grey square. `shade.js` asks before anything is drawn and looks at the first drawing; if either says no, the finished picture stays.
+- **The phone's own bar, and what shows when a page is pulled past its end,** take the colour of the sheet that is there (`round()` in `layout.njk`).
+- **A notch:** sheets run under it and words stay clear of it (`--pad`, and the foot of the menu and the footer).
+- **Touch:** what answers a pointer is inside `@media (hover: hover)`, so nothing stays lit after a tap. The tap itself shows in pale blue.
+- **The opening of the home page is one window high,** on an ultrawide screen too. The objects are measured by the height there, and stand nearer the words.
+- **The enquiry form** keeps its own 16px, so the frame is enlarged with the page from 120rem, and on a phone the window gives back the form's side room.
+- **Older iPhones (iOS 16.4 and later).** A new feature needs an answer there: a biography's popover has one in `stories.js`.
+
 ## Elevation & Depth
 
 Depth is real here, small, and always lit from the upper left. There are four heights and nothing between them.
@@ -361,7 +371,7 @@ Shadows are warm brown (`rgb(120 62 24)`), never grey or black. Nothing glows, n
 
 | Form | How | Means |
 | --- | --- | --- |
-| **Grain** | `src/assets/paper/grain.webp`, one grey tile blended (hard light) with any sheet's colour (`base.css`) | this is a sheet |
+| **Grain** | `src/assets/paper/grain.webp`, one tile of faint light and shade on nothing, laid over any sheet's colour (`base.css`) | this is a sheet |
 | **Torn edge** | `.sheet` on the lower band. The sheet above ends in its own colour, cut to `edge-shape.webp`; the lower one carries `edge-light.webp`, the torn fibre and the shadow. Both are drawn from one line and start at the same point (`--along`), which changes down the page so no two tears look alike | a new sheet begins |
 | **Scored line** | `--score`, `--score-down` | a row's edge; from one numeral to the next, "then" |
 | **Pressed place** | `.door-mark`, `.crit-icon` | here is one of a set |
@@ -372,7 +382,7 @@ Shadows are warm brown (`rgb(120 62 24)`), never grey or black. Nothing glows, n
 
 `npm run paper` draws the grain, the edges and the cut pieces' finished pictures; `npm run paper -- drawings` draws only the drawings that stand on white sheets (three on Solutions, one of them also on Home, five on Technology, and the blood cells on Home), and `npm run paper -- kits` only its boxes; `npm run paper -- sheets` also draws the home page's opening sheet, with the round cells pressed into it (`scripts/paper`, a small path tracer; about four minutes).
 
-A grained thing must have a `background-color`, set with that property and not with the `background` shorthand: the grain is blended with it, and over nothing it shows as grey.
+A grained thing needs a `background-color` of its own, since the grain is see-through. Never draw a texture that has to be blended to look right: until 31 December 2026 the grain was a grey tile under `background-blend-mode`, and a phone that did not blend it showed every sheet grey (`tests/css.test.mjs`).
 
 **The One Cut Rule.** A page has at most one piece in its opening, in the round (on Solutions, the boxes; on a condition's page, its cells or its nerve; on Partner with us and Contact, a few small things that belong together), and it names the page's subject. Never use one as decoration, never put words over it, and never recolour it.
 
@@ -414,7 +424,7 @@ Templates are in `src/site` and `src/site/_includes`; styles in `src/css/parts` 
 - **Platform** (`.platform`), before REASSURED, so that what is tested for comes first: one white sheet on sky, as Solutions' kits stand on theirs. The blood disorders have two columns of three and the muscle disorders one, so every row is level; each family (`.family`) is led by its drawing and lists its conditions with their codes. Along the foot, under a scored line, what is in development and the open place, "Your condition next." On a tablet the two families stand side by side; on a phone one is under the other.
 - **Latest work** (`.work-card`): a photograph, whole, then its title and its category. Only the company's own photographs, never one by others over its own work. The words are plain; "All our work" beside the title is the one link.
 - **Doors** (`.door`, `doors.njk`, `src/site/_data/doors.json`): three kinds of partner on one white sheet, a scored line between them, each with its icon in a pressed circle, leading to its tab on Partner with us. The founder signs below (`.signed`), beside the solid button that opens the enquiry form, the email and the phone. The band is butter, as a closing is.
-- **Titles below the opening** give the light half a line of its own, as a closing does, so that neither half is cut in the middle. The events' is left to run on.
+- **Titles below the opening** give the light half a line of its own, as a closing does, so that neither half is cut in the middle.
 
 ### The slides
 
@@ -437,7 +447,7 @@ The client asked for them on 29 December 2026: "i want slide which says 'Low Cos
 - **The helix** is built as DNA is: right-handed, ten and a half pairs to a turn, a turn about 1.7 times as long as it is wide, a wide groove and a narrow one, flat bases that always pair with the same partner (A orange with T red, G teal with C butter). A piece this short is stiff, so it is straight and turns as one body. The changed letter faces the reader while the slide is read. The client asked for this scene back on 29 December 2026, after a globe with India raised on it; a helix wound round that globe "does not look natural".
 - **They change by themselves** every 4.5 seconds (6.5 was "too long", the client), and stop for good once the reader chooses one: the rail, an arrow key on it, or a swipe. They wait while a link or the rail is pointed at or focused, and out of sight.
 - **There is no pause button in any opening**, at the client's request of the same day. Do not add one.
-- **Objects** are solid and matte, in the site's blue, the papers and one red, lit from the upper left, each over its own soft shadow. They keep clear of the menu, the words and the rail.
+- **Objects** are solid and matte, in the site's blue, the papers and one red, lit from the upper left, each over its own soft shadow. They keep clear of the menu, the words and the rail, and a shadow never meets the edge of its canvas: where it is longer, the canvas is faded out (`mask` in `home.css`).
 - **Without the script, or with reduced motion or data saving,** each slide has a finished picture (`slide-<object>-1200.webp`, made by `node scripts/paper-stills.mjs slides`; run it after changing an object). Without any script the slides are a row to scroll sideways.
 
 ### The map
@@ -450,7 +460,7 @@ The client asked for them on 29 December 2026: "i want slide which says 'Low Cos
 - **A kit** (`.kit-card`): box, name, condition, the ICMR seal if it has earned it, its points under scored lines, and a request for its product sheet. LGMD, and the two kits under development, have a drawing of what they are about where a box will stand: solid, matte, in the slides' own materials and light (`scripts/paper/drawings.mjs`, `npm run paper -- drawings`). Never an empty circle: the user found it odd (29 December 2026). The boxes are pictures; the 3D viewer (`src/js/kits/viewer.js`) is used only by `npm run kit-stills` to make them. HbE, HbD and DMD boxes are drawn in the family's style until the print files arrive, and carry no approval mark.
 - **Develop a test:** `.develop-path`, five joined steps.
 - **Test page** (`test-page.njk`): its opening (see A condition's opening, and The conditions), condition (the one thing behind a click), what the test detects on kit sheets (one kit alone stands large beside its facts, `.kit-main`), who it is for (`.who`), why and comparison, the laboratory with what is in the kit on a white sheet beside it (`.kit-contents`), evidence, questions. Its deep paper is teal for the muscle family and apricot for the blood family; its pale paper is mint or cream. The kit sheets are white, so the band under them never is.
-- **Comparison** (`.compare-table`): our column in apricot. On a phone each row stacks and names its columns.
+- **Comparison** (`.compare-table`): our column in apricot. On a phone each row stacks and names its columns, and ours runs from one side of the sheet to the other.
 - **Gel** (`.gel`, `gel.njk`): a pale print lying on the sheet, with apricot bands (`--slab` and its companions in `tokens.css`), as a gel is printed in a paper; a key of Patient, Unaffected and Carrier turns the matching lane blue.
 - **Specification** (`.spec`): facts as term and value under scored lines.
 
@@ -465,7 +475,7 @@ Every group of facts lies on one white sheet, as the kits do on Solutions, or di
 
 ### Partner with us
 
-`.tabbar` and `.tab-panel` (`src/js/site/tabs.js`): three audiences, one shown at a time, with the address fragment opening the right one. The bar belongs to the opening's butter sheet, and the chosen tab to the white one under it. Without script they are three plain sections. Inside: `.gains`, `.flow`, `.answers` and `.model`, the six-step testing model whose last phase, care, is a deeper apricot. `.start-steps` closes the page.
+`.tabbar` and `.tab-panel` (`src/js/site/tabs.js`): three audiences, one shown at a time, with the address fragment opening the right one. The bar belongs to the opening's butter sheet, and the chosen tab to the white one under it. On a phone the three are pills, as the map's layers are, and the white sheet starts under a tear. Without script they are three plain sections. Inside: `.gains`, `.flow`, `.answers` and `.model`, the six-step testing model whose last phase, care, is a deeper apricot. `.start-steps` closes the page.
 
 ### Enquiry form
 

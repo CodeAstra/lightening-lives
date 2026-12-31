@@ -104,10 +104,10 @@ test('an inner page opens with its h1, lead and chips, the words before the figu
   const open = $('main > section').first();
   assert.ok(open.is('.open'));
   assert.equal(open.find('.label, .kicker').length, 0, 'the label stays in the front matter, for the breadcrumbs; no line over the heading (25 October 2026)');
-  assert.equal(open.find('h1').text().trim(), 'Diagnostic Solutions for Inherited Conditions');
-  assert.equal(open.find('.lead').text().trim(), 'We develop molecular tests for inherited blood and muscle conditions.');
+  assert.equal(open.find('h1').text().replace(/\s+/g, ' ').trim(), 'Diagnostic Solutions for Inherited Conditions');
+  assert.equal(open.find('.lead').text().replace(/\s+/g, ' ').trim(), 'We develop molecular tests for inherited blood and muscle conditions.');
   assert.ok(open.find('h1').closest('.open-words').length && open.find('.lead').closest('.open-words').length, 'the words stand together');
-  assert.deepEqual(open.find('.tags .tag').map((i, t) => [[$(t).text().trim(), $(t).hasClass('tag-proof')]]).get(),
+  assert.deepEqual(open.find('.tags .tag').map((i, t) => [[$(t).text().replace(/\s+/g, ' ').trim(), $(t).hasClass('tag-proof')]]).get(),
     [['Approved by ICMR', true], ['Dried blood spot', false]]);
   // The page's own sections follow the opening.
   assert.equal($('main > section').eq(1).attr('id'), 'body-copy');
@@ -120,9 +120,9 @@ test('a kicker renders once, straight after the h1 it labels, and the lead follo
   const kicker = open.find('.kicker');
   assert.equal(kicker.length, 1);
   assert.ok(kicker.is('p'), 'a line, not a heading');
-  assert.equal(kicker.text().trim(), 'About Lightening Lives LLP');
+  assert.equal(kicker.text().replace(/\s+/g, ' ').trim(), 'About Lightening Lives LLP');
   assert.ok(kicker.prev().is('h1'), 'directly under the heading');
-  assert.equal(kicker.next('.lead').text().trim(), 'A lead under the heading.', 'then the lead');
+  assert.equal(kicker.next('.lead').text().replace(/\s+/g, ' ').trim(), 'A lead under the heading.', 'then the lead');
 });
 
 test('an opening without a label or chips leaves them out', () => {
@@ -135,19 +135,19 @@ test('the closing band is the content file\'s 4.5 unless the page asks its own q
   const band = (url) => built[url]('main > section').last();
   const plain = band('/inner/');
   assert.ok(plain.hasClass('closing'));
-  assert.equal(plain.find('h2').text().trim(), 'Tell Us What Your Programme Needs');
-  assert.equal(plain.find('p.lead').text().trim(), 'Tell us the condition you need to test for and where the testing will happen. We will take it from there.');
+  assert.equal(plain.find('h2').text().replace(/\s+/g, ' ').trim(), 'Tell Us What Your Programme Needs');
+  assert.equal(plain.find('p.lead').text().replace(/\s+/g, ' ').trim(), 'Tell us the condition you need to test for and where the testing will happen. We will take it from there.');
   // Since 26 October 2026 the solid button opens the enquiry form where the reader is (a link to Contact
   // without script).
-  assert.deepEqual([plain.find('.btn-solid').text().trim(), plain.find('.btn-solid').attr('href')], ['Partner with Us', '/contact/']);
+  assert.deepEqual([plain.find('.btn-solid').text().replace(/\s+/g, ' ').trim(), plain.find('.btn-solid').attr('href')], ['Partner with Us', '/contact/']);
   assert.equal(plain.find('.btn-solid').attr('data-enquire'), '');
-  assert.deepEqual([plain.find('.btn-line').text().trim(), plain.find('.btn-line').attr('href')], ['Contact Us', '/contact/']);
+  assert.deepEqual([plain.find('.btn-line').text().replace(/\s+/g, ' ').trim(), plain.find('.btn-line').attr('href')], ['Contact Us', '/contact/']);
 
   const own = band('/asks/');
-  assert.equal(own.find('h2').text().trim(), 'Planning Sickle Cell Screening?');
-  assert.equal(own.find('p.lead').text().trim(), 'Tell us the district, the numbers and the laboratory you have in mind.');
-  assert.deepEqual([own.find('.btn-solid').text().trim(), own.find('.btn-solid').attr('href')], ['Ask About LitLife™-SCA', 'mailto:admin@lighteninglives.in?subject=LitLife%E2%84%A2-SCA']);
-  assert.deepEqual([own.find('.btn-line').text().trim(), own.find('.btn-line').attr('href')], ['Partner with Us', '/partners/']);
+  assert.equal(own.find('h2').text().replace(/\s+/g, ' ').trim(), 'Planning Sickle Cell Screening?');
+  assert.equal(own.find('p.lead').text().replace(/\s+/g, ' ').trim(), 'Tell us the district, the numbers and the laboratory you have in mind.');
+  assert.deepEqual([own.find('.btn-solid').text().replace(/\s+/g, ' ').trim(), own.find('.btn-solid').attr('href')], ['Ask About LitLife™-SCA', 'mailto:admin@lighteninglives.in?subject=LitLife%E2%84%A2-SCA']);
+  assert.deepEqual([own.find('.btn-line').text().replace(/\s+/g, ' ').trim(), own.find('.btn-line').attr('href')], ['Partner with Us', '/partners/']);
 });
 
 test('the notice appears only on pages that ask for it, with or without a closing band', () => {

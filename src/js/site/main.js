@@ -12,6 +12,7 @@ import { initEnquire } from './enquire.js';
 import { initNotFound, initLostGel } from './not-found.js';
 import { initTabs } from './tabs.js';
 import { initHero } from './hero.js';
+import { initStories } from './stories.js';
 import { beside } from './beside.js';
 
 // This file is loaded as a module, where document.currentScript is null: the film's bundle is found
@@ -783,6 +784,7 @@ ready(() => {
   initConditions();
   initSteps();
   initHero();
+  initStories();
   initPins();
   initFieldMap();
   initTabs(document.querySelector('[data-tabs]'));

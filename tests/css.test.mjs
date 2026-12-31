@@ -186,8 +186,21 @@ test('no title is set in capitals by the stylesheet', () => {
   assert.ok(upper.every((s) => !/h[1-6]\b|label|-h\b|title|kicker|sub\b/.test(s)), upper.join(', '));
 });
 
-// Pressed Paper (DESIGN.md, "Paper"): the grain is blended with a sheet's own colour, so a grained thing with no colour of
-// its own would show grey; and a torn edge is one shape and one light, which must start at the same point along the line.
+// 31 December 2026 (the user, on a phone: "i see a odd gray color"). The grain was an opaque grey tile that only blending
+// hid, so a browser that did not blend it painted every sheet grey. It is now light and shade on nothing, laid over the
+// sheet's colour as it is, and nothing on the site needs a background to be blended.
+test('the paper keeps its colour in a browser that cannot blend: the grain is see-through and nothing blends a background', async () => {
+  const { default: sharp } = await import('sharp');
+  assert.doesNotMatch(built(), /background-blend-mode/);
+  const { data, info } = await sharp('dist/assets/paper/grain.webp').raw().toBuffer({ resolveWithObject: true });
+  assert.equal(info.channels, 4, 'it has transparency');
+  let most = 0; let shift = 0;
+  for (let i = 0; i < data.length; i += 4) { most = Math.max(most, data[i + 3]); shift += (data[i] > 127 ? 1 : -1) * data[i + 3]; }
+  assert.ok(most > 4 && most <= 16, `its strongest mark is ${most} of 255`);
+  assert.ok(Math.abs(shift / (info.width * info.height)) < 0.6, 'and as much light as shade, so a sheet is the colour it says');
+});
+
+// Pressed Paper (DESIGN.md, "Paper"): a torn edge is one shape and one light, which must start at the same point along the line.
 test('the paper: every torn edge meets its own shadow, and the pictures it is made of are there', () => {
   const css = styles();
   for (const f of ['grain', 'edge-shape', 'edge-light', 'home-wide', 'home-tab', 'home-phone']) assert.ok(existsSync(`dist/assets/paper/${f}.webp`), f);

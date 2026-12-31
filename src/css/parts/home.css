@@ -2,9 +2,11 @@
    picture of its sheet, round cells pressed into it (scripts/paper); the others are plain sheets in their own colours. --u is
    one unit of that picture's drawing, and everything on a sheet is placed in those. The words stand on the left, a 3D object on
    the right (hero-objects.js, over its finished picture), and the rail that names the slides along the foot. ------------- */
-#top { --hero-h: max(100svh, 29rem, 100vw / 2.1); --lap: max(0.8 * max(100vw / 18.9, var(--hero-h) / 9), 5.25rem); --foot: calc(var(--lap) + 5rem); }
+/* The opening is the window's height, however wide the window is (31 December 2026): on an ultrawide screen the objects are measured by the height and stand
+   nearer the words, all but the helix, which comes in from the page's edge. */
+#top { --hero-h: max(100svh, 29rem); --lap: max(0.8 * var(--hero-h) / 9, 5.25rem); --foot: calc(var(--lap) + 5rem); }
 .hero-home { position: relative; isolation: isolate; overflow: clip; container-type: size; height: var(--hero-h); }
-.slides { --u: max(100cqw / 18.9, 100cqh / 9); position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+.slides { --u: calc(100cqh / 9); --near: max(0rem, (100cqw - 210cqh) * 0.3); position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
 .slide { position: relative; isolation: isolate; flex: 0 0 100%; height: 100%; scroll-snap-align: start; }
 .slide > * { position: absolute; }
 /* With script the sheets lie one on another, and the next is moved in over the last. */
@@ -13,16 +15,18 @@
 .slide-edge { display: none; }
 .is-on .slide-edge { display: block; left: 0; top: 0; width: 100cqh; height: 2rem; transform-origin: 0 0; rotate: 90deg; pointer-events: none; }
 .is-on .slide-edge-right { left: 100%; top: 100%; rotate: -90deg; }
-:is(.slide-edge, .tear)::before { content: ""; position: absolute; inset: 0; background: var(--ground) url("/assets/paper/grain.webp") 0 0 / 16rem; background-blend-mode: hard-light; mask: url("/assets/paper/edge-shape.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
+:is(.slide-edge, .tear)::before { content: ""; position: absolute; inset: 0; background: var(--ground) url("/assets/paper/grain.webp") 0 0 / 16rem; mask: url("/assets/paper/edge-shape.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
 :is(.slide-edge, .tear)::after { content: ""; position: absolute; inset: 0; background: url("/assets/paper/edge-light.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
-.hero-paper { z-index: -1; right: 0; bottom: 0; display: block; width: calc(18.9 * var(--u)); height: calc(9 * var(--u)); }
-.hero-paper img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* Wider than the picture, it is enlarged, and let down so that its own torn foot stays under the next sheet. */
+.hero-paper { --down: calc(0.8 * max(0rem, 100cqw / 18.9 - var(--u))); z-index: -1; right: 0; bottom: calc(-1 * var(--down)); display: block; width: max(100%, 18.9 * var(--u)); height: calc(100% + var(--down)); }
+.hero-paper img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 100% 100%; }
 /* An object's square is 7 of its own units across; --x and --y are its middle, from the sheet's right and foot. */
-.slide-piece { --x: 3.35; --y: 5.05; --s: 1.02; width: calc(7 * var(--s) * var(--u)); aspect-ratio: 1; right: calc(var(--x) * var(--u)); bottom: calc(var(--y) * var(--u)); translate: 50% 50%; pointer-events: none; }
+.slide-piece { --x: 3.35; --y: 5.05; --s: 1.02; width: calc(7 * var(--s) * var(--u)); aspect-ratio: 1; right: calc(var(--x) * var(--u) + var(--near, 0rem)); bottom: calc(var(--y) * var(--u)); translate: 50% 50%; pointer-events: none; }
 .slide-piece :is(img, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
 .slide-piece.is-live img { display: none; }
 .slide-piece:not(.is-live) canvas { display: none; }
-.slide-piece-open { --x: 3.7; --y: 4.95; --s: 1.2; mask: linear-gradient(#000 82%, transparent 95%); } /* its shadow is gone before it reaches the rail */
+.slide-piece-open { --x: 3.7; --y: 4.95; --s: 1.2; --near: 0rem; mask: linear-gradient(#000 82%, transparent 95%); } /* its shadow is gone before it reaches the rail */
+.slide-piece[data-object="platform"] { mask: linear-gradient(#000 80%, transparent 97%); } /* its shadow is longer than its picture */
 .cell-tag { right: max(calc(1.6 * var(--u) - 9.2rem), min(var(--edge), 5rem)); bottom: calc(var(--foot) + 0.02 * var(--u)); display: flex; align-items: center; min-height: 2.75rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
 /* A photograph: the sheet is torn open over it, along its head, its foot and the side towards the words, and it runs off
    the page on the other. As the slide arrives the last strip of paper (.slide-flap) is ripped away. Its object stands
@@ -45,7 +49,7 @@ h2.hero-h .h-mark { max-width: 11em; white-space: normal; }
 .slide .rise { animation-delay: calc(0.09s * var(--i, 0) + 0.28s); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .is-on .slide-flap { display: block; position: absolute; inset: -2% -2% -2% 0; background: var(--ground) url("/assets/paper/grain.webp") 0 0 / 16rem; background-blend-mode: hard-light; transform-origin: 100% 0; animation: rip 0.9s 0.38s cubic-bezier(0.62, 0, 0.18, 1) both; }
+  .is-on .slide-flap { display: block; position: absolute; inset: -2% -2% -2% 0; background: var(--ground) url("/assets/paper/grain.webp") 0 0 / 16rem; transform-origin: 100% 0; animation: rip 0.9s 0.38s cubic-bezier(0.62, 0, 0.18, 1) both; }
   .slide-flap .tear { left: 0.12rem; width: 60cqh; transform-origin: 0 0; rotate: 90deg; scale: 1.85; }
   .is-on .slide-photo img { animation: draw-back 5s 0.3s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
   .hero-word { display: inline-block; animation: hero-word 0.65s calc(0.26s + 0.045s * var(--w)) var(--ease) both; }
@@ -63,13 +67,13 @@ h2.hero-h .h-mark { max-width: 11em; white-space: normal; }
 /* The rail: every slide by name, and a line that fills while its slide stays. */
 .rail { position: absolute; z-index: 100; left: var(--edge); right: var(--edge); bottom: calc(var(--lap) + 1rem); display: flex; gap: clamp(0.9rem, 1.6vw, 2rem); }
 .rail button { flex: 1 1 auto; min-height: 3rem; display: grid; align-content: start; gap: 0.7rem; font-weight: 600; font-size: 1rem; line-height: 1.15; text-align: left; color: var(--soft); cursor: pointer; transition: color 0.25s; }
-.rail button:is(:hover, :focus-visible, [aria-current]) { color: var(--ink); }
+.rail button:is(:focus-visible, [aria-current]) { color: var(--ink); } @media (hover: hover) { .rail button:hover { color: var(--ink); } }
 .rail-line { display: block; height: 0.16rem; border-radius: 1rem; background: var(--hair); overflow: clip; }
 .rail-fill { display: block; height: 100%; background: var(--act); scale: 0 1; transform-origin: 0 50%; }
 .rail [aria-current] .rail-fill { scale: 1 1; }
 @media (min-width: 62rem) and (max-width: 78rem) { #top { --foot: calc(var(--lap) + 5.75rem); } .rail { bottom: calc(var(--lap) + 1.15rem); } .rail button { gap: 0.55rem; min-height: 3.6rem; } }
 @media (max-width: 61.99rem) {
-  .rail { gap: 0.5rem; } .rail button { flex: 1 1 0; min-height: 2.75rem; align-content: center; }
+  .rail { gap: 0; left: calc(var(--edge) - 0.25rem); right: calc(var(--edge) - 0.25rem); } .rail button { flex: 1 1 0; min-height: 2.75rem; align-content: center; } .rail-line { margin-inline: 0.25rem; } /* no gap a finger could miss in */
   .rail-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   #top { --foot: calc(var(--lap) + 3.75rem); } .rail { bottom: calc(var(--lap) + 0.5rem); }
 }
@@ -101,7 +105,7 @@ h2.hero-h .h-mark { max-width: 11em; white-space: normal; }
 /* ---- The credentials: a strip of the cream sheet, torn along its head and lying over the opening's foot ---------------- */
 .proof-band { position: relative; z-index: 1; display: grid; align-content: center; min-height: var(--lap); margin-top: calc(-1 * var(--lap)); padding-block: 1.1rem 0.9rem; }
 .proof-edge { position: absolute; inset: auto 0 calc(100% - 0.03rem); height: 2rem; pointer-events: none; filter: drop-shadow(0 -0.18rem 0.4rem rgb(120 62 24 / 0.3)); }
-.proof-edge::before { content: ""; position: absolute; inset: 0; scale: 1 -1; background: var(--ground) url("/assets/paper/grain.webp") 0 0 / 16rem; background-blend-mode: hard-light; mask: url("/assets/paper/edge-shape.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
+.proof-edge::before { content: ""; position: absolute; inset: 0; scale: 1 -1; background: var(--ground) url("/assets/paper/grain.webp") 0 0 / 16rem; mask: url("/assets/paper/edge-shape.webp") var(--along, 0) 0 / 75rem 2rem repeat-x; }
 .proof-band .creds { gap: 0.6rem 2.5rem; }
 @media (min-width: 62rem) { .proof-band .creds { justify-content: space-between; } }
 
@@ -133,7 +137,7 @@ h2.hero-h .h-mark { max-width: 11em; white-space: normal; }
 .crit-icon { flex: none; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background-color: var(--quiet); box-shadow: var(--pressed); color: var(--act); transition: background-color 0.15s, color 0.15s; }
 .crit-icon svg.icon { width: 1.1rem; height: 1.1rem; }
 .criteria p { margin-top: 0.2rem; line-height: 1.4; }
-.word button:is(:hover, .is-on), .criteria .is-on :is(.crit-letter, .crit-icon) { background-color: var(--mark); color: var(--mark-ink); }
+.word button.is-on, .criteria .is-on :is(.crit-letter, .crit-icon) { background-color: var(--mark); color: var(--mark-ink); } @media (hover: hover) { .word button:hover { background-color: var(--mark); color: var(--mark-ink); } }
 @media (min-width: 44rem) { .criteria { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 72rem) { .criteria { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
@@ -150,13 +154,13 @@ h2.hero-h .h-mark { max-width: 11em; white-space: normal; }
 .family-list a > span:first-child { font-size: 1.15rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
 .family-code { grid-row: 2; line-height: 1.35; color: var(--soft); }
 .family-list svg.icon { grid-area: 1 / 2 / span 2; transition: translate 0.35s var(--ease); }
-.family-list a:is(:hover, :focus-visible) { background-color: var(--quiet); padding-inline: 0.75rem; }
-.family-list a:is(:hover, :focus-visible) svg.icon { translate: 0.3rem 0; }
-.family-dev, .next-tile { line-height: 1.4; text-wrap: pretty; }
+.family-list a:focus-visible { background-color: var(--quiet); padding-inline: 0.75rem; } @media (hover: hover) { .family-list a:hover { background-color: var(--quiet); padding-inline: 0.75rem; } }
+.family-list a:focus-visible svg.icon { translate: 0.3rem 0; } @media (hover: hover) { .family-list a:hover svg.icon { translate: 0.3rem 0; } }
+.family-dev, .next-tile { line-height: 1.4; text-wrap: pretty; } .family-dev { max-width: 62ch; }
 .family-dev strong, .next-tile strong { display: block; margin-bottom: 0.2rem; font-size: 1.15rem; line-height: 1.2; letter-spacing: -0.01em; }
 .next-tile { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; color: inherit; text-decoration: none; }
 .next-tile svg.icon { transition: translate 0.35s var(--ease); }
-.next-tile:is(:hover, :focus-visible) strong { text-decoration: underline 0.07em; text-underline-offset: 0.2em; } .next-tile:is(:hover, :focus-visible) svg.icon { translate: 0.3rem 0; }
+.next-tile:focus-visible strong { text-decoration: underline 0.07em; text-underline-offset: 0.2em; } @media (hover: hover) { .next-tile:hover strong { text-decoration: underline 0.07em; text-underline-offset: 0.2em; } } .next-tile:focus-visible svg.icon { translate: 0.3rem 0; } @media (hover: hover) { .next-tile:hover svg.icon { translate: 0.3rem 0; } }
 @media (max-width: 39.99rem) {
   .family + .family { margin-top: 1.75rem; }
   .family-dev, .next-tile { padding-block: 1.1rem; background: var(--score); } .family-dev { margin-top: 0.35rem; } .next-tile { padding-bottom: 0; }
@@ -188,8 +192,8 @@ h2.hero-h .h-mark { max-width: 11em; white-space: normal; }
 .door-line { line-height: 1.45; max-width: 46ch; text-wrap: pretty; }
 .door-go { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 600; }
 .door-go svg.icon { transition: translate 0.35s var(--ease); }
-.door:is(:hover, :focus-visible) { background-color: var(--quiet); }
-.door:is(:hover, :focus-visible) .door-go svg.icon { translate: 0.35rem 0; }
+.door:focus-visible { background-color: var(--quiet); } @media (hover: hover) { .door:hover { background-color: var(--quiet); } }
+.door:focus-visible .door-go svg.icon { translate: 0.35rem 0; } @media (hover: hover) { .door:hover .door-go svg.icon { translate: 0.35rem 0; } }
 @media (min-width: 40rem) and (max-width: 61.99rem) { .door { column-gap: 1.5rem; } .door-mark { grid-row: 1 / span 3; align-self: start; width: 4.75rem; height: 4.75rem; } .door-mark svg.icon { width: 2.1rem; height: 2.1rem; } .door > :not(.door-mark) { grid-column: 2; } }
 /* Icon, name, line and link each level across the sheet, a line scored down between one door and the next. */
 @media (min-width: 62rem) {
@@ -206,13 +210,12 @@ h2.hero-h .h-mark { max-width: 11em; white-space: normal; }
 .signed strong { font-size: 1.15em; }
 .signed-reach { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: 0.75rem; }
 .signed-reach a { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; font-weight: 600; color: inherit; text-decoration: none; }
-.signed-reach a:hover { text-decoration: underline 0.07em; text-underline-offset: 0.28em; }
+@media (hover: hover) { .signed-reach a:hover { text-decoration: underline 0.07em; text-underline-offset: 0.28em; } }
 @media (min-width: 26rem) { .signed { grid-template-columns: auto minmax(0, 1fr); } .signed-act { grid-column: 1 / -1; } }
 @media (min-width: 62rem) { .signed { grid-template-columns: auto minmax(0, 1fr) auto; } .signed-act { grid-column: auto; } .signed-reach { display: grid; } }
 
-/* A title's second weight has a line of its own, as a closing's has, so neither phrase is cut in the middle (the events' comes first, and
-   is left to run on). */
-#top ~ .band:not(#events) .h-mark { display: block; }
+/* A title's second weight has a line of its own, as a closing's has, so neither phrase is cut in the middle. */
+#top ~ .band .h-mark { display: block; }
 
 /* The opening's own sheet of cream ends over the photographs' white one. */
 #top { --ground: var(--peach); }

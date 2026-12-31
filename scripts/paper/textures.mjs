@@ -1,4 +1,4 @@
-// The paper itself (DESIGN.md, "Paper"): its grain, one grey tile laid over any colour, and its torn edge, one strip as
+// The paper itself (DESIGN.md, "Paper"): its grain, one see-through tile laid over any colour, and its torn edge, one strip as
 // a shape (the sheet above) and one as light (the torn fibre, and the shadow that sheet drops on the next). Both strips
 // repeat along the page and are drawn from the same line, so they always meet.
 import sharp from 'sharp';
@@ -18,7 +18,13 @@ export async function grain(out) {
   const px = Buffer.alloc(N * N);
   // Lit from the upper left, as everything on the page is.
   for (let y = 0; y < N; y += 1) for (let x = 0; x < N; x += 1) { const slope = height(x + 1.6, y + 1.6) - height(x - 1.6, y - 1.6); px[y * N + x] = Math.max(0, Math.min(255, Math.round(127.5 + slope * 5.4 + height(x, y) * 1.4))); }
-  await sharp(px, { raw: { width: N, height: N, channels: 1 } }).toColourspace('b-w').webp({ quality: 72, effort: 6 }).toFile(path.join(out, 'grain.webp'));
+  // Laid on as light and shade: a grey above the middle is white, that much of it, and one below is black. It is what "hard
+  // light" made of the grey tile, to the pixel, but it asks no browser to blend: one that did not showed the grey itself.
+  const soft = await sharp(px, { raw: { width: N, height: N, channels: 1 } }).toColourspace('b-w').webp({ quality: 72, effort: 6 }).toBuffer();
+  const { data, info } = await sharp(soft).raw().toBuffer({ resolveWithObject: true });
+  const tile = Buffer.alloc(N * N * 4);
+  for (let i = 0; i < N * N; i += 1) { const v = 2 * data[i * info.channels] - 255; tile.fill(v > 0 ? 255 : 0, i * 4, i * 4 + 3); tile[i * 4 + 3] = Math.abs(v); }
+  await sharp(tile, { raw: { width: N, height: N, channels: 4 } }).webp({ lossless: true, effort: 6 }).toFile(path.join(out, 'grain.webp'));
 }
 
 export async function edge(out) {

@@ -22,6 +22,7 @@ import {
   PerspectiveCamera, PlaneGeometry, SRGBColorSpace, Scene, ShadowMaterial, Shape, SphereGeometry, Vector2, Vector3, VSMShadowMap, WebGLRenderer,
 } from 'three';
 import { kit } from './hero-objects.js';
+import { canShade, shadeIsRight } from './shade.js';
 
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -223,6 +224,7 @@ export function scene(canvas, name, options = {}) {
   if (!MAKE[name]) return null;
   let renderer;
   try { renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true, ...options }); } catch { return null; }
+  if (!canShade(renderer)) { renderer.dispose(); return null; }
   renderer.outputColorSpace = SRGBColorSpace; renderer.toneMapping = NoToneMapping; renderer.setClearColor(0, 0); renderer.setPixelRatio(1);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = VSMShadowMap;
   const world = new Scene(); const camera = new PerspectiveCamera(26, 1, 1, 40);
@@ -232,11 +234,11 @@ export function scene(canvas, name, options = {}) {
   Object.assign(sun.shadow.camera, { left: -5.4, right: 5.4, top: 5.4, bottom: -5.4, near: 1, far: 26 }); sun.shadow.mapSize.set(options.shadow ?? 1024, options.shadow ?? 1024); sun.shadow.radius = 14; sun.shadow.blurSamples = 25; sun.shadow.bias = -0.0012; sun.shadow.normalBias = 0.05;
   world.add(sun);
   const page = new Mesh(new PlaneGeometry(SPAN * 1.6, SPAN * 1.6), new ShadowMaterial({ color: SHADE[PAPER[name]], opacity: 0.28 })); page.receiveShadow = true; page.position.z = -0.75; world.add(page);
-  const made = MAKE[name](kit()); const seat = new Group(); seat.add(made.node); world.add(seat); let side = 0;
+  const made = MAKE[name](kit()); const seat = new Group(); seat.add(made.node); world.add(seat); let side = 0; let right = null;
   return {
     renderer,
     size(px) { if (px === side) return; side = px; renderer.setSize(px, px, false); },
-    draw(t = Infinity, leanX = 0, leanY = 0) { const w = Number.isFinite(t) ? Math.max(t, 0) : 0; made.tick(w); seat.rotation.set(leanY, leanX, 0); seat.position.set(0, 0.06 * drift(w, 0.5, 0.4), 0.12 * drift(w, 0.38, 1.1)); renderer.render(world, camera); },
+    draw(t = Infinity, leanX = 0, leanY = 0) { const w = Number.isFinite(t) ? Math.max(t, 0) : 0; made.tick(w); seat.rotation.set(leanY, leanX, 0); seat.position.set(0, 0.06 * drift(w, 0.5, 0.4), 0.12 * drift(w, 0.38, 1.1)); renderer.render(world, camera); return (right ??= shadeIsRight(renderer)); },
     dispose() { renderer.dispose(); },
   };
 }
@@ -254,7 +256,7 @@ export function mount(host, options = {}) {
   let raf = 0; let last = 0; let seen = false; let slow = 0; let done = false; let clock = 0;
   const still = () => { done = true; cancelAnimationFrame(raf); canvas.remove(); host.classList.remove('is-live'); host.classList.add('is-still'); piece.dispose(); };
   // At the screen's own sharpness, two device pixels to one of the page's at most.
-  const measure = () => { const px = Math.round(Math.min(host.clientWidth * Math.min(window.devicePixelRatio || 1, 2), 1800)); if (!px || done) return; piece.size(px); piece.draw(clock / 1000, lean.x, lean.y); };
+  const measure = () => { const px = Math.round(Math.min(host.clientWidth * Math.min(window.devicePixelRatio || 1, 2), 1800)); if (!px || done) return; piece.size(px); if (!piece.draw(clock / 1000, lean.x, lean.y)) still(); };
   function frame(now) {
     raf = 0; if (done || !seen) { last = 0; return; }
     const gap = last ? now - last : 16; last = now;
@@ -265,7 +267,7 @@ export function mount(host, options = {}) {
   }
   const wake = () => { if (!raf && !done) raf = requestAnimationFrame(frame); };
   canvas.addEventListener('webglcontextlost', (event) => { event.preventDefault(); still(); });
-  host.append(canvas); measure(); host.classList.add('is-live');
+  host.append(canvas); measure(); if (done) return null; host.classList.add('is-live');
   new ResizeObserver(measure).observe(host);
   new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; if (seen) wake(); }, { threshold: 0.15 }).observe(host);
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {

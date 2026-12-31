@@ -55,7 +55,7 @@ test('every page has the shell', () => {
     assert.equal($('link[rel=canonical]').attr('href'), `https://lighteninglives.in${url}`, url);
     assert.equal($('meta[property="og:url"]').attr('content'), `https://lighteninglives.in${url}`, url);
     assert.ok($('meta[name=description]').attr('content')?.length > 50, url);
-    assert.equal($('meta[name=viewport]').attr('content'), 'width=device-width, initial-scale=1', url);
+    assert.equal($('meta[name=viewport]').attr('content'), 'width=device-width, initial-scale=1, viewport-fit=cover', url);
     // The browser's bar takes the paper of the page's own opening, so the sheet runs to the top of the screen.
     assert.equal($('meta[name=theme-color]').attr('content'), PAPER[$('main [data-paper]').first().attr('data-paper')], url);
     assert.equal($('link[rel=icon][href="/favicon.svg"]').length + $('link[rel=icon][sizes="32x32"]').length, 2, url);

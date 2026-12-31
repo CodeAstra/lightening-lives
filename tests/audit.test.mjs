@@ -20,7 +20,7 @@ test('nothing meant to be read is set under 16px', () => {
 });
 
 test('on a phone, the footer\'s and the home contact\'s links are 44px tall', () => {
-  assert.match(src, /@media \(max-width: 61\.99rem\) \{ \.foot-link \{ min-height: 2\.75rem; \} \}/);
+  assert.match(src, /@media \(max-width: 61\.99rem\) \{ \.foot-link \{ min-height: 2\.75rem; min-width: 2\.75rem; \} \}/);
   assert.match(src, /\.signed-reach a \{[^}]*min-height: 2\.75rem/);
 });
 

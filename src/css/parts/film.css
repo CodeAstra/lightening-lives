@@ -7,7 +7,7 @@
 .hero { --text-w: min(43rem, 45vw); --stage-h: 100svh; position: relative; display: flex; flex-direction: column; padding: calc(var(--head-h) + 1rem) var(--edge) 3rem; }
 .hero-text { display: contents; }
 .hero .page-kicker { order: 1; margin-top: 0.9rem; }
-.hero-title { order: 1; font-size: clamp(2rem, 8.8vw, 3.4rem); max-width: 14ch; }
+.hero-title { order: 1; font-size: clamp(1.85rem, 8.3vw, 3.4rem); } /* its first line whole on any phone from 360 px */
 .hero-title .h-mark { display: block; }
 .film-screen { order: 2; position: relative; width: 100%; max-width: 34rem; margin: 0.5rem auto 1.75rem; aspect-ratio: 100 / 84; }
 .hero-key { order: 3; }
@@ -34,7 +34,7 @@ html.film-live .film-screen::after { content: ""; position: absolute; inset: 0; 
 @media (max-width: 56.2499rem) and (min-aspect-ratio: 21/20), (max-height: 26rem) and (min-aspect-ratio: 21/20) {
   html.film-live .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: 2rem; align-items: start; }
   html.film-live .hero .page-kicker { grid-column: 1; grid-row: 2; }
-  html.film-live .hero .hero-title { grid-column: 1; grid-row: 1; font-size: clamp(1.7rem, 4.2vw, 2.5rem); }
+  html.film-live .hero .hero-title { grid-column: 1; grid-row: 1; font-size: clamp(1.55rem, 3.8vw, 2.5rem); }
   html.film-live .hero .hero-lead { grid-column: 1; grid-row: 3; margin-top: 0.9rem; }
   html.film-live .hero .hero-actions { grid-column: 1; grid-row: 4; margin-top: 1.1rem; }
   html.film-live .hero .hero-note { grid-column: 1; grid-row: 5; }
@@ -76,7 +76,7 @@ html.film-live .places-wrap { display: block; position: absolute; inset: 0; z-in
 .place-pin:focus-visible { outline: 0; }
 .place-pin:focus-visible .place-emblem { outline: 0.2rem solid var(--focus); outline-offset: 0.15rem; }
 .place-emblem { display: block; max-width: none; width: var(--pin, 2rem); height: var(--pin, 2rem); border-radius: 50%; transition: scale 0.35s var(--ease); }
-.place-pin:hover .place-emblem, .places li.is-open .place-emblem { scale: 1.18; }
+.places li.is-open .place-emblem { scale: 1.18; } @media (hover: hover) { .place-pin:hover .place-emblem { scale: 1.18; } }
 .places li.is-open { z-index: 5; }
 .places b { position: absolute; left: -50%; top: 1.05rem; white-space: nowrap; font-size: 0.95rem; font-weight: 700; line-height: 1.2; pointer-events: none; color: var(--slate); text-shadow: 0 0 0.2rem var(--mist), 0 0 0.2rem var(--mist), 0 0 0.4rem var(--mist); }
 .places li[data-side="left"] b { left: -50%; right: auto; }

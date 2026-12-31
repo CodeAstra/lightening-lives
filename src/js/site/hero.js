@@ -28,7 +28,7 @@ export function initHero() {
   // The reasons' titles arrive a word at a time. The words are the same to a screen reader, and to anyone who has asked for less motion.
   if (!calm.matches) for (const title of hero.querySelectorAll('h2')) {
     let w = 0; title.classList.remove('rise');
-    for (const line of title.querySelectorAll('.h-line')) line.innerHTML = line.textContent.trim().split(/\s+/).map((word) => `<span class="hero-word" style="--w:${w++}">${word}</span>`).join(' ');
+    for (const line of title.querySelectorAll('.h-line')) line.innerHTML = line.textContent.trim().split(/[ \n]+/).map((word) => `<span class="hero-word" style="--w:${w++}">${word}</span>`).join(' ');
   }
   // The next slide's photograph is fetched before it is wanted.
   const fetchPhotos = (slide) => slide.querySelectorAll('.slide-photo img').forEach((img) => { img.loading = 'eager'; });
@@ -107,14 +107,16 @@ export function initHero() {
     let view = views.get(slide);
     if (!view) { const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true'); host.append(canvas); view = { host, canvas, name: host.dataset.object, sheet: slide.dataset.paper }; views.set(slide, view); }
     if (view.on) return; // it is on its way already: a sheet let go of and chosen
-    view.since = performance.now(); view.on = true; paint(view, view.since); host.classList.add('is-live'); wake();
+    view.since = performance.now(); view.on = true; paint(view, view.since); if (!table) return; host.classList.add('is-live'); wake();
   }
+  // The finished pictures come back, for good.
+  const giveWay = () => { for (const view of views.values()) view.host.classList.remove('is-live'); table?.renderer.dispose(); table = null; };
   const tall = window.matchMedia('(orientation: portrait)');
   function paint(view, now) {
     const px = Math.round(Math.min(view.host.clientWidth * Math.min(window.devicePixelRatio || 1, 2), 1600) * fine);
     if (!px) return;
     if (view.canvas.width !== px) { view.canvas.width = px; view.canvas.height = px; }
-    table.draw(view.name, view.canvas, (now - view.since) / 1000 - 0.12, lean.x, lean.y, view.sheet, tall.matches);
+    if (table.draw(view.name, view.canvas, (now - view.since) / 1000 - 0.12, lean.x, lean.y, view.sheet, tall.matches) === false) giveWay(); // its shadow is not right (shade.js)
   }
   function leave(slide) { const view = views.get(slide); if (view) view.on = false; }
   function frame(now) {
@@ -124,8 +126,8 @@ export function initHero() {
     lean.x += (lean.tx - lean.x) * 0.07; lean.y += (lean.ty - lean.y) * 0.07;
     // Too much for this device: draw it smaller, and then give way to the finished pictures.
     slow = gap > 45 && gap < 400 ? slow + 1 : Math.max(0, slow - 0.5);
-    if (slow > 24) { slow = 0; fine -= 0.35; if (fine < 0.4) { for (const view of views.values()) view.host.classList.remove('is-live'); table.renderer.dispose(); table = null; return; } }
-    for (const view of on) paint(view, now);
+    if (slow > 24) { slow = 0; fine -= 0.35; if (fine < 0.4) { giveWay(); return; } }
+    for (const view of on) { paint(view, now); if (!table) return; }
     raf = requestAnimationFrame(frame);
   }
   function wake() { if (!raf) raf = requestAnimationFrame(frame); }
@@ -141,7 +143,7 @@ export function initHero() {
       if (at === 0) enter(slides[0]); // from the very pose of its picture; any other slide keeps its picture until it comes round again
       // The others are made ready while nothing else is happening, so none is late to its slide.
       const spare = document.createElement('canvas'); spare.width = 64; spare.height = 64; const rest = slides.slice(1).flatMap((slide) => slide.querySelector('[data-object]')?.dataset.object ?? []);
-      const ready = () => { const name = rest.shift(); if (!name || !table) return; table.draw(name, spare, 0.5); idle(ready); };
+      const ready = () => { const name = rest.shift(); if (!name || !table) return; if (table.draw(name, spare, 0.5) === false) { giveWay(); return; } idle(ready); };
       idle(ready);
     }).catch(() => { /* the pictures stay */ });
     const soon = () => { fetchPhotos(slides[(at + 1) % slides.length]); fetchPhotos(slides[2]); idle(fetchObjects); };

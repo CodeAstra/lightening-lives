@@ -39,7 +39,7 @@
   transform-origin: 0 50%;
   transition: scale 0.35s var(--ease);
 }
-.site-nav .nav-link:hover::after, .site-nav .nav-link[aria-current]::after { scale: 1; }
+.site-nav .nav-link[aria-current]::after { scale: 1; } @media (hover: hover) { .site-nav .nav-link:hover::after { scale: 1; } }
 .site-nav .btn { margin-left: 0.8rem; min-height: 2.75rem; padding-block: 0.4rem; }
 @media (max-width: 23rem) {
   .site-header { gap: 0.6rem; }
@@ -69,7 +69,7 @@
   z-index: -1;
   height: 100dvh;
   overflow-y: auto;
-  padding: calc(var(--head-h) + 1.5rem) var(--pad) 2rem;
+  padding: calc(var(--head-h) + 1.5rem) var(--pad) max(2rem, env(safe-area-inset-bottom));
   background-color: var(--butter);
   color: var(--slate);
   display: flex;
@@ -85,7 +85,14 @@
 .menu-list .nav-link { display: flex; align-items: center; gap: 0.7rem; padding: 0.62rem 0; font-size: clamp(1.7rem, 7.4vw, 2.75rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; }
 .menu-list .nav-link[aria-current]::before { content: ""; width: 0.5em; height: 0.09em; border-radius: 0.05em; background: var(--accent); }
 .menu-cta { margin-top: 1.6rem; }
-.menu-cta .btn { width: 100%; min-height: 3.6rem; font-size: var(--fs-body); }
+.menu-cta .btn { width: 100%; min-height: 3.6rem; justify-content: center; font-size: var(--fs-body); }
+/* A phone on its side: the names in two columns, so that all of them and the button are seen at once. */
+@media (min-width: 34rem) and (max-height: 34rem) {
+  .menu-panel { padding-top: calc(var(--head-h) + 0.5rem); padding-bottom: 1rem; }
+  .menu-list { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+  .menu-list .nav-link { font-size: 1.6rem; } .menu-list li:nth-child(2):not(.menu-cta) { background: none; }
+  .menu-cta { grid-column: 1 / -1; margin-top: 0.9rem; } .menu-cta .btn { min-height: 3rem; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .menu[open] .menu-panel { animation: lay-down 0.4s var(--ease) both; }
   .menu[open] .menu-list li { animation: rise 0.5s calc(0.12s + 0.045s * var(--n, 0)) var(--ease) both; }
@@ -153,7 +160,7 @@
 .social-domain { font-size: 1.5rem; font-weight: 600; }
 
 /* ---- Footer ------------------------------------------------------------------------------------------------- */
-.site-footer { position: relative; padding-block: clamp(2.75rem, 4vw, 5rem) 1.5rem; }
+.site-footer { position: relative; padding-block: clamp(2.75rem, 4vw, 5rem) calc(1.5rem + env(safe-area-inset-bottom)); }
 .site-footer .foot-name { gap: clamp(0.8rem, 1vw, 1.1rem); }
 .foot-name .brand-mark { width: clamp(3.2rem, 3.9vw, 4rem); height: auto; aspect-ratio: 1; }
 .foot-name .brand-text { gap: 0.12em; font-size: clamp(1.5rem, 2.1vw, 2.2rem); line-height: 0.95; }
@@ -164,12 +171,12 @@
 .foot-about { max-width: 38ch; text-wrap: balance; font-size: var(--fs-body); line-height: 1.45; color: var(--soft); }
 .foot-social { display: flex; gap: 0.6rem; }
 .foot-social a { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 0.1rem solid var(--hair); border-radius: 50%; color: var(--ink); transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
-.foot-social a:hover { background: var(--mark); color: var(--mark-ink); border-color: var(--mark); }
+@media (hover: hover) { .foot-social a:hover { background: var(--mark); color: var(--mark-ink); border-color: var(--mark); } }
 .foot-social svg { width: 1.15rem; height: 1.15rem; }
 .foot-h { font-weight: 700; margin-bottom: 0.4rem; }
 .foot-link { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.3rem; color: var(--soft); text-decoration: none; }
-@media (max-width: 61.99rem) { .foot-link { min-height: 2.75rem; } }
-.foot-link:hover { color: var(--ink); text-decoration: underline 0.07em; text-underline-offset: 0.28em; }
+@media (max-width: 61.99rem) { .foot-link { min-height: 2.75rem; min-width: 2.75rem; } }
+@media (hover: hover) { .foot-link:hover { color: var(--ink); text-decoration: underline 0.07em; text-underline-offset: 0.28em; } }
 .foot-link svg.icon { width: 1.1rem; height: 1.1rem; }
 .foot-bar { display: grid; gap: 0.75rem 3rem; margin-top: clamp(1.75rem, 2.8vw, 3rem); padding-top: 1.25rem; background: var(--score); }
 .foot-fine { font-size: 1rem; line-height: 1.5; color: var(--soft); max-width: 120ch; }
@@ -189,10 +196,16 @@
 .enquire-title { font-size: var(--fs-h3); font-weight: 700; line-height: 1.05; letter-spacing: -0.025em; }
 .enquire-lead { margin-top: 0.45rem; }
 .enquire-close { flex: none; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: var(--blue); color: var(--paper); cursor: pointer; }
-.enquire-close:hover { background: var(--slate); }
+@media (hover: hover) { .enquire-close:hover { background: var(--slate); } }
 .enquire-body { overflow-y: auto; padding: 0.5rem 1rem 1rem; min-height: 22rem; }
 .enquire-loading, .enquire-failed, .enquire-noscript { display: flex; gap: 0.7rem; align-items: center; padding: 1.5rem 0.75rem; }
 .enquire-form iframe { width: 100%; border: 0; }
+/* The form is another page in this one and keeps its own 16 px whatever the window: on a large screen it is enlarged with the rest. */
+@media (min-width: 120rem) { .enquire-embed { zoom: 1.15; } }
+@media (min-width: 160rem) { .enquire-embed { zoom: 1.35; } }
+@media (min-width: 190rem) { .enquire-embed { zoom: 1.5; } }
+/* It also carries side room of its own: on a phone the window gives back most of it, so its fields are as wide as they can be. */
+@media (max-width: 39.99rem) { .enquire-body { padding-inline: 0; overflow-x: clip; } .enquire-body .enquire-form { margin-inline: -0.875rem; } }
 @media (prefers-reduced-motion: no-preference) {
   .enquire-loading svg { animation: spin 1.1s linear 20; }
   .enquire[open] { animation: rise 0.45s var(--ease); }

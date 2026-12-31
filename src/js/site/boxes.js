@@ -15,6 +15,7 @@ import {
   PerspectiveCamera, PlaneGeometry, SRGBColorSpace, Scene, ShadowMaterial, TextureLoader, VSMShadowMap, WebGLRenderer, BoxGeometry, CylinderGeometry,
 } from 'three';
 import { kit } from './hero-objects.js';
+import { canShade, shadeIsRight } from './shade.js';
 
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -26,6 +27,7 @@ const SHADE = 0x7d4521; // apricot paper with the sun taken out of it (hero-obje
 export function table(canvas, options = {}) {
   let renderer;
   try { renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true, ...options }); } catch { return null; }
+  if (!canShade(renderer)) { renderer.dispose(); return null; }
   renderer.outputColorSpace = SRGBColorSpace; renderer.toneMapping = NoToneMapping; renderer.setClearColor(0, 0); renderer.setPixelRatio(1);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = VSMShadowMap;
   const scene = new Scene(); const camera = new PerspectiveCamera(options.fov ?? 24, 1, 1, 60);
@@ -116,11 +118,11 @@ export function family(tbl, options = {}) {
 // options: from(kit, side), where a face's print is, and anything WebGLRenderer takes (the stills are drawn with failIfMajorPerformanceCaveat: false).
 export function boxes(canvas, options = {}, make = family) {
   const tbl = table(canvas, { view: { at: [0.52, 1.06, 0.6], far: 14.5, pitch: 0.47 }, ...options }); if (!tbl) return null;
-  const made = make(tbl, options); let side = 0;
+  const made = make(tbl, options); let side = 0; let right = null;
   return {
     renderer: tbl.renderer, ready: made.ready,
     size(px) { if (px === side) return; side = px; tbl.renderer.setSize(px, px, false); },
-    draw(t = Infinity, leanX = 0, leanY = 0) { made.tick(t, leanX, leanY); tbl.look(leanY); tbl.renderer.render(tbl.scene, tbl.camera); },
+    draw(t = Infinity, leanX = 0, leanY = 0) { made.tick(t, leanX, leanY); tbl.look(leanY); tbl.renderer.render(tbl.scene, tbl.camera); return (right ??= shadeIsRight(tbl.renderer)); },
     dispose() { tbl.renderer.dispose(); },
   };
 }
@@ -140,7 +142,7 @@ export function mount(host, options = {}) {
   const wait = setTimeout(() => { late = true; host.classList.add('is-still'); }, options.patience ?? 1100);
   const still = () => { done = true; clearTimeout(wait); cancelAnimationFrame(raf); canvas.remove(); host.classList.remove('is-live'); host.classList.add('is-still'); if (img) img.style.opacity = ''; piece.dispose(); };
   // Drawn at twice the size it is shown at, on any screen: the small print is smoothed down, not blurred.
-  const measure = () => { const px = Math.round(Math.min(host.clientWidth * 2, 1500)); if (!px || done) return; piece.size(px); piece.draw(clock / 1000, lean.x, lean.y); };
+  const measure = () => { const px = Math.round(Math.min(host.clientWidth * 2, 1500)); if (!px || done) return; piece.size(px); if (!piece.draw(clock / 1000, lean.x, lean.y)) still(); };
   function frame(now) {
     raf = 0; if (done || !seen) { last = 0; return; }
     const gap = last ? now - last : 16; last = now;
@@ -154,7 +156,7 @@ export function mount(host, options = {}) {
   piece.ready.then(() => {
     if (done) return;
     clearTimeout(wait); if (late) clock = 6000;
-    host.append(canvas); measure(); host.classList.remove('is-still'); host.classList.add('is-live'); if (img) img.style.opacity = '0'; on = true;
+    host.append(canvas); measure(); if (done) return; host.classList.remove('is-still'); host.classList.add('is-live'); if (img) img.style.opacity = '0'; on = true;
     new ResizeObserver(measure).observe(host);
     new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; if (seen) wake(); }, { threshold: 0.15 }).observe(host);
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {

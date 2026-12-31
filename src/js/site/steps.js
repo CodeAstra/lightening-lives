@@ -13,6 +13,7 @@
 // reader who welcomes motion, once the page's opening is ready and the section is about a window away.
 import { NoToneMapping, SRGBColorSpace, VSMShadowMap, WebGLRenderer } from 'three';
 import { kit } from './hero-objects.js';
+import { canShade, shadeIsRight } from './shade.js';
 import { MAKE, STEPS, look, studio } from './step-objects.js';
 
 export const LONG = [1.0, 1.1, 1.05, 1.1, 1.15]; // seconds each step's action takes
@@ -28,6 +29,7 @@ export function mount(list) {
   if (seen()) return null;
   let renderer; const glass = document.createElement('canvas');
   try { renderer = new WebGLRenderer({ canvas: glass, antialias: true, alpha: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true }); } catch { return null; }
+  if (!canShade(renderer)) { renderer.dispose(); return null; }
   renderer.setPixelRatio(1); renderer.outputColorSpace = SRGBColorSpace; renderer.toneMapping = NoToneMapping; renderer.setClearColor(0, 0); renderer.shadowMap.enabled = true; renderer.shadowMap.type = VSMShadowMap;
   const { scene, camera } = studio(); const parts = kit(); const made = [];
   const canvases = items.map(() => { const c = document.createElement('canvas'); c.className = 'method-live'; c.setAttribute('aria-hidden', 'true'); return c; });
@@ -47,7 +49,7 @@ export function mount(list) {
   // One step, where it stands: drawn at twice the size it is shown at, so that an edge is as smooth as the finished picture's, and copied down.
   const draw = (i) => {
     const c = canvases[i]; const px = Math.round(Math.max(c.clientWidth || parseFloat(c.style.width) || c.width, 1) * 2); if (px !== side) { side = px; renderer.setSize(px, Math.round((px * 2) / 3), false); }
-    made.forEach((m, k) => { m.node.visible = k === i; }); made[i].pose(at[i]); look(camera, STEPS[i]); camera.updateProjectionMatrix(); renderer.render(scene, camera);
+    made.forEach((m, k) => { m.node.visible = k === i; }); made[i].pose(at[i]); look(camera, STEPS[i]); camera.updateProjectionMatrix(); renderer.render(scene, camera); if (!live && !shadeIsRight(renderer)) throw new Error('no shadows here'); // the pictures stay (below)
     const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(glass, 0, 0, c.width, c.height);
   };
   const free = () => { if (over) return; over = true; cancelAnimationFrame(raf); watchers.forEach((w) => w.disconnect()); scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) for (const m of [].concat(o.material)) { if (m.bumpMap) m.bumpMap.dispose(); m.dispose(); } }); renderer.dispose(); renderer.forceContextLoss(); };

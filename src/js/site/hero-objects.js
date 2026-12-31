@@ -13,6 +13,7 @@ import {
   SRGBColorSpace, Scene, ShadowMaterial, Shape, SphereGeometry, TubeGeometry, Vector2, Vector3, VSMShadowMap, WebGLRenderer,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { canShade, shadeIsRight } from './shade.js';
 
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -38,7 +39,7 @@ export function kit() { // scripts/paper/drawings.mjs makes its own things of it
     return made.get(key);
   };
   const mesh = (geometry, material, at = [0, 0, 0], turn = [0, 0, 0]) => { const m = new Mesh(geometry, typeof material === 'string' ? mat(material) : material); m.position.set(...at); m.rotation.set(...turn); m.castShadow = true; m.receiveShadow = true; return m; };
-  const group = (...parts) => { const n = new Group(); n.add(...parts); return n; };
+  const group = (...parts) => { const n = new Group(); if (parts.length) n.add(...parts); return n; };
   // A turned shape whose corners are rounded and whose flats stay flat: points [radius, height, corner's radius].
   const turned = (points, segments = 96) => {
     const line = [];
@@ -260,6 +261,7 @@ const SHADE = { warm: 0x7d4521, sky: 0x44598c }; // the sheet's own colour with 
 export function stage(options = {}) {
   let renderer;
   try { renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true, ...options }); } catch { return null; }
+  if (!canShade(renderer)) { renderer.dispose(); return null; }
   renderer.outputColorSpace = SRGBColorSpace; renderer.toneMapping = NoToneMapping; renderer.setClearColor(0, 0);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = VSMShadowMap;
   const scene = new Scene(); const camera = new PerspectiveCamera(26, 1, 1, 40);
@@ -273,7 +275,7 @@ export function stage(options = {}) {
   const get = (name) => { if (!made[name]) { made[name] = MAKE[name](parts); const seat = new Group(); seat.position.set(...OFF, 0); seat.add(made[name].node); scene.add(seat); made[name].seat = seat; } return made[name]; };
   return {
     renderer,
-    // Draws one object at a moment of its slide, leaned a little to the pointer, on to a square canvas.
+    // Draws one object at a moment of its slide, leaned a little to the pointer, on to a square canvas. False if its shadow is not right.
     draw(name, canvas, t, leanX = 0, leanY = 0, sheet = 'warm', isTall = false) {
       const object = get(name); if (Number.isFinite(t) && !object.arrived) t *= PACE; page.material.color.set(SHADE[sheet] ?? SHADE.warm); page.material.opacity = object.shade ?? 0.36; const px = canvas.width;
       if (px !== side) { side = px; renderer.setPixelRatio(1); renderer.setSize(px, px, false); }
@@ -282,7 +284,8 @@ export function stage(options = {}) {
       object.seat.rotation.set(leanY, leanX, 0); object.seat.scale.setScalar(Math.max(0.55 + 0.45 * come, 0.01)); if (still) object.seat.position.set(0, 0, 0); else object.seat.position.set(OFF[0], OFF[1] + 0.09 * Math.sin(w * 0.8), 0.35 * come + 0.16 * Math.sin(w * 0.62));
       object.tick(t, isTall);
       renderer.render(scene, camera);
-      const g = canvas.getContext('2d'); g.clearRect(0, 0, px, px); g.drawImage(renderer.domElement, 0, 0);
+      if (!object.seen) { object.seen = true; if (!shadeIsRight(renderer)) return false; }
+      const g = canvas.getContext('2d'); g.clearRect(0, 0, px, px); g.drawImage(renderer.domElement, 0, 0); return true;
     },
   };
 }

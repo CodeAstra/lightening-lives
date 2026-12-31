@@ -5,7 +5,7 @@
 .seg label { position: relative; cursor: pointer; }
 .seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .seg span { display: flex; align-items: center; gap: 0.6rem; min-height: 2.9rem; padding: 0.4rem 1.25rem; border: 0.1rem solid var(--hair); border-radius: 2rem; font-weight: 600; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
-.seg label:hover span { border-color: var(--ink); }
+@media (hover: hover) { .seg label:hover span { border-color: var(--ink); } }
 .seg input:checked + span { background: var(--mark); border-color: var(--mark); color: var(--mark-ink); box-shadow: var(--lift); }
 .seg input:focus-visible + span { outline: 0.2rem solid var(--focus); outline-offset: 0.2rem; }
 .map-info { margin-top: 1.75rem; }
@@ -94,14 +94,14 @@
 }
 :is(.faq, .opens)[open] > summary::after, .faq [open] > summary::after { --up: 0%; }
 .faq summary::after { position: absolute; right: 0.2rem; top: 1.6rem; }
-:is(.faq summary, .opens > summary):hover { color: var(--point); }
+@media (hover: hover) { :is(.faq summary, .opens > summary):hover { color: var(--point); } }
 .faq details > p { padding: 0 3rem 1.7rem 0; max-width: 58ch; font-size: var(--fs-body); line-height: 1.5; }
 
 /* ---- Things that open in place ------------------------------------------------------------------------------------- */
 .opens > summary { display: inline-flex; align-items: center; gap: 0.65rem; min-height: 2.9rem; font-weight: 600; font-size: var(--fs-body); cursor: pointer; list-style: none; }
 .opens > summary::-webkit-details-marker { display: none; }
 .opens > summary > span { text-decoration: underline 0.07em; text-underline-offset: 0.3em; }
-.opens > summary:hover > span { text-decoration-style: solid; }
+@media (hover: hover) { .opens > summary:hover > span { text-decoration-style: solid; } }
 @supports (interpolate-size: allow-keywords) {
   @media (prefers-reduced-motion: no-preference) {
     :root { interpolate-size: allow-keywords; }

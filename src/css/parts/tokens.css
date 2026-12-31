@@ -83,9 +83,9 @@
 
   /* ---- Measures. The text column widens with the window and stops growing past the point where a line
      could still be read; colour, not a box, carries a band to the edges of a very wide screen. */
-  --pad: clamp(1.25rem, 4.2vw, 6rem);
+  --pad: max(clamp(1.25rem, 4.2vw, 6rem), env(safe-area-inset-left), env(safe-area-inset-right)); /* on a phone on its side, clear of the notch */
   --frame: clamp(80rem, 68vw, 118rem);
-  --edge: max(var(--pad), calc((100vw - var(--frame)) / 2)); /* from the window's edge to the column */
+  --edge: max(var(--pad), calc((100vw - var(--bar, 0rem) - var(--frame)) / 2)); /* from the window's edge to the column; --bar is a scroll bar that takes room (layout.njk) */
   --band: clamp(3.25rem, 2.25rem + 3.2vw, 6rem); /* above and below a band's content */
   --gap: clamp(1rem, 1.8vw, 2rem);
   --head-h: 4.75rem;
