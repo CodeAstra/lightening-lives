@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { exists, load, pages, styles } from './helpers.mjs';
+import { laterYear, yearInIndia } from '../src/lib/year.mjs';
 
 const NAV = [
   ['Technology', '/technology/'],
@@ -92,6 +93,36 @@ test('the footer is one block beside three short lists, and nothing in it is sai
     assert.deepEqual(links('Company'), ['Home', 'Technology', 'Our Work', 'Partners', 'About Us'], url);
     assert.equal(links('Solutions').length, 5, 'the two lists end level');
     const all = $('footer a:not(.brand)').map((i, a) => a.attribs.href).get(); assert.equal(new Set(all).size, all.length, url);
+  }
+});
+
+// 1 January 2027 (the user: "fetch it from js"): the footer still said 2026. The build prints its own year, which is what a reader without
+// script sees; the script moves it on when the year turns, so it is right between deploys.
+test('the copyright year is the build\'s, and the script moves it on with the year in India, never back', () => {
+  for (const url of pages({ include404: true })) {
+    const $ = load(url); const year = $('.foot-fine [data-year]');
+    assert.equal(year.length, 1, url);
+    assert.ok(Number(year.text()) >= 2027 && Number(year.text()) <= yearInIndia(), `${url}: ${year.text()}`);
+    assert.match($('.foot-fine').text(), /^© 20\d\d Lightening Lives LLP\. /, url);
+  }
+  assert.equal(yearInIndia(Date.parse('2027-12-31T18:29:59Z')), 2027); // a second before midnight in India
+  assert.equal(yearInIndia(Date.parse('2027-12-31T18:30:00Z')), 2028);
+  assert.equal(laterYear('2027', Date.parse('2028-03-01T00:00:00Z')), 2028);
+  assert.equal(laterYear('2027', Date.parse('2019-03-01T00:00:00Z')), 2027, 'a reader\'s clock that is wrong does not turn it back');
+});
+
+// 1 January 2027 (the user): who made the website, in every footer's small print.
+// "One Warm Word", the user's choice of four: only "love" is in the sheet's ember.
+test('the footer says who made the website, once; only the name is a link, and it opens in a new tab', () => {
+  for (const url of pages({ include404: true })) {
+    const $ = load(url); const credit = $('.foot-bar .foot-credit');
+    assert.equal(credit.length, 1, url);
+    assert.equal(credit.text().replace(/\s+/g, ' ').trim(), 'Made with love by CodeAstra (opens in a new tab)', url);
+    assert.equal($('a[href*="codeastra.com"]').length, 1, url);
+    const a = credit.find('a'); assert.deepEqual([a.attr('href'), a.attr('target'), a.attr('rel')], ['https://codeastra.com/', '_blank', 'noopener'], url);
+    assert.equal(a.find('.sr-only').text().trim(), '(opens in a new tab)', url); a.find('.sr-only').remove(); assert.equal(a.text().trim(), 'CodeAstra', url);
+    assert.equal(credit.find('.foot-love').length, 1, url); assert.equal(credit.find('.foot-love').text(), 'love', url);
+    assert.equal(credit.closest('[data-paper]').attr('data-paper'), 'sky', `${url}: ember is what sky points out with`);
   }
 });
 

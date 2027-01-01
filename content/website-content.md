@@ -233,14 +233,14 @@ Logo (the full mark, unchanged: sun, tree, name, "Every Life Matters" stays in t
 
 Four columns on desktop, stacked on phones.
 
-**As built since 29 December 2026:** the logo, one line ("An innovation-driven healthcare technology company. Molecular diagnostics for inherited blood and muscle conditions, from a spot of blood on a card.") and the social marks · Solutions: All kits, Sickle cell anaemia, Thalassaemia, Spinal muscular atrophy, Develop a test with us · Company: Home, Technology, Our work, Partners, About us · Contact. Team and Partner with us are no longer repeated here. The list below is the first plan.
+**As built since 29 December 2026:** the logo, one line ("An innovation-driven healthcare technology company. Molecular diagnostics for inherited blood and muscle conditions, from a spot of blood on a card.") and the social marks · Solutions: All kits, Sickle cell anaemia, Thalassaemia, Spinal muscular atrophy, Develop a test with us · Company: Home, Technology, Our work, Partners, About us · Contact. Team and Partner with us are no longer repeated here. Since 1 January 2027 the small print ends "Made with love by CodeAstra" (the user's choice; "love" alone in the warm orange; the name links to codeastra.com in a new tab). The list below is the first plan.
 
 1. **Logo** and the sentence: *"Lightening Lives develops REASSURED genetic tests for inherited disorders. Every Life Matters."*
 2. **Solutions:** Sickle cell anaemia · Thalassaemia · SMA · DMD · LGMD · Develop a test with us
 3. **Company:** Technology · Partners · Our work · About · Hospitals and laboratories · Public health programmes · CSR and NGOs
 4. **Contact:** admin@lighteninglives.in · +91 91825 88191 (call or WhatsApp) · Hyderabad, Telangana · LinkedIn · YouTube · X
 
-Bottom row: © 2026 Lightening Lives LLP · `[CONFIRM: LLPIN]` · Privacy · Terms
+Bottom row: © and the current year (it moves on by itself since 1 January 2027), Lightening Lives LLP · `[CONFIRM: LLPIN]` · Privacy · Terms
 
 ### 4.3 Proof strip
 

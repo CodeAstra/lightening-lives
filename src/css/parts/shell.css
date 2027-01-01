@@ -180,13 +180,21 @@
 .foot-link svg.icon { width: 1.1rem; height: 1.1rem; }
 .foot-bar { display: grid; gap: 0.75rem 3rem; margin-top: clamp(1.75rem, 2.8vw, 3rem); padding-top: 1.25rem; background: var(--score); }
 .foot-fine { font-size: 1rem; line-height: 1.5; color: var(--soft); max-width: 120ch; }
+/* Privacy and Terms, and who made the website: on one line where they fit, and one under the other beside the small print on a wide window. */
+.foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; }
 .foot-legal { display: flex; gap: 1.5rem; }
+.foot-credit { color: var(--soft); white-space: nowrap; }
+/* One warm word: "love" alone in the sheet's ember, pressed into the paper; the name's line takes the same ink when it is pointed at. */
+.foot-love { font-weight: 600; color: var(--point); text-shadow: 0 0.06rem 0 var(--lip); }
+.foot-credit .link:focus-visible { text-decoration-color: var(--point); }
+@media (hover: hover) { .foot-credit .link:hover { text-decoration-color: var(--point); } }
+@media (max-width: 61.99rem) { .foot-credit .link { display: inline-block; padding-block: 0.6rem; } }
 /* A tablet: the social marks stand at the right of the name, over the last list. */
 @media (min-width: 40rem) and (max-width: 61.99rem) { .foot-brand { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .foot-about { grid-column: 1 / -1; max-width: 68ch; } .foot-social { grid-area: 1 / 2; } }
 /* On a phone the two lists of pages stand side by side. */
 @media (min-width: 22rem) and (max-width: 39.99rem) { .foot-top { grid-template-columns: 1fr 1fr; } .foot-brand, .foot-contact { grid-column: 1 / -1; } .foot-contact ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); } .foot-contact li:is(:first-child, :last-child) { grid-column: 1 / -1; } }
 @media (min-width: 40rem) { .foot-top { grid-template-columns: repeat(3, auto); justify-content: space-between; } .foot-brand { grid-column: 1 / -1; } }
-@media (min-width: 62rem) { .foot-top { grid-template-columns: minmax(0, 23rem) auto auto auto; column-gap: clamp(1.5rem, 3vw, 4rem); } .foot-brand { grid-column: auto; } .foot-bar { grid-template-columns: 1fr auto; align-items: start; } .foot-legal { margin-top: -0.4rem; } }
+@media (min-width: 62rem) { .foot-top { grid-template-columns: minmax(0, 23rem) auto auto auto; column-gap: clamp(1.5rem, 3vw, 4rem); } .foot-brand { grid-column: auto; } .foot-bar { grid-template-columns: 1fr auto; align-items: start; } .foot-end { display: grid; margin-top: -0.4rem; } }
 
 /* ---- The enquiry dialog and the form in the page ------------------------------------------------------------- */
 .enquire { box-shadow: var(--lift-more); width: min(50rem, 100vw - 2rem); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; background: var(--paper); color: var(--slate); overflow: hidden; }

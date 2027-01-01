@@ -14,6 +14,7 @@ import { initTabs } from './tabs.js';
 import { initHero } from './hero.js';
 import { initStories } from './stories.js';
 import { beside } from './beside.js';
+import { laterYear } from '../../lib/year.mjs';
 
 // This file is loaded as a module, where document.currentScript is null: the film's bundle is found
 // beside this one through import.meta.url (beside.js), and so are the scripts fetched only where they are wanted.
@@ -136,6 +137,12 @@ function initFilm() {
     const screen = document.querySelector('[data-film-screen]');
     if (screen) { screen.tabIndex = -1; screen.focus({ preventScroll: true }); }
   }, { once: true });
+}
+
+// The footer's copyright year: printed by the build, moved on here when the year has turned since (src/lib/year.mjs).
+function initYear() {
+  const year = document.querySelector('[data-year]');
+  if (year) year.textContent = laterYear(year.textContent);
 }
 
 // ---- The opening's announcement ---------------------------------------------------------------
@@ -779,6 +786,7 @@ function openMapFromAddress() {
 
 ready(() => {
   initMenu();
+  initYear();
   initNews();
   initBoxes();
   initConditions();

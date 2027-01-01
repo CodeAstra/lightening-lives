@@ -4,6 +4,7 @@ import { icon, brand } from './src/lib/icons.mjs';
 import { upcoming } from './src/lib/announcements.mjs';
 import { keepLastWords, titleCasePage } from './src/lib/title-case-page.mjs';
 import { photoGroups } from './src/lib/photo-groups.mjs';
+import { yearInIndia } from './src/lib/year.mjs';
 // Eleventy builds the pages from src/site into dist/. Everything in src/assets (the logo, pictures,
 // type, and the stylesheet and scripts that scripts/build.mjs compiles) is copied to dist/assets.
 
@@ -22,6 +23,7 @@ export default function (eleventyConfig) {
 
   // Every page uses the one layout unless it names another.
   eleventyConfig.addGlobalData('layout', 'layout.njk');
+  eleventyConfig.addGlobalData('buildYear', () => yearInIndia()); // the footer's copyright year (src/lib/year.mjs)
 
   // A page marked draft: true is written but not published: it is left out of the build.
   eleventyConfig.addPreprocessor('drafts', '*', (data) => {

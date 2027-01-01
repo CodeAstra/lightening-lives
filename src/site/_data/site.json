@@ -114,6 +114,13 @@
         "href": "/terms/"
       }
     ],
+    "credit": {
+      "before": "Made with",
+      "warm": "love",
+      "after": "by",
+      "name": "CodeAstra",
+      "href": "https://codeastra.com/"
+    },
     "solutions": [
       {
         "text": "All kits",

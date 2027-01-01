@@ -1,6 +1,7 @@
 {#- The footer (25 October 2026, "big and ugly" redone; 29 December 2026, "can you better the footer"): one compact
     band. The emblem and name, one line on the company and the social marks are one block; beside it, level with it, three
-    short lists (solutions, the company's pages, how to reach it, with icons); then one bar of small print. Partner with
+    short lists (solutions, the company's pages, how to reach it, with icons); then one bar of small print, which ends on
+    who made the website, one word of it in ember (1 January 2027, the user). Partner with
     us is the header's button and Team is part of About, so neither is here. The addresses live on Contact. -#}
 <footer class="site-footer sheet" data-paper="sky">
   <div class="wrap foot-wrap">
@@ -47,11 +48,14 @@
     </div>
 
     <div class="foot-bar">
-      <p class="foot-fine">© 2026 {{ site.legalName }}. {{ site.footer.trademark }} {{ site.footer.disclaimer }}</p>
-      <div class="foot-legal">
-        {%- for link in site.footer.policies %}
-        <a class="foot-link" href="{{ link.href }}">{{ link.text }}</a>
-        {%- endfor %}
+      <p class="foot-fine">© <span data-year>{{ buildYear }}</span> {{ site.legalName }}. {{ site.footer.trademark }} {{ site.footer.disclaimer }}</p>
+      <div class="foot-end">
+        <div class="foot-legal">
+          {%- for link in site.footer.policies %}
+          <a class="foot-link" href="{{ link.href }}">{{ link.text }}</a>
+          {%- endfor %}
+        </div>
+        <p class="foot-credit">{{ site.footer.credit.before }} <span class="foot-love">{{ site.footer.credit.warm }}</span> {{ site.footer.credit.after }} <a class="link" href="{{ site.footer.credit.href }}" target="_blank" rel="noopener">{{ site.footer.credit.name }}<span class="sr-only"> (opens in a new tab)</span></a></p>
       </div>
     </div>
   </div>
