@@ -1,15 +1,46 @@
-{#- The enquiry form (26 October 2026; src/site/_data/enquire.json, main.js initEnquire). One place to
-    ask, from every "Partner with us" and "talk to us" button: the dialog below opens where the reader
-    is, with the Fillout form in it, filled in with what the button knew. The form is fetched from
-    Fillout only when it is first opened, so no page carries another host's script until then. If it
-    cannot be fetched, the dialog says so and gives the form's own address and the email. Contact shows
-    the same form in its page (enquireInline). -#}
+{#- The enquiry form (1 January 2027: our own; src/site/_data/enquire.json, enquire.js). One place to ask, from every
+    "Partner with us" and "talk to us" button: the dialog below opens where the reader is. Contact has the same form in its
+    page (enquireInline). Four fields, the user's ("Let us keep the form small"). It is an ordinary form that posts to
+    Web3Forms, which emails it to us; with script it is checked and sent without leaving the page. -#}
 {%- macro labels() -%}
-data-form-id="{{ enquire.id }}" data-form-script="{{ enquire.script }}" data-labels="{{ { who: enquire.who, condition: enquire.conditions, topic: enquire.topics } | dump }}"
+data-labels="{{ { who: enquire.who, condition: enquire.conditions, topic: enquire.topics } | dump }}"
 {%- endmacro -%}
 
-{%- macro failed() -%}
-<p class="enquire-failed" data-enquire-failed hidden>{% icon "triangle-alert" %}<span>The form could not be loaded here. <a class="link" href="{{ enquire.url }}" target="_blank" rel="noopener">Open it in a new tab</a>, or write to <a class="link" href="mailto:{{ site.email }}">{{ site.email }}</a>.</span></p>
+{%- macro field(id, key, name, type, label, auto, max, required, half, hint) -%}
+<div class="field{{ ' is-half' if half }}">
+  <label for="{{ id }}">{{ label }}</label>
+  {%- if hint %}<p class="field-hint" id="{{ id }}-hint">{{ hint }}</p>{% endif %}
+  <input id="{{ id }}" data-field="{{ key }}" name="{{ name }}" type="{{ type }}" autocomplete="{{ auto }}" maxlength="{{ max }}"{{ ' required' if required }} aria-describedby="{{ id + '-hint ' if hint }}{{ id }}-error">
+  <p class="field-error" id="{{ id }}-error" hidden>{% icon "circle-alert" %}<span></span></p>
+</div>
+{%- endmacro -%}
+
+{%- macro form(p, dialog) -%}
+<form class="enquire-form" method="post" action="{{ enquire.action }}" data-enquire-form>
+  <input type="hidden" name="access_key" value="{{ enquire.accessKey }}">
+  <input type="hidden" name="subject" value="Website enquiry">
+  <input type="hidden" name="from_name" value="{{ site.name }} website">
+  <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" hidden>
+  {{ field(p + "-name", "name", "name", "text", "Name", "name", 100, true, false) }}
+  {{ field(p + "-email", "email", "email", "email", "Email", "email", 200, true, true) }}
+  {{ field(p + "-phone", "phone", "Contact Number", "tel", "Contact Number", "tel", 30, true, true) }}
+  {{ field(p + "-org", "org", "Organisation", "text", "Organisation / Hospital / Clinic / Lab's Name", "organization", 200, false, false, "Leave it blank if not applicable.") }}
+  <p class="enquire-failed" role="alert" data-enquire-failed hidden>{% icon "triangle-alert" %}<span>Your enquiry did not go through. Please try again, write to <a class="link" href="mailto:{{ site.email }}">{{ site.email }}</a> or call <a class="link nowrap" href="tel:{{ site.tel }}">{{ site.phone | replace(" ", "&nbsp;") | safe }}</a>.</span></p>
+  <div class="enquire-send">
+    <button class="btn btn-solid" type="submit" data-enquire-send>Send enquiry</button>
+    <p class="enquire-note">We use these details only to reply to you. <a class="link" href="/privacy/">Privacy</a></p>
+  </div>
+</form>
+<div class="enquire-done" tabindex="-1" data-enquire-done hidden>
+  {% icon "circle-check" %}
+  <div>
+    <h3 class="h3">Thank you. We have your details.</h3>
+    <p>Someone from our scientific team will call or email you.</p>
+    {%- if dialog %}
+    <button type="button" class="btn btn-line" data-enquire-close>Close</button>
+    {%- endif %}
+  </div>
+</div>
 {%- endmacro -%}
 
 {%- macro enquireDialog() -%}
@@ -23,8 +54,7 @@ data-form-id="{{ enquire.id }}" data-form-script="{{ enquire.script }}" data-lab
       <button type="button" class="enquire-close" data-enquire-close aria-label="Close the form">{% icon "x" %}</button>
     </div>
     <div class="enquire-body">
-      <div class="enquire-form" data-enquire-form><p class="enquire-loading" data-enquire-loading>{% icon "loader-circle" %}<span>Loading the form…</span></p></div>
-      {{ failed() }}
+      {{ form("ask", true) }}
     </div>
   </div>
 </dialog>
@@ -32,9 +62,6 @@ data-form-id="{{ enquire.id }}" data-form-script="{{ enquire.script }}" data-lab
 
 {%- macro enquireInline() -%}
 <div class="enquire-inline" data-enquire-inline {{ labels() }}>
-  <div class="enquire-form" data-enquire-form>
-    <p class="enquire-noscript">{% icon "file-text" %}<span><a class="link" href="{{ enquire.url }}" rel="noopener">Open the enquiry form</a>, or write to <a class="link" href="mailto:{{ site.email }}">{{ site.email }}</a>.</span></p>
-  </div>
-  {{ failed() }}
+  {{ form("contact", false) }}
 </div>
 {%- endmacro -%}

@@ -67,7 +67,7 @@ test('eight kits on three white sheets: the box, the name, the condition, every 
     const links = card.find('.kit-acts a');
     assert.deepEqual(links.map((i, a) => text(a)).get(), [...(alone ? [kit.href ? `See the ${kit.short} Test` : 'Talk to Us'] : []), 'Request Product Sheet'], kit.id);
     if (alone) assert.equal(links.eq(0).attr('href'), kit.href ?? `/contact/?condition=${kit.enquire}`, kit.id);
-    assert.equal(links.last().attr('data-topic'), 'dossier', kit.id);
+    assert.equal(links.last().attr('data-topic'), 'product-sheet', kit.id);
   }
   // The proof with its seal on the SCA card, and on no other.
   assert.equal(text('#kit-sca .kit-proof'), 'ICMR Approved');

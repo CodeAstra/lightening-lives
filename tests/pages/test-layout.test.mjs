@@ -155,7 +155,7 @@ test('each kit once, with its box, on white sheets as Solutions has them, and it
     const boxes = $('main img[src*="/box-"]').map((i, im) => $(im).attr('src').match(/box-lineup-([a-z0-9]+)-/)[1]).get();
     assert.deepEqual(boxes, kits[url], url);
     assert.equal($('#detects .kitset[data-paper=white]').length, url === PAGES[0] ? 2 : 1, url);
-    assert.equal($('#detects a[data-topic=dossier]').length, kits[url].length, url);
+    assert.equal($('#detects a[data-topic=product-sheet]').length, kits[url].length, url);
     assert.notEqual($('#detects').attr('data-paper'), 'white', `${url}: a white sheet shows on a coloured one`);
   }
 });

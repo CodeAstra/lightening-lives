@@ -1,8 +1,7 @@
 {
-  "_note": "The enquiry form (26 October 2026: Fillout, the user's choice; nothing else on the site collects enquiries). Every 'Partner with us' and 'talk to us' button opens it in a dialog where the visitor is (main.js, initEnquire; markup in enquire.njk), already filled in where the button knows more: who the visitor is (who), the condition (conditions, a test's page) or what they ask about (topics). Each is sent to the form as a URL parameter, enquiry, condition, topic and source (the page it was opened from), so in Fillout register those four under Settings > URL parameters and set each matching field's default value from its parameter. The labels below are what is sent: make each one the same, letter for letter, as the option it should choose in the form. Fillout's script (script) is fetched only when the form is first opened. Without script, each button goes to /contact/, which links to the form (url) and gives the email address.",
-  "id": "mgvxvCY3mxus",
-  "url": "https://forms.fillout.com/t/mgvxvCY3mxus",
-  "script": "https://server.fillout.com/embed/v1/",
+  "_note": "The enquiry form (1 January 2027: our own, with the user's four fields, in place of Fillout's; nothing else on the site collects enquiries). Web3Forms (action) emails each enquiry to the inbox the access key belongs to; the key is public by design, so it may stand in the page. Every 'Partner with us' and 'talk to us' button opens the form in a dialog where the visitor is (enquire.js; markup in enquire.njk), and the email also says what the button knew: who the visitor is (who), the condition (conditions, a test's page), what they ask about (topics), in the words below, and the page it was opened from. Without script each button goes to /contact/, where the same form posts by itself.",
+  "action": "https://api.web3forms.com/submit",
+  "accessKey": "20efc80e-b6e9-4929-97fd-ac8bfa11ff52",
   "title": "Partner with us",
   "lead": "Our scientific team reads every enquiry and replies with how we would approach it.",
   "who": {
@@ -20,6 +19,7 @@
   },
   "topics": {
     "dossier": "The technical dossier",
+    "product-sheet": "A product sheet",
     "develop": "Developing a new test",
     "early-access": "Early access or validation",
     "demo": "A laboratory demonstration"

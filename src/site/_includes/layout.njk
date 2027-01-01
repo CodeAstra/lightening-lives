@@ -148,7 +148,7 @@
 </main>
 {% include "footer.njk" %}
 {%- from "enquire.njk" import enquireDialog with context %}
-{{ enquireDialog() }}
+{% if page.url != '/contact/' %}{{ enquireDialog() }}{% endif %}{# Contact has the form in its page #}
 <script>
 /* The header takes the paper of the band it stands on, and is a sheet of its own once the page moves under it. */
 (function () {

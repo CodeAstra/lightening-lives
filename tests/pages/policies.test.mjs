@@ -43,8 +43,9 @@ test('privacy: what we collect, without the typefaces line (self-hosted), and th
   const $ = load('/privacy/');
   const items = texts($, '#what-we-collect li');
   assert.deepEqual(items.map((s) => s.split('.')[0]), ['What you send us', 'The enquiry form', 'What the server records', 'Analytics']);
-  // The form's provider is named (26 October 2026: Fillout), and when its page loads.
-  assert.match(items[1], /Fillout \(fillout\.com\)/);
+  // What the form asks for, no more; and who passes it on is named (1 January 2027: Web3Forms).
+  assert.match(items[0], /we receive your name, email address and contact number, and your organisation's name if you give it/);
+  assert.match(items[1], /Web3Forms \(web3forms\.com\)/);
   assert.ok(!/Google Fonts|typeface/i.test($('main').text()));
   assert.equal(SITE.analytics ?? null, null);
   assert.equal(items[3], 'Analytics. We do not use analytics or advertising trackers.');
@@ -53,7 +54,7 @@ test('privacy: what we collect, without the typefaces line (self-hosted), and th
 
 test('privacy: sentences that need their missing facts are left out, the rest read whole', () => {
   const $ = load('/privacy/');
-  assert.equal(text($, '#who-sees-it p'), 'The members of our staff who handle enquiries; Fillout, which runs our enquiry form; and the companies that host our website and email. We disclose it to anyone else only where the law requires.');
+  assert.equal(text($, '#who-sees-it p'), 'The members of our staff who handle enquiries; Web3Forms, which emails us what you send through the form; and the companies that host our website and email. We disclose it to anyone else only where the law requires.');
   const choices = text($, '#your-choices');
   assert.match(choices, /Write to our Grievance Officer at admin@lighteninglives\.in or at the address above\./);
   assert.ok(!/reply within|Officer,|,\s*at admin/.test(choices), choices);

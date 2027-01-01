@@ -344,7 +344,7 @@ What every device is owed (31 December 2026, the user: "It is not mobile ready a
 - **A notch:** sheets run under it and words stay clear of it (`--pad`, and the foot of the menu and the footer).
 - **Touch:** what answers a pointer is inside `@media (hover: hover)`, so nothing stays lit after a tap. The tap itself shows in pale blue.
 - **The opening of the home page is one window high,** on an ultrawide screen too. The objects are measured by the height there, and stand nearer the words.
-- **The enquiry form** keeps its own 16px, so the frame is enlarged with the page from 120rem, and on a phone the window gives back the form's side room.
+- **The enquiry form** is in the page's own type, so it grows with it; its fields are never under 16px, or an iPhone would zoom in on them.
 - **Older iPhones (iOS 16.4 and later).** A new feature needs an answer there: a biography's popover has one in `stories.js`.
 
 ## Elevation & Depth
@@ -479,9 +479,13 @@ Every group of facts lies on one white sheet, as the kits do on Solutions, or di
 
 ### Enquiry form
 
-`enquire.njk`, `src/js/site/enquire.js`, `src/site/_data/enquire.json`. A Fillout form inside our dialog (`.enquire`), and in the page on Contact (`.enquire-inline`). Ours: the butter head, white body and close button. Fillout's: everything inside the frame, whose page is pure white; on Contact it is multiplied with the sheet, so the paper shows through it. **Its colours and typeface are set in the client's Fillout account**, not here, so a change of colour or type here has to be made there too.
+`enquire.njk`, `src/js/site/enquire.js`, `src/site/_data/enquire.json`. Our own form since 1 January 2027 (Fillout's until then), in our dialog (`.enquire`) and in the page on Contact (`.enquire-inline`). Four fields, the user's ("Let us keep the form small"): Name, Email, Contact Number, and Organisation / Hospital / Clinic / Lab's Name, which may be left blank and says so. Email and number stand side by side from 40rem. A field is pressed into the sheet, with an outline of at least 3:1; its label is always in view, and nothing is written inside it.
 
-Fillout's script is fetched when the form is first opened. If the form has not come after 12 seconds, a direct link and the email address take its place. Escape, the close button and the backdrop close it, and focus returns to the button that opened it. The labels sent must match the form's options letter for letter.
+Web3Forms (`action`, `accessKey`) emails each enquiry to the inbox the key belongs to; the key is public by design. Nothing is fetched from it before the form is sent. The email also says which button was pressed, the condition, what was asked about and the page, and its subject names who is asking and about what.
+
+A fault is said beside its field, in `--drop` with an icon, when the form is sent, and goes as soon as it is put right; the first one takes the focus. While it is sent the button reads "Sending…" and a second press does nothing. If it cannot be sent, what was typed stays, and the email address and phone are given. Sent, the form gives way to a short thank-you. Escape, the close button and the backdrop close the dialog, and focus returns to the button that opened it. Without script every button leads to Contact, where the form posts by itself.
+
+On Contact from 62rem the form and the other ways to reach us stand side by side, their titles level, and the two addresses side by side where there is room, so that a short form leaves no large empty place beside them.
 
 ### Our work
 
@@ -504,7 +508,7 @@ Fillout's script is fetched when the form is first opened. If the form has not c
 
 ## Motion
 
-What stands in a page's opening drifts a little, at the client's request of 29 December 2026 ("add some 3d animations to it to make it more lively"), and the home page's slides change and their objects move. Everything else answers the reader. Nothing else loops except the form's loading ring, which stops after 20 turns. The curve for most of it is `--ease`, `cubic-bezier(0.16, 1, 0.3, 1)`.
+What stands in a page's opening drifts a little, at the client's request of 29 December 2026 ("add some 3d animations to it to make it more lively"), and the home page's slides change and their objects move. Everything else answers the reader. Nothing else loops. The curve for most of it is `--ease`, `cubic-bezier(0.16, 1, 0.3, 1)`.
 
 | What | When | How long | With reduced motion |
 | --- | --- | --- | --- |

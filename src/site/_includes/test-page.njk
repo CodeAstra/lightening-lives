@@ -109,7 +109,7 @@ closing:
           {{ picture("box-lineup-" + main.model.kit, main.alt, "(min-width: 62rem) 34vw, 82vw", { class: "kit-img" }) }}
           <div class="kit-main-words">
             {{ iconRows(detects.rows, "spec-large") }}
-            <a class="btn btn-line" {{ { condition: main.enquire, topic: "dossier" } | enquire | safe }}>Request product sheet</a>
+            <a class="btn btn-line" {{ { condition: main.enquire, topic: "product-sheet" } | enquire | safe }}>Request product sheet</a>
           </div>
         </div>
         {%- endif %}
@@ -118,7 +118,7 @@ closing:
         {%- set cards = [] %}
         {%- for item in detects.kits %}
         {%- set k = item.kit | kit(kits) %}
-        {%- set cards = (cards.push({ id: item.id, image: "box-lineup-" + k.model.kit, alt: k.alt, name: k.name, condition: k.title, points: item.points | bracketless, acts: [{ text: "Request product sheet", enquire: { condition: k.enquire, topic: "dossier" } }] }), cards) %}
+        {%- set cards = (cards.push({ id: item.id, image: "box-lineup-" + k.model.kit, alt: k.alt, name: k.name, condition: k.title, points: item.points | bracketless, acts: [{ text: "Request product sheet", enquire: { condition: k.enquire, topic: "product-sheet" } }] }), cards) %}
         {%- endfor %}
         {{ kitSet({ h: detects.kitsTitle, level: 4 if detects.kitsTitle else 3 }, cards) }}
         {%- endif %}

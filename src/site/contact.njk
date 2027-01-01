@@ -11,18 +11,17 @@ notice: true
 closing: false
 ---
 {#- Contact (content file 5.9; three sections since 25 October 2026, the reviewer's site map, 3.1):
-    the enquiry form; direct contact and the two addresses; the notice for individuals. Since 26
-    October 2026 the form is the company's Fillout form (enquire.json), set in the page here and opened
-    in a dialog from every other page's "Partner with us" (enquire.njk, enquire.js). A link that brought
-    the reader here without script (/contact/?enquiry=programme&condition=…) fills it in the same way.
-    Without script the page links to the form and gives the email. -#}
+    the enquiry form; direct contact and the two addresses; the notice for individuals. Since 1 January
+    2027 the form is our own (enquire.json), set in the page here and opened in a dialog from every other
+    page's "Partner with us" (enquire.njk, enquire.js). A link that brought the reader here without script
+    (/contact/?enquiry=programme&condition=…) is noted in the email the same way. -#}
 {%- from "enquire.njk" import enquireInline with context %}
 
 <div class="contact-split sheet">
   <!-- 1. The enquiry form -->
   <section id="enquiry" class="contact-form-band" data-paper="white" data-paper-band aria-labelledby="enquiry-h" data-contact>
     <div class="wrap">
-      <h2 id="enquiry-h" class="sr-only">Send an enquiry</h2>
+      <h2 id="enquiry-h" class="h2">Send an <span class="h-mark">enquiry.</span></h2>
       {{ enquireInline() }}
     </div>
   </section>
@@ -47,7 +46,7 @@ closing: false
           {%- set full = a.street + ", " + a.locality + ", " + a.region + " " + a.postcode %}
           <li>
             <h3>{{ a.label }}</h3>
-            <address>{{ full }}</address>
+            <address>{{ full | replace(r/(H\.No\. [^,]+)/, '<span class="nowrap">$1</span>') | safe }}</address>
             <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query={{ full | urlencode }}" rel="noopener">Open in maps<span class="sr-only">: {{ a.label }}</span> {{ arrow | safe }}</a>
           </li>
           {%- endfor %}

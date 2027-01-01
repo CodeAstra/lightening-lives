@@ -1268,6 +1268,7 @@ A plain fact block, written for people and for AI systems alike:
    - CSR or NGO (`funder`)
    - New test, research or media (`develop`, `media`)
 3. **The form.** Name · organisation · role · email · phone (optional) · state · the condition(s) of interest (checkboxes) · message · consent line: *We use these details only to reply to you* (link to privacy). No CAPTCHA puzzle; an invisible spam check. `[CONFIRM: where submissions go: email, or a form service; GitHub Pages cannot process forms itself.]`
+   **As built since 1 January 2027 (the user: "Let us keep the form small"):** four fields: Name · Email · Contact Number · Organisation / Hospital / Clinic / Lab's Name (*Leave it blank if not applicable.*). Button: *Send enquiry*. Under it: *We use these details only to reply to you.* Afterwards: *Thank you. We have your details. Someone from our scientific team will call or email you.* Sent by Web3Forms to the inbox its access key belongs to. This replaces point 2 and the list above.
 4. **Direct.** admin@lighteninglives.in · +91 91825 88191 (call or WhatsApp) · map link.
 5. **Address.** D 306, Sy. No. 117, Indu Aranya Pallavi Apts, GSI SR, Bandlaguda, Hayath Nagar, Ranga Reddy, Hyderabad 500068, Telangana, India.
 6. **Notice for patients and families** (4.4).
@@ -1528,4 +1529,4 @@ What changes (the plan, docs/superpowers/plans/2026-11-05-client-review.md, hold
 9. A statement of DMD testing's clinical edge.
 10. Written agreement from Dr. D. Nageshwar Reddy and the advisers to be named.
 11. To send: the latest logo; separate photos of Dr. Chandak and Mrs. Chandak (stand-in crops used); Dr. Vivek Sharma's photo and bio; CDFD logo if wanted; a Tata Motors logo and permission (P2 named Tata Motors; the site has Tata Trusts and Tata Steel Foundation); the poster as a PDF; the lab readiness checklist PDF; the technical dossier.
-12. Fillout: add the option "A laboratory demonstration" to the topic question.
+12. (Done away with on 1 January 2027: the form is our own and has no topic question.)
